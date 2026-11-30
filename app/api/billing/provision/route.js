@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createOrUpdateLicense } from '../../../../lib/db.js';
+import { provisionTeamWorkspace } from '../../../../lib/teamWorkspaceDb.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -15,7 +16,16 @@ export async function OPTIONS() {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { email, licenseKey, plan = 'pro', amount = 2900, paymentIntentId = null } = body || {};
+    const {
+      email,
+      licenseKey,
+      plan = 'pro',
+      billingPeriod = 'monthly',
+      extraSeats = 0,
+      seatLimit = null,
+      amount = 2900,
+      paymentIntentId = null
+    } = body || {};
 
     if (!email || !email.includes('@')) {
       return NextResponse.json(
@@ -30,13 +40,32 @@ export async function POST(request) {
       finalKey = `SOV-${seg()}-${seg()}-${seg()}`;
     }
 
+    const rawPlan = String(plan || 'pro').toLowerCase();
+    const isTeam = rawPlan.includes('team') || rawPlan.includes('api');
+    const isEnt = rawPlan.includes('ent');
+    const resolvedSeats =
+      Number(seatLimit) ||
+      (isTeam ? 5 + Math.max(0, parseInt(extraSeats, 10) || 0) : isEnt ? 25 : 1);
+
     const record = await createOrUpdateLicense({
       licenseKey: finalKey,
       email: email.trim().toLowerCase(),
       plan,
+      billingPeriod,
+      seatLimit: resolvedSeats,
       amount,
       paymentIntentId
     });
+
+    let workspace = null;
+    if (record.plan === 'team' || record.plan === 'enterprise') {
+      workspace = await provisionTeamWorkspace({
+        ownerEmail: record.email,
+        licenseKey: finalKey,
+        plan: record.plan,
+        seatLimit: resolvedSeats
+      }).catch(() => null);
+    }
 
     return NextResponse.json(
       {
@@ -44,6 +73,9 @@ export async function POST(request) {
         licenseKey: finalKey,
         email: record.email,
         plan: record.plan,
+        billingPeriod: record.billing_period || billingPeriod,
+        seatLimit: resolvedSeats,
+        workspaceId: workspace?.id || null,
         status: 'active'
       },
       { status: 200, headers: CORS_HEADERS }
@@ -56,4 +88,3 @@ export async function POST(request) {
     );
   }
 }
-

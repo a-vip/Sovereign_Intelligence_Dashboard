@@ -2,8 +2,20 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Bell, Plus, Trash2, Play, CheckCircle2, AlertTriangle, Mail, Webhook } from 'lucide-react';
-import EditorialThemeToggle from './EditorialThemeToggle';
+import {
+  Bell,
+  Plus,
+  Trash2,
+  Play,
+  CheckCircle2,
+  AlertTriangle,
+  Mail,
+  Webhook,
+  MapPin,
+  FileText,
+  Lock,
+  Send
+} from 'lucide-react';
 
 const KEYWORD_PRESETS = [
   { label: 'EU AI Act & GPAI', keywords: 'EU AI Act, GPAI, AI Office, Brussels' },
@@ -12,10 +24,35 @@ const KEYWORD_PRESETS = [
   { label: 'Export Controls & Chips', keywords: 'Export Controls, NVIDIA, TSMC, semiconductor, compute, H100' }
 ];
 
+const GEOFENCE_PRESETS = [
+  {
+    id: 'none',
+    label: 'No Polygon Geofence (Use Jurisdiction Filters)',
+    coords: []
+  },
+  {
+    id: 'eu-corridor',
+    label: 'EU Regulatory Corridor (Western & Central Europe)',
+    coords: [[-10, 36], [26, 36], [26, 58], [-10, 58]]
+  },
+  {
+    id: 'indo-silicon',
+    label: 'Indo-Pacific Semiconductor Belt (Taiwan / Japan / Korea)',
+    coords: [[118, 20], [146, 20], [146, 42], [118, 42]]
+  },
+  {
+    id: 'us-policy-compute',
+    label: 'US Frontier Policy & Compute Belt (CA / TX / VA / DC)',
+    coords: [[-125, 25], [-70, 25], [-70, 49], [-125, 49]]
+  }
+];
+
 export default function WatchlistsClient({ jurisdictions = [] }) {
   const [ownerEmail, setOwnerEmail] = useState('');
   const [watchlists, setWatchlists] = useState([]);
   const [loadingList, setLoadingList] = useState(false);
+  const [entitlements, setEntitlements] = useState(null);
+  const [tier, setTier] = useState('explorer');
 
   const [name, setName] = useState('');
   const [selectedJurisdictions, setSelectedJurisdictions] = useState(['eu', 'us']);
@@ -23,17 +60,34 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
   const [minSeverity, setMinSeverity] = useState(3);
   const [emailAlerts, setEmailAlerts] = useState(true);
   const [webhookUrl, setWebhookUrl] = useState('');
+  const [webhookFormat, setWebhookFormat] = useState('auto');
+  const [digestSchedule, setDigestSchedule] = useState('none');
+  const [geofencePresetId, setGeofencePresetId] = useState('none');
 
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
+  const [dispatchingId, setDispatchingId] = useState('');
   const [statusMsg, setStatusMsg] = useState(null);
   const [testResult, setTestResult] = useState(null);
 
   useEffect(() => {
+    fetch('/api/account/entitlements', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((acc) => {
+        if (!acc?.success) return;
+        setTier(acc.tier || 'explorer');
+        setEntitlements(acc.entitlements || null);
+        if (acc.user?.email) {
+          setOwnerEmail(acc.user.email);
+          fetchWatchlists(acc.user.email);
+        }
+      })
+      .catch(() => {});
+
     try {
       const savedEmail = localStorage.getItem('sovdash_watchlist_email') || '';
       if (savedEmail) {
-        setOwnerEmail(savedEmail);
+        setOwnerEmail((prev) => prev || savedEmail);
         fetchWatchlists(savedEmail);
       }
     } catch {}
@@ -48,6 +102,8 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
       const data = await res.json();
       if (data.success) {
         setWatchlists(data.watchlists || []);
+        if (data.tier) setTier(data.tier);
+        if (data.entitlements) setEntitlements(data.entitlements);
         try {
           localStorage.setItem('sovdash_watchlist_email', clean);
         } catch {}
@@ -58,6 +114,11 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
       setLoadingList(false);
     }
   };
+
+  const selectedPolygon = GEOFENCE_PRESETS.find((g) => g.id === geofencePresetId)?.coords || [];
+  const teamUnlocked = Boolean(entitlements?.webhooksEnabled);
+  const proOrHigher = tier === 'pro' || tier === 'team' || tier === 'enterprise';
+  const maxRules = entitlements?.maxWatchlists ?? (teamUnlocked ? 30 : proOrHigher ? 5 : 0);
 
   const toggleJurisdiction = (slug) => {
     setSelectedJurisdictions((prev) =>
@@ -76,7 +137,8 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
           action: 'test',
           jurisdictions: selectedJurisdictions,
           keywords: keywordsText,
-          minSeverity
+          minSeverity,
+          geofencePolygon: selectedPolygon
         })
       });
       const data = await res.json();
@@ -107,7 +169,10 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
           keywords: keywordsText,
           minSeverity,
           emailAlerts,
-          webhookUrl: webhookUrl.trim()
+          webhookUrl: teamUnlocked ? webhookUrl.trim() : '',
+          webhookFormat: teamUnlocked ? webhookFormat : 'auto',
+          digestSchedule: teamUnlocked ? digestSchedule : 'none',
+          geofencePolygon: teamUnlocked ? selectedPolygon : []
         })
       });
       const data = await res.json();
@@ -119,7 +184,7 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
       } catch {}
       setStatusMsg({
         type: 'success',
-        text: `Saved "${data.watchlist.name}". Matched ${data.initialMatchesCount || 0} recent signals across the 90-day archive.`
+        text: `Saved "${data.watchlist.name}". Matched ${data.initialMatchesCount || 0} recent signals across the active archive.`
       });
       setName('');
       await fetchWatchlists(cleanEmail);
@@ -127,6 +192,30 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
       setStatusMsg({ type: 'error', text: err.message });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleTestWebhook = async (watchlistId) => {
+    setDispatchingId(watchlistId);
+    setStatusMsg(null);
+    try {
+      const res = await fetch('/api/team/digest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'dispatch_webhook', watchlistId })
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Webhook test failed.');
+      setStatusMsg({
+        type: json.dispatch?.ok ? 'success' : 'error',
+        text: json.dispatch?.ok
+          ? `Webhook delivered (${json.matchedCount} matched signals, HTTP ${json.dispatch.status}).`
+          : `Webhook response: ${json.dispatch?.reason || json.dispatch?.error || `HTTP ${json.dispatch?.status}`}`
+      });
+    } catch (err) {
+      setStatusMsg({ type: 'error', text: err.message });
+    } finally {
+      setDispatchingId('');
     }
   };
 
@@ -145,6 +234,56 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      {/* Rebalanced Plan Entitlement Strip */}
+      <div
+        className="editorial-card"
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '12px',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '13px 16px',
+          background: 'var(--sov-panel-bg)',
+          border: '1px solid var(--sov-border)',
+          borderRadius: '10px'
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', fontSize: '12px' }}>
+          <span style={{ padding: '3px 9px', borderRadius: '999px', background: teamUnlocked ? 'rgba(16,185,129,0.16)' : proOrHigher ? 'rgba(0,240,255,0.14)' : 'rgba(148,163,184,0.14)', border: `1px solid ${teamUnlocked ? '#34d399' : proOrHigher ? '#00f0ff' : 'var(--sov-border)'}`, color: teamUnlocked ? '#34d399' : proOrHigher ? '#00f0ff' : 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, fontSize: '10.5px' }}>
+            {String(entitlements?.label || 'Explorer').toUpperCase()}
+          </span>
+          <span style={{ color: 'var(--sov-muted)' }}>
+            {teamUnlocked
+              ? `Up to ${maxRules} shared watchlists · Slack / MS Teams / Zapier webhooks · Custom polygon geofences · Scheduled PDF/Markdown digests`
+              : proOrHigher
+                ? `Pro Analyst: up to 5 email watchlists included. Upgrade to Team & API ($129/mo) for webhooks, polygon geofences & scheduled digests.`
+                : `Explorer: Dry-Run rule tester enabled. Upgrade to Pro Analyst ($29/mo) for 5 email watchlists or Team & API ($129/mo) for 25+ watchlists & webhooks.`}
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {teamUnlocked ? (
+            <a
+              href="/api/team/digest?format=html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 11px', borderRadius: '6px', border: '1px solid rgba(52,211,153,0.45)', background: 'rgba(16,185,129,0.14)', color: '#34d399', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px', fontWeight: 700, textDecoration: 'none' }}
+            >
+              <FileText size={12} /> PREVIEW PDF DIGEST ↗
+            </a>
+          ) : (
+            <a
+              href="https://sovdash.com/pricing.html#team"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ padding: '6px 11px', borderRadius: '6px', border: '1px solid rgba(52,211,153,0.45)', background: 'rgba(16,185,129,0.14)', color: '#34d399', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px', fontWeight: 700, textDecoration: 'none' }}
+            >
+              UNLOCK TEAM AUTOMATION ↗
+            </a>
+          )}
+        </div>
+      </div>
+
       {/* Top Toolbar */}
       <div className="editorial-card" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', flex: 1, minWidth: '260px' }}>
@@ -153,7 +292,7 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
             type="email"
             value={ownerEmail}
             onChange={(e) => setOwnerEmail(e.target.value)}
-            placeholder="Researcher / institutional email (e.g. analyst@cam.ac.uk)"
+            placeholder="Analyst / team email (e.g. analyst@organization.com)"
             style={{ flex: 1, minWidth: '220px', maxWidth: '340px', padding: '7px 10px', borderRadius: '6px', border: '1px solid rgba(56, 189, 248, 0.35)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '12.5px' }}
           />
           <button
@@ -165,7 +304,9 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
             {loadingList ? 'LOADING...' : 'LOAD WATCHLISTS'}
           </button>
         </div>
-        <EditorialThemeToggle />
+        <Link href="/team" style={{ fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, color: '#34d399', textDecoration: 'none' }}>
+          MANAGE TEAM SEATS &amp; DIGESTS →
+        </Link>
       </div>
 
       {statusMsg && (
@@ -181,7 +322,7 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
         <form onSubmit={handleSave} className="editorial-card" style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Plus size={16} style={{ color: 'var(--sov-accent)' }} />
-            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--sov-text)' }}>Create Jurisdiction or Lab Watchlist</h2>
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--sov-text)' }}>Create Jurisdiction, Keyword or Geofence Watchlist</h2>
           </div>
 
           <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
@@ -202,7 +343,7 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
               <span>Target Jurisdictions (optional; empty = all global)</span>
               <span style={{ color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '10.5px' }}>{selectedJurisdictions.length} selected</span>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', maxHeight: '140px', overflowY: 'auto', padding: '4px 0' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', maxHeight: '132px', overflowY: 'auto', padding: '4px 0' }}>
               {jurisdictions.map((j) => {
                 const active = selectedJurisdictions.includes(j.slug);
                 return (
@@ -264,7 +405,7 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
                 <option value={2}>SEV-2+ (Notable Policy)</option>
                 <option value={3}>SEV-3+ (High Significance)</option>
                 <option value={4}>SEV-4+ (Critical Enforcement / Cyber)</option>
-                <option value={5}>SEV-5 (Emergency Binding / Treatylevel)</option>
+                <option value={5}>SEV-5 (Emergency Binding / Treaty)</option>
               </select>
             </label>
 
@@ -274,22 +415,87 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
                 checked={emailAlerts}
                 onChange={(e) => setEmailAlerts(e.target.checked)}
               />
-              <span>Dispatch Email Digests</span>
+              <span>Email Alerts (Pro+)</span>
             </label>
           </div>
 
-          <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Webhook size={13} style={{ color: 'var(--sov-purple)' }} /> Slack, Discord, or Custom HTTPS Webhook URL (optional)
-            </span>
-            <input
-              type="url"
-              value={webhookUrl}
-              onChange={(e) => setWebhookUrl(e.target.value)}
-              placeholder="https://hooks.slack.com/services/... or https://discord.com/api/webhooks/..."
-              style={{ padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(148,163,184,0.3)', background: 'var(--sov-backdrop)', color: 'var(--sov-text)', fontSize: '12.5px' }}
-            />
-          </label>
+          {/* TEAM & API AUTOMATION BLOCK */}
+          <div
+            style={{
+              padding: '13px',
+              borderRadius: '10px',
+              border: `1px solid ${teamUnlocked ? 'rgba(52, 211, 153, 0.4)' : 'var(--sov-border)'}`,
+              background: teamUnlocked ? 'rgba(16, 185, 129, 0.06)' : 'rgba(148, 163, 184, 0.04)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '10px'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 800, color: '#34d399', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                {teamUnlocked ? <Webhook size={13} /> : <Lock size={13} />}
+                <span>TEAM &amp; API AUTOMATION (WEBHOOKS, GEOFENCE &amp; DIGESTS)</span>
+              </span>
+              {!teamUnlocked && (
+                <a href="https://sovdash.com/pricing.html#team" target="_blank" rel="noopener noreferrer" style={{ fontSize: '10.5px', color: '#34d399', fontWeight: 700, textDecoration: 'none' }}>
+                  $129/mo ↗
+                </a>
+              )}
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '8px' }}>
+              <input
+                type="url"
+                disabled={!teamUnlocked}
+                value={webhookUrl}
+                onChange={(e) => setWebhookUrl(e.target.value)}
+                placeholder="https://hooks.slack.com/... or MS Teams / Zapier URL"
+                style={{ padding: '7px 10px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-backdrop)', color: 'var(--sov-text)', fontSize: '12px', opacity: teamUnlocked ? 1 : 0.6 }}
+              />
+              <select
+                disabled={!teamUnlocked}
+                value={webhookFormat}
+                onChange={(e) => setWebhookFormat(e.target.value)}
+                style={{ padding: '7px 8px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-backdrop)', color: 'var(--sov-text)', fontSize: '12px', opacity: teamUnlocked ? 1 : 0.6 }}
+              >
+                <option value="auto">Auto-Detect Target</option>
+                <option value="slack">Slack Block Kit</option>
+                <option value="teams">Microsoft Teams Card</option>
+                <option value="zapier">Make / Zapier JSON</option>
+                <option value="discord">Discord Embed</option>
+              </select>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: 'var(--sov-muted)' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><MapPin size={11} /> Polygon Geofence</span>
+                <select
+                  disabled={!teamUnlocked}
+                  value={geofencePresetId}
+                  onChange={(e) => setGeofencePresetId(e.target.value)}
+                  style={{ padding: '7px 8px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-backdrop)', color: 'var(--sov-text)', fontSize: '12px', opacity: teamUnlocked ? 1 : 0.6 }}
+                >
+                  {GEOFENCE_PRESETS.map((gp) => (
+                    <option key={gp.id} value={gp.id}>{gp.label}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: 'var(--sov-muted)' }}>
+                <span>Scheduled Executive Digest</span>
+                <select
+                  disabled={!teamUnlocked}
+                  value={digestSchedule}
+                  onChange={(e) => setDigestSchedule(e.target.value)}
+                  style={{ padding: '7px 8px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-backdrop)', color: 'var(--sov-text)', fontSize: '12px', opacity: teamUnlocked ? 1 : 0.6 }}
+                >
+                  <option value="none">Instant Alerts Only</option>
+                  <option value="daily">Daily Executive Brief (PDF/MD)</option>
+                  <option value="weekly">Weekly Executive Brief (PDF/MD)</option>
+                </select>
+              </label>
+            </div>
+          </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', paddingTop: '4px' }}>
             <button
@@ -319,11 +525,11 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
             <section className="editorial-card" style={{ background: 'var(--sov-panel-bg)', border: '1px solid rgba(250, 204, 21, 0.35)', borderRadius: '12px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--sov-amber)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
-                  DRY-RUN PREVIEW: {testResult.matchedCount} SIGNAL MATCH{testResult.matchedCount === 1 ? '' : 'ES'} (90D ARCHIVE)
+                  DRY-RUN PREVIEW: {testResult.matchedCount} SIGNAL MATCH{testResult.matchedCount === 1 ? '' : 'ES'}
                 </h3>
               </div>
               {testResult.matches?.length === 0 ? (
-                <p style={{ fontSize: '12.5px', color: 'var(--sov-muted)' }}>No signals in the 90-day window matched these exact filters. Broaden keywords or lower minimum severity.</p>
+                <p style={{ fontSize: '12.5px', color: 'var(--sov-muted)' }}>No signals matched these exact filters. Broaden keywords, adjust polygon geofence, or lower minimum severity.</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {testResult.matches.map((m) => (
@@ -340,8 +546,10 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
           )}
 
           <section className="editorial-card" style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--sov-text)' }}>Active Watchlists ({watchlists.length})</h2>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
+              <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--sov-text)' }}>
+                Active Watchlists ({watchlists.length}{maxRules > 0 ? ` / ${maxRules}` : ''})
+              </h2>
               <span style={{ fontSize: '10.5px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>CRON DISPATCH: DAILY 04:00 UTC</span>
             </div>
 
@@ -361,22 +569,40 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
                           {wl.jurisdictions?.length ? wl.jurisdictions.map((j) => j.toUpperCase()).join(', ') : 'ALL JURISDICTIONS'}
                         </span>
                         <span style={{ color: 'var(--sov-emerald)' }}>TRIGGERS: {wl.triggerCount || 0}</span>
+                        {wl.geofencePolygon?.length >= 3 && (
+                          <span style={{ color: '#c084fc' }}>POLYGON ({wl.geofencePolygon.length} pts)</span>
+                        )}
                       </div>
                       {wl.keywords?.length > 0 && (
                         <div style={{ fontSize: '12px', color: 'var(--sov-muted)' }}>Keywords: {wl.keywords.join(', ')}</div>
                       )}
                       <div style={{ fontSize: '11px', color: 'var(--sov-muted)' }}>
-                        {wl.emailAlerts ? 'Email ✓' : 'Email off'} {wl.webhookUrl ? ' · Webhook HTTPS ✓' : ''}
+                        {wl.emailAlerts ? 'Email ✓' : 'Email off'}
+                        {wl.webhookUrl ? ` · Webhook (${wl.webhookFormat || 'auto'}) ✓` : ''}
+                        {wl.digestSchedule && wl.digestSchedule !== 'none' ? ` · ${wl.digestSchedule.toUpperCase()} Digest ✓` : ''}
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(wl.id)}
-                      style={{ background: 'rgba(244, 63, 94, 0.12)', border: '1px solid rgba(244, 63, 94, 0.35)', color: '#fda4af', borderRadius: '6px', padding: '6px', cursor: 'pointer' }}
-                      title="Delete watchlist"
-                    >
-                      <Trash2 size={14} />
-                    </button>
+                    <div style={{ display: 'flex', gap: '6px' }}>
+                      {wl.webhookUrl && teamUnlocked && (
+                        <button
+                          type="button"
+                          onClick={() => handleTestWebhook(wl.id)}
+                          disabled={dispatchingId === wl.id}
+                          style={{ background: 'rgba(16, 185, 129, 0.14)', border: '1px solid rgba(52, 211, 153, 0.45)', color: '#34d399', borderRadius: '6px', padding: '6px', cursor: 'pointer' }}
+                          title="Send test webhook payload"
+                        >
+                          <Send size={13} />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(wl.id)}
+                        style={{ background: 'rgba(244, 63, 94, 0.12)', border: '1px solid rgba(244, 63, 94, 0.35)', color: '#fda4af', borderRadius: '6px', padding: '6px', cursor: 'pointer' }}
+                        title="Delete watchlist"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

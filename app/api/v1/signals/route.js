@@ -15,6 +15,17 @@ export async function OPTIONS() {
 export async function GET(request) {
   try {
     const access = await resolveApiAccess(request);
+    if (access.rateLimited) {
+      return NextResponse.json(
+        {
+          error: `Monthly API quota exceeded (${access.quota.used}/${access.quota.limit} requests on ${access.spec.label}). Resets ${access.quota.resetDate}.`,
+          code: 'API_QUOTA_EXCEEDED',
+          quota: access.quota,
+          upgradeUrl: 'https://sovdash.com/enterprise.html'
+        },
+        { status: 429, headers: access.responseHeaders }
+      );
+    }
     const { searchParams } = new URL(request.url);
 
     const jurisdictionParam = (searchParams.get('jurisdiction') || '').trim();
@@ -115,19 +126,21 @@ export async function GET(request) {
     });
 
     const meta = {
-      apiVersion: '1.0',
+      apiVersion: '1.1',
       tier: access.tier,
+      apiEnabled: access.apiEnabled,
       timespan: effectiveTimespan,
       requestedTimespan: cleanTimespan,
       totalMatched: filtered.length,
       returned: sliced.length,
       maxLimit: access.maxLimit,
+      quota: access.apiEnabled ? access.quota : null,
       generatedAt: new Date().toISOString()
     };
 
     if (!access.allowFullHistory && (cleanTimespan === '90d' || cleanTimespan === 'all')) {
       meta.tierNotice =
-        'Upgrade with a Sovereign Pro/Enterprise license key (Authorization: Bearer SOV-...) for 90d/all archive access and up to 250 records per call.';
+        'Programmatic REST & GeoJSON API access (25,000 req/mo, up to 250 records/call, full historical archive & MCP Server) unlocks on Team & API ($129/mo) with Authorization: Bearer SOV-...';
     }
 
     if (format === 'geojson') {

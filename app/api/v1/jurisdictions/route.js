@@ -13,6 +13,16 @@ export async function OPTIONS() {
 export async function GET(request) {
   try {
     const access = await resolveApiAccess(request);
+    if (access.rateLimited) {
+      return NextResponse.json(
+        {
+          error: `Monthly API quota exceeded (${access.quota.used}/${access.quota.limit} requests).`,
+          code: 'API_QUOTA_EXCEEDED',
+          quota: access.quota
+        },
+        { status: 429, headers: access.responseHeaders }
+      );
+    }
     const { searchParams } = new URL(request.url);
     const slugParam = (searchParams.get('slug') || '').trim();
 

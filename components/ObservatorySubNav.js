@@ -12,7 +12,8 @@ const NAV_ITEMS = [
   { key: 'compute', label: 'Compute', href: '/compute' },
   { key: 'brief', label: 'Briefs', href: '/brief' },
   { key: 'watchlists', label: 'Watchlists', href: '/watchlists' },
-  { key: 'developers', label: 'API', href: '/developers' },
+  { key: 'team', label: 'Team & API', href: '/team' },
+  { key: 'developers', label: 'API & MCP', href: '/developers' },
   { key: 'ai-report', label: 'AI Audit', href: '/ai-report' },
   { key: 'methodology', label: 'Methods', href: '/methodology' },
   { key: 'whitepaper', label: 'Whitepaper', href: '/whitepaper' }

@@ -817,6 +817,8 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
   const [highlightedCitKey, setHighlightedCitKey] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const [quotaInfo, setQuotaInfo] = useState(null);
+  const [includePrivateDocs, setIncludePrivateDocs] = useState(true);
 
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
@@ -836,6 +838,7 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
       .then((json) => {
         if (!active || !json?.success) return;
         setSessions(json.sessions || []);
+        if (json.quota) setQuotaInfo(json.quota);
       })
       .catch(() => {});
     return () => {
@@ -923,9 +926,15 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
       const res = await fetch('/api/sovdash-ai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: promptText, sessionId, history: nextHistory })
+        body: JSON.stringify({
+          prompt: promptText,
+          sessionId,
+          history: nextHistory,
+          includePrivateDocs
+        })
       });
       const json = await res.json();
+      if (json?.quota) setQuotaInfo(json.quota);
       if (!res.ok || !json?.success) {
         throw new Error(json?.error || `HTTP ${res.status}`);
       }
@@ -947,7 +956,10 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
 
       fetch('/api/sovdash-ai', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
-        .then((s) => s?.sessions && setSessions(s.sessions))
+        .then((s) => {
+          if (s?.sessions) setSessions(s.sessions);
+          if (s?.quota) setQuotaInfo(s.quota);
+        })
         .catch(() => {});
     } catch (err) {
       setErrorMsg(err.message || 'Unable to reach Ask SovDash right now.');
@@ -1071,6 +1083,29 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
             <Sparkles size={13} />
           </div>
           <span style={{ fontSize: '13.5px', fontWeight: 700 }}>Ask SovDash AI</span>
+          {quotaInfo && (
+            <span
+              title={`${quotaInfo.tierLabel} monthly quota`}
+              style={{
+                padding: '2px 7px',
+                borderRadius: '999px',
+                border: '1px solid var(--sov-border)',
+                background: 'var(--sov-panel-bg)',
+                color:
+                  quotaInfo.aiQueriesLimit && quotaInfo.aiQueriesUsed >= quotaInfo.aiQueriesLimit
+                    ? '#f87171'
+                    : 'var(--sov-accent)',
+                fontSize: '10px',
+                fontWeight: 700,
+                fontFamily: 'var(--font-jetbrains-fallback)',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              {quotaInfo.aiQueriesLimit
+                ? `${quotaInfo.aiQueriesUsed}/${quotaInfo.aiQueriesLimit}`
+                : '∞ ENT'}
+            </span>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -1454,20 +1489,38 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', color: 'var(--sov-muted)', fontSize: '10.5px' }}>
                               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
-                                <span
-                                  style={{
-                                    padding: '1px 5px',
-                                    borderRadius: '4px',
-                                    fontSize: '9.5px',
-                                    fontWeight: 700,
-                                    letterSpacing: '0.02em',
-                                    background: c.isExternalWeb ? 'rgba(56,189,248,0.12)' : 'var(--sov-accent-soft)',
-                                    color: c.isExternalWeb ? '#38bdf8' : 'var(--sov-accent)',
-                                    border: `1px solid ${c.isExternalWeb ? 'rgba(56,189,248,0.3)' : 'var(--sov-border)'}`
-                                  }}
-                                >
-                                  {c.isExternalWeb ? (c.sourceLabel || 'Web Verification') : 'SovDash'}
-                                </span>
+                                  <span
+                                    style={{
+                                      padding: '1px 5px',
+                                      borderRadius: '4px',
+                                      fontSize: '9.5px',
+                                      fontWeight: 700,
+                                      letterSpacing: '0.02em',
+                                      background: c.isPrivateDoc
+                                        ? 'rgba(245,158,11,0.14)'
+                                        : c.isExternalWeb
+                                          ? 'rgba(56,189,248,0.12)'
+                                          : 'var(--sov-accent-soft)',
+                                      color: c.isPrivateDoc
+                                        ? '#fbbf24'
+                                        : c.isExternalWeb
+                                          ? '#38bdf8'
+                                          : 'var(--sov-accent)',
+                                      border: `1px solid ${
+                                        c.isPrivateDoc
+                                          ? 'rgba(245,158,11,0.4)'
+                                          : c.isExternalWeb
+                                            ? 'rgba(56,189,248,0.3)'
+                                            : 'var(--sov-border)'
+                                      }`
+                                    }}
+                                  >
+                                    {c.isPrivateDoc
+                                      ? 'Private Vault'
+                                      : c.isExternalWeb
+                                        ? (c.sourceLabel || 'Web Verification')
+                                        : 'SovDash'}
+                                  </span>
                                 <span>{[c.location, c.dateStr].filter(Boolean).join(' · ')}</span>
                               </span>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1525,6 +1578,57 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
             )}
             <div aria-hidden="true" style={{ height: '4px', flexShrink: 0 }} />
           </div>
+
+          {/* Private RAG Lite & Citation Export Bar */}
+          {quotaInfo && (
+            <div
+              style={{
+                flexShrink: 0,
+                padding: '6px 12px',
+                borderTop: '1px solid var(--sov-border)',
+                background: 'var(--sov-panel-bg)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+                fontSize: '10.5px',
+                color: 'var(--sov-muted)'
+              }}
+            >
+              {quotaInfo.privateRagEnabled ? (
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#fbbf24', fontWeight: 600 }}>
+                  <input
+                    type="checkbox"
+                    checked={includePrivateDocs}
+                    onChange={(e) => setIncludePrivateDocs(e.target.checked)}
+                    style={{ accentColor: '#f59e0b' }}
+                  />
+                  <span>Private Vault ({quotaInfo.privateDocCount || 0}/{quotaInfo.maxPrivateDocs || 25} docs)</span>
+                </label>
+              ) : (
+                <a href="/team?tab=private-rag" style={{ color: 'var(--sov-muted)', textDecoration: 'none' }}>
+                  🔒 Cross-ref 25 PDFs <strong style={{ color: '#34d399' }}>Team &amp; API</strong>
+                </a>
+              )}
+              {quotaInfo.auditPackExport ? (
+                <a
+                  href="/api/team/audit-pack?format=markdown"
+                  style={{ color: '#34d399', fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}
+                >
+                  Audit Pack ↓
+                </a>
+              ) : (
+                <a
+                  href="https://sovdash.com/pricing.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--sov-accent)', fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}
+                >
+                  Upgrade Plan ↗
+                </a>
+              )}
+            </div>
+          )}
 
           {/* Clean Composer */}
           <form

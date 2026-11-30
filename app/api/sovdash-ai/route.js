@@ -9,6 +9,14 @@ import {
   updateMessageFeedback
 } from '@/lib/sovdashAiDb';
 import { runSovDashAiTurn } from '@/lib/sovdashAiEngine';
+import {
+  getMonthlyUsage,
+  incrementMonthlyUsage,
+  listPrivateDocs,
+  recordAuditEvent,
+  resolveEffectiveAccountContext,
+  searchPrivateWorkspaceDocs
+} from '@/lib/teamWorkspaceDb';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,8 +37,30 @@ async function requireAuthenticatedUser(request) {
       id: payload.uid || payload.email,
       email: payload.email,
       role: payload.role || 'analyst',
+      tier: payload.tier || 'free',
       fullName: payload.fullName || payload.email.split('@')[0]
     }
+  };
+}
+
+function buildQuotaSummary(account, usage, privateDocCount = 0) {
+  const aiLimit = account.entitlements.aiQueriesPerMonth;
+  const aiUsed = usage.aiQueries || 0;
+  const isUnlimited = account.tier === 'enterprise';
+  return {
+    tier: account.tier,
+    tierLabel: account.entitlements.label,
+    pooledWorkspace: Boolean(account.workspace),
+    workspaceName: account.workspace?.name || null,
+    aiQueriesUsed: aiUsed,
+    aiQueriesLimit: isUnlimited ? null : aiLimit,
+    aiQueriesRemaining: isUnlimited ? null : Math.max(0, aiLimit - aiUsed),
+    privateRagEnabled: account.entitlements.maxPrivateDocs > 0,
+    privateDocCount,
+    maxPrivateDocs: account.entitlements.maxPrivateDocs,
+    auditPackExport: account.entitlements.auditPackExport,
+    resetDate: usage.resetDate,
+    upgradeUrl: account.entitlements.upgradeUrl
   };
 }
 
@@ -42,16 +72,21 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const sessionId = searchParams.get('sessionId');
 
-    const [sessions, messages, config, indexStats] = await Promise.all([
+    const account = await resolveEffectiveAccountContext(auth.user);
+
+    const [sessions, messages, config, indexStats, usage, privateDocs] = await Promise.all([
       getUserChatSessions(auth.user.email),
       sessionId ? getSessionMessages(sessionId, auth.user.email) : Promise.resolve([]),
       getAiConfig(),
-      getKnowledgeChunkStats()
+      getKnowledgeChunkStats(),
+      getMonthlyUsage(account.quotaOwnerKey),
+      account.workspace ? listPrivateDocs(account.workspace.id).catch(() => []) : Promise.resolve([])
     ]);
 
     return NextResponse.json({
       success: true,
-      user: { email: auth.user.email, role: auth.user.role },
+      user: { email: auth.user.email, role: auth.user.role, tier: account.tier },
+      quota: buildQuotaSummary(account, usage, privateDocs.length),
       activeEngine: {
         provider: config.provider,
         modelId: config.modelId,
@@ -77,6 +112,7 @@ export async function POST(request) {
     const prompt = String(body.prompt || body.question || '').trim();
     const sessionId = body.sessionId ? String(body.sessionId).trim() : null;
     const history = Array.isArray(body.history) ? body.history : [];
+    const includePrivateDocs = body.includePrivateDocs !== false;
 
     if (prompt.length < 3 || prompt.length > 2000) {
       return NextResponse.json(
@@ -85,17 +121,70 @@ export async function POST(request) {
       );
     }
 
+    const account = await resolveEffectiveAccountContext(auth.user);
+    const currentUsage = await getMonthlyUsage(account.quotaOwnerKey);
+    const aiLimit = account.entitlements.aiQueriesPerMonth;
+    const isUnlimited = account.tier === 'enterprise';
+
+    if (!isUnlimited && (currentUsage.aiQueries || 0) >= aiLimit) {
+      const upgradeHint =
+        account.tier === 'explorer'
+          ? 'Upgrade to Pro Analyst ($29/mo) for 250 citation-verified queries/mo, or Team & API ($129/mo) for 2,000 pooled queries/mo.'
+          : account.tier === 'pro'
+            ? 'Upgrade to Team & API ($129/mo) for 2,000 pooled queries/mo, 5 seats, Private RAG Lite, and REST/MCP APIs.'
+            : 'Contact Sovereign to add a monthly query top-up pack or upgrade to Enterprise Custom.';
+      return NextResponse.json(
+        {
+          success: false,
+          code: 'AI_QUOTA_EXCEEDED',
+          error: `Monthly Ask SovDash AI quota reached (${currentUsage.aiQueries}/${aiLimit} queries on ${account.entitlements.label}). ${upgradeHint}`,
+          quota: buildQuotaSummary(account, currentUsage, 0)
+        },
+        { status: 429 }
+      );
+    }
+
+    let privateDocChunks = [];
+    let privateDocCount = 0;
+    if (account.workspace && account.entitlements.maxPrivateDocs > 0) {
+      const docs = await listPrivateDocs(account.workspace.id).catch(() => []);
+      privateDocCount = docs.length;
+      if (includePrivateDocs && docs.length > 0) {
+        privateDocChunks = await searchPrivateWorkspaceDocs(account.workspace.id, prompt, 4).catch(() => []);
+      }
+    }
+
     const result = await runSovDashAiTurn({
       prompt,
       history,
       user: auth.user,
       sessionId,
+      privateDocChunks,
       persist: true
     });
 
+    const nextUsage = await incrementMonthlyUsage(account.quotaOwnerKey, 'aiQueries', 1);
+
+    if (account.workspace) {
+      recordAuditEvent({
+        workspaceId: account.workspace.id,
+        userEmail: auth.user.email,
+        eventType: 'ai_query',
+        summary: `Ask SovDash AI query (${result.citations?.length || 0} citations${privateDocChunks.length ? `, +${privateDocChunks.length} private doc matches` : ''})`,
+        metadata: {
+          promptPreview: prompt.slice(0, 120),
+          hallucinationGrade: result.hallucinationGrade,
+          citationCount: result.citations?.length || 0,
+          privateDocMatches: privateDocChunks.length
+        }
+      }).catch(() => {});
+    }
+
     return NextResponse.json({
       success: true,
-      ...result
+      ...result,
+      privateDocMatchesUsed: privateDocChunks.length,
+      quota: buildQuotaSummary(account, nextUsage, privateDocCount)
     });
   } catch (error) {
     console.error('[/api/sovdash-ai POST] Error:', error);
