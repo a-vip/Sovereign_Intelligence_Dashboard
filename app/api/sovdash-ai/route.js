@@ -131,7 +131,7 @@ export async function POST(request) {
         account.tier === 'explorer'
           ? 'Upgrade to Pro Analyst ($29/mo) for 250 citation-verified queries/mo, or Team & API ($129/mo) for 2,000 pooled queries/mo.'
           : account.tier === 'pro'
-            ? 'Upgrade to Team & API ($129/mo) for 2,000 pooled queries/mo, 5 seats, Private RAG Lite, and REST/MCP APIs.'
+            ? 'Upgrade to Team & API ($129/mo) for 2,000 pooled queries/mo, 5 seats, Team Document RAG (25 PDFs), and REST/MCP APIs.'
             : 'Contact Sovereign to add a monthly query top-up pack or upgrade to Enterprise Custom.';
       return NextResponse.json(
         {

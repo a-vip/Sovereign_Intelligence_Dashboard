@@ -100,7 +100,7 @@ export default function DevelopersPage() {
               <li>Metered <strong>25,000 API &amp; MCP requests/month</strong> (up to 250 records/call)</li>
               <li>Full historical signal archive (<code>timespan=all</code>) + GeoJSON feeds</li>
               <li><strong>Authenticated MCP Server</strong> (Claude, Cursor &amp; agent tools)</li>
-              <li>5 team seats + Slack/Teams/Zapier webhooks + Private RAG Lite</li>
+              <li>5 team seats + Slack/Teams/Zapier webhooks + Team Document RAG (25 PDFs)</li>
             </ul>
             <div style={{ marginTop: '4px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <a

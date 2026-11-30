@@ -77,7 +77,7 @@ export async function POST(request) {
           success: false,
           code: 'TEAM_FEATURE_REQUIRED',
           error:
-            'Scoped Private RAG Lite (upload up to 25 internal PDFs, Markdown, or policy drafts to cross-reference against SovDash legal profiles) requires Team & API ($129/mo) or Enterprise Custom.',
+            'Team Document RAG (upload up to 25 internal PDFs, Markdown, or policy drafts to cross-reference against SovDash legal profiles) requires Team & API ($129/mo) or Enterprise Custom.',
           upgradeUrl: 'https://sovdash.com/pricing.html#team'
         },
         { status: 403 }

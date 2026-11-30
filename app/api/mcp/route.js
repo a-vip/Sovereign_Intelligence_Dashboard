@@ -71,7 +71,7 @@ const MCP_TOOLS = [
   {
     name: 'ask_sovdash_rag',
     description:
-      'Run a citation-verified Ask SovDash AI RAG synthesis across Sovereign Observatory statutes, live OSINT signals, compute clusters, and optional Private RAG Lite workspace docs.',
+      'Run a citation-verified Ask SovDash AI RAG synthesis across Sovereign Observatory statutes, live OSINT signals, compute clusters, and optional Team Document RAG workspace docs.',
     inputSchema: {
       type: 'object',
       properties: {

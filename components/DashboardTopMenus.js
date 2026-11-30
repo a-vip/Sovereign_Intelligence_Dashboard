@@ -40,7 +40,7 @@ const OBSERVATORY_GROUPS = [
   {
     heading: 'RESEARCH, TEAM & API',
     links: [
-      { href: '/team', label: 'Team Workspace & Private RAG', color: '#34d399' },
+      { href: '/team', label: 'Team Workspace & Document RAG', color: '#34d399' },
       { href: '/brief', label: 'Executive Brief & Copilot', color: '#f472b6' },
       { href: '/watchlists', label: 'Watchlists, Geofences & Alerts', color: '#fb923c' },
       { href: '/developers', label: 'REST, GeoJSON & MCP API', color: '#22d3ee' },

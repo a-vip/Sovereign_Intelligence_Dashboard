@@ -24,7 +24,7 @@ import {
 
 const TABS = [
   { id: 'workspace', label: 'Seats & Shared Views', icon: Users },
-  { id: 'private-rag', label: 'Private RAG Lite (25 Docs)', icon: FileText },
+  { id: 'private-rag', label: 'Team Document RAG (25 PDFs)', icon: FileText },
   { id: 'api-mcp', label: 'Quotas, API & MCP Agent', icon: KeyRound },
   { id: 'digests-audit', label: 'Digests & Audit Packs', icon: ShieldCheck }
 ];
@@ -208,7 +208,7 @@ export default function TeamWorkspaceClient() {
       if (!res.ok || !json.success) throw new Error(json.error || 'Upload failed.');
       setStatusMsg({
         type: 'success',
-        text: `Indexed "${json.doc.filename}" (${json.doc.wordCount} words, ${json.doc.chunkCount} chunks) into Private RAG Lite vault.`
+        text: `Indexed "${json.doc.filename}" (${json.doc.wordCount} words, ${json.doc.chunkCount} chunks) into Team Document RAG vault.`
       });
       loadWorkspace();
     } catch (err) {
@@ -236,7 +236,7 @@ export default function TeamWorkspaceClient() {
       if (!res.ok || !json.success) throw new Error(json.error || 'Could not index document.');
       setPasteTitle('');
       setPasteContent('');
-      setStatusMsg({ type: 'success', text: `Indexed "${json.doc.filename}" into Private RAG Lite vault.` });
+      setStatusMsg({ type: 'success', text: `Indexed "${json.doc.filename}" into Team Document RAG vault.` });
       loadWorkspace();
     } catch (err) {
       setStatusMsg({ type: 'error', text: err.message });
@@ -321,7 +321,7 @@ export default function TeamWorkspaceClient() {
               Team &amp; API ($129/mo · $103/mo billed annually)
             </h2>
             <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--sov-muted)', lineHeight: 1.55 }}>
-              Includes 5 shared seats (+$25/extra seat), 2,000 pooled Ask SovDash AI queries/mo, Private RAG Lite (upload up to 25 PDFs/policy drafts), 25,000 req/mo REST &amp; GeoJSON API, Authenticated MCP Server for Claude &amp; Cursor, Slack/Teams/Zapier webhooks, scheduled executive digests, and commercial client-reporting rights.
+              Includes 5 shared seats (+$25/extra seat), 2,000 pooled Ask SovDash AI queries/mo, Team Document RAG (upload up to 25 PDFs/policy drafts), 25,000 req/mo REST &amp; GeoJSON API, Authenticated MCP Server (Early Access) for Claude &amp; Cursor, Slack/Teams/Zapier webhooks, scheduled executive digests (Beta), and commercial client-reporting rights.
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -368,7 +368,7 @@ export default function TeamWorkspaceClient() {
             subtext={`${data.workspace?.name || 'Team Desk'} · +$25/extra seat`}
           />
           <QuotaBar
-            label="Private RAG Lite Vault"
+            label="Team Document RAG Vault"
             used={data.privateDocs?.length || 0}
             limit={data.entitlements?.maxPrivateDocs || 25}
             accent="#f59e0b"
@@ -441,7 +441,7 @@ export default function TeamWorkspaceClient() {
               </a>
             </div>
             <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--sov-muted)', lineHeight: 1.5 }}>
-              Invited teammates automatically inherit your Team &amp; API workspace tier, 2,000 pooled AI queries, shared watchlists, saved map views, and Private RAG Lite vault when they sign in.
+              Invited teammates automatically inherit your Team &amp; API workspace tier, 2,000 pooled AI queries, shared watchlists, saved map views, and Team Document RAG vault when they sign in.
             </p>
             <form onSubmit={handleInvite} style={{ display: 'flex', gap: '8px' }}>
               <input

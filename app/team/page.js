@@ -4,9 +4,9 @@ import TeamWorkspaceClient from '@/components/TeamWorkspaceClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Team Workspace, Private RAG Lite & MCP API Hub',
+  title: 'Team Workspace, Team Document RAG & MCP API Hub',
   description:
-    'Manage 5+ team seats, shared saved map views, 25-document Private RAG Lite policy vault, 25,000 req/mo REST/GeoJSON & MCP Server quotas, scheduled executive digests, and verifiable citation audit packs.',
+    'Manage 5+ team seats, shared saved map views, 25-document Team Document RAG policy vault, 25,000 req/mo REST/GeoJSON & MCP Server quotas, scheduled executive digests, and verifiable citation audit packs.',
   alternates: { canonical: '/team' }
 };
 
@@ -21,7 +21,7 @@ export default function TeamWorkspacePage() {
             SOVEREIGN OBSERVATORY // TEAM &amp; API COMMAND HUB
           </span>
           <h1 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.45rem)', fontWeight: 800, color: 'var(--sov-text)', lineHeight: 1.2 }}>
-            Shared Team Workspace, Private RAG Lite &amp; MCP Control Plane
+            Shared Team Workspace, Team Document RAG &amp; MCP Control Plane
           </h1>
           <p style={{ color: 'var(--sov-muted)', fontSize: '15px', lineHeight: 1.6, maxWidth: '880px' }}>
             Coordinate multi-seat intelligence desks (5 seats included, +$25/extra seat), upload up to 25 internal PDFs or policy drafts for side-by-side RAG comparison, connect Claude or Cursor via Authenticated MCP, and export commercial-licensed executive digests and SHA-256 citation audit packs.
