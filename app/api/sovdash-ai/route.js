@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { extractSessionPayload } from '@/lib/adminAuth';
+import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
 import { getUserById, initDb } from '@/lib/db';
 import {
   getAiConfig,
@@ -72,7 +72,9 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const sessionId = searchParams.get('sessionId');
 
-    const account = await resolveEffectiveAccountContext(auth.user);
+    const account = await resolveEffectiveAccountContext(auth.user, {
+      impersonatedTier: extractImpersonatedTier(request)
+    });
 
     const [sessions, messages, config, indexStats, usage, privateDocs] = await Promise.all([
       getUserChatSessions(auth.user.email),
@@ -121,7 +123,9 @@ export async function POST(request) {
       );
     }
 
-    const account = await resolveEffectiveAccountContext(auth.user);
+    const account = await resolveEffectiveAccountContext(auth.user, {
+      impersonatedTier: extractImpersonatedTier(request)
+    });
     const currentUsage = await getMonthlyUsage(account.quotaOwnerKey);
     const aiLimit = account.entitlements.aiQueriesPerMonth;
     const isUnlimited = account.tier === 'enterprise';

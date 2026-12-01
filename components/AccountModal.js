@@ -1,44 +1,142 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { Shield, Key, Mail, User, ShieldAlert, X, ChevronRight, Check, LogOut, Settings, Eye, EyeOff, MessageSquare, Globe, Bookmark, MapPin, Trash2, ExternalLink } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
+import {
+  Shield,
+  Key,
+  Mail,
+  User,
+  ShieldAlert,
+  X,
+  ChevronRight,
+  Check,
+  LogOut,
+  Settings,
+  MessageSquare,
+  Globe,
+  Bookmark,
+  CreditCard,
+  LayoutDashboard,
+  Eye,
+  RotateCcw,
+  Sparkles,
+  ExternalLink,
+  CheckCircle2,
+  Users
+} from 'lucide-react';
+import SavedArchivePanel from './SavedArchivePanel';
 
-export default function AccountModal({ onClose, currentUser, onAuthSuccess, handleLogout, initialTab = 'profile', prefilledSuggestion = null, onOpenAuth = null }) {
-  const [activeTab, setActiveTab] = useState(() => {
-    if (!currentUser && (initialTab === 'profile' || initialTab === 'security')) {
-      return 'system';
+const TIER_SIM_CARDS = [
+  {
+    id: 'explorer',
+    label: 'Explorer',
+    price: '$0 / forever',
+    accent: '#94a3b8',
+    summary: '10 AI queries/mo · 21d window · 25 saved bookmarks · Dry-run watchlists only · No CSV/API/folders'
+  },
+  {
+    id: 'pro',
+    label: 'Pro Analyst (Solo)',
+    price: '$29/mo · $23/mo yr',
+    accent: '#00f0ff',
+    summary: '1 seat · 250 AI queries/mo · 90d window · 5 email watchlists · 500 bookmarks + folders & CSV/JSON exports'
+  },
+  {
+    id: 'team',
+    label: 'Team & API',
+    price: '$129/mo · $103/mo yr',
+    accent: '#34d399',
+    summary: '5 seats · 2,000 pooled AI · 25k API/MCP · Team Document RAG (25 PDFs) · Webhooks, Geofences & Audit Packs'
+  },
+  {
+    id: 'enterprise',
+    label: 'Enterprise / Admin',
+    price: 'Custom / Full Access',
+    accent: '#c084fc',
+    summary: 'Unlimited quotas, seats, private corpora, custom VPC/SSO, and full admin capabilities'
+  }
+];
+
+function QuotaMeter({ label, used = 0, limit = null, accent = '#00f0ff', note = '' }) {
+  const isUnlimited = limit === null || limit === undefined || limit >= 50000;
+  const pct = isUnlimited ? 12 : limit === 0 ? 0 : Math.min(100, Math.round((used / limit) * 100));
+  const warn = !isUnlimited && limit > 0 && pct >= 80;
+  const barColor = warn ? '#f59e0b' : accent;
+  return (
+    <div style={{ padding: '11px 13px', borderRadius: '9px', background: 'var(--sov-card-bg)', border: `1px solid ${warn ? 'rgba(245,158,11,0.42)' : 'var(--sov-border)'}`, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--sov-text)' }}>{label}</span>
+        <span style={{ fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: barColor }}>
+          {used.toLocaleString()} / {isUnlimited ? '∞' : limit.toLocaleString()}
+        </span>
+      </div>
+      <div style={{ height: '5px', borderRadius: '999px', background: 'rgba(148,163,184,0.18)', overflow: 'hidden' }}>
+        <div style={{ width: `${pct}%`, height: '100%', background: barColor, borderRadius: '999px', transition: 'width 0.3s ease' }} />
+      </div>
+      {note && <span style={{ fontSize: '10px', color: 'var(--sov-muted)' }}>{note}</span>}
+    </div>
+  );
+}
+
+export default function AccountModal({
+  onClose,
+  currentUser,
+  onAuthSuccess,
+  handleLogout,
+  initialTab = 'overview',
+  prefilledSuggestion = null,
+  onOpenAuth = null
+}) {
+  const normalizeInitialTab = (tab) => {
+    if (tab === 'profile' || tab === 'overview') return currentUser ? 'overview' : 'system';
+    if (tab === 'security') return currentUser ? 'profile' : 'system';
+    return tab || (currentUser ? 'overview' : 'system');
+  };
+
+  const [activeTab, setActiveTab] = useState(() => normalizeInitialTab(initialTab));
+  const [didHydrateInitialTab, setDidHydrateInitialTab] = useState(() => Boolean(currentUser));
+  const [sessionData, setSessionData] = useState(null);
+  const [loadingSession, setLoadingSession] = useState(false);
+
+  useEffect(() => {
+    if (currentUser && !didHydrateInitialTab) {
+      setDidHydrateInitialTab(true);
+      setActiveTab(normalizeInitialTab(initialTab));
     }
-    return initialTab;
-  }); // 'profile', 'security', 'system', 'suggestions'
+  }, [currentUser, didHydrateInitialTab, initialTab]);
 
-  // Guest inputs for anonymous suggestion submissions
+  // Guest inputs for feedback
   const [guestName, setGuestName] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
-  
-  // Step-by-step wizard states
-  const [wizardType, setWizardType] = useState(''); // '', 'name', 'email', 'password'
-  const [wizardStep, setWizardStep] = useState(1); // 1: Verify Password, 2: Input Details / Set Password
+
+  // Credential rotation wizard states
+  const [wizardType, setWizardType] = useState('');
+  const [wizardStep, setWizardStep] = useState(1);
   const [authPassword, setAuthPassword] = useState('');
-  
-  // Input fields for wizards
   const [newName, setNewName] = useState(currentUser?.fullName || '');
   const [newEmail, setNewEmail] = useState(currentUser?.email || '');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
-  // Preference fields
+  // Synced Preferences
+  const [uiTheme, setUiTheme] = useState('obsidian');
   const [mapStyle, setMapStyle] = useState('tactical');
   const [mapMode, setMapMode] = useState('3d');
+  const [vectorTheme, setVectorTheme] = useState('obsidian');
   const [autoRotate, setAutoRotate] = useState(true);
   const [tickerSpeed, setTickerSpeed] = useState('slow');
   const [minSeverity, setMinSeverity] = useState(1);
+  const [savedViewMode, setSavedViewMode] = useState('cards');
+  const [savedSortBy, setSavedSortBy] = useState('saved_desc');
+  const [prefSyncMsg, setPrefSyncMsg] = useState('');
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
 
-  // Suggestions & Bug Reports Form states
-  const [suggestionType, setSuggestionType] = useState('general'); // 'general', 'bug', 'map', 'link'
+  // Suggestions states
+  const [suggestionType, setSuggestionType] = useState('general');
   const [suggestionSubject, setSuggestionSubject] = useState('');
   const [suggestionDetails, setSuggestionDetails] = useState('');
   const [suggestionTargetId, setSuggestionTargetId] = useState('');
@@ -47,17 +145,52 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
   const [successSuggestions, setSuccessSuggestions] = useState(false);
   const [errorSuggestions, setErrorSuggestions] = useState(null);
 
-  // Bookmarks states (Neon Postgres synced when signed in, localStorage when guest)
+  // Bookmarks states
   const [bookmarks, setBookmarks] = useState([]);
   const [loadingBookmarks, setLoadingBookmarks] = useState(false);
 
-  const loadBookmarks = async () => {
+  // License Key states
+  const [licenseInput, setLicenseInput] = useState(currentUser?.licenseKey || '');
+  const [licenseEmail, setLicenseEmail] = useState(currentUser?.email || '');
+  const [licenseStatus, setLicenseStatus] = useState(null);
+  const [licenseLoading, setLicenseLoading] = useState(false);
+
+  // Admin Impersonation states
+  const [simBusy, setSimBusy] = useState(false);
+  const [simFeedback, setSimFeedback] = useState(null);
+
+  const loadSessionInfo = useCallback(async () => {
+    setLoadingSession(true);
+    try {
+      const res = await fetch('/api/auth/session', { cache: 'no-store', credentials: 'include' });
+      if (!res.ok) return;
+      const json = await res.json();
+      setSessionData(json);
+      if (json?.preferences && typeof json.preferences === 'object') {
+        const p = json.preferences;
+        if (p.uiTheme) setUiTheme(p.uiTheme);
+        if (p.mapStyle) setMapStyle(p.mapStyle);
+        if (p.mapMode) setMapMode(p.mapMode);
+        if (p.vectorTheme) setVectorTheme(p.vectorTheme);
+        if (p.autoRotate !== undefined) setAutoRotate(Boolean(p.autoRotate));
+        if (p.tickerSpeed) setTickerSpeed(p.tickerSpeed);
+        if (p.minSeverity) setMinSeverity(Number(p.minSeverity));
+        if (p.savedViewMode) setSavedViewMode(p.savedViewMode);
+        if (p.savedSortBy) setSavedSortBy(p.savedSortBy);
+      }
+    } catch {
+    } finally {
+      setLoadingSession(false);
+    }
+  }, []);
+
+  const loadBookmarks = useCallback(async () => {
     setLoadingBookmarks(true);
     try {
       const localRaw = typeof window !== 'undefined' ? localStorage.getItem('sovdash_bookmarks') : null;
       const localList = localRaw ? JSON.parse(localRaw) : [];
       if (currentUser?.email) {
-        const res = await fetch('/api/bookmarks');
+        const res = await fetch('/api/bookmarks', { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           if (data.success && Array.isArray(data.bookmarks)) {
@@ -73,14 +206,91 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     } finally {
       setLoadingBookmarks(false);
     }
-  };
+  }, [currentUser?.email]);
 
   useEffect(() => {
+    loadSessionInfo();
     loadBookmarks();
-    const onSync = () => loadBookmarks();
-    window.addEventListener('sovereign_bookmarks_changed', onSync);
-    return () => window.removeEventListener('sovereign_bookmarks_changed', onSync);
-  }, [currentUser?.email]);
+    const onSyncBm = () => loadBookmarks();
+    const onSyncSess = () => loadSessionInfo();
+    window.addEventListener('sovereign_bookmarks_changed', onSyncBm);
+    window.addEventListener('sovereign_session_refresh', onSyncSess);
+    return () => {
+      window.removeEventListener('sovereign_bookmarks_changed', onSyncBm);
+      window.removeEventListener('sovereign_session_refresh', onSyncSess);
+    };
+  }, [loadBookmarks, loadSessionInfo]);
+
+  useEffect(() => {
+    if (prefilledSuggestion) {
+      if (prefilledSuggestion.type) setSuggestionType(prefilledSuggestion.type);
+      if (prefilledSuggestion.subject) setSuggestionSubject(prefilledSuggestion.subject);
+      if (prefilledSuggestion.targetId) setSuggestionTargetId(prefilledSuggestion.targetId);
+      if (prefilledSuggestion.details) setSuggestionDetails(prefilledSuggestion.details);
+      setSuccessSuggestions(false);
+      setErrorSuggestions(null);
+    }
+  }, [prefilledSuggestion]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setUiTheme(localStorage.getItem('sovdash_ui_theme') || 'obsidian');
+    setMapStyle(localStorage.getItem('operator_pref_mapStyle') || 'tactical');
+    setMapMode(localStorage.getItem('sovdash_map_mode_v2') || '3d');
+    setVectorTheme(localStorage.getItem('sovdash_vector_theme') || 'obsidian');
+    setAutoRotate(localStorage.getItem('operator_pref_autoRotate') !== 'false');
+    setTickerSpeed(localStorage.getItem('operator_pref_tickerSpeed') || 'slow');
+    setMinSeverity(parseInt(localStorage.getItem('operator_pref_minSeverity') || '1', 10));
+    setSavedViewMode(localStorage.getItem('operator_pref_savedViewMode') || 'cards');
+    setSavedSortBy(localStorage.getItem('operator_pref_savedSortBy') || 'saved_desc');
+  }, []);
+
+  const handlePreferenceChange = async (key, value) => {
+    try {
+      if (key === 'uiTheme') {
+        localStorage.setItem('sovdash_ui_theme', value);
+        document.documentElement.setAttribute('data-ui-theme', value);
+        if (value === 'light') document.documentElement.classList.add('editorial-light');
+        else document.documentElement.classList.remove('editorial-light');
+      } else if (key === 'mapMode') {
+        localStorage.setItem('sovdash_map_mode_v2', value);
+      } else if (key === 'vectorTheme') {
+        localStorage.setItem('sovdash_vector_theme', value);
+      } else {
+        localStorage.setItem(`operator_pref_${key}`, String(value));
+      }
+      window.dispatchEvent(new Event('operator_pref_changed'));
+      if (key === 'mapMode' && value === '3d') {
+        window.dispatchEvent(new Event('sovdash_force_3d'));
+      }
+    } catch {}
+
+    if (key === 'uiTheme') setUiTheme(value);
+    if (key === 'mapStyle') setMapStyle(value);
+    if (key === 'mapMode') setMapMode(value);
+    if (key === 'vectorTheme') setVectorTheme(value);
+    if (key === 'autoRotate') setAutoRotate(value);
+    if (key === 'tickerSpeed') setTickerSpeed(value);
+    if (key === 'minSeverity') setMinSeverity(value);
+    if (key === 'savedViewMode') setSavedViewMode(value);
+    if (key === 'savedSortBy') setSavedSortBy(value);
+
+    if (currentUser?.email) {
+      fetch('/api/account/preferences', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ [key]: value })
+      })
+        .then((r) => {
+          if (r.ok) {
+            setPrefSyncMsg('Synced to cloud');
+            setTimeout(() => setPrefSyncMsg(''), 1800);
+          }
+        })
+        .catch(() => {});
+    }
+  };
 
   const handleRemoveBookmark = async (eventId) => {
     const cleanTarget = String(eventId || '').replace(/^event-/, '');
@@ -99,12 +309,6 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     window.dispatchEvent(new Event('sovereign_bookmarks_changed'));
   };
 
-  // License Key Redemption states
-  const [licenseInput, setLicenseInput] = useState(currentUser?.licenseKey || '');
-  const [licenseEmail, setLicenseEmail] = useState(currentUser?.email || '');
-  const [licenseStatus, setLicenseStatus] = useState(null);
-  const [licenseLoading, setLicenseLoading] = useState(false);
-
   const handleRedeemLicense = async (e) => {
     e.preventDefault();
     setLicenseLoading(true);
@@ -113,6 +317,7 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
       const res = await fetch('/api/billing/verify-license', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({
           email: currentUser?.email || licenseEmail,
           licenseKey: licenseInput
@@ -123,10 +328,9 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
       setLicenseStatus({ type: 'success', text: `Activated ${(data.tier || 'PRO').toUpperCase()} Tier (${data.licenseKey})` });
       if (data.user && onAuthSuccess) {
         onAuthSuccess(data.user);
-      } else if (typeof window !== 'undefined') {
-        localStorage.setItem('sovereign_license_key', data.licenseKey);
-        localStorage.setItem('sovereign_license_tier', data.tier || 'pro');
       }
+      window.dispatchEvent(new Event('sovereign_session_refresh'));
+      await loadSessionInfo();
     } catch (err) {
       setLicenseStatus({ type: 'error', text: err.message });
     } finally {
@@ -134,23 +338,60 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     }
   };
 
+  const handleImpersonate = async (tier) => {
+    setSimBusy(true);
+    setSimFeedback(null);
+    try {
+      const res = await fetch('/api/admin/impersonate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ tier })
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Simulation failed.');
+      setSimFeedback({ type: 'success', text: json.message });
+      window.dispatchEvent(new Event('sovereign_session_refresh'));
+      await loadSessionInfo();
+      await loadBookmarks();
+    } catch (e) {
+      setSimFeedback({ type: 'error', text: e.message });
+    } finally {
+      setSimBusy(false);
+    }
+  };
+
+  const handleResetSimQuotas = async () => {
+    setSimBusy(true);
+    setSimFeedback(null);
+    try {
+      const res = await fetch('/api/admin/impersonate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ action: 'reset_sim_quotas' })
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Reset failed.');
+      setSimFeedback({ type: 'success', text: json.message });
+      await loadSessionInfo();
+    } catch (e) {
+      setSimFeedback({ type: 'error', text: e.message });
+    } finally {
+      setSimBusy(false);
+    }
+  };
+
   const handleFileChange = (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
-    
-    // Check file size (max 4.5MB base64 limit)
     if (file.size > 4.5 * 1024 * 1024) {
       setErrorSuggestions('File size exceeds the 4.5MB security limit.');
       return;
     }
-
     const reader = new FileReader();
-    reader.onloadend = () => {
-      setSuggestionScreenshot(reader.result);
-    };
-    reader.onerror = () => {
-      setErrorSuggestions('Failed to parse selected image file.');
-    };
+    reader.onloadend = () => setSuggestionScreenshot(reader.result);
+    reader.onerror = () => setErrorSuggestions('Failed to parse selected image file.');
     reader.readAsDataURL(file);
   };
 
@@ -159,7 +400,6 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     setLoadingSuggestions(true);
     setErrorSuggestions(null);
     setSuccessSuggestions(false);
-
     try {
       const res = await fetch('/api/suggestions', {
         method: 'POST',
@@ -174,12 +414,8 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
           screenshot: suggestionScreenshot
         })
       });
-
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to transmit suggestion report.');
-      }
-
+      if (!res.ok) throw new Error(data.error || 'Failed to transmit suggestion report.');
       setSuccessSuggestions(true);
     } catch (err) {
       setErrorSuggestions(err.message);
@@ -188,57 +424,12 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     }
   };
 
-  // Prefill suggestions if passed from external buttons (e.g. Map Coordinates or Broken Link reports)
-  useEffect(() => {
-    if (prefilledSuggestion) {
-      if (prefilledSuggestion.type) setSuggestionType(prefilledSuggestion.type);
-      if (prefilledSuggestion.subject) setSuggestionSubject(prefilledSuggestion.subject);
-      if (prefilledSuggestion.targetId) setSuggestionTargetId(prefilledSuggestion.targetId);
-      if (prefilledSuggestion.details) setSuggestionDetails(prefilledSuggestion.details);
-      
-      // Auto-reset wizard/success states so the form is clean and visible
-      setSuccessSuggestions(false);
-      setErrorSuggestions(null);
-    }
-  }, [prefilledSuggestion]);
-
-  // Load preferences from localStorage on mount
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    setMapStyle(localStorage.getItem('operator_pref_mapStyle') || 'tactical');
-    setMapMode(localStorage.getItem('sovdash_map_mode_v2') || '3d');
-    setAutoRotate(localStorage.getItem('operator_pref_autoRotate') !== 'false');
-    setTickerSpeed(localStorage.getItem('operator_pref_tickerSpeed') || 'slow');
-    setMinSeverity(parseInt(localStorage.getItem('operator_pref_minSeverity') || '1'));
-  }, []);
-
-  const handlePreferenceChange = (key, value) => {
-    if (key === 'mapMode') {
-      localStorage.setItem('sovdash_map_mode_v2', value);
-    } else {
-      localStorage.setItem(`operator_pref_${key}`, value);
-    }
-    window.dispatchEvent(new Event('operator_pref_changed'));
-    if (key === 'mapMode' && value === '3d') {
-      window.dispatchEvent(new Event('sovdash_force_3d'));
-    }
-    
-    // Update local state
-    if (key === 'mapStyle') setMapStyle(value);
-    if (key === 'mapMode') setMapMode(value);
-    if (key === 'autoRotate') setAutoRotate(value);
-    if (key === 'tickerSpeed') setTickerSpeed(value);
-    if (key === 'minSeverity') setMinSeverity(value);
-  };
-
   const startWizard = (type) => {
     setWizardType(type);
     setWizardStep(1);
     setAuthPassword('');
     setError(null);
     setSuccess(false);
-    
-    // Pre-fill existing credentials
     if (type === 'name') setNewName(currentUser?.fullName || '');
     if (type === 'email') setNewEmail(currentUser?.email || '');
     if (type === 'password') {
@@ -251,23 +442,14 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     e.preventDefault();
     setLoading(true);
     setError(null);
-
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: currentUser.email,
-          password: authPassword
-        })
+        body: JSON.stringify({ email: currentUser.email, password: authPassword })
       });
-
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Authentication check failed: invalid password.');
-      }
-
-      // Password verified successfully! Advance to configuration step.
+      if (!res.ok) throw new Error(data.error || 'Authentication check failed: invalid password.');
       setWizardStep(2);
     } catch (err) {
       setError(err.message);
@@ -280,7 +462,6 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     e.preventDefault();
     setLoading(true);
     setError(null);
-
     if (wizardType === 'password') {
       if (newPassword !== confirmPassword) {
         setError('New passwords do not match.');
@@ -293,13 +474,8 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
         return;
       }
     }
-
     try {
-      const payload = {
-        userId: currentUser.id,
-        currentPassword: authPassword
-      };
-
+      const payload = { userId: currentUser.id, currentPassword: authPassword };
       if (wizardType === 'name') payload.fullName = newName;
       if (wizardType === 'email') payload.email = newEmail;
       if (wizardType === 'password') payload.newPassword = newPassword;
@@ -309,28 +485,22 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to save configuration details.');
-      }
+      if (!res.ok) throw new Error(data.error || 'Failed to save configuration details.');
 
       setSuccess(true);
       setSuccessMsg(
-        wizardType === 'name' ? 'Operator handle updated successfully' :
-        wizardType === 'email' ? 'Registered email address altered successfully' :
-        'Operator credentials rotated successfully'
+        wizardType === 'name'
+          ? 'Operator handle updated successfully'
+          : wizardType === 'email'
+            ? 'Registered email updated successfully'
+            : 'Password rotated successfully'
       );
-
-      // Save updated operator in parent session
       onAuthSuccess(data.user);
-
-      // Close wizard after brief success display
       setTimeout(() => {
         setWizardType('');
         setSuccess(false);
-      }, 1500);
-
+      }, 1400);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -338,1042 +508,897 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
     }
   };
 
-  return (
-    <div style={{
-      position: 'fixed',
-      inset: 0,
-      zIndex: 9999,
+  const tier = sessionData?.tier || (currentUser?.role === 'admin' ? 'enterprise' : currentUser?.tier || 'explorer');
+  const ent = sessionData?.entitlements || null;
+  const quotas = sessionData?.quotas || {};
+  const isRealAdmin = Boolean(sessionData?.isRealAdmin || currentUser?.role === 'admin');
+  const impersonatingTier = sessionData?.impersonatingTier || null;
+  const tierColor = ent?.badgeColor || (tier === 'enterprise' ? '#c084fc' : tier === 'team' ? '#34d399' : tier === 'pro' ? '#00f0ff' : '#94a3b8');
+
+  const navBtnStyle = (id) => {
+    const active = activeTab === id;
+    return {
+      width: '100%',
+      background: active ? 'rgba(0, 240, 255, 0.1)' : 'transparent',
+      border: active ? '1px solid rgba(0, 240, 255, 0.3)' : '1px solid transparent',
+      color: active ? 'var(--sov-accent)' : 'var(--sov-muted)',
+      borderRadius: '7px',
+      padding: '8px 11px',
+      fontSize: '11px',
+      fontWeight: 700,
+      cursor: 'pointer',
+      textAlign: 'left',
+      letterSpacing: '0.04em',
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'center',
-      background: 'var(--sov-backdrop)',
-      backdropFilter: 'blur(16px)',
-      animation: 'fadeIn 0.3s ease-out',
-    }}>
-      {/* Background Grid */}
-      <div style={{
-        position: 'absolute',
+      justifyContent: 'space-between',
+      gap: '8px',
+      transition: 'all 0.18s'
+    };
+  };
+
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: 'fixed',
         inset: 0,
-        background: 'linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px)',
-        backgroundSize: '24px 24px',
-        pointerEvents: 'none'
-      }} />
-
-      {/* Main Options Container */}
-      <div className="account-modal-shell" style={{
-        position: 'relative',
-        width: 'calc(100% - 32px)',
-        maxWidth: '680px',
-        height: 'min(560px, 90vh)',
-        background: 'var(--sov-panel-bg)',
-        border: '1px solid var(--sov-border)',
-        borderRadius: '16px',
-        boxShadow: '0 20px 55px rgba(0, 0, 0, 0.45)',
+        zIndex: 10055,
         display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
-        animation: 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
-      }}>
-        {/* HUD Corners */}
-        <div style={{ position: 'absolute', top: 12, left: 12, width: 14, height: 14, borderTop: '2px solid #06b6d4', borderLeft: '2px solid #06b6d4', opacity: 0.5, pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', top: 12, right: 12, width: 14, height: 14, borderTop: '2px solid #06b6d4', borderRight: '2px solid #06b6d4', opacity: 0.5, pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: 12, left: 12, width: 14, height: 14, borderBottom: '2px solid #06b6d4', borderLeft: '2px solid #06b6d4', opacity: 0.5, pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: 12, right: 12, width: 14, height: 14, borderBottom: '2px solid #06b6d4', borderRight: '2px solid #06b6d4', opacity: 0.5, pointerEvents: 'none' }} />
-
-        {/* Header Block */}
-        <div style={{
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'var(--sov-backdrop)',
+        backdropFilter: 'blur(16px)',
+        padding: '12px'
+      }}
+    >
+      <div
+        className="account-modal-shell"
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          position: 'relative',
+          width: '100%',
+          maxWidth: '960px',
+          height: 'min(690px, 92vh)',
+          background: 'var(--sov-panel-bg)',
+          border: '1px solid var(--sov-border)',
+          borderRadius: '16px',
+          boxShadow: '0 24px 68px rgba(0, 0, 0, 0.55)',
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '16px 24px',
-          borderBottom: '1px solid var(--sov-border)',
-          background: 'var(--sov-card-bg)'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Shield size={18} style={{ color: 'var(--sov-accent)' }} />
-            <div>
-              <h2 style={{ fontSize: '14px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '1px', textTransform: 'uppercase', margin: 0 }}>
-                OPERATOR PROFILE & SETTINGS
-              </h2>
-              <span style={{ fontSize: '9px', fontFamily: 'monospace', color: 'var(--sov-muted)' }}>
-                ID: {currentUser?.id?.substring(0, 8)} • SECURE CHANNEL ACTIVE
-              </span>
+          flexDirection: 'column',
+          overflow: 'hidden'
+        }}
+      >
+        {/* Top Command Header */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '14px 20px',
+            borderBottom: '1px solid var(--sov-border)',
+            background: 'var(--sov-card-bg)',
+            gap: '12px'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+            <div
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '9px',
+                border: `1px solid ${tierColor}66`,
+                background: `${tierColor}1a`,
+                color: tierColor,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 800,
+                fontSize: '13px',
+                flexShrink: 0
+              }}
+            >
+              {currentUser ? (currentUser.fullName || currentUser.email || 'S').charAt(0).toUpperCase() : <Shield size={15} />}
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <h2 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.06em', textTransform: 'uppercase', margin: 0 }}>
+                  Sovereign Account &amp; Archive Center
+                </h2>
+                <span
+                  style={{
+                    padding: '2px 7px',
+                    borderRadius: '999px',
+                    background: `${tierColor}1a`,
+                    border: `1px solid ${tierColor}55`,
+                    color: tierColor,
+                    fontSize: '9.5px',
+                    fontWeight: 800,
+                    fontFamily: 'var(--font-jetbrains-fallback)'
+                  }}
+                >
+                  {impersonatingTier ? `SIM: ${(ent?.shortLabel || tier).toUpperCase()}` : (ent?.shortLabel || tier).toUpperCase()}
+                </span>
+              </div>
+              <div style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', marginTop: '2px' }}>
+                {currentUser?.email
+                  ? `${currentUser.email} · Synced across sovdash.com & app.sovdash.com`
+                  : 'Guest Session · Sign in to sync bookmarks, preferences & licenses'}
+              </div>
             </div>
           </div>
-          <button 
+
+          <button
+            type="button"
             onClick={onClose}
+            aria-label="Close Account Center"
             style={{
               background: 'transparent',
-              border: 'none',
+              border: '1px solid var(--sov-border)',
               color: 'var(--sov-muted)',
               cursor: 'pointer',
-              padding: 4,
-              borderRadius: '50%',
-              transition: 'all 0.2s',
+              width: '30px',
+              height: '30px',
+              borderRadius: '8px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#ffffff';
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'rgba(255, 255, 255, 0.4)';
-              e.currentTarget.style.background = 'transparent';
+              flexShrink: 0
             }}
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        {/* Content Body Grid */}
+        {/* Main 2-Column Workspace */}
         <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }} className="settings-body">
-          {/* Navigation Sidebar */}
-          <div style={{
-            width: '180px',
-            borderRight: '1px solid var(--sov-border)',
-            background: 'rgba(2, 6, 23, 0.2)',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            padding: '16px 8px'
-          }} className="settings-sidebar">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              {currentUser && (
-                <>
-                  <button
-                    onClick={() => { setActiveTab('profile'); setWizardType(''); }}
-                    style={{
-                      width: '100%',
-                      background: activeTab === 'profile' ? 'rgba(6, 182, 212, 0.08)' : 'transparent',
-                      border: activeTab === 'profile' ? '1px solid rgba(6, 182, 212, 0.2)' : '1px solid transparent',
-                      color: activeTab === 'profile' ? '#06b6d4' : '#8892a4',
-                      borderRadius: '6px',
-                      padding: '8px 12px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      letterSpacing: '0.5px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      transition: 'all 0.2s'
-                    }}
-                  >
-                    <User size={13} />
-                    PROFILE
-                  </button>
-                  <button
-                    onClick={() => { setActiveTab('security'); setWizardType(''); }}
-                    style={{
-                      width: '100%',
-                      background: activeTab === 'security' ? 'rgba(6, 182, 212, 0.08)' : 'transparent',
-                      border: activeTab === 'security' ? '1px solid rgba(6, 182, 212, 0.2)' : '1px solid transparent',
-                      color: activeTab === 'security' ? '#06b6d4' : '#8892a4',
-                      borderRadius: '6px',
-                      padding: '8px 12px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      letterSpacing: '0.5px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      transition: 'all 0.2s'
-                    }}
-                  >
-                    <Key size={13} />
-                    SECURITY
-                  </button>
-                </>
-              )}
-              <button
-                onClick={() => { setActiveTab('system'); setWizardType(''); }}
-                style={{
-                  width: '100%',
-                  background: activeTab === 'system' ? 'rgba(6, 182, 212, 0.08)' : 'transparent',
-                  border: activeTab === 'system' ? '1px solid rgba(6, 182, 212, 0.2)' : '1px solid transparent',
-                  color: activeTab === 'system' ? '#06b6d4' : '#8892a4',
-                  borderRadius: '6px',
-                  padding: '8px 12px',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  letterSpacing: '0.5px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  transition: 'all 0.2s'
-                }}
-              >
-                <Settings size={13} />
-                PREFS
-              </button>
-              <button
-                onClick={() => { setActiveTab('bookmarks'); setWizardType(''); }}
-                style={{
-                  width: '100%',
-                  background: activeTab === 'bookmarks' ? 'rgba(6, 182, 212, 0.08)' : 'transparent',
-                  border: activeTab === 'bookmarks' ? '1px solid rgba(6, 182, 212, 0.2)' : '1px solid transparent',
-                  color: activeTab === 'bookmarks' ? '#06b6d4' : '#8892a4',
-                  borderRadius: '6px',
-                  padding: '8px 12px',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  letterSpacing: '0.5px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '6px',
-                  transition: 'all 0.2s'
-                }}
-              >
-                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Bookmark size={13} />
-                  SAVED
-                </span>
-                {bookmarks.length > 0 && (
-                  <span style={{ fontSize: '9px', background: 'rgba(6,182,212,0.18)', color: 'var(--sov-accent)', padding: '1px 5px', borderRadius: '999px' }}>
+          {/* Grouped Left Sidebar */}
+          <aside
+            className="settings-sidebar"
+            style={{
+              width: '216px',
+              borderRight: '1px solid var(--sov-border)',
+              background: 'rgba(2, 6, 23, 0.25)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              padding: '14px 10px',
+              overflowY: 'auto',
+              flexShrink: 0
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                <div className="sidebar-group-label" style={{ fontSize: '9px', fontWeight: 800, color: 'var(--sov-muted)', letterSpacing: '0.12em', padding: '0 8px 4px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                  ACCOUNT
+                </div>
+                {currentUser && (
+                  <>
+                    <button type="button" onClick={() => { setActiveTab('overview'); setWizardType(''); }} style={navBtnStyle('overview')}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><LayoutDashboard size={13} /> Overview &amp; Plan</span>
+                    </button>
+                    <button type="button" onClick={() => { setActiveTab('profile'); setWizardType(''); }} style={navBtnStyle('profile')}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><User size={13} /> Profile &amp; Security</span>
+                    </button>
+                  </>
+                )}
+                <button type="button" onClick={() => { setActiveTab('system'); setWizardType(''); }} style={navBtnStyle('system')}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Settings size={13} /> Preferences</span>
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                <div className="sidebar-group-label" style={{ fontSize: '9px', fontWeight: 800, color: 'var(--sov-muted)', letterSpacing: '0.12em', padding: '0 8px 4px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                  LIBRARY &amp; BILLING
+                </div>
+                <button type="button" onClick={() => { setActiveTab('bookmarks'); setWizardType(''); }} style={navBtnStyle('bookmarks')}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Bookmark size={13} /> Saved Archive</span>
+                  <span style={{ fontSize: '9.5px', background: 'rgba(0,240,255,0.16)', color: 'var(--sov-accent)', padding: '1px 6px', borderRadius: '999px' }}>
                     {bookmarks.length}
                   </span>
-                )}
-              </button>
-              <button
-                onClick={() => { setActiveTab('suggestions'); setWizardType(''); }}
-                style={{
-                  width: '100%',
-                  background: activeTab === 'suggestions' ? 'rgba(6, 182, 212, 0.08)' : 'transparent',
-                  border: activeTab === 'suggestions' ? '1px solid rgba(6, 182, 212, 0.2)' : '1px solid transparent',
-                  color: activeTab === 'suggestions' ? '#06b6d4' : '#8892a4',
-                  borderRadius: '6px',
-                  padding: '8px 12px',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  letterSpacing: '0.5px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  transition: 'all 0.2s'
-                }}
-              >
-                <MessageSquare size={13} />
-                FEEDBACK
-              </button>
-              
-              <div style={{ height: '1px', background: 'var(--sov-card-bg)', margin: '8px 0' }} />
-              
-              <a
-                href="https://sovdash.com/pricing.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  width: '100%',
-                  background: 'rgba(6, 182, 212, 0.05)',
-                  border: '1px solid rgba(6, 182, 212, 0.2)',
-                  color: 'var(--sov-accent)',
-                  borderRadius: '6px',
-                  padding: '8px 12px',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  letterSpacing: '0.5px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  textDecoration: 'none',
-                  transition: 'all 0.2s'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(6, 182, 212, 0.12)';
-                  e.currentTarget.style.borderColor = 'rgba(6, 182, 212, 0.4)';
-                  e.currentTarget.style.color = '#ffffff';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(6, 182, 212, 0.05)';
-                  e.currentTarget.style.borderColor = 'rgba(6, 182, 212, 0.2)';
-                  e.currentTarget.style.color = '#06b6d4';
-                }}
-              >
-                <Globe size={13} />
-                PRO LICENSING
-              </a>
+                </button>
+                <button type="button" onClick={() => { setActiveTab('billing'); setWizardType(''); }} style={navBtnStyle('billing')}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><CreditCard size={13} /> Billing &amp; Licenses</span>
+                </button>
+                <Link
+                  href="/team"
+                  onClick={onClose}
+                  style={{ ...navBtnStyle('__link'), textDecoration: 'none', color: '#34d399' }}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Users size={13} /> Team &amp; MCP Hub</span>
+                  <ExternalLink size={11} />
+                </Link>
+                <button type="button" onClick={() => { setActiveTab('suggestions'); setWizardType(''); }} style={navBtnStyle('suggestions')}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><MessageSquare size={13} /> Feedback</span>
+                </button>
+              </div>
+
+              {isRealAdmin && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  <div className="sidebar-group-label" style={{ fontSize: '9px', fontWeight: 800, color: '#fbbf24', letterSpacing: '0.12em', padding: '0 8px 4px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                    ADMIN SANDBOX
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { setActiveTab('simulate'); setWizardType(''); }}
+                    style={{
+                      ...navBtnStyle('simulate'),
+                      border: activeTab === 'simulate' || impersonatingTier ? '1px solid rgba(245,158,11,0.5)' : '1px solid transparent',
+                      background: activeTab === 'simulate' || impersonatingTier ? 'rgba(245,158,11,0.12)' : 'transparent',
+                      color: '#fbbf24'
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Eye size={13} /> View As Tier</span>
+                    {impersonatingTier && <span style={{ fontSize: '8.5px', fontWeight: 800 }}>ON</span>}
+                  </button>
+                </div>
+              )}
             </div>
 
-            {/* Logout trigger */}
-            {currentUser && (
-              <button
-                onClick={() => { handleLogout(); onClose(); }}
-                className="logout-btn"
-                style={{
-                  width: '100%',
-                  background: 'rgba(239, 68, 68, 0.05)',
-                  border: '1px solid rgba(239, 68, 68, 0.2)',
-                  color: '#ef4444',
-                  borderRadius: '6px',
-                  padding: '8px 12px',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  letterSpacing: '0.5px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  transition: 'all 0.2s'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.12)'}
-                onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.05)'}
-              >
-                <LogOut size={13} />
-                <span className="logout-text">LOGOUT</span>
-              </button>
-            )}
-          </div>
-
-          {/* Main Option Panel */}
-          <div style={{ flex: 1, padding: '24px', overflowY: 'auto' }} className="settings-content">
-            
-            {/* SUB-WIZARD DIALOG PANEL OVERLAY (DELIBERATE STEP-BY-STEP PROCESSOR) */}
-            {wizardType ? (
-              <div style={{ animation: 'fadeIn 0.25s' }}>
-                {/* Wizard Title */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                  <button 
-                    onClick={() => setWizardType('')}
-                    style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)', borderRadius: '4px', padding: '3px 8px', fontSize: '9px', fontWeight: 'bold', cursor: 'pointer' }}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '12px', borderTop: '1px solid var(--sov-border)' }}>
+              {currentUser ? (
+                <button
+                  type="button"
+                  onClick={() => { handleLogout(); onClose(); }}
+                  className="logout-btn"
+                  style={{
+                    width: '100%',
+                    background: 'rgba(239, 68, 68, 0.08)',
+                    border: '1px solid rgba(239, 68, 68, 0.28)',
+                    color: '#f87171',
+                    borderRadius: '7px',
+                    padding: '8px 12px',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '7px'
+                  }}
+                >
+                  <LogOut size={13} />
+                  <span className="logout-text">Sign Out All Sites</span>
+                </button>
+              ) : (
+                onOpenAuth && (
+                  <button
+                    type="button"
+                    onClick={onOpenAuth}
+                    style={{
+                      width: '100%',
+                      background: 'var(--sov-accent)',
+                      border: 'none',
+                      color: '#020617',
+                      borderRadius: '7px',
+                      padding: '9px 12px',
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
                   >
-                    ← CANCEL PROTOCOL
+                    Sign In / Register
                   </button>
-                  <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--sov-accent)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    // ROTATION PROTOCOL: {wizardType}
+                )
+              )}
+            </div>
+          </aside>
+
+          {/* Right Panel */}
+          <div style={{ flex: 1, padding: '22px 24px', overflowY: 'auto' }} className="settings-content">
+            {/* CREDENTIAL WIZARD OVERLAY */}
+            {wizardType ? (
+              <div style={{ maxWidth: '480px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+                  <button type="button" onClick={() => setWizardType('')} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)', borderRadius: '5px', padding: '4px 9px', fontSize: '10px', fontWeight: 700, cursor: 'pointer' }}>
+                    ← Back
+                  </button>
+                  <span style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--sov-accent)', textTransform: 'uppercase' }}>
+                    Update {wizardType}
                   </span>
                 </div>
 
-                {/* Progress Indicators */}
-                <div style={{ display: 'flex', gap: '6px', marginBottom: '20px' }}>
-                  <div style={{ flex: 1, height: '4px', background: '#06b6d4', borderRadius: '2px' }} />
-                  <div style={{ flex: 1, height: '4px', background: wizardStep >= 2 ? '#06b6d4' : 'rgba(255,255,255,0.1)', borderRadius: '2px', transition: 'background 0.3s' }} />
-                  <div style={{ flex: 1, height: '4px', background: success ? '#10b981' : 'rgba(255,255,255,0.1)', borderRadius: '2px', transition: 'background 0.3s' }} />
-                </div>
-
-                {/* Feedback Messages */}
                 {error && (
-                  <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '6px', padding: '10px 12px', color: '#ef4444', fontSize: '11px', marginBottom: '16px', display: 'flex', gap: '6px', alignItems: 'center' }}>
-                    <ShieldAlert size={14} />
-                    <span>{error}</span>
+                  <div style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.35)', borderRadius: '7px', padding: '10px 12px', color: '#fda4af', fontSize: '11.5px', marginBottom: '14px', display: 'flex', gap: '6px', alignItems: 'center' }}>
+                    <ShieldAlert size={14} /> <span>{error}</span>
                   </div>
                 )}
 
                 {success ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px 0', background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: '8px' }}>
-                    <Check size={28} style={{ color: 'var(--sov-emerald)', marginBottom: '8px' }} />
-                    <span style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--sov-emerald)', letterSpacing: '0.5px' }}>{successMsg}</span>
-                    <span style={{ fontSize: '9px', fontFamily: 'monospace', color: 'rgba(16,185,129,0.6)', marginTop: '4px' }}>[ SYNC SUCCESSFUL ]</span>
+                  <div style={{ padding: '24px', textAlign: 'center', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '9px', color: '#6ee7b7', fontSize: '12.5px', fontWeight: 700 }}>
+                    <Check size={24} style={{ marginBottom: '6px' }} />
+                    <div>{successMsg}</div>
                   </div>
+                ) : wizardStep === 1 ? (
+                  <form onSubmit={handleVerifyPassword} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    <p style={{ margin: 0, fontSize: '12px', color: 'var(--sov-muted)' }}>Confirm your current password to authorize this change.</p>
+                    <input
+                      type="password"
+                      placeholder="Current password"
+                      value={authPassword}
+                      onChange={(e) => setAuthPassword(e.target.value)}
+                      required
+                      autoFocus
+                      style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }}
+                    />
+                    <button type="submit" disabled={loading} style={{ background: 'var(--sov-accent)', color: '#020617', border: 'none', borderRadius: '7px', padding: '9px', fontSize: '11.5px', fontWeight: 800, cursor: 'pointer' }}>
+                      {loading ? 'Verifying...' : 'Verify Password →'}
+                    </button>
+                  </form>
                 ) : (
-                  <>
-                    {/* STEP 1: Verify Current Password */}
-                    {wizardStep === 1 && (
-                      <form onSubmit={handleVerifyPassword} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                        <div style={{ border: '1px solid rgba(255,99,71,0.25)', background: 'rgba(255,99,71,0.02)', borderRadius: '8px', padding: '12px' }}>
-                          <h4 style={{ fontSize: '11px', fontWeight: 'bold', color: '#ff6b35', textTransform: 'uppercase', margin: '0 0 6px 0', letterSpacing: '0.5px' }}>
-                            🔒 Identity Verification Check Required
-                          </h4>
-                          <p style={{ fontSize: '10px', color: 'var(--sov-muted)', margin: 0, lineHeight: '1.4' }}>
-                            You are about to modify sensitive credentials. To unlock config access, please input your current operator access code password.
-                          </p>
-                        </div>
-                        
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                          <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Current Password</label>
-                          <div style={{ position: 'relative' }}>
-                            <Key size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)' }} />
-                            <input
-                              type="password"
-                              placeholder="Enter password to authorize"
-                              value={authPassword}
-                              onChange={(e) => setAuthPassword(e.target.value)}
-                              required
-                              autoFocus
-                              style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px 8px 32px', color: 'var(--sov-text)', fontSize: '12px', outline: 'none' }}
-                            />
-                          </div>
-                        </div>
-
-                        <button
-                          type="submit"
-                          disabled={loading}
-                          style={{ background: '#06b6d4', color: '#020617', border: 'none', borderRadius: '6px', padding: '10px 0', fontSize: '11px', fontWeight: 'bold', letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
-                        >
-                          {loading ? 'VERIFYING...' : 'AUTHORIZE PROTOCOL'}
-                          {!loading && <ChevronRight size={13} />}
-                        </button>
-                      </form>
+                  <form onSubmit={handleCommitChange} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {wizardType === 'name' && (
+                      <input type="text" value={newName} onChange={(e) => setNewName(e.target.value)} required autoFocus placeholder="Full name" style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }} />
                     )}
-
-                    {/* STEP 2: Configure Details */}
-                    {wizardStep === 2 && (
-                      <form onSubmit={handleCommitChange} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                        
-                        {/* 2A. Name configuration */}
-                        {wizardType === 'name' && (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Configure New Full Name</label>
-                            <div style={{ position: 'relative' }}>
-                              <User size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)' }} />
-                              <input
-                                type="text"
-                                value={newName}
-                                onChange={(e) => setNewName(e.target.value)}
-                                required
-                                autoFocus
-                                style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px 8px 32px', color: 'var(--sov-text)', fontSize: '12px', outline: 'none' }}
-                              />
-                            </div>
-                          </div>
-                        )}
-
-                        {/* 2B. Email configuration */}
-                        {wizardType === 'email' && (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Configure New Email Address</label>
-                            <div style={{ position: 'relative' }}>
-                              <Mail size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)' }} />
-                              <input
-                                type="email"
-                                value={newEmail}
-                                onChange={(e) => setNewEmail(e.target.value)}
-                                required
-                                autoFocus
-                                style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px 8px 32px', color: 'var(--sov-text)', fontSize: '12px', outline: 'none' }}
-                              />
-                            </div>
-                          </div>
-                        )}
-
-                        {/* 2C. Password configuration */}
-                        {wizardType === 'password' && (
-                          <>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                              <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>New Password</label>
-                              <div style={{ position: 'relative' }}>
-                                <Key size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)' }} />
-                                <input
-                                  type="password"
-                                  placeholder="Minimum 6 characters"
-                                  value={newPassword}
-                                  onChange={(e) => setNewPassword(e.target.value)}
-                                  required
-                                  autoFocus
-                                  style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px 8px 32px', color: 'var(--sov-text)', fontSize: '12px', outline: 'none' }}
-                                />
-                              </div>
-                            </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                              <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Verify New Password</label>
-                              <div style={{ position: 'relative' }}>
-                                <Key size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)' }} />
-                                <input
-                                  type="password"
-                                  placeholder="Verify new access code"
-                                  value={confirmPassword}
-                                  onChange={(e) => setConfirmPassword(e.target.value)}
-                                  required
-                                  style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px 8px 32px', color: 'var(--sov-text)', fontSize: '12px', outline: 'none' }}
-                                />
-                              </div>
-                            </div>
-                          </>
-                        )}
-
-                        <button
-                          type="submit"
-                          disabled={loading}
-                          style={{ background: '#10b981', color: '#020617', border: 'none', borderRadius: '6px', padding: '10px 0', fontSize: '11px', fontWeight: 'bold', letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', boxShadow: '0 0 10px rgba(16,185,129,0.15)' }}
-                        >
-                          {loading ? 'COMMITTING CHANGE...' : 'CONFIRM & SAVE'}
-                          {!loading && <ChevronRight size={13} />}
-                        </button>
-                      </form>
+                    {wizardType === 'email' && (
+                      <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} required autoFocus placeholder="New email" style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }} />
                     )}
-                  </>
+                    {wizardType === 'password' && (
+                      <>
+                        <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required autoFocus placeholder="New password (min 6 chars)" style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }} />
+                        <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required placeholder="Confirm new password" style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }} />
+                      </>
+                    )}
+                    <button type="submit" disabled={loading} style={{ background: '#10b981', color: '#020617', border: 'none', borderRadius: '7px', padding: '9px', fontSize: '11.5px', fontWeight: 800, cursor: 'pointer' }}>
+                      {loading ? 'Saving...' : 'Save Changes'}
+                    </button>
+                  </form>
                 )}
               </div>
             ) : (
               <>
-                {/* 1. Profile Settings Tab */}
-                {activeTab === 'profile' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px' }}>
-                      <h3 style={{ fontSize: '13px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 4px 0', letterSpacing: '0.5px' }}>
-                        Operator Information
-                      </h3>
-                      <p style={{ fontSize: '10px', color: 'var(--sov-muted)', margin: 0 }}>
-                        Configure secure handle and routing details below.
-                      </p>
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                      {/* Name Card */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px' }}>
-                        <div>
-                          <div style={{ fontSize: '9px', color: 'var(--sov-muted)', fontWeight: 'bold', letterSpacing: '0.5px', marginBottom: '2px' }}>OPERATOR HANDLE</div>
-                          <div style={{ fontSize: '13px', color: 'var(--sov-text)', fontWeight: 'bold' }}>{currentUser?.fullName}</div>
+                {/* TAB 1: OVERVIEW & PLAN */}
+                {activeTab === 'overview' && currentUser && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                    <div style={{ padding: '16px 18px', borderRadius: '12px', background: `linear-gradient(135deg, ${tierColor}14, var(--sov-card-bg) 60%)`, border: `1px solid ${tierColor}44`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+                      <div>
+                        <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.1em', color: tierColor, fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                          {impersonatingTier ? 'ACTIVE SANDBOX SIMULATION' : 'ACTIVE ACCOUNT PLAN'}
                         </div>
-                        <button
-                          onClick={() => startWizard('name')}
-                          style={{ background: 'transparent', border: '1px solid #06b6d4', color: 'var(--sov-accent)', borderRadius: '6px', padding: '6px 12px', fontSize: '10px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}
-                          onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(6,182,212,0.1)'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
-                        >
-                          EDIT HANDLE
-                        </button>
-                      </div>
-
-                      {/* Email Card */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px' }}>
-                        <div>
-                          <div style={{ fontSize: '9px', color: 'var(--sov-muted)', fontWeight: 'bold', letterSpacing: '0.5px', marginBottom: '2px' }}>REGISTERED EMAIL</div>
-                          <div style={{ fontSize: '13px', color: 'var(--sov-text)', fontWeight: 'bold' }}>{currentUser?.email}</div>
+                        <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--sov-text)', marginTop: '3px' }}>
+                          {ent?.label || 'Explorer'}
                         </div>
-                        <button
-                          onClick={() => startWizard('email')}
-                          style={{ background: 'transparent', border: '1px solid #06b6d4', color: 'var(--sov-accent)', borderRadius: '6px', padding: '6px 12px', fontSize: '10px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}
-                          onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(6,182,212,0.1)'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
-                        >
-                          EDIT EMAIL
-                        </button>
+                        <div style={{ fontSize: '11.5px', color: 'var(--sov-muted)', marginTop: '3px' }}>
+                          {ent?.licenseScope || 'Personal exploration'} · Signal window: <strong>{ent?.maxSignalWindow || '21d'}</strong>
+                        </div>
                       </div>
-
-                      {/* Sovereign Pro / Enterprise License Redemption Card */}
-                      <div style={{ padding: '14px 16px', background: 'rgba(6, 182, 212, 0.04)', border: '1px solid rgba(6, 182, 212, 0.22)', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <div>
-                            <div style={{ fontSize: '9px', color: 'var(--sov-accent)', fontWeight: 'bold', letterSpacing: '0.6px', fontFamily: 'monospace' }}>INSTITUTIONAL / PRO CLEARANCE TIER</div>
-                            <div style={{ fontSize: '12px', color: 'var(--sov-text)', fontWeight: 'bold', marginTop: '2px' }}>
-                              {(currentUser?.tier || 'free').toUpperCase()} CLEARANCE {currentUser?.licenseKey ? `(${currentUser.licenseKey})` : ''}
-                            </div>
-                          </div>
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('billing')}
+                          style={{ padding: '8px 12px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          Manage Licenses
+                        </button>
+                        {tier !== 'enterprise' && (
                           <a
-                            href="https://sovdash.com/pricing.html"
+                            href={tier === 'pro' ? 'https://sovdash.com/pricing.html#team' : 'https://sovdash.com/pricing.html#pro'}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ background: '#06b6d4', color: '#020617', borderRadius: '5px', padding: '5px 10px', fontSize: '9.5px', fontWeight: 800, textDecoration: 'none', letterSpacing: '0.4px' }}
+                            style={{ padding: '8px 13px', borderRadius: '7px', background: tier === 'pro' ? '#10b981' : 'var(--sov-accent)', color: '#020617', fontSize: '11px', fontWeight: 800, textDecoration: 'none' }}
                           >
-                            GET LICENSE KEY →
+                            {tier === 'pro' ? 'Upgrade to Team & API ↗' : 'Upgrade to Pro Solo ↗'}
                           </a>
-                        </div>
-                        <form onSubmit={handleRedeemLicense} style={{ display: 'flex', gap: '8px' }}>
-                          <input
-                            type="text"
-                            placeholder="Enter SOV-XXXX-XXXX-XXXX License Key"
-                            value={licenseInput}
-                            onChange={(e) => setLicenseInput(e.target.value)}
-                            style={{ flex: 1, background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '7px 10px', color: 'var(--sov-accent)', fontSize: '11px', fontFamily: 'monospace', outline: 'none' }}
-                          />
-                          <button
-                            type="submit"
-                            disabled={licenseLoading}
-                            style={{ background: 'rgba(6, 182, 212, 0.15)', border: '1px solid #06b6d4', color: 'var(--sov-accent)', borderRadius: '6px', padding: '7px 12px', fontSize: '10px', fontWeight: 'bold', cursor: 'pointer' }}
-                          >
-                            {licenseLoading ? 'VERIFYING...' : 'ACTIVATE'}
-                          </button>
-                        </form>
-                        {licenseStatus && (
-                          <div style={{ fontSize: '10px', fontFamily: 'monospace', color: licenseStatus.type === 'success' ? '#10b981' : '#ef4444' }}>
-                            {licenseStatus.text}
-                          </div>
                         )}
                       </div>
                     </div>
+
+                    {/* Live Quotas Grid */}
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                          MONTHLY QUOTAS &amp; STORAGE TELEMETRY
+                        </span>
+                        {quotas.resetDate && (
+                          <span style={{ fontSize: '10px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                            Resets {String(quotas.resetDate).slice(0, 10)} UTC
+                          </span>
+                        )}
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '10px' }}>
+                        <QuotaMeter label="Ask SovDash AI Queries" used={quotas.aiQueries || 0} limit={quotas.aiLimit} accent="#00f0ff" note={tier === 'team' ? 'Pooled across 5+ seats' : 'Citation-locked RAG'} />
+                        <QuotaMeter label="Saved Archive Signals" used={quotas.bookmarksCount ?? bookmarks.length} limit={quotas.bookmarksLimit} accent="#38bdf8" note={ent?.bookmarkFoldersEnabled ? 'Folders, tags & notes active' : 'Upgrade for folders & exports'} />
+                        <QuotaMeter label="Automated Watchlists" used={quotas.watchlistsCount || 0} limit={quotas.watchlistsLimit} accent="#f59e0b" note={ent?.webhooksEnabled ? 'Email + Slack/Teams/Zapier' : tier === 'pro' ? 'Email alerts only' : 'Dry-run tester only'} />
+                        <QuotaMeter label="REST / GeoJSON / MCP" used={quotas.apiCalls || 0} limit={quotas.apiLimit} accent="#34d399" note={ent?.mcpEnabled ? '25,000 req/mo + MCP live' : 'Unlocks on Team & API'} />
+                      </div>
+                    </div>
+
+                    {/* Subtle Research-Backed Next-Step PLG Card */}
+                    {tier === 'explorer' && (
+                      <div style={{ padding: '14px 16px', borderRadius: '10px', background: 'rgba(0,240,255,0.06)', border: '1px solid rgba(0,240,255,0.28)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+                        <div style={{ maxWidth: '470px' }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '10.5px', fontWeight: 800, color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                            <Sparkles size={12} /> BUILT FOR SOLO ANALYSTS — PRO ANALYST ($23/MO BILLED ANNUALLY)
+                          </div>
+                          <p style={{ margin: '5px 0 0', fontSize: '12px', color: 'var(--sov-muted)', lineHeight: 1.5 }}>
+                            Expand from 10 to <strong>250 citation-verified Ask SovDash AI queries/mo</strong>, unlock the <strong>90-day S1–S5 live archive</strong>, <strong>5 automated email watchlists</strong>, and <strong>500 saved signals with folders, notes &amp; CSV/JSON exports</strong>.
+                          </p>
+                        </div>
+                        <a
+                          href="https://sovdash.com/checkout.html?plan=pro&period=yearly"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ padding: '9px 14px', borderRadius: '8px', background: 'var(--sov-accent)', color: '#020617', fontSize: '11px', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
+                        >
+                          Upgrade Solo ($23/mo yr) ↗
+                        </a>
+                      </div>
+                    )}
+
+                    {tier === 'pro' && (
+                      <div style={{ padding: '14px 16px', borderRadius: '10px', background: 'rgba(16,185,129,0.07)', border: '1px solid rgba(52,211,153,0.34)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+                        <div style={{ maxWidth: '470px' }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '10.5px', fontWeight: 800, color: '#34d399', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                            <Users size={12} /> READY FOR AUTOMATION OR TEAMMATES? — TEAM &amp; API ($103/MO YR)
+                          </div>
+                          <p style={{ margin: '5px 0 0', fontSize: '12px', color: 'var(--sov-muted)', lineHeight: 1.5 }}>
+                            Add <strong>5 shared seats</strong>, <strong>2,000 pooled AI queries</strong>, <strong>Team Document RAG (25 PDFs)</strong>, <strong>25,000 req/mo REST &amp; MCP API</strong>, Slack/Teams/Zapier webhooks, and commercial client-reporting exports.
+                          </p>
+                        </div>
+                        <a
+                          href="https://sovdash.com/checkout.html?plan=team&period=yearly&seats=5"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ padding: '9px 14px', borderRadius: '8px', background: '#10b981', color: '#020617', fontSize: '11px', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
+                        >
+                          Upgrade Team &amp; API ↗
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
 
-                {/* 2. Security Tab */}
-                {activeTab === 'security' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px' }}>
-                      <h3 style={{ fontSize: '13px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 4px 0', letterSpacing: '0.5px' }}>
-                        Credentials & Access Keys
-                      </h3>
-                      <p style={{ fontSize: '10px', color: 'var(--sov-muted)', margin: 0 }}>
-                        Safeguard access codes and verify channel integrity.
-                      </p>
-                    </div>
-
-                    <div style={{ background: 'rgba(6,182,212,0.02)', border: '1px solid rgba(6,182,212,0.12)', borderRadius: '8px', padding: '16px', display: 'flex', alignItems: 'center', justifySelf: 'stretch', justifyContent: 'space-between' }}>
-                      <div>
-                        <div style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--sov-text)', marginBottom: '4px' }}>ACCESS PASSWORD</div>
-                        <div style={{ fontSize: '10px', color: 'var(--sov-muted)', lineHeight: '1.4' }}>Rotate credentials regularly using secure, randomized codes.</div>
-                      </div>
-                      <button
-                        onClick={() => startWizard('password')}
-                        style={{ background: '#06b6d4', color: '#020617', border: 'none', borderRadius: '6px', padding: '8px 16px', fontSize: '10px', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 0 10px rgba(6,182,212,0.2)' }}
-                        onMouseEnter={(e) => e.currentTarget.style.background = '#22d3ee'}
-                        onMouseLeave={(e) => e.currentTarget.style.background = '#06b6d4'}
-                      >
-                        ROTATE ACCESS PASSWORD
-                      </button>
-                    </div>
-
-                    {/* Cyber Encryption Details Box */}
-                    <div style={{ margin: '8px 0', padding: '12px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '9px', color: 'var(--sov-emerald)', fontFamily: 'Courier New, monospace' }}>
-                        <Check size={9} style={{ strokeWidth: 3 }} /> DATABASE ENCRYPT CHANNEL... COMPLETED
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '9px', color: 'var(--sov-emerald)', fontFamily: 'Courier New, monospace' }}>
-                        <Check size={9} style={{ strokeWidth: 3 }} /> CRYPTO SIGNATURE METHOD... PBKDF2-SHA512
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* 3. System Preferences Tab (Our highly customized suggested features!) */}
-                {activeTab === 'system' && (
+                {/* TAB 2: PROFILE & SECURITY */}
+                {activeTab === 'profile' && currentUser && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '8px' }}>
-                      <h3 style={{ fontSize: '13px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 4px 0', letterSpacing: '0.5px' }}>
-                        Tactical View Preferences
+                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px' }}>
+                      <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 3px 0' }}>
+                        Profile, Security &amp; Cross-Domain Sync
                       </h3>
-                      <p style={{ fontSize: '10px', color: 'var(--sov-muted)', margin: 0 }}>
-                        Configure default behaviors to automatically trigger when the link loads.
+                      <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
+                        Your session is synced across both <strong>sovdash.com</strong> and <strong>app.sovdash.com</strong> via encrypted `.sovdash.com` cookies.
                       </p>
                     </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }} className="preferences-grid">
-                      {/* Map Style Option */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 15px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '9px' }}>
                         <div>
-                          <div style={{ fontSize: '10px', color: 'var(--sov-text)', fontWeight: 'bold' }}>Default Base Map Style</div>
-                          <div style={{ fontSize: '9px', color: 'var(--sov-muted)' }}>Google Satellite vs CartoDB Dark Matter.</div>
+                          <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)', fontWeight: 700 }}>FULL NAME</div>
+                          <div style={{ fontSize: '13px', color: 'var(--sov-text)', fontWeight: 700, marginTop: '2px' }}>{currentUser.fullName}</div>
                         </div>
-                        <select
-                          value={mapStyle}
-                          onChange={(e) => handlePreferenceChange('mapStyle', e.target.value)}
-                          style={{ background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', borderRadius: '4px', padding: '4px 8px', color: 'var(--sov-text)', fontSize: '10px', outline: 'none', cursor: 'pointer' }}
-                        >
-                          <option value="vector">✦ Sovereign Vector 3D (60fps)</option>
-                          <option value="satellite">Satellite (Hybrid)</option>
-                          <option value="dark">Tactical Dark</option>
-                        </select>
+                        <button type="button" onClick={() => startWizard('name')} style={{ background: 'transparent', border: '1px solid var(--sov-accent)', color: 'var(--sov-accent)', borderRadius: '6px', padding: '6px 11px', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}>
+                          Edit Name
+                        </button>
                       </div>
 
-                      {/* Map Mode Option */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 15px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '9px' }}>
                         <div>
-                          <div style={{ fontSize: '10px', color: 'var(--sov-text)', fontWeight: 'bold' }}>Default Map View Mode</div>
-                          <div style={{ fontSize: '9px', color: 'var(--sov-muted)' }}>Flat 2D Satellite vs 3D Buildings.</div>
+                          <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)', fontWeight: 700 }}>REGISTERED EMAIL</div>
+                          <div style={{ fontSize: '13px', color: 'var(--sov-text)', fontWeight: 700, marginTop: '2px' }}>{currentUser.email}</div>
                         </div>
-                        <select
-                          value={mapMode}
-                          onChange={(e) => handlePreferenceChange('mapMode', e.target.value)}
-                          style={{ background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', borderRadius: '4px', padding: '4px 8px', color: 'var(--sov-text)', fontSize: '10px', outline: 'none', cursor: 'pointer' }}
-                        >
-                          <option value="2d">2D Satellite Map</option>
-                          <option value="3d">3D Google Buildings</option>
-                        </select>
+                        <button type="button" onClick={() => startWizard('email')} style={{ background: 'transparent', border: '1px solid var(--sov-accent)', color: 'var(--sov-accent)', borderRadius: '6px', padding: '6px 11px', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}>
+                          Change Email
+                        </button>
                       </div>
 
-                      {/* Auto Rotation Default Option */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 15px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '9px' }}>
                         <div>
-                          <div style={{ fontSize: '10px', color: 'var(--sov-text)', fontWeight: 'bold' }}>Globe Auto-Rotation</div>
-                          <div style={{ fontSize: '9px', color: 'var(--sov-muted)' }}>Enable earth rotation instantly on load.</div>
+                          <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)', fontWeight: 700 }}>PASSWORD &amp; ACCESS CODE</div>
+                          <div style={{ fontSize: '11.5px', color: 'var(--sov-muted)', marginTop: '2px' }}>Protected with PBKDF2-SHA512 (100,000 iterations) &amp; HMAC-SHA256 sessions</div>
                         </div>
-                        <select
-                          value={autoRotate ? 'true' : 'false'}
-                          onChange={(e) => handlePreferenceChange('autoRotate', e.target.value === 'true')}
-                          style={{ background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', borderRadius: '4px', padding: '4px 8px', color: 'var(--sov-text)', fontSize: '10px', outline: 'none', cursor: 'pointer' }}
-                        >
-                          <option value="true">Active (ON)</option>
-                          <option value="false">Static (OFF)</option>
-                        </select>
+                        <button type="button" onClick={() => startWizard('password')} style={{ background: 'var(--sov-accent)', color: '#020617', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '10.5px', fontWeight: 800, cursor: 'pointer' }}>
+                          Rotate Password
+                        </button>
                       </div>
 
-                      {/* Marquee Speed Option */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px' }}>
-                        <div>
-                          <div style={{ fontSize: '10px', color: 'var(--sov-text)', fontWeight: 'bold' }}>Alert Marquee Ticker Speed</div>
-                          <div style={{ fontSize: '9px', color: 'var(--sov-muted)' }}>Speed configuration for headline ticker.</div>
-                        </div>
-                        <select
-                          value={tickerSpeed}
-                          onChange={(e) => handlePreferenceChange('tickerSpeed', e.target.value)}
-                          style={{ background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', borderRadius: '4px', padding: '4px 8px', color: 'var(--sov-text)', fontSize: '10px', outline: 'none', cursor: 'pointer' }}
-                        >
-                          <option value="slow">Slow (110s) - Recommended</option>
-                          <option value="normal">Normal (60s)</option>
-                          <option value="fast">Fast (30s)</option>
-                        </select>
-                      </div>
-
-                      {/* Severity Threshold Option */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px' }}>
-                        <div>
-                          <div style={{ fontSize: '10px', color: 'var(--sov-text)', fontWeight: 'bold' }}>Startup Threat Severity filter</div>
-                          <div style={{ fontSize: '9px', color: 'var(--sov-muted)' }}>Filter out events with severities below limit.</div>
-                        </div>
-                        <select
-                          value={minSeverity}
-                          onChange={(e) => handlePreferenceChange('minSeverity', parseInt(e.target.value))}
-                          style={{ background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', borderRadius: '4px', padding: '4px 8px', color: 'var(--sov-text)', fontSize: '10px', outline: 'none', cursor: 'pointer' }}
-                        >
-                          <option value={1}>Severity 1+ (Show All)</option>
-                          <option value={2}>Severity 2+ (Elevated)</option>
-                          <option value={3}>Severity 3+ (High)</option>
-                          <option value={4}>Severity 4+ (Critical)</option>
-                          <option value={5}>Severity 5 (Catastrophic)</option>
-                        </select>
+                      <div style={{ padding: '12px 15px', background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.28)', borderRadius: '9px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px', color: '#6ee7b7' }}>
+                        <CheckCircle2 size={15} />
+                        <span>Unified Cross-Subdomain SSO active (`sovdash.com` ↔ `app.sovdash.com`)</span>
                       </div>
                     </div>
                   </div>
                 )}
 
-                {activeTab === 'bookmarks' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                {/* TAB 3: CLOUD-SYNCED PREFERENCES */}
+                {activeTab === 'system' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <h3 style={{ fontSize: '13px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 3px 0', letterSpacing: '0.5px' }}>
-                          SAVED SIGNAL BOOKMARKS ({bookmarks.length})
+                        <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 3px 0' }}>
+                          Workspace &amp; Map Preferences
                         </h3>
-                        <p style={{ fontSize: '10px', color: 'var(--sov-muted)', margin: 0 }}>
-                          {currentUser?.email ? `Cloud-synced to your account (${currentUser.email}).` : 'Saved locally on this device. Sign in to sync across devices.'}
+                        <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
+                          {currentUser ? 'Automatically cloud-synced across devices.' : 'Saved locally in this browser.'}
                         </p>
                       </div>
-                      {!currentUser && onOpenAuth && (
-                        <button
-                          type="button"
-                          onClick={onOpenAuth}
-                          style={{ padding: '4px 10px', borderRadius: '5px', border: '1px solid var(--sov-accent)', background: 'var(--sov-accent-soft)', color: 'var(--sov-accent)', fontSize: '10px', fontWeight: 700, cursor: 'pointer' }}
-                        >
-                          Sign In to Sync
-                        </button>
+                      {prefSyncMsg && (
+                        <span style={{ fontSize: '10.5px', color: '#34d399', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700 }}>
+                          ✓ {prefSyncMsg}
+                        </span>
                       )}
                     </div>
 
-                    {loadingBookmarks ? (
-                      <div style={{ fontSize: '12px', color: 'var(--sov-muted)', padding: '20px 0', textAlign: 'center' }}>Loading saved bookmarks...</div>
-                    ) : bookmarks.length === 0 ? (
-                      <div style={{ padding: '24px', borderRadius: '8px', border: '1px dashed var(--sov-border)', textAlign: 'center', fontSize: '12px', color: 'var(--sov-muted)' }}>
-                        No signals bookmarked yet. Click the Bookmark icon on any map pin, sidebar card, or event panel to save it here.
-                      </div>
-                    ) : (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                        {bookmarks.map((bm) => {
-                          const bmId = String(bm.eventId || bm.id || '').replace(/^event-/, '');
-                          return (
-                            <div
-                              key={bmId}
-                              style={{
-                                padding: '10px 12px',
-                                borderRadius: '8px',
-                                background: 'var(--sov-card-bg)',
-                                border: '1px solid var(--sov-border)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '6px'
-                              }}
-                            >
-                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
-                                <span>{bm.category || 'Policy'} · S{bm.severity || 2} · {bm.location || 'Global'}</span>
-                                <span>{bm.savedAt ? new Date(bm.savedAt).toLocaleDateString() : ''}</span>
-                              </div>
-                              <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--sov-text)', lineHeight: 1.35 }}>
-                                {bm.title}
-                              </div>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '2px' }}>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    window.dispatchEvent(new CustomEvent('sovereign_focus_bookmark', { detail: bm }));
-                                    onClose();
-                                  }}
-                                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '5px', border: '1px solid var(--sov-accent)', background: 'var(--sov-accent-soft)', color: 'var(--sov-accent)', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}
-                                >
-                                  <MapPin size={11} /> Locate on Map
-                                </button>
-                                <a
-                                  href={`/signal/${encodeURIComponent(bmId)}`}
-                                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '5px', border: '1px solid var(--sov-border)', background: 'transparent', color: 'var(--sov-text)', fontSize: '10.5px', fontWeight: 600, textDecoration: 'none' }}
-                                >
-                                  Dossier ↗
-                                </a>
-                                {bm.url && (
-                                  <a
-                                    href={bm.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '5px', border: '1px solid var(--sov-border)', background: 'transparent', color: 'var(--sov-muted)', fontSize: '10.5px', textDecoration: 'none' }}
-                                  >
-                                    <ExternalLink size={11} /> Source
-                                  </a>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={() => handleRemoveBookmark(bmId)}
-                                  style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '5px', border: '1px solid rgba(239,68,68,0.35)', background: 'rgba(239,68,68,0.1)', color: '#ef4444', fontSize: '10.5px', fontWeight: 600, cursor: 'pointer' }}
-                                >
-                                  <Trash2 size={11} /> Remove
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px' }}>
+                      {[
+                        {
+                          label: 'Interface Theme',
+                          sub: 'Dashboard color system',
+                          key: 'uiTheme',
+                          value: uiTheme,
+                          options: [
+                            ['obsidian', 'Obsidian Cyan'],
+                            ['cambridge', 'Cambridge Navy'],
+                            ['emerald', 'Emerald Carbon'],
+                            ['light', 'Editorial Light']
+                          ]
+                        },
+                        {
+                          label: 'Default Map Engine',
+                          sub: 'Startup globe mode',
+                          key: 'mapMode',
+                          value: mapMode,
+                          options: [
+                            ['vector3d', '✦ 3D Vector (60fps Fast)'],
+                            ['3d', '3D Cesium Globe (HD)'],
+                            ['2d', '2D Equal Earth']
+                          ]
+                        },
+                        {
+                          label: 'Vector 3D Palette',
+                          sub: 'Default theme for 3D Vector',
+                          key: 'vectorTheme',
+                          value: vectorTheme,
+                          options: [
+                            ['obsidian', 'Obsidian Cyber'],
+                            ['editorial', 'Editorial Paper'],
+                            ['blueprint', 'Atlas Blueprint'],
+                            ['thermal', 'Thermal Night'],
+                            ['emerald', 'Emerald Topo'],
+                            ['solaris', 'Solaris Gold']
+                          ]
+                        },
+                        {
+                          label: 'Globe Auto-Rotation',
+                          sub: 'Ambient earth rotation on load',
+                          key: 'autoRotate',
+                          value: autoRotate ? 'true' : 'false',
+                          parse: (v) => v === 'true',
+                          options: [
+                            ['true', 'Active (ON)'],
+                            ['false', 'Static (OFF)']
+                          ]
+                        },
+                        {
+                          label: 'Alert Ticker Speed',
+                          sub: 'Bottom headline marquee pace',
+                          key: 'tickerSpeed',
+                          value: tickerSpeed,
+                          options: [
+                            ['slow', 'Slow (110s) · Recommended'],
+                            ['normal', 'Normal (60s)'],
+                            ['fast', 'Fast (30s)']
+                          ]
+                        },
+                        {
+                          label: 'Startup Severity Filter',
+                          sub: 'Minimum threat severity shown',
+                          key: 'minSeverity',
+                          value: String(minSeverity),
+                          parse: (v) => parseInt(v, 10),
+                          options: [
+                            ['1', 'Severity 1+ (Show All)'],
+                            ['2', 'Severity 2+ (Elevated)'],
+                            ['3', 'Severity 3+ (High)'],
+                            ['4', 'Severity 4+ (Critical)'],
+                            ['5', 'Severity 5 (Emergency)']
+                          ]
+                        }
+                      ].map((row) => (
+                        <div key={row.key} style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '11px 13px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '9px' }}>
+                          <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--sov-text)' }}>{row.label}</div>
+                          <div style={{ fontSize: '10px', color: 'var(--sov-muted)' }}>{row.sub}</div>
+                          <select
+                            value={row.value}
+                            onChange={(e) => handlePreferenceChange(row.key, row.parse ? row.parse(e.target.value) : e.target.value)}
+                            style={{ marginTop: '2px', background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 8px', color: 'var(--sov-text)', fontSize: '11.5px', cursor: 'pointer' }}
+                          >
+                            {row.options.map(([val, lbl]) => (
+                              <option key={val} value={val}>{lbl}</option>
+                            ))}
+                          </select>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
 
-                {activeTab === 'suggestions' && (
+                {/* TAB 4: UPGRADED SAVED ARCHIVE */}
+                {activeTab === 'bookmarks' && (
+                  <SavedArchivePanel
+                    bookmarks={bookmarks}
+                    loadingBookmarks={loadingBookmarks}
+                    currentUser={currentUser}
+                    entitlements={ent}
+                    savedViewMode={savedViewMode}
+                    savedSortBy={savedSortBy}
+                    onPersistPreference={handlePreferenceChange}
+                    onReloadBookmarks={loadBookmarks}
+                    onRemoveBookmark={handleRemoveBookmark}
+                    onCloseModal={onClose}
+                    onOpenAuth={onOpenAuth}
+                  />
+                )}
+
+                {/* TAB 5: BILLING, REDEEMED LICENSES & PAYMENT HISTORY */}
+                {activeTab === 'billing' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '8px' }}>
-                      <h3 style={{ fontSize: '13px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 4px 0', letterSpacing: '0.5px' }}>
-                        FEEDBACK & SUGGESTIONS
-                      </h3>
-                      <p style={{ fontSize: '10px', color: 'var(--sov-muted)', margin: 0 }}>
-                        Submit suggestions, coordinates errors, or system bug reports directly to the developers.
-                      </p>
+                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                      <div>
+                        <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 3px 0' }}>
+                          Billing, Active Plan &amp; License Keys
+                        </h3>
+                        <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
+                          Redeem keys purchased on sovdash.com or inspect your active license history.
+                        </p>
+                      </div>
+                      <a
+                        href="https://sovdash.com/pricing.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '7px 12px', borderRadius: '7px', background: 'var(--sov-accent)', color: '#020617', fontSize: '10.5px', fontWeight: 800, textDecoration: 'none' }}
+                      >
+                        <Globe size={12} /> Compare Plans &amp; Upgrade ↗
+                      </a>
                     </div>
 
-                    {!currentUser && (
-                      <div style={{
-                        background: 'rgba(6, 182, 212, 0.05)',
-                        border: '1px solid rgba(6, 182, 212, 0.2)',
-                        borderRadius: '8px',
-                        padding: '12px 16px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '8px',
-                        boxShadow: '0 0 15px rgba(6, 182, 212, 0.05)'
-                      }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <ShieldAlert size={14} style={{ color: 'var(--sov-accent)' }} />
-                          <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--sov-text)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
-                            Anonymous Session Active
-                          </span>
+                    {/* Redeem License Box */}
+                    <div style={{ padding: '14px 16px', background: 'rgba(0,240,255,0.04)', border: '1px solid rgba(0,240,255,0.24)', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                      <div style={{ fontSize: '11px', fontWeight: 800, color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                        REDEEM LICENSE KEY (SOV-XXXX-XXXX-XXXX)
+                      </div>
+                      <form onSubmit={handleRedeemLicense} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                        {!currentUser && (
+                          <input
+                            type="email"
+                            required
+                            placeholder="Billing email"
+                            value={licenseEmail}
+                            onChange={(e) => setLicenseEmail(e.target.value)}
+                            style={{ flex: '1 1 180px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11.5px' }}
+                          />
+                        )}
+                        <input
+                          type="text"
+                          required
+                          placeholder="SOV-XXXX-XXXX-XXXX"
+                          value={licenseInput}
+                          onChange={(e) => setLicenseInput(e.target.value)}
+                          style={{ flex: '1 1 200px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-accent)', fontSize: '12px', fontFamily: 'var(--font-jetbrains-fallback)' }}
+                        />
+                        <button
+                          type="submit"
+                          disabled={licenseLoading}
+                          style={{ padding: '8px 14px', borderRadius: '6px', border: '1px solid var(--sov-accent)', background: 'var(--sov-accent-soft)', color: 'var(--sov-accent)', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}
+                        >
+                          {licenseLoading ? 'Verifying...' : 'Activate Key'}
+                        </button>
+                      </form>
+                      {licenseStatus && (
+                        <div style={{ fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', color: licenseStatus.type === 'success' ? '#34d399' : '#f87171' }}>
+                          {licenseStatus.text}
                         </div>
-                        <p style={{ fontSize: '10px', color: 'var(--sov-muted)', margin: 0, lineHeight: '1.4' }}>
-                          You are currently submitting feedback anonymously. To track operator credentials, receive developer responses, and unlock all advanced features, consider registering a secure account.
+                      )}
+                    </div>
+
+                    {/* Redeemed Licenses & Payment Ledger */}
+                    <div>
+                      <div style={{ fontSize: '10.5px', fontWeight: 800, color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)', marginBottom: '8px' }}>
+                        REDEEMED LICENSES &amp; PAYMENT HISTORY ({sessionData?.billing?.licenses?.length || 0})
+                      </div>
+                      {loadingSession ? (
+                        <div style={{ fontSize: '12px', color: 'var(--sov-muted)' }}>Loading billing history...</div>
+                      ) : !sessionData?.billing?.licenses?.length ? (
+                        <div style={{ padding: '18px', borderRadius: '9px', border: '1px dashed var(--sov-border)', textAlign: 'center', fontSize: '12px', color: 'var(--sov-muted)' }}>
+                          No paid licenses linked to this email yet. Purchases made on <strong>sovdash.com/checkout.html</strong> automatically appear here.
+                        </div>
+                      ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          {sessionData.billing.licenses.map((lic) => (
+                            <div key={lic.licenseKey} style={{ padding: '11px 14px', borderRadius: '9px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                              <div>
+                                <div style={{ fontSize: '12.5px', fontWeight: 800, color: 'var(--sov-text)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                                  {lic.licenseKey} · <span style={{ color: '#34d399' }}>{String(lic.plan || 'pro').toUpperCase()}</span>
+                                </div>
+                                <div style={{ fontSize: '11px', color: 'var(--sov-muted)', marginTop: '2px' }}>
+                                  {lic.billingPeriod === 'yearly' ? 'Annual' : 'Monthly'} · {lic.seatLimit || 1} seat{(lic.seatLimit || 1) === 1 ? '' : 's'} · ${((lic.amount || 0) / 100).toFixed(2)} USD
+                                </div>
+                              </div>
+                              <div style={{ textAlign: 'right' }}>
+                                <span style={{ padding: '2px 7px', borderRadius: '999px', background: lic.status === 'active' ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.15)', color: lic.status === 'active' ? '#34d399' : '#f87171', fontSize: '10px', fontWeight: 800, fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                                  {String(lic.status || 'active').toUpperCase()}
+                                </span>
+                                <div style={{ fontSize: '10px', color: 'var(--sov-muted)', marginTop: '3px' }}>
+                                  {lic.createdAt ? new Date(lic.createdAt).toLocaleDateString() : ''}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 6: ADMIN TIER IMPERSONATION SANDBOX */}
+                {activeTab === 'simulate' && isRealAdmin && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                      <div>
+                        <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', margin: '0 0 3px 0' }}>
+                          Admin Account Tier Simulator (&quot;View As&quot;)
+                        </h3>
+                        <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
+                          Experience real permissions, quota caps, upgrade nudges, and pricing states for every customer tier using isolated sandbox counters.
                         </p>
+                      </div>
+                      <div style={{ display: 'flex', gap: '6px' }}>
                         <button
                           type="button"
-                          onClick={() => {
-                            if (onOpenAuth) onOpenAuth();
-                            else onClose();
-                          }}
-                          style={{
-                            alignSelf: 'flex-start',
-                            background: 'rgba(6, 182, 212, 0.1)',
-                            border: '1px solid #06b6d4',
-                            color: 'var(--sov-accent)',
-                            borderRadius: '4px',
-                            padding: '4px 10px',
-                            fontSize: '9px',
-                            fontWeight: 'bold',
-                            cursor: 'pointer',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.5px',
-                            transition: 'all 0.2s',
-                            outline: 'none'
-                          }}
-                          onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(6, 182, 212, 0.2)'}
-                          onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(6, 182, 212, 0.1)'}
+                          disabled={simBusy}
+                          onClick={handleResetSimQuotas}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.45)', background: 'rgba(56,189,248,0.1)', color: '#38bdf8', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}
                         >
-                          [⚡ Secure Sign Up]
+                          <RotateCcw size={11} /> Reset Sandbox Quotas
                         </button>
+                        {impersonatingTier && (
+                          <button
+                            type="button"
+                            disabled={simBusy}
+                            onClick={() => handleImpersonate(null)}
+                            style={{ padding: '6px 10px', borderRadius: '6px', border: 'none', background: '#10b981', color: '#020617', fontSize: '10.5px', fontWeight: 800, cursor: 'pointer' }}
+                          >
+                            Exit to Full Admin
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {simFeedback && (
+                      <div style={{ padding: '9px 12px', borderRadius: '8px', background: simFeedback.type === 'success' ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)', border: `1px solid ${simFeedback.type === 'success' ? 'rgba(16,185,129,0.4)' : 'rgba(239,68,68,0.4)'}`, color: simFeedback.type === 'success' ? '#6ee7b7' : '#fda4af', fontSize: '11.5px' }}>
+                        {simFeedback.text}
                       </div>
                     )}
 
-                    {successSuggestions ? (
-                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 16px', background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: '8px', textAlign: 'center' }}>
-                        <Check size={32} style={{ color: 'var(--sov-emerald)', marginBottom: '12px' }} />
-                        <span style={{ fontSize: '15px', fontWeight: '800', color: 'var(--sov-text)', letterSpacing: '0.5px', marginBottom: '8px' }}>Thank you for the feedback!</span>
-                        <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: '0 0 16px 0', maxWidth: '320px', lineHeight: '1.5' }}>
-                          Your report has been securely transmitted and logged to the developer console.
-                        </p>
-                        
-                        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                          <span
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px' }}>
+                      {TIER_SIM_CARDS.map((card) => {
+                        const isActive =
+                          (impersonatingTier && impersonatingTier === card.id) ||
+                          (!impersonatingTier && card.id === 'enterprise');
+                        return (
+                          <div
+                            key={card.id}
                             style={{
-                              background: 'rgba(16, 185, 129, 0.1)',
-                              border: '1px solid rgba(16, 185, 129, 0.3)',
-                              color: 'var(--sov-emerald)',
-                              borderRadius: '6px',
-                              padding: '8px 16px',
-                              fontSize: '10px',
-                              fontWeight: 'bold',
-                              fontFamily: 'monospace'
+                              padding: '14px',
+                              borderRadius: '10px',
+                              background: isActive ? `${card.accent}14` : 'var(--sov-card-bg)',
+                              border: `1px solid ${isActive ? card.accent : 'var(--sov-border)'}`,
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'space-between',
+                              gap: '10px'
                             }}
                           >
-                            [✔ ARCHIVED IN OPERATOR CMS]
-                          </span>
+                            <div>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span style={{ fontSize: '13.5px', fontWeight: 800, color: card.accent }}>{card.label}</span>
+                                <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>{card.price}</span>
+                              </div>
+                              <p style={{ margin: '6px 0 0', fontSize: '11.5px', color: 'var(--sov-muted)', lineHeight: 1.5 }}>{card.summary}</p>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={simBusy || isActive}
+                              onClick={() => handleImpersonate(card.id === 'enterprise' ? null : card.id)}
+                              style={{
+                                padding: '7px 10px',
+                                borderRadius: '6px',
+                                border: `1px solid ${card.accent}66`,
+                                background: isActive ? card.accent : `${card.accent}18`,
+                                color: isActive ? '#020617' : card.accent,
+                                fontSize: '10.5px',
+                                fontWeight: 800,
+                                fontFamily: 'var(--font-jetbrains-fallback)',
+                                cursor: isActive ? 'default' : 'pointer'
+                              }}
+                            >
+                              {isActive ? '✓ CURRENTLY ACTIVE' : `SIMULATE ${card.label.toUpperCase()}`}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
 
-                          <button
-                            onClick={() => {
-                              setSuccessSuggestions(false);
-                              setSuggestionSubject('');
-                              setSuggestionDetails('');
-                              setSuggestionTargetId('');
-                              setSuggestionScreenshot(null);
-                              setGuestName('');
-                              setGuestEmail('');
-                            }}
-                            style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-text)', borderRadius: '6px', padding: '8px 16px', fontSize: '10px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}
-                            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
-                            onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
-                          >
-                            SUBMIT MORE FEEDBACK
-                          </button>
-                        </div>
+                    <div style={{ padding: '12px 14px', borderRadius: '9px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '11.5px', color: 'var(--sov-muted)' }}>
+                      <span>Because the simulation cookie is shared on `.sovdash.com`, you can also verify pricing CTAs &amp; badges live on sovdash.com while simulating.</span>
+                      <a
+                        href="https://sovdash.com/pricing.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: 'var(--sov-accent)', fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}
+                      >
+                        Test on sovdash.com/pricing ↗
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 7: FEEDBACK & SUGGESTIONS */}
+                {activeTab === 'suggestions' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '8px' }}>
+                      <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 3px 0' }}>
+                        Feedback &amp; Issue Reports
+                      </h3>
+                      <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
+                        Submit feature ideas, coordinate fixes, or bug reports directly to the Sovereign console.
+                      </p>
+                    </div>
+
+                    {successSuggestions ? (
+                      <div style={{ padding: '26px', textAlign: 'center', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '9px' }}>
+                        <Check size={28} style={{ color: '#34d399', marginBottom: '8px' }} />
+                        <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--sov-text)' }}>Thank you for your feedback!</div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSuccessSuggestions(false);
+                            setSuggestionSubject('');
+                            setSuggestionDetails('');
+                            setSuggestionTargetId('');
+                            setSuggestionScreenshot(null);
+                          }}
+                          style={{ marginTop: '12px', padding: '7px 14px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          Submit Another
+                        </button>
                       </div>
                     ) : (
-                      <form onSubmit={handleSuggestionSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <form onSubmit={handleSuggestionSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
                         {errorSuggestions && (
-                          <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '6px', padding: '10px 12px', color: '#ef4444', fontSize: '11px', display: 'flex', gap: '6px', alignItems: 'center' }}>
-                            <ShieldAlert size={14} />
-                            <span>{errorSuggestions}</span>
+                          <div style={{ padding: '9px 12px', borderRadius: '7px', background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.35)', color: '#fda4af', fontSize: '11.5px' }}>
+                            {errorSuggestions}
                           </div>
                         )}
-
                         {!currentUser && (
-                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                              <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Your Name (Optional)</label>
-                              <input
-                                type="text"
-                                placeholder="Anonymous Operator"
-                                value={guestName}
-                                onChange={(e) => setGuestName(e.target.value)}
-                                style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11px', outline: 'none' }}
-                              />
-                            </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                              <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Your Email (Optional)</label>
-                              <input
-                                type="email"
-                                placeholder="unknown@sovereign.net"
-                                value={guestEmail}
-                                onChange={(e) => setGuestEmail(e.target.value)}
-                                style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11px', outline: 'none' }}
-                              />
-                            </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                            <input type="text" placeholder="Your Name (optional)" value={guestName} onChange={(e) => setGuestName(e.target.value)} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11.5px' }} />
+                            <input type="email" placeholder="Your Email (optional)" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11.5px' }} />
                           </div>
                         )}
-
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Report Type</label>
-                            <select
-                              value={suggestionType}
-                              onChange={(e) => setSuggestionType(e.target.value)}
-                              style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11px', outline: 'none', cursor: 'pointer' }}
-                            >
-                              <option value="general">💡 General Suggestion</option>
-                              <option value="bug">🐛 System Bug Report</option>
-                              <option value="map">📍 Incorrect Map Coordinates</option>
-                              <option value="link">🔗 Broken Intelligence Link</option>
-                            </select>
-                          </div>
-
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Target Point / Link ID (Optional)</label>
-                            <input
-                              type="text"
-                              placeholder="e.g. event-105 or broken URL"
-                              value={suggestionTargetId}
-                              onChange={(e) => setSuggestionTargetId(e.target.value)}
-                              style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11px', outline: 'none' }}
-                            />
-                          </div>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                          <select value={suggestionType} onChange={(e) => setSuggestionType(e.target.value)} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11.5px' }}>
+                            <option value="general">General Suggestion</option>
+                            <option value="bug">System Bug Report</option>
+                            <option value="map">Map Coordinates Fix</option>
+                            <option value="link">Broken Intelligence Link</option>
+                          </select>
+                          <input type="text" placeholder="Target Signal / Link ID (optional)" value={suggestionTargetId} onChange={(e) => setSuggestionTargetId(e.target.value)} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11.5px' }} />
                         </div>
-
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                          <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Subject</label>
-                          <input
-                            type="text"
-                            placeholder="Brief summary of suggestion/issue"
-                            value={suggestionSubject}
-                            onChange={(e) => setSuggestionSubject(e.target.value)}
-                            required
-                            style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11px', outline: 'none' }}
-                          />
-                        </div>
-
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                          <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Details & Description</label>
-                          <textarea
-                            rows={3}
-                            placeholder="Please provide full contextual details..."
-                            value={suggestionDetails}
-                            onChange={(e) => setSuggestionDetails(e.target.value)}
-                            required
-                            style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '11px', outline: 'none', resize: 'vertical', fontFamily: 'sans-serif' }}
-                          />
-                        </div>
-
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                          <label style={{ fontSize: '10px', color: 'var(--sov-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Attach Screenshot / Image (Optional)</label>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                            <label style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '6px',
-                              background: 'var(--sov-card-bg)',
-                              border: '1px dashed rgba(6, 182, 212, 0.3)',
-                              borderRadius: '6px',
-                              padding: '8px 12px',
-                              color: 'var(--sov-accent)',
-                              fontSize: '11px',
-                              fontWeight: 'bold',
-                              cursor: 'pointer',
-                              transition: 'all 0.2s'
-                            }}
-                            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(6, 182, 212, 0.05)'}
-                            onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)'}
-                            >
-                              📁 SELECT IMAGE
-                              <input 
-                                type="file" 
-                                accept="image/*" 
-                                onChange={handleFileChange}
-                                style={{ display: 'none' }}
-                              />
-                            </label>
-                            {suggestionScreenshot && (
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: '4px', padding: '6px 10px' }}>
-                                <span style={{ color: 'var(--sov-emerald)', fontSize: '10px', fontWeight: 'bold', fontFamily: 'monospace' }}>✓ ATTACHED</span>
-                                <button 
-                                  type="button" 
-                                  onClick={() => setSuggestionScreenshot(null)} 
-                                  style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '10px', fontWeight: 'bold', padding: 0 }}
-                                >
-                                  REMOVE
-                                </button>
-                              </div>
-                            )}
-                          </div>
+                        <input type="text" required placeholder="Subject" value={suggestionSubject} onChange={(e) => setSuggestionSubject(e.target.value)} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '12px' }} />
+                        <textarea rows={3} required placeholder="Full details..." value={suggestionDetails} onChange={(e) => setSuggestionDetails(e.target.value)} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '8px 10px', color: 'var(--sov-text)', fontSize: '12px', resize: 'vertical' }} />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                          <label style={{ padding: '7px 11px', borderRadius: '6px', border: '1px dashed rgba(0,240,255,0.4)', color: 'var(--sov-accent)', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}>
+                            Attach Screenshot
+                            <input type="file" accept="image/*" onChange={handleFileChange} style={{ display: 'none' }} />
+                          </label>
                           {suggestionScreenshot && (
-                            <img src={suggestionScreenshot} style={{ maxWidth: '120px', maxHeight: '80px', border: '1px solid var(--sov-border)', borderRadius: '4px', marginTop: '6px' }} alt="Preview" />
+                            <button type="button" onClick={() => setSuggestionScreenshot(null)} style={{ background: 'transparent', border: 'none', color: '#f87171', fontSize: '11px', cursor: 'pointer' }}>
+                              ✓ Attached (Remove)
+                            </button>
                           )}
                         </div>
-
-                        <button
-                          type="submit"
-                          disabled={loadingSuggestions}
-                          style={{ background: '#06b6d4', color: '#020617', border: 'none', borderRadius: '6px', padding: '10px 0', fontSize: '11px', fontWeight: 'bold', letterSpacing: '0.5px', textTransform: 'uppercase', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', boxShadow: '0 0 10px rgba(6,182,212,0.15)', marginTop: '4px' }}
-                        >
-                          {loadingSuggestions ? 'TRANSMITTING FEEDBACK...' : 'SUBMIT FEEDBACK'}
+                        <button type="submit" disabled={loadingSuggestions} style={{ alignSelf: 'flex-start', padding: '9px 16px', borderRadius: '7px', border: 'none', background: 'var(--sov-accent)', color: '#020617', fontSize: '11.5px', fontWeight: 800, cursor: 'pointer' }}>
+                          {loadingSuggestions ? 'Transmitting...' : 'Submit Feedback'}
                         </button>
                       </form>
                     )}
@@ -1381,72 +1406,27 @@ export default function AccountModal({ onClose, currentUser, onAuthSuccess, hand
                 )}
               </>
             )}
-
           </div>
         </div>
       </div>
 
-      {/* Styled Animations Injected */}
       <style jsx global>{`
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes slideUp {
-          from { transform: translateY(20px); opacity: 0; }
-          to { transform: translateY(0); opacity: 1; }
-        }
-        @keyframes scaleIn {
-          from { transform: scale(0.9); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
-        }
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-5px); }
-          75% { transform: translateX(5px); }
-        }
-        @media (max-width: 600px) {
-          .settings-body {
-            flex-direction: column !important;
-          }
+        @media (max-width: 720px) {
+          .settings-body { flex-direction: column !important; }
           .settings-sidebar {
             width: 100% !important;
             border-right: none !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-            display: flex !important;
+            border-bottom: 1px solid var(--sov-border) !important;
             flex-direction: row !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 8px 12px !important;
-          }
-          .settings-sidebar > div {
-            display: flex !important;
-            flex-direction: row !important;
-            flex: 1 !important;
-            justify-content: space-around !important;
-            gap: 4px !important;
-          }
-          .settings-sidebar button {
+            overflow-x: auto !important;
             padding: 8px 10px !important;
-            font-size: 8.5px !important;
-            justify-content: center !important;
-            flex: 1 !important;
-            gap: 4px !important;
+            gap: 6px !important;
           }
-          .settings-sidebar .logout-btn {
-            width: auto !important;
-            margin-left: 8px !important;
-            padding: 8px 12px !important;
-          }
-          @media (max-width: 480px) {
-            .settings-sidebar button {
-              font-size: 0px !important; /* Hide text, keep only icon */
-              padding: 10px !important;
-            }
-            .settings-sidebar .logout-text {
-              display: none !important;
-            }
-          }
+          .settings-sidebar > div { flex-direction: row !important; gap: 6px !important; align-items: center; }
+          .settings-sidebar > div > div { flex-direction: row !important; }
+          .sidebar-group-label { display: none !important; }
+          .settings-sidebar button, .settings-sidebar a { white-space: nowrap !important; width: auto !important; padding: 6px 10px !important; }
+          .settings-content { padding: 16px !important; }
         }
       `}</style>
     </div>

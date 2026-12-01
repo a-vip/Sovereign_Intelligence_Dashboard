@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { extractSessionPayload } from '@/lib/adminAuth';
+import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
 import { getUserById, initDb } from '@/lib/db';
 import { getTierSpec } from '@/lib/tierEntitlements';
 import {
@@ -44,7 +44,9 @@ export async function GET(request) {
       tier: session.tier || 'free'
     };
 
-    const account = await resolveEffectiveAccountContext(user);
+    const account = await resolveEffectiveAccountContext(user, {
+      impersonatedTier: extractImpersonatedTier(request, session)
+    });
     const [usage, members, privateDocs] = await Promise.all([
       getMonthlyUsage(account.quotaOwnerKey),
       account.workspace ? getWorkspaceMembers(account.workspace.id).catch(() => []) : Promise.resolve([]),
@@ -62,6 +64,8 @@ export async function GET(request) {
         memberRole: account.memberRole
       },
       tier: account.tier,
+      isRealAdmin: Boolean(account.isRealAdmin),
+      impersonatingTier: account.impersonatingTier || null,
       entitlements: account.entitlements,
       licenseKey: account.licenseKey || null,
       usage: {

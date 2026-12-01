@@ -1,0 +1,554 @@
+'use client';
+
+/**
+ * Lex Machina UI — showcases the Lex Machina MCP server running inside SovDash.
+ *
+ *  - <McpTraceStrip />          live JSON-RPC trace of each MCP call (server, tool, args, latency)
+ *  - <LexMachinaVerifyButton /> verify an Ask SovDash answer's statutory citations (ABA Op. 512)
+ *  - <LexMachinaExplorer />     primary text + applicability + legislative redline for a jurisdiction
+ */
+
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ExternalLink, Loader2, ChevronDown, ChevronRight, Check, X } from 'lucide-react';
+
+const REPO_URL = 'https://github.com/a-vip/lex-machina';
+
+/** SovDash jurisdiction slug → Lex Machina instrument paths. */
+export const LEX_INSTRUMENTS_BY_JURISDICTION = {
+  eu: ['eu/ai-act', 'eu/gdpr', 'eu/cyber/cra', 'eu/cyber/nis2', 'eu/cyber/dora'],
+  us: ['national/us/nist-ai-rmf', 'national/us/state-ai-laws'],
+  'us-ca': ['national/us/state-ai-laws'],
+  'us-co': ['national/us/state-ai-laws'],
+  'us-tx': ['national/us/state-ai-laws'],
+  gb: ['national/uk/ai-governance'],
+  uk: ['national/uk/ai-governance'],
+  cn: ['national/cn/cac-ai-measures'],
+  sg: ['national/sg/agentic-ai-governance'],
+  kr: ['national/kr/ai-basic-act'],
+  jp: ['national/jp/ai-promotion-act'],
+  br: ['national/br/ai-bill-pl2338'],
+  coe: ['coe/ai-convention', 'coe/budapest-convention'],
+  un: ['un/ai-governance', 'un/cybercrime-convention', 'un/ccw-laws']
+};
+
+export const LEX_DEFAULT_INSTRUMENTS = [
+  'eu/ai-act',
+  'eu/gdpr',
+  'national/us/state-ai-laws',
+  'national/uk/ai-governance',
+  'national/kr/ai-basic-act',
+  'national/cn/cac-ai-measures',
+  'coe/ai-convention',
+  'ihl/geneva-conventions'
+];
+
+export async function callLex(tool, args) {
+  const res = await fetch('/api/lex-machina', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tool, args })
+  });
+  const json = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+  if (!res.ok || json.ok === false) {
+    const err = new Error(json.error || `Lex Machina request failed (HTTP ${res.status})`);
+    err.trace = json.trace;
+    throw err;
+  }
+  return json;
+}
+
+const chip = (color) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '4px',
+  padding: '1px 6px',
+  borderRadius: '4px',
+  fontSize: '9.5px',
+  fontWeight: 700,
+  letterSpacing: '0.02em',
+  border: `1px solid ${color}55`,
+  background: `${color}1f`,
+  color
+});
+
+const btn = (active = false) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '5px',
+  padding: '4px 9px',
+  borderRadius: '6px',
+  border: `1px solid ${active ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
+  background: active ? 'var(--sov-accent-soft)' : 'transparent',
+  color: active ? 'var(--sov-accent)' : 'var(--sov-muted)',
+  fontSize: '11px',
+  fontWeight: 600,
+  cursor: 'pointer'
+});
+
+/* ------------------------------------------------------------------ */
+/* MCP trace                                                           */
+/* ------------------------------------------------------------------ */
+
+export function McpTraceStrip({ traces = [] }) {
+  const [open, setOpen] = useState(false);
+  if (!traces.length) return null;
+  const last = traces[traces.length - 1];
+  return (
+    <div
+      style={{
+        border: '1px dashed var(--sov-border)',
+        borderRadius: '7px',
+        padding: '5px 8px',
+        fontSize: '10.5px',
+        fontFamily: 'var(--font-jetbrains-fallback, monospace)',
+        color: 'var(--sov-muted)',
+        background: 'var(--sov-panel-bg)'
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        style={{ all: 'unset', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', width: '100%' }}
+        title="Live Model Context Protocol calls made by SovDash"
+      >
+        {open ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+        <span style={{ color: 'var(--sov-accent)', fontWeight: 700 }}>MCP</span>
+        <span>
+          {traces.length} call{traces.length === 1 ? '' : 's'} · last: {last.server || 'lex-machina'}/{last.tool}{' '}
+          {last.failed ? '✗ failed' : last.cached ? '· cached' : `· ${last.latencyMs ?? '?'}ms`}
+        </span>
+      </button>
+      {open && (
+        <div style={{ marginTop: '5px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+          {traces.map((t, i) => (
+            <div key={i} style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+              <span style={{ color: 'var(--sov-text)' }}>→ {t.method || 'tools/call'}</span> {t.tool}(
+              {JSON.stringify(t.args || {})}) <span style={{ opacity: 0.8 }}>@ {t.endpoint || 'lex-machina edge'}</span>{' '}
+              {t.failed ? '✗' : t.cached ? '(cache)' : `${t.latencyMs}ms`}
+            </div>
+          ))}
+          <a href={REPO_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--sov-accent)' }}>
+            Use this MCP server in Claude / Cursor →
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Citation verifier                                                   */
+/* ------------------------------------------------------------------ */
+
+const VERDICT_COLORS = {
+  VERIFIED: '#10b981',
+  ENFORCEABLE: '#10b981',
+  REVOKED_STATUTE_CITED_AS_ACTIVE: '#ef4444',
+  REVOKED: '#ef4444',
+  NOT_FOUND: '#ef4444',
+  PENDING: '#f59e0b'
+};
+
+function verdictColor(v) {
+  const key = String(v || '').toUpperCase();
+  if (VERDICT_COLORS[key]) return VERDICT_COLORS[key];
+  if (key.includes('VERIF') || key.includes('PASS') || key.includes('MATCH')) return '#10b981';
+  if (key.includes('PEND') || key.includes('NOT_YET') || key.includes('WARN')) return '#f59e0b';
+  return '#ef4444';
+}
+
+export function LexMachinaVerifyButton({ text }) {
+  const [state, setState] = useState({ status: 'idle' });
+
+  const run = useCallback(async () => {
+    setState({ status: 'loading' });
+    try {
+      const json = await callLex('verify_citations', {
+        draft_text: String(text || '').slice(0, 12000),
+        as_of_date: new Date().toISOString().slice(0, 10)
+      });
+      setState({ status: 'done', data: json.data || {}, trace: json.trace });
+    } catch (err) {
+      setState({ status: 'error', error: err.message, trace: err.trace });
+    }
+  }, [text]);
+
+  if (state.status === 'idle') {
+    return (
+      <button type="button" onClick={run} style={btn(false)} title="Check statutory citations against primary law via the Lex Machina MCP server">
+        ⚖ Verify citations · Lex Machina
+      </button>
+    );
+  }
+  if (state.status === 'loading') {
+    return (
+      <span style={{ ...btn(true), cursor: 'default' }}>
+        <Loader2 size={11} className="animate-spin" /> Calling Lex Machina MCP…
+      </span>
+    );
+  }
+
+  const d = state.data || {};
+  const checks = Array.isArray(d.citation_checks) ? d.citation_checks : [];
+  const quotes = Array.isArray(d.quote_checks) ? d.quote_checks : [];
+  const warnings = Array.isArray(d.warnings) ? d.warnings : [];
+  const passed = state.status === 'done' && !d.citations_failed && !warnings.length;
+  const overall = d.aba_formal_opinion_512_audit || (passed ? 'PASS' : 'REVIEW');
+
+  return (
+    <div
+      style={{
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '5px',
+        padding: '8px 9px',
+        borderRadius: '8px',
+        border: '1px solid var(--sov-border)',
+        background: 'var(--sov-panel-bg)',
+        fontSize: '11px',
+        color: 'var(--sov-text)'
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
+        <strong style={{ fontSize: '11px' }}>⚖ Lex Machina citation audit</strong>
+        {state.status === 'error' ? (
+          <span style={chip('#ef4444')}>UNAVAILABLE</span>
+        ) : (
+          <span style={chip(passed ? '#10b981' : '#f59e0b')}>
+            {passed ? <Check size={10} /> : <X size={10} />} {String(overall).replace(/_/g, ' ')}
+          </span>
+        )}
+      </div>
+
+      {state.status === 'error' && <div style={{ color: 'var(--sov-muted)' }}>{state.error}</div>}
+
+      {state.status === 'done' && checks.length === 0 && quotes.length === 0 && (
+        <div style={{ color: 'var(--sov-muted)' }}>
+          No statutory citations detected in this answer (Lex Machina checks references like “Article 50 of the EU AI Act”, “GDPR Art. 22”, “EO 14110”).
+        </div>
+      )}
+
+      {checks.map((c, i) => (
+        <div key={`c${i}`} style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+          <span style={chip(verdictColor(c.verdict))}>{String(c.verdict || '?').replace(/_/g, ' ')}</span>
+          <span>{c.citation_match}</span>
+          {c.bitemporal_status && (
+            <span style={{ color: 'var(--sov-muted)', fontSize: '10px' }}>· {String(c.bitemporal_status).replace(/_/g, ' ').toLowerCase()}</span>
+          )}
+        </div>
+      ))}
+
+      {quotes.map((q, i) => (
+        <div key={`q${i}`} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
+          <span style={chip(verdictColor(q.verdict))}>{String(q.verdict || 'QUOTE').replace(/_/g, ' ')}</span>
+          <span style={{ fontStyle: 'italic' }}>“{String(q.quote || q.text || '').slice(0, 140)}”</span>
+        </div>
+      ))}
+
+      {warnings.map((w, i) => (
+        <div key={`w${i}`} style={{ color: '#f59e0b', lineHeight: 1.4 }}>
+          ⚠ {w}
+        </div>
+      ))}
+
+      {state.trace && <McpTraceStrip traces={[state.trace]} />}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Primary-law explorer                                                */
+/* ------------------------------------------------------------------ */
+
+function stripMarkdownMeta(md) {
+  // Remove the metadata bullet header Lex Machina prepends; keep heading + body.
+  return String(md || '')
+    .split('\n')
+    .filter((l) => !/^- \*\*(Instrument|Stage|Document Symbol|Akoma Ntoso eId|Provenance Mode|Institutional Author)\*\*/.test(l))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+export function LexMachinaExplorer({ jurisdiction = '', defaultArticle = '', onlyIfMapped = false }) {
+  const isMapped = Boolean(LEX_INSTRUMENTS_BY_JURISDICTION[String(jurisdiction || '').toLowerCase()]);
+  if (onlyIfMapped && !isMapped) return null;
+  return <LexMachinaExplorerInner jurisdiction={jurisdiction} defaultArticle={defaultArticle} />;
+}
+
+function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
+  const instrumentPaths = useMemo(() => {
+    const slug = String(jurisdiction || '').toLowerCase();
+    return LEX_INSTRUMENTS_BY_JURISDICTION[slug] || LEX_DEFAULT_INSTRUMENTS;
+  }, [jurisdiction]);
+
+  const [catalog, setCatalog] = useState({}); // path -> instrument meta
+  const [instrument, setInstrument] = useState(instrumentPaths[0]);
+  const [article, setArticle] = useState(defaultArticle || (instrumentPaths[0] === 'eu/ai-act' ? '50' : '1'));
+  const [mode, setMode] = useState('text'); // text | applicability | redline
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [traces, setTraces] = useState([]);
+
+  useEffect(() => {
+    setInstrument(instrumentPaths[0]);
+  }, [instrumentPaths]);
+
+  useEffect(() => {
+    let cancelled = false;
+    callLex('list_instruments', {})
+      .then((json) => {
+        if (cancelled) return;
+        const map = {};
+        for (const inst of json.data?.instruments || []) map[inst.path] = inst;
+        setCatalog(map);
+        setTraces((t) => [...t, json.trace].slice(-8));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const meta = catalog[instrument];
+  const versions = Array.isArray(meta?.versions) ? meta.versions : [];
+  const provision = `articles/article-${String(parseInt(article, 10) || 1).padStart(3, '0')}.md`;
+
+  const run = useCallback(
+    async (nextMode = mode) => {
+      setMode(nextMode);
+      setLoading(true);
+      setError('');
+      setResult(null);
+      try {
+        let json;
+        if (nextMode === 'applicability') {
+          json = await callLex('check_applicability', {
+            instrument_path: instrument,
+            provision,
+            as_of_date: new Date().toISOString().slice(0, 10)
+          });
+        } else if (nextMode === 'redline') {
+          if (versions.length < 2) throw new Error('This instrument has a single tracked stage — no legislative redline available.');
+          json = await callLex('diff_provisions', {
+            instrument_path: instrument,
+            provision,
+            stage_a: versions[0].stage,
+            stage_b: versions[versions.length - 1].stage
+          });
+        } else {
+          json = await callLex('get_provision', { instrument_path: instrument, provision });
+        }
+        setResult(json.data || { raw: json.text });
+        setTraces((t) => [...t, json.trace].slice(-8));
+      } catch (err) {
+        setError(err.message);
+        if (err.trace) setTraces((t) => [...t, err.trace].slice(-8));
+      } finally {
+        setLoading(false);
+      }
+    },
+    [instrument, provision, mode, versions]
+  );
+
+  const inputStyle = {
+    padding: '5px 8px',
+    borderRadius: '6px',
+    border: '1px solid var(--sov-border)',
+    background: 'var(--sov-card-bg)',
+    color: 'var(--sov-text)',
+    fontSize: '12px'
+  };
+
+  return (
+    <section
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '10px',
+        padding: '14px',
+        borderRadius: '12px',
+        border: '1px solid var(--sov-border)',
+        background: 'var(--sov-card-bg)',
+        color: 'var(--sov-text)'
+      }}
+    >
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' }}>
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 700 }}>⚖ Primary Law Explorer</div>
+          <div style={{ fontSize: '11px', color: 'var(--sov-muted)', maxWidth: '640px', lineHeight: 1.45 }}>
+            Verbatim statutory text, in-force status and legislative redlines served live by the{' '}
+            <a href={REPO_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--sov-accent)' }}>
+              Lex Machina MCP server
+            </a>{' '}
+            — 27 primary instruments with SHA-256 provenance. The same server works in Claude, Cursor and any MCP client.
+          </div>
+        </div>
+        <span style={chip('#38bdf8')}>MODEL CONTEXT PROTOCOL</span>
+      </header>
+
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <select value={instrument} onChange={(e) => setInstrument(e.target.value)} style={{ ...inputStyle, minWidth: '220px' }} aria-label="Instrument">
+          {instrumentPaths.map((p) => (
+            <option key={p} value={p}>
+              {catalog[p]?.short_title || p}
+            </option>
+          ))}
+        </select>
+        <label style={{ fontSize: '11px', color: 'var(--sov-muted)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+          Article
+          <input
+            type="number"
+            min={1}
+            max={999}
+            value={article}
+            onChange={(e) => setArticle(e.target.value)}
+            style={{ ...inputStyle, width: '70px' }}
+            aria-label="Article number"
+          />
+        </label>
+        <button type="button" style={btn(mode === 'text' && !!result)} onClick={() => run('text')}>
+          Read text
+        </button>
+        <button type="button" style={btn(mode === 'applicability' && !!result)} onClick={() => run('applicability')}>
+          In force today?
+        </button>
+        <button
+          type="button"
+          style={{ ...btn(mode === 'redline' && !!result), opacity: versions.length < 2 ? 0.5 : 1 }}
+          onClick={() => run('redline')}
+          title={versions.length >= 2 ? `${versions[0].stage_label} → ${versions[versions.length - 1].stage_label}` : 'Single-stage instrument'}
+        >
+          Legislative redline
+        </button>
+        {loading && <Loader2 size={14} className="animate-spin" style={{ color: 'var(--sov-accent)' }} />}
+      </div>
+
+      {error && <div style={{ fontSize: '11.5px', color: '#ef4444' }}>{error}</div>}
+
+      {result && mode === 'text' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', fontSize: '10.5px', color: 'var(--sov-muted)' }}>
+            {result.stage && <span style={chip('#10b981')}>{String(result.stage).replace(/_/g, ' ')}</span>}
+            {result.date && <span>{result.date}</span>}
+            {result.renumbered_via_concordance && <span style={chip('#f59e0b')}>renumbered via concordance</span>}
+            {Array.isArray(result.linked_recitals) && result.linked_recitals.length > 0 && (
+              <span>Recitals {result.linked_recitals.join(', ')}</span>
+            )}
+            {result.sha256 && <span title={result.sha256}>SHA-256 {String(result.sha256).slice(0, 12)}…</span>}
+            {meta?.eli && (
+              <a href={meta.eli} target="_blank" rel="noreferrer" style={{ color: 'var(--sov-accent)', display: 'inline-flex', gap: '3px', alignItems: 'center' }}>
+                ELI <ExternalLink size={10} />
+              </a>
+            )}
+          </div>
+          <pre
+            style={{
+              margin: 0,
+              maxHeight: '340px',
+              overflow: 'auto',
+              whiteSpace: 'pre-wrap',
+              fontFamily: 'inherit',
+              fontSize: '12px',
+              lineHeight: 1.55,
+              padding: '10px',
+              borderRadius: '8px',
+              background: 'var(--sov-panel-bg)',
+              border: '1px solid var(--sov-border)'
+            }}
+          >
+            {stripMarkdownMeta(result.markdown || result.raw || JSON.stringify(result, null, 2))}
+          </pre>
+        </div>
+      )}
+
+      {result && mode === 'applicability' && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px', fontSize: '11.5px' }}>
+          <div>
+            <div style={{ color: 'var(--sov-muted)', fontSize: '10px' }}>STATUS (TODAY)</div>
+            <span style={chip(verdictColor(result.legal_status))}>{String(result.legal_status || 'UNKNOWN').replace(/_/g, ' ')}</span>
+          </div>
+          {[
+            ['Entry into force', result.entry_into_force],
+            ['Applies from', result.effective_entry_into_application || result.entry_into_application],
+            ['Legacy transition', result.legacy_transition_deadline],
+            ['Amended by', result.amended_by],
+            ['Penalty ceiling', result.penalty_ceiling]
+          ]
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
+              <div key={k}>
+                <div style={{ color: 'var(--sov-muted)', fontSize: '10px' }}>{k.toUpperCase()}</div>
+                <div>{v}</div>
+              </div>
+            ))}
+          {(result.scope_note || result.legacy_note) && (
+            <div style={{ gridColumn: '1 / -1', color: 'var(--sov-muted)', lineHeight: 1.45 }}>
+              {result.scope_note} {result.legacy_note}
+            </div>
+          )}
+        </div>
+      )}
+
+      {result && mode === 'redline' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <span>
+              {result.stage_a?.stage?.replace(/_/g, ' ')} ({result.stage_a?.date}) → {result.stage_b?.stage?.replace(/_/g, ' ')} ({result.stage_b?.date})
+            </span>
+            {result.concordance_resolved && result.concordance_resolved.stage_a_provision !== result.concordance_resolved.stage_b_provision && (
+              <span style={chip('#f59e0b')}>
+                renumbered {result.concordance_resolved.stage_a_provision?.replace(/\D+/g, ' ').trim()} →{' '}
+                {result.concordance_resolved.stage_b_provision?.replace(/\D+/g, ' ').trim()}
+              </span>
+            )}
+            {result.stats && (
+              <span>
+                <span style={{ color: '#10b981' }}>+{result.stats.lines_added}</span> / <span style={{ color: '#ef4444' }}>−{result.stats.lines_removed}</span> lines
+              </span>
+            )}
+          </div>
+          <div
+            style={{
+              maxHeight: '340px',
+              overflow: 'auto',
+              fontSize: '11.5px',
+              lineHeight: 1.5,
+              padding: '8px',
+              borderRadius: '8px',
+              background: 'var(--sov-panel-bg)',
+              border: '1px solid var(--sov-border)'
+            }}
+          >
+            {String(result.unified_diff || '')
+              .split('\n')
+              .filter((l) => l.trim())
+              .map((l, i) => {
+                const add = l.startsWith('+');
+                const del = l.startsWith('-');
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      padding: '2px 6px',
+                      borderLeft: `3px solid ${add ? '#10b981' : del ? '#ef4444' : 'transparent'}`,
+                      background: add ? 'rgba(16,185,129,0.08)' : del ? 'rgba(239,68,68,0.08)' : 'transparent',
+                      textDecoration: del ? 'line-through' : 'none',
+                      opacity: del ? 0.8 : 1,
+                      marginBottom: '2px'
+                    }}
+                  >
+                    {l.replace(/^[+\- ]\s?/, '')}
+                  </div>
+                );
+              })}
+          </div>
+        </div>
+      )}
+
+      <McpTraceStrip traces={traces} />
+    </section>
+  );
+}

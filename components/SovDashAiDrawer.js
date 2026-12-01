@@ -20,6 +20,7 @@ import {
   Minimize2,
   Loader2
 } from 'lucide-react';
+import { LexMachinaVerifyButton } from './LexMachina';
 
 const STARTER_PROMPTS = [
   'What are the most recent AI related events which have happened in USA?',
@@ -1458,6 +1459,12 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
                           <ThumbsDown size={12} />
                         </button>
                       </div>
+                    </div>
+                  )}
+
+                  {m.content && String(m.content).length > 40 && (
+                    <div style={{ display: 'flex', marginTop: '2px' }}>
+                      <LexMachinaVerifyButton key={`lex-${m.id}`} text={m.content} />
                     </div>
                   )}
 

@@ -1,4 +1,5 @@
 import RegulatoryCompareClient from '@/components/RegulatoryCompareClient';
+import { LexMachinaExplorer } from '@/components/LexMachina';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
 import { REGULATORY_DIFF_PROFILES } from '@/lib/governanceIndex';
 
@@ -28,6 +29,8 @@ export default function CompareRegulationsPage() {
         </header>
 
         <RegulatoryCompareClient />
+
+        <LexMachinaExplorer />
       </div>
     </div>
   );

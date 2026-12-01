@@ -2,6 +2,7 @@ import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import AdminViewAsBanner from '@/components/AdminViewAsBanner';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -104,6 +105,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
+        <AdminViewAsBanner />
         <Analytics />
         <SpeedInsights />
       </body>

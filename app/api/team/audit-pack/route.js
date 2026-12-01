@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { extractSessionPayload } from '@/lib/adminAuth';
+import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
 import { getEvents, getUserById, getWatchlists, initDb } from '@/lib/db';
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { computeAdmiraltyGrade, computeContentHash, normalizeSignalId } from '@/lib/provenance';
@@ -34,7 +34,9 @@ export async function GET(request) {
       tier: session.tier || 'free'
     };
 
-    const account = await resolveEffectiveAccountContext(user);
+    const account = await resolveEffectiveAccountContext(user, {
+      impersonatedTier: extractImpersonatedTier(request, session)
+    });
     if (!account.entitlements.auditPackExport) {
       return NextResponse.json(
         {

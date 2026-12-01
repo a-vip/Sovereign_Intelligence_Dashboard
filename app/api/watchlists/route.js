@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { extractSessionPayload } from '@/lib/adminAuth';
+import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
 import { getWatchlists, saveWatchlist, deleteWatchlist, getEvents, getUserById } from '@/lib/db';
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { matchEventsAgainstWatchlist, validateWebhookDestination } from '@/lib/watchlistMatcher';
@@ -46,8 +46,9 @@ async function resolveWatchlistContext(request, fallbackEmail = '') {
   if (!user && fallbackEmail) {
     user = { email: fallbackEmail, role: 'guest', tier: 'explorer' };
   }
-  const account = user ? await resolveEffectiveAccountContext(user) : null;
-  return { session, user, account };
+  const impersonatedTier = extractImpersonatedTier(request, session);
+  const account = user ? await resolveEffectiveAccountContext(user, { impersonatedTier }) : null;
+  return { session, user, account, impersonatedTier };
 }
 
 export async function GET(request) {
@@ -153,9 +154,10 @@ export async function POST(request) {
 
     const tier = account?.tier || 'explorer';
     const ent = account?.entitlements;
+    const isUnrestrictedAdmin = session?.role === 'admin' && !account?.impersonatingTier;
 
     // Enforce Explorer view-only rule (must be signed in as Pro Analyst or Team & API to save automated watchlists)
-    if (tier === 'explorer' && session?.role !== 'admin') {
+    if (tier === 'explorer' && !isUnrestrictedAdmin) {
       return NextResponse.json(
         {
           success: false,
@@ -219,7 +221,7 @@ export async function POST(request) {
     }
 
     const maxRules = ent?.maxWatchlists || 5;
-    if (session?.role !== 'admin' && !body.id) {
+    if (!isUnrestrictedAdmin && !body.id) {
       const existing = await getWatchlists(ownerEmail, account?.workspace?.id || null);
       if (existing.length >= maxRules) {
         return NextResponse.json(

@@ -13,6 +13,7 @@ import {
 import { computeAdmiraltyGrade, computeContentHash, normalizeSignalId } from '@/lib/provenance';
 import { runSovDashAiTurn } from '@/lib/sovdashAiEngine';
 import { getMonthlyUsage, incrementMonthlyUsage, searchPrivateWorkspaceDocs } from '@/lib/teamWorkspaceDb';
+import { callLexMachinaTool } from '@/lib/lexMachinaClient';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,8 +81,111 @@ const MCP_TOOLS = [
       },
       required: ['prompt']
     }
+  },
+  {
+    name: 'lex_get_provision',
+    description:
+      '[Federated: Lex Machina MCP] Verbatim primary text of an article across 27 AI/cyber/privacy/IHL instruments with SHA-256 provenance and concordance resolution (e.g. instrument_path "eu/ai-act", provision "articles/article-050.md").',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        instrument_path: { type: 'string', description: 'e.g. eu/ai-act, eu/gdpr, national/kr/ai-basic-act, coe/ai-convention' },
+        provision: { type: 'string', description: 'e.g. articles/article-050.md' },
+        as_of: { type: 'string', description: 'Optional ISO date or legislative stage' }
+      },
+      required: ['instrument_path', 'provision']
+    }
+  },
+  {
+    name: 'lex_check_applicability',
+    description:
+      '[Federated: Lex Machina MCP] Bitemporal enforceability check â€” is a provision legally in force on a date (accounts for Digital Omnibus 2026/1744, EO 14110 revocation, legacy grace periods)?',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        instrument_path: { type: 'string' },
+        provision: { type: 'string' },
+        as_of_date: { type: 'string', description: 'YYYY-MM-DD' },
+        placed_on_market_date: { type: 'string', description: 'YYYY-MM-DD (optional)' }
+      },
+      required: ['instrument_path']
+    }
+  },
+  {
+    name: 'lex_verify_citations',
+    description:
+      '[Federated: Lex Machina MCP] Deterministic ABA Formal Opinion 512 citation verifier: checks statutory references and verbatim quotes in a draft against primary law and flags revoked/pending instruments.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        draft_text: { type: 'string', description: 'Draft memo/answer text (max 12,000 chars)' },
+        as_of_date: { type: 'string' }
+      },
+      required: ['draft_text']
+    }
+  },
+  {
+    name: 'lex_search_corpus',
+    description: '[Federated: Lex Machina MCP] BM25 search across statutes, treaties, national frameworks and CJEU/ICJ case law.',
+    inputSchema: {
+      type: 'object',
+      properties: { query: { type: 'string' }, jurisdiction: { type: 'string' } },
+      required: ['query']
+    }
+  },
+  {
+    name: 'lex_diff_provisions',
+    description: '[Federated: Lex Machina MCP] Concordance-aware legislative redline between two drafting stages of a provision.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        instrument_path: { type: 'string' },
+        provision: { type: 'string' },
+        stage_a: { type: 'string' },
+        stage_b: { type: 'string' }
+      },
+      required: ['instrument_path', 'provision', 'stage_a', 'stage_b']
+    }
+  },
+  {
+    name: 'regwatch_recent_changes',
+    description:
+      '[Federated: SovDash RegWatch] Recent detected changes on tracked official AI/cyber policy, guidance and sanctions pages (Git-verified diffs).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        jurisdiction: { type: 'string', description: 'Optional jurisdiction code, e.g. eu, us, gb, cn, intl' },
+        days: { type: 'integer', minimum: 1, maximum: 90, default: 14 },
+        limit: { type: 'integer', minimum: 1, maximum: 50, default: 20 }
+      }
+    }
   }
 ];
+
+const REGWATCH_LATEST_URL =
+  process.env.REGWATCH_LATEST_URL ||
+  'https://raw.githubusercontent.com/a-vip/sovdash-regwatch/main/data/changes-latest.json';
+
+async function fetchRegwatchChanges(args = {}) {
+  const days = Math.min(90, Math.max(1, parseInt(args.days, 10) || 14));
+  const limit = Math.min(50, Math.max(1, parseInt(args.limit, 10) || 20));
+  const jur = String(args.jurisdiction || '').trim().toLowerCase();
+  const res = await fetch(REGWATCH_LATEST_URL, { next: { revalidate: 900 } });
+  if (!res.ok) throw new Error(`RegWatch dataset unavailable (HTTP ${res.status}).`);
+  const json = await res.json();
+  const cutoff = Date.now() - days * 86400000;
+  const changes = (json.changes || [])
+    .filter((c) => !jur || String(c.jurisdiction || '').toLowerCase() === jur)
+    .filter((c) => Date.parse(c.detected_at || 0) >= cutoff)
+    .slice(0, limit);
+  return {
+    federatedFrom: 'sovdash-regwatch',
+    generatedAt: json.generated_at,
+    sourcesTracked: json.sources_tracked,
+    count: changes.length,
+    changes
+  };
+}
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: MCP_CORS });
@@ -91,11 +195,11 @@ export async function GET() {
   return NextResponse.json(
     {
       name: 'sovereign-observatory-mcp',
-      version: '1.1.0',
+      version: '1.2.0',
       protocolVersion: '2025-03-26',
       transport: 'streamable-http-jsonrpc',
       endpoint: 'https://app.sovdash.com/api/mcp',
-      tierRequired: 'Team & API ($129/mo — 25,000 metered requests/mo) or Enterprise Custom',
+      tierRequired: 'Team & API ($129/mo â€” 25,000 metered requests/mo) or Enterprise Custom',
       authHeader: 'Authorization: Bearer SOV-XXXX-XXXX-XXXX',
       tools: MCP_TOOLS,
       claudeDesktopConfigExample: {
@@ -171,7 +275,7 @@ export async function POST(request) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: {
           name: 'sovereign-observatory-mcp',
-          version: '1.1.0',
+          version: '1.2.0',
           tier: access.tier,
           quota: access.quota
         }
@@ -382,9 +486,40 @@ export async function POST(request) {
       return rpcOk(
         id,
         {
-          content: [{ type: 'text', text: `${turn.answer}\n\nCitations:\n${(turn.citations || []).map((c) => `[${c.tag}] ${c.title} — ${c.permalink || c.url}`).join('\n')}` }],
+          content: [{ type: 'text', text: `${turn.answer}\n\nCitations:\n${(turn.citations || []).map((c) => `[${c.tag}] ${c.title} â€” ${c.permalink || c.url}`).join('\n')}` }],
           structuredContent: payload
         },
+        access.responseHeaders
+      );
+    }
+
+    // ---- Federated tools: Lex Machina MCP (primary law) + SovDash RegWatch (policy diffs) ----
+    const lexMap = {
+      lex_get_provision: 'get_provision',
+      lex_check_applicability: 'check_applicability',
+      lex_verify_citations: 'verify_citations',
+      lex_search_corpus: 'search_corpus',
+      lex_diff_provisions: 'diff_provisions'
+    };
+    if (lexMap[toolName]) {
+      const lex = await callLexMachinaTool(lexMap[toolName], args);
+      const payload = { federatedFrom: 'lex-machina', trace: lex.trace, result: lex.data ?? lex.text };
+      return rpcOk(
+        id,
+        {
+          content: [{ type: 'text', text: typeof payload.result === 'string' ? payload.result : JSON.stringify(payload.result, null, 2) }],
+          structuredContent: payload,
+          isError: !lex.ok
+        },
+        access.responseHeaders
+      );
+    }
+
+    if (toolName === 'regwatch_recent_changes') {
+      const changes = await fetchRegwatchChanges(args);
+      return rpcOk(
+        id,
+        { content: [{ type: 'text', text: JSON.stringify(changes, null, 2) }], structuredContent: changes },
         access.responseHeaders
       );
     }

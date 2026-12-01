@@ -2,9 +2,15 @@ import { NextResponse } from 'next/server';
 import { getUserByEmail, createUser, updateUnverifiedUser, initDb } from '@/lib/db';
 import { hashPassword } from '@/lib/auth';
 import { sendVerificationEmail } from '@/lib/mail';
+import { getCrossOriginAccountHeaders } from '@/lib/sessionCookies';
 import crypto from 'crypto';
 
+export async function OPTIONS(req) {
+  return new NextResponse(null, { status: 204, headers: getCrossOriginAccountHeaders(req) });
+}
+
 export async function POST(req) {
+  const corsHeaders = getCrossOriginAccountHeaders(req);
   try {
     // Lazy initialize DB tables to be 100% resilient
     await initDb();
@@ -16,7 +22,7 @@ export async function POST(req) {
     if (!email || !password || !fullName) {
       return NextResponse.json(
         { error: 'Missing required credentials: email, password, and fullName are required.' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       );
     }
 
@@ -31,14 +37,14 @@ export async function POST(req) {
     if (!emailRegex.test(cleanEmail)) {
       return NextResponse.json(
         { error: 'Invalid email address format.' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       );
     }
 
     if (password.length < 6) {
       return NextResponse.json(
         { error: 'Security constraint violation: password must be at least 6 characters long.' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       );
     }
 
@@ -57,7 +63,7 @@ export async function POST(req) {
       if (existingUser.is_verified) {
         return NextResponse.json(
           { error: 'Access Denied: an account with this email address is already registered.' },
-          { status: 409 }
+          { status: 409, headers: corsHeaders }
         );
       } else {
         // User exists but is not verified yet. We update their unverified profile with the new details and verification token.
@@ -77,7 +83,7 @@ export async function POST(req) {
           pending: true,
           isSimulated,
           message: 'Verification dispatch successful. A new verification link has been sent to your email.'
-        }, { status: 200 });
+        }, { status: 200, headers: corsHeaders });
       }
     }
 
@@ -92,13 +98,13 @@ export async function POST(req) {
       pending: true,
       isSimulated,
       message: 'Verification dispatch successful. Please inspect your email inbox to authenticate your account.'
-    }, { status: 200 });
+    }, { status: 200, headers: corsHeaders });
 
   } catch (error) {
     console.error('Registration API Error:', error);
     return NextResponse.json(
       { error: error.message || 'Internal system fault. Could not register operator.' },
-      { status: 500 }
+      { status: 500, headers: corsHeaders }
     );
   }
 }

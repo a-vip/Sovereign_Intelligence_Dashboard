@@ -7,6 +7,7 @@ import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
 import { computeSagriScores, DEFAULT_SAGRI_WEIGHTS } from '@/lib/governanceIndex';
 import EmbedCopyCard from '@/components/EmbedCopyCard';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
+import { LexMachinaExplorer } from '@/components/LexMachina';
 
 export const dynamic = 'force-dynamic';
 
@@ -353,6 +354,9 @@ export default async function JurisdictionDossierPage({ params }) {
             </div>
           </section>
         )}
+
+        {/* Primary law served live by the Lex Machina MCP server (only for covered jurisdictions) */}
+        <LexMachinaExplorer jurisdiction={jurisdiction.slug} onlyIfMapped />
 
         {/* Embeddable Scorecard Widget */}
         {curatedJurisdiction && (

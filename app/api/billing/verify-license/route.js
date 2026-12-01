@@ -1,18 +1,14 @@
 import { NextResponse } from 'next/server';
 import { redeemLicenseKey } from '../../../../lib/db.js';
 import { signSessionToken } from '../../../../lib/auth.js';
+import { getCrossOriginAccountHeaders, getSessionCookieOptions } from '../../../../lib/sessionCookies.js';
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization'
-};
-
-export async function OPTIONS() {
-  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+export async function OPTIONS(request) {
+  return new NextResponse(null, { status: 204, headers: getCrossOriginAccountHeaders(request) });
 }
 
 export async function POST(request) {
+  const corsHeaders = getCrossOriginAccountHeaders(request);
   try {
     const body = await request.json();
     const { email, licenseKey } = body || {};
@@ -20,7 +16,7 @@ export async function POST(request) {
     if (!licenseKey || typeof licenseKey !== 'string') {
       return NextResponse.json(
         { error: 'Please provide a valid Sovereign License Key (e.g. SOV-XXXX-XXXX-XXXX).' },
-        { status: 400, headers: CORS_HEADERS }
+        { status: 400, headers: corsHeaders }
       );
     }
 
@@ -50,24 +46,17 @@ export async function POST(request) {
       responsePayload.user.sessionToken = sessionToken;
     }
 
-    const response = NextResponse.json(responsePayload, { status: 200, headers: CORS_HEADERS });
+    const response = NextResponse.json(responsePayload, { status: 200, headers: corsHeaders });
 
     if (sessionToken) {
-      response.cookies.set('sov_session', sessionToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        path: '/',
-        maxAge: 7 * 24 * 60 * 60
-      });
+      response.cookies.set('sov_session', sessionToken, getSessionCookieOptions(request, 30 * 24 * 60 * 60));
     }
 
     return response;
   } catch (err) {
     return NextResponse.json(
       { error: err.message || 'License verification failed.' },
-      { status: 400, headers: CORS_HEADERS }
+      { status: 400, headers: corsHeaders }
     );
   }
 }
-

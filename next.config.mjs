@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    webpackBuildWorker: false,
+    webpackMemoryOptimizations: true,
+    ...(process.platform === 'win32' ? { cpus: 2 } : {})
+  },
   async headers() {
     return [
       {
@@ -37,7 +42,7 @@ const nextConfig = {
         ]
       },
       {
-        source: '/api/(suggestions|billing/.*)',
+        source: '/api/suggestions',
         headers: [
           { key: 'Access-Control-Allow-Origin', value: '*' },
           { key: 'Access-Control-Allow-Methods', value: 'GET, POST, OPTIONS' },

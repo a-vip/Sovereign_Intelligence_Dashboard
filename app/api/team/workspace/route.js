@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { extractSessionPayload } from '@/lib/adminAuth';
+import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
 import { getUserById, getWatchlists, initDb } from '@/lib/db';
 import {
   deleteSharedView,
@@ -31,7 +31,9 @@ async function requireAccount(request) {
     role: session.role || 'analyst',
     tier: session.tier || 'free'
   };
-  const account = await resolveEffectiveAccountContext(user);
+  const account = await resolveEffectiveAccountContext(user, {
+    impersonatedTier: extractImpersonatedTier(request, session)
+  });
   return { user, account };
 }
 

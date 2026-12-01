@@ -485,10 +485,12 @@ export default function LiveMap({
   const [tourStep, setTourStep] = useState(0);
   const [highlightRect, setHighlightRect] = useState(null);
 
-  // Initialize welcome modal checking
+  // Initialize welcome modal checking (skip on ?openAccount / ?openAuth deep links)
   useEffect(() => {
     const hasSeenTour = localStorage.getItem('sovereign_tour_seen');
-    if (!hasSeenTour) {
+    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    const isDeepLink = Boolean(params && (params.get('openAccount') || params.get('openAuth')));
+    if (!hasSeenTour && !isDeepLink) {
       setShowWelcomeModal(true);
     }
   }, []);

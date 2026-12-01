@@ -243,7 +243,7 @@ export default function DashboardTopMenus({
         {!isMobile && <span>Theme &amp; Settings</span>}
       </button>
 
-      {/* 5. Compact Account Avatar */}
+      {/* 5. Account & Tier Pill */}
       {currentUser ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
           <button
@@ -251,26 +251,52 @@ export default function DashboardTopMenus({
             className="tour-login-button"
             onClick={() => {
               setOpenMenu(null);
-              onAvatarClick('profile');
+              onAvatarClick('overview');
             }}
             style={{
-              width: '28px',
-              height: '28px',
-              borderRadius: '50%',
-              border: '1px solid #10b981',
-              background: 'rgba(16, 185, 129, 0.14)',
-              color: '#10b981',
-              fontSize: '11px',
+              height: '30px',
+              padding: isMobile ? '0 6px' : '0 9px 0 4px',
+              borderRadius: '999px',
+              border: `1px solid ${currentUser.impersonatingTier ? 'rgba(245,158,11,0.65)' : currentUser.tier === 'team' ? 'rgba(52,211,153,0.55)' : currentUser.tier === 'pro' ? 'rgba(0,240,255,0.55)' : 'rgba(16,185,129,0.5)'}`,
+              background: currentUser.impersonatingTier ? 'rgba(245,158,11,0.16)' : 'rgba(16, 185, 129, 0.12)',
+              color: currentUser.impersonatingTier ? '#fbbf24' : '#34d399',
+              fontSize: '10.5px',
               fontWeight: 800,
               fontFamily: 'var(--font-jetbrains-fallback)',
               cursor: 'pointer',
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              gap: '6px'
             }}
-            title={`Profile & Bookmarks: ${currentUser.fullName || currentUser.email}`}
+            title={`Account Center, Saved Archive & Plan: ${currentUser.fullName || currentUser.email}`}
           >
-            {(currentUser.fullName || 'O').charAt(0).toUpperCase()}
+            <span
+              style={{
+                width: '21px',
+                height: '21px',
+                borderRadius: '50%',
+                background: 'rgba(16,185,129,0.22)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '10.5px'
+              }}
+            >
+              {(currentUser.fullName || currentUser.email || 'O').charAt(0).toUpperCase()}
+            </span>
+            {!isMobile && (
+              <span>
+                {currentUser.impersonatingTier
+                  ? `SIM:${String(currentUser.impersonatingTier).toUpperCase()}`
+                  : currentUser.tier === 'team'
+                    ? 'TEAM'
+                    : currentUser.tier === 'pro'
+                      ? 'PRO'
+                      : currentUser.role === 'admin'
+                        ? 'ADMIN'
+                        : 'EXPLORER'}
+              </span>
+            )}
           </button>
           {!isMobile && (
             <button

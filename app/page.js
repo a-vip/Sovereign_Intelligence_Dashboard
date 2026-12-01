@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import LiveMapWrapper from '@/components/LiveMapWrapper';
 
@@ -11,32 +11,81 @@ export default function DashboardPage() {
   const [currentUser, setCurrentUser] = useState(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
-  const [accountModalTab, setAccountModalTab] = useState('profile');
+  const [accountModalTab, setAccountModalTab] = useState('overview');
   const [prefilledSuggestion, setPrefilledSuggestion] = useState(null);
   const [showCmsPanel, setShowCmsPanel] = useState(false);
 
-  const openAccountModal = (tab = 'profile', prefill = null) => {
+  const openAccountModal = (tab = 'overview', prefill = null) => {
     setPrefilledSuggestion(prefill);
-    setAccountModalTab(tab);
+    setAccountModalTab(tab === 'profile' ? 'overview' : tab);
     setShowAccountModal(true);
   };
 
-  // Read stored session on client boot
-  useEffect(() => {
-    const storedUser = localStorage.getItem('operator_session');
-    if (storedUser) {
-      try {
+  const hydrateSession = useCallback(async () => {
+    try {
+      const res = await fetch('/api/auth/session', { cache: 'no-store', credentials: 'include' });
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.authenticated && json?.user) {
+          const syncedUser = {
+            ...json.user,
+            isRealAdmin: Boolean(json.isRealAdmin),
+            impersonatingTier: json.impersonatingTier || null,
+            entitlements: json.entitlements || null
+          };
+          setCurrentUser(syncedUser);
+          try {
+            localStorage.setItem('operator_session', JSON.stringify(syncedUser));
+            // Apply cloud-synced preferences cleanly on boot
+            const p = json.preferences || {};
+            if (p.uiTheme) {
+              localStorage.setItem('sovdash_ui_theme', p.uiTheme);
+              document.documentElement.setAttribute('data-ui-theme', p.uiTheme);
+              if (p.uiTheme === 'light') document.documentElement.classList.add('editorial-light');
+              else document.documentElement.classList.remove('editorial-light');
+            }
+            if (p.vectorTheme) localStorage.setItem('sovdash_vector_theme', p.vectorTheme);
+            if (p.savedViewMode) localStorage.setItem('operator_pref_savedViewMode', p.savedViewMode);
+            if (p.savedSortBy) localStorage.setItem('operator_pref_savedSortBy', p.savedSortBy);
+          } catch {}
+          return;
+        }
+        // If server cookie explicitly says not authenticated, clear stale local cache
+        setCurrentUser(null);
+        try { localStorage.removeItem('operator_session'); } catch {}
+        return;
+      }
+    } catch {}
+
+    // Offline fallback only
+    try {
+      const storedUser = localStorage.getItem('operator_session');
+      if (storedUser) {
         const parsedUser = JSON.parse(storedUser);
         if (parsedUser && parsedUser.email === 'workwithavip@gmail.com' && parsedUser.role !== 'admin') {
           parsedUser.role = 'admin';
-          localStorage.setItem('operator_session', JSON.stringify(parsedUser));
         }
         setCurrentUser(parsedUser);
-      } catch (e) {
-        console.error(e);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    hydrateSession();
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const openAcc = params.get('openAccount');
+      if (openAcc) {
+        openAccountModal(openAcc);
+      }
+      if (params.get('openAuth') === '1') {
+        setShowAuthModal(true);
       }
     }
-  }, []);
+    const onRefresh = () => hydrateSession();
+    window.addEventListener('sovereign_session_refresh', onRefresh);
+    return () => window.removeEventListener('sovereign_session_refresh', onRefresh);
+  }, [hydrateSession]);
 
   const handleAuthSuccess = (user) => {
     const userObj = { ...user };
@@ -44,18 +93,22 @@ export default function DashboardPage() {
       userObj.role = 'admin';
     }
     setCurrentUser(userObj);
-    localStorage.setItem('operator_session', JSON.stringify(userObj));
+    try { localStorage.setItem('operator_session', JSON.stringify(userObj)); } catch {}
+    window.dispatchEvent(new Event('sovereign_session_refresh'));
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setCurrentUser(null);
-    localStorage.removeItem('operator_session');
+    try { localStorage.removeItem('operator_session'); } catch {}
+    try {
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+    } catch {}
+    window.dispatchEvent(new Event('sovereign_session_refresh'));
   };
 
   return (
     <main className="dashboard dashboard-fullbleed" style={{ height: '100vh', width: '100vw', padding: 0, overflow: 'hidden' }}>
-      {/* SIGINT Map (Directly rendered fullscreen) */}
-      <LiveMapWrapper 
+      <LiveMapWrapper
         currentUser={currentUser}
         handleLogout={handleLogout}
         showAuthModal={showAuthModal}
@@ -65,18 +118,16 @@ export default function DashboardPage() {
         onOpenCms={() => setShowCmsPanel(true)}
       />
 
-      {/* Access Control HUD Overlay */}
       {showAuthModal && (
-        <AuthModal 
-          onClose={() => setShowAuthModal(false)} 
-          onAuthSuccess={handleAuthSuccess} 
+        <AuthModal
+          onClose={() => setShowAuthModal(false)}
+          onAuthSuccess={handleAuthSuccess}
         />
       )}
 
-      {/* Operator Account Settings Overlay */}
       {showAccountModal && (
-        <AccountModal 
-          onClose={() => setShowAccountModal(false)} 
+        <AccountModal
+          onClose={() => setShowAccountModal(false)}
           currentUser={currentUser}
           onAuthSuccess={handleAuthSuccess}
           handleLogout={handleLogout}
@@ -86,8 +137,7 @@ export default function DashboardPage() {
         />
       )}
 
-      {/* Admin CMS Panel Overlay */}
-      {showCmsPanel && currentUser?.role === 'admin' && (
+      {showCmsPanel && (currentUser?.role === 'admin' || currentUser?.isRealAdmin) && (
         <AdminCMS
           currentUser={currentUser}
           onClose={() => setShowCmsPanel(false)}
