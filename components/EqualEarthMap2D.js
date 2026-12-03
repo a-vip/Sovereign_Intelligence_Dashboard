@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { fetchWeatherRadarMosaic, buildEqualEarthRadarCanvas } from '@/lib/weatherRadarHelper';
 
 /**
  * Exact Equal Earth pseudocylindrical equal-area projection
@@ -497,6 +498,7 @@ export default function EqualEarthMap2D({
   const [countriesReady, setCountriesReady] = useState(0);
   const [overlayTick, setOverlayTick] = useState(0);
   const [storms, setStorms] = useState([]);
+  const [radarCanvas, setRadarCanvas] = useState(null);
   const [zoomLabel, setZoomLabel] = useState('1.0x');
 
   const requestDraw = useCallback(() => {
@@ -579,12 +581,20 @@ export default function EqualEarthMap2D({
     if (aiLaborEnabled) fetchLayer('aiLabor', '/api/ethics-layers?layer=ai_labor');
 
     if (weatherEnabled) {
-      fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=25&category=severeStorms')
+      fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=45&category=severeStorms,wildfires,volcanoes')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
           if (!cancelled && Array.isArray(d?.events)) {
             setStorms(d.events);
           }
+        })
+        .catch(() => {});
+
+      fetchWeatherRadarMosaic(layerCache)
+        .then((mosaic) => {
+          if (cancelled || !mosaic) return;
+          const eeCanvas = buildEqualEarthRadarCanvas(mosaic, invertEqualEarth, EE_MAX_X, EE_MAX_Y, layerCache);
+          if (!cancelled && eeCanvas) setRadarCanvas(eeCanvas);
         })
         .catch(() => {});
     } else {
@@ -851,6 +861,17 @@ export default function EqualEarthMap2D({
       ctx.fill();
     }
 
+    // 4B. Live Precipitation Radar Overlay (NASA GIBS IMERG + RainViewer NEXRAD projected to Equal Earth)
+    if (weatherEnabled && radarCanvas) {
+      const [x0, y0] = toScreen(-EE_MAX_X, EE_MAX_Y);
+      const [x1, y1] = toScreen(EE_MAX_X, -EE_MAX_Y);
+      ctx.save();
+      ctx.globalAlpha = 0.86;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(radarCanvas, x0, y0, x1 - x0, y1 - y0);
+      ctx.restore();
+    }
+
     // 5. Country Labels (zoom-adaptive, non-overlapping)
     if (countries.length > 0 && mapStyle !== 'minimal') {
       const placedBoxes = [];
@@ -1074,20 +1095,39 @@ export default function EqualEarthMap2D({
         });
     }
 
-    // 6D. Weather Severe Storms (NASA EONET)
+    // 6D. Weather Severe Storms, Wildfires & Volcanoes (NASA EONET)
     if (weatherEnabled && storms.length > 0) {
       storms.forEach((ev) => {
         const latestGeo = Array.isArray(ev.geometry) ? ev.geometry[ev.geometry.length - 1] : null;
         const coords = latestGeo?.coordinates;
         if (!Array.isArray(coords) || coords.length < 2) return;
         const [sx, sy] = lonLatToScreen(coords[0], coords[1]);
-        ctx.beginPath();
-        ctx.arc(sx, sy, 6.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#06b6d4';
-        ctx.fill();
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = '#ffffff';
-        ctx.stroke();
+        const catId = String(ev.categories?.[0]?.id || 'severeStorms').toLowerCase();
+        const isFire = catId.includes('wildfire');
+        const isVolcano = catId.includes('volcano');
+        const col = isFire ? '#f97316' : isVolcano ? '#ef4444' : '#06b6d4';
+        const icon = isFire ? '🔥' : isVolcano ? '🌋' : '🌀';
+
+        if (isVolcano) {
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - 6.5);
+          ctx.lineTo(sx + 6.0, sy + 5.0);
+          ctx.lineTo(sx - 6.0, sy + 5.0);
+          ctx.closePath();
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(sx, sy, isFire ? 4.8 : 6.2, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
 
         hitPoints.push({
           x: sx,
@@ -1095,9 +1135,10 @@ export default function EqualEarthMap2D({
           r: 10,
           priority: 4,
           tooltipType: 'generic',
-          title: `🌀 ${ev.title}`,
+          title: `${icon} ${ev.title}`,
           details: {
-            Source: 'NASA EONET Satellite Telemetry',
+            Hazard: isFire ? 'Active Wildfire' : isVolcano ? 'Volcanic Activity' : 'Severe Tropical / Weather System',
+            Source: 'NASA EONET + RainViewer Live Telemetry',
             Observed: String(latestGeo.date || 'Active').slice(0, 10)
           },
           payload: {
@@ -1105,9 +1146,9 @@ export default function EqualEarthMap2D({
             title: ev.title,
             lat: coords[1],
             lon: coords[0],
-            location: 'Active Storm Track',
+            location: isFire ? 'Active Wildfire Zone' : isVolcano ? 'Volcanic Alert Zone' : 'Active Storm Track',
             category: 'Disaster',
-            severity: 3,
+            severity: isFire || isVolcano ? 3 : 4,
             url: ev.sources?.[0]?.url || 'https://eonet.gsfc.nasa.gov/'
           }
         });
@@ -1525,6 +1566,7 @@ export default function EqualEarthMap2D({
     countriesReady,
     overlayTick,
     storms,
+    radarCanvas,
     repelledMarkers,
     eventsEnabled,
     showSatellites,

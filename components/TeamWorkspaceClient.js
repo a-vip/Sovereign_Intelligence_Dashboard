@@ -296,17 +296,67 @@ export default function TeamWorkspaceClient() {
     );
   }
 
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Tier Banner / Upgrade Preview */}
-      {authRequired || !unlocked ? (
+  if (authRequired || !unlocked) {
+    const PREVIEW_CAPABILITIES = [
+      {
+        icon: Users,
+        accent: '#10b981',
+        badge: '5 SEATS INCLUDED · +$25/EXTRA SEAT',
+        title: 'Shared Team Desk & Co-Branded Views',
+        desc: 'Invite colleagues to inherit pooled quotas, share saved regional/severity map presets, and configure white-label client brief headers & confidentiality footers.',
+        bullets: [
+          'Instant seat provisioning & role controls',
+          '1-click shared map & severity filter presets',
+          'Clean unbranded or agency-branded PDF exports'
+        ]
+      },
+      {
+        icon: FileText,
+        accent: '#f59e0b',
+        badge: 'UP TO 25 PRIVATE DOCUMENTS',
+        title: 'Team Document RAG Policy Vault',
+        desc: 'Upload internal PDF policy drafts, vendor DPAs, or model cards so Ask SovDash AI compares your files side-by-side against 60+ national AI statutes with line citations.',
+        bullets: [
+          'Zero model training on uploaded client documents',
+          'SHA-256 checksummed chunking & provenance',
+          'Cross-referenced with EU AI Act, SB 53 & KR AI Basic Act'
+        ]
+      },
+      {
+        icon: Terminal,
+        accent: '#00f0ff',
+        badge: '25,000 REQ/MO METERED',
+        title: 'REST, GeoJSON & Authenticated MCP Server',
+        desc: 'Plug Sovereign directly into Claude Desktop, Cursor, or Antigravity via Streamable HTTP JSON-RPC 2.0, plus bulk GeoJSON & historical REST endpoints.',
+        bullets: [
+          '1-click copy config snippet for Claude & Cursor',
+          'Slack, Microsoft Teams & Zapier real-time webhooks',
+          'Full historical signal archive (?timespan=all)'
+        ]
+      },
+      {
+        icon: ShieldCheck,
+        accent: '#a78bfa',
+        badge: 'COMMERCIAL LICENSING',
+        title: 'Scheduled Digests & SHA-256 Audit Packs',
+        desc: 'Generate compliance-grade evidence packs bundling primary statutory URLs, NATO Admiralty A1/A2 grades, UTC timestamps, and immutable workspace audit trails.',
+        bullets: [
+          'Export Print-Ready PDF, JSON, CSV & Markdown',
+          'Weekly or daily automated digest delivery (Beta)',
+          'Full commercial client-reporting license included'
+        ]
+      }
+    ];
+
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <div
           className="editorial-card"
           style={{
-            padding: '22px 24px',
+            padding: '24px 26px',
             borderRadius: '14px',
-            border: '1px solid rgba(52, 211, 153, 0.45)',
-            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(0, 240, 255, 0.06))',
+            border: '1px solid rgba(16, 185, 129, 0.42)',
+            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(0, 240, 255, 0.05))',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -314,24 +364,24 @@ export default function TeamWorkspaceClient() {
             gap: '16px'
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxWidth: '720px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#34d399', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px', fontWeight: 800, letterSpacing: '0.1em' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', maxWidth: '720px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#10b981', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px', fontWeight: 800, letterSpacing: '0.1em' }}>
               <Lock size={13} />
-              <span>{authRequired ? 'SIGN IN OR ACTIVATE TEAM & API LICENSE' : `CURRENT PLAN: ${tierLabel.toUpperCase()} · UPGRADE TO UNLOCK TEAM WORKSPACE`}</span>
+              <span>{authRequired ? 'SIGN IN OR ACTIVATE TEAM & API LICENSE' : `CURRENT PLAN: ${tierLabel.toUpperCase()} · WORKSPACE CONTROL PLANE`}</span>
             </div>
-            <h2 style={{ margin: 0, fontSize: '19px', fontWeight: 800, color: 'var(--sov-text)' }}>
+            <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: 'var(--sov-text)' }}>
               Team &amp; API ($129/mo · $103/mo billed annually)
             </h2>
             <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--sov-muted)', lineHeight: 1.55 }}>
-              Includes 5 shared seats (+$25/extra seat), 2,000 pooled Ask SovDash AI queries/mo, Team Document RAG (upload up to 25 PDFs/policy drafts), 25,000 req/mo REST &amp; GeoJSON API, Authenticated MCP Server (Early Access) for Claude &amp; Cursor, Slack/Teams/Zapier webhooks, scheduled executive digests (Beta), and commercial client-reporting rights.
+              Built for research teams, legal desks, and engineering workflows. Unlock 5 shared seats, 2,000 pooled AI queries/mo, the 25-PDF Team Document RAG vault, 25,000 req/mo REST &amp; MCP API access, and commercial client reporting.
             </p>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
             <a
-              href="https://sovdash.com/checkout.html?plan=team&period=yearly"
+              href="https://sovdash.com/checkout.html?plan=team&period=yearly&seats=5"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ padding: '10px 16px', borderRadius: '8px', background: '#10b981', color: '#020617', fontWeight: 800, fontSize: '12px', fontFamily: 'var(--font-jetbrains-fallback)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+              style={{ padding: '10px 18px', borderRadius: '8px', background: '#10b981', color: '#020617', fontWeight: 800, fontSize: '12px', fontFamily: 'var(--font-jetbrains-fallback)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
               ACTIVATE TEAM &amp; API ↗
             </a>
@@ -345,39 +395,123 @@ export default function TeamWorkspaceClient() {
             </a>
           </div>
         </div>
-      ) : (
-        /* Active Team Telemetry Strip */
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
-          <QuotaBar
-            label="Pooled Ask SovDash AI Queries"
-            used={data.usage?.aiQueries || 0}
-            limit={data.tier === 'enterprise' ? null : data.entitlements?.aiQueriesPerMonth || 2000}
-            accent="#00f0ff"
-            subtext={`Resets ${String(data.usage?.resetDate || '').slice(0, 10)} UTC`}
-          />
-          <QuotaBar
-            label="Metered REST / GeoJSON / MCP Calls"
-            used={(data.usage?.apiRequests || 0) + (data.usage?.mcpRequests || 0)}
-            limit={data.tier === 'enterprise' ? null : data.entitlements?.apiRequestsPerMonth || 25000}
-            accent="#34d399"
-            subtext={`REST: ${data.usage?.apiRequests || 0} · MCP: ${data.usage?.mcpRequests || 0}`}
-          />
-          <QuotaBar
-            label="Workspace Seats Active"
-            used={Math.max(1, data.members?.length || 1)}
-            limit={data.workspace?.seatLimit || 5}
-            accent="#a78bfa"
-            subtext={`${data.workspace?.name || 'Team Desk'} · +$25/extra seat`}
-          />
-          <QuotaBar
-            label="Team Document RAG Vault"
-            used={data.privateDocs?.length || 0}
-            limit={data.entitlements?.maxPrivateDocs || 25}
-            accent="#f59e0b"
-            subtext="Indexed PDF, Markdown & policy drafts"
-          />
+
+        {/* Value-first 2x2 Architecture Showcase (clean preview without disabled inputs) */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '16px' }}>
+          {PREVIEW_CAPABILITIES.map((cap) => {
+            const Icon = cap.icon;
+            return (
+              <section
+                key={cap.title}
+                className="editorial-card"
+                style={{
+                  background: 'var(--sov-panel-bg)',
+                  border: '1px solid var(--sov-border)',
+                  borderRadius: '12px',
+                  padding: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ width: '30px', height: '30px', borderRadius: '8px', background: `${cap.accent}18`, border: `1px solid ${cap.accent}44`, color: cap.accent, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Icon size={15} />
+                    </span>
+                    <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: cap.accent, letterSpacing: '0.06em' }}>
+                      {cap.badge}
+                    </span>
+                  </div>
+                </div>
+                <h3 style={{ margin: 0, fontSize: '15.5px', fontWeight: 800, color: 'var(--sov-text)' }}>
+                  {cap.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--sov-muted)', lineHeight: 1.55 }}>
+                  {cap.desc}
+                </p>
+                <ul style={{ margin: '2px 0 0', paddingLeft: '16px', fontSize: '12px', color: 'var(--sov-text)', lineHeight: 1.65 }}>
+                  {cap.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
         </div>
-      )}
+
+        {/* Dedicated Enterprise & Live API Docs Strip */}
+        <div
+          className="editorial-card"
+          style={{
+            padding: '14px 18px',
+            borderRadius: '11px',
+            border: '1px solid rgba(167, 139, 250, 0.35)',
+            background: 'var(--sov-panel-bg)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px'
+          }}
+        >
+          <div style={{ fontSize: '12.5px', color: 'var(--sov-muted)' }}>
+            <strong style={{ color: 'var(--sov-text)' }}>Need a private VPC, Okta/Entra SSO, or 100k+ internal documents?</strong> Explore custom Enterprise platform builds or test our public API endpoints first.
+          </div>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <Link
+              href="/developers"
+              style={{ padding: '7px 12px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-accent)', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}
+            >
+              API &amp; MCP DOCS
+            </Link>
+            <a
+              href="https://sovdash.com/enterprise.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ padding: '7px 12px', borderRadius: '7px', border: '1px solid rgba(167, 139, 250, 0.45)', background: 'rgba(167, 139, 250, 0.14)', color: '#a855f7', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}
+            >
+              ENTERPRISE CUSTOM ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      {/* Active Team Telemetry Strip */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+        <QuotaBar
+          label="Pooled Ask SovDash AI Queries"
+          used={data.usage?.aiQueries || 0}
+          limit={data.tier === 'enterprise' ? null : data.entitlements?.aiQueriesPerMonth || 2000}
+          accent="#00f0ff"
+          subtext={`Resets ${String(data.usage?.resetDate || '').slice(0, 10)} UTC`}
+        />
+        <QuotaBar
+          label="Metered REST / GeoJSON / MCP Calls"
+          used={(data.usage?.apiRequests || 0) + (data.usage?.mcpRequests || 0)}
+          limit={data.tier === 'enterprise' ? null : data.entitlements?.apiRequestsPerMonth || 25000}
+          accent="#34d399"
+          subtext={`REST: ${data.usage?.apiRequests || 0} · MCP: ${data.usage?.mcpRequests || 0}`}
+        />
+        <QuotaBar
+          label="Workspace Seats Active"
+          used={Math.max(1, data.members?.length || 1)}
+          limit={data.workspace?.seatLimit || 5}
+          accent="#a78bfa"
+          subtext={`${data.workspace?.name || 'Team Desk'} · +$25/extra seat`}
+        />
+        <QuotaBar
+          label="Team Document RAG Vault"
+          used={data.privateDocs?.length || 0}
+          limit={data.entitlements?.maxPrivateDocs || 25}
+          accent="#f59e0b"
+          subtext="Indexed PDF, Markdown & policy drafts"
+        />
+      </div>
 
       {statusMsg && (
         <div

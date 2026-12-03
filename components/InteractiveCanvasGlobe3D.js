@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { fetchWeatherRadarMosaic, renderSphericalRadarOverlay } from '@/lib/weatherRadarHelper';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -404,14 +405,6 @@ function getLiveSatelliteCoords(sat, nowMs) {
   return { lon: Number.isFinite(baseLon) ? baseLon : 0, lat: Number.isFinite(baseLat) ? baseLat : 0, theta: null };
 }
 
-// Convert Web-Mercator tile pixel (z=2: 1024x1024 mosaic) to spherical [lon, lat]
-function mercatorPxToLonLat(px, py, size) {
-  const lon = (px / size) * 360 - 180;
-  const n = Math.PI - (2 * Math.PI * py) / size;
-  const lat = RAD2DEG * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-  return [lon, lat];
-}
-
 function getGlobePalette(uiTheme, mapStyle, isVectorMode, vectorTheme) {
   if (isVectorMode || mapStyle === 'vector') {
     return VECTOR_THEMES[vectorTheme] || VECTOR_THEMES.obsidian;
@@ -621,8 +614,9 @@ export default function InteractiveCanvasGlobe3D({
   const [countriesReady, setCountriesReady] = useState(0);
   const [overlayTick, setOverlayTick] = useState(0);
   const [storms, setStorms] = useState([]);
-  const [radarCells, setRadarCells] = useState([]);
+  const [radarMosaic, setRadarMosaic] = useState(null);
   const [radarTimeLabel, setRadarTimeLabel] = useState('');
+  const radarCacheRef = useRef({});
   const [zoomLabel, setZoomLabel] = useState('1.0x');
   const [isCompact, setIsCompact] = useState(false);
   const satLoopRef = useRef(null);
@@ -739,84 +733,15 @@ export default function InteractiveCanvasGlobe3D({
         })
         .catch(() => {});
 
-      // 2) RainViewer Live Global Precipitation Radar Mosaic (z=2, 4x4 tiles -> spherical radar cells for 60fps 3D projection)
-      if (layerCache.radarCells && Date.now() - (layerCache.radarFetchedAt || 0) < 300000) {
-        setRadarCells(layerCache.radarCells);
-        setRadarTimeLabel(layerCache.radarTimeLabel || 'LIVE');
-      } else {
-        fetch('https://api.rainviewer.com/public/weather-maps.json')
-          .then((r) => (r.ok ? r.json() : null))
-          .then(async (meta) => {
-            if (cancelled || !meta?.host || !Array.isArray(meta?.radar?.past) || !meta.radar.past.length) return;
-            const latest = meta.radar.past[meta.radar.past.length - 1];
-            const host = meta.host;
-            const tilePath = latest.path;
-            const timeStr = latest.time
-              ? new Date(latest.time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + 'Z'
-              : 'LIVE';
-            const z = 2;
-            const grid = 4; // 2^2 = 4x4 tiles
-            const tileSz = 128;
-            const mosaic = document.createElement('canvas');
-            mosaic.width = grid * tileSz;
-            mosaic.height = grid * tileSz;
-            const mctx = mosaic.getContext('2d', { willReadFrequently: true });
-            if (!mctx) return;
-
-            const loadTile = (tx, ty) =>
-              new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => {
-                  try { mctx.drawImage(img, tx * tileSz, ty * tileSz, tileSz, tileSz); } catch {}
-                  resolve();
-                };
-                img.onerror = () => resolve();
-                // Color scheme 6 (NEXRAD/Tactical radar palette), smooth=1, snow=1
-                img.src = `${host}${tilePath}/256/${z}/${tx}/${ty}/6/1_1.png`;
-              });
-
-            const jobs = [];
-            for (let ty = 0; ty < grid; ty++) {
-              for (let tx = 0; tx < grid; tx++) {
-                jobs.push(loadTile(tx, ty));
-              }
-            }
-            await Promise.all(jobs);
-            if (cancelled) return;
-
-            try {
-              const imgData = mctx.getImageData(0, 0, mosaic.width, mosaic.height).data;
-              const cells = [];
-              const stride = 4;
-              for (let py = 2; py < mosaic.height - 2; py += stride) {
-                for (let px = 0; px < mosaic.width; px += stride) {
-                  const idx = (py * mosaic.width + px) * 4;
-                  const a = imgData[idx + 3];
-                  if (a < 28) continue;
-                  const r = imgData[idx];
-                  const g = imgData[idx + 1];
-                  const b = imgData[idx + 2];
-                  const [lon, lat] = mercatorPxToLonLat(px + 1.5, py + 1.5, mosaic.width);
-                  if (Math.abs(lat) > 78) continue;
-                  cells.push({
-                    u: lonLatToUnit(lon, lat),
-                    color: `rgba(${r},${g},${b},${Math.min(0.72, (a / 255) * 0.78).toFixed(2)})`,
-                    intensity: Math.min(1, a / 255)
-                  });
-                }
-              }
-              layerCache.radarCells = cells;
-              layerCache.radarFetchedAt = Date.now();
-              layerCache.radarTimeLabel = timeStr;
-              if (!cancelled) {
-                setRadarCells(cells);
-                setRadarTimeLabel(timeStr);
-              }
-            } catch {}
-          })
-          .catch(() => {});
-      }
+      // 2) Live Real Precipitation Radar Mosaic (NASA GIBS IMERG + RainViewer NEXRAD)
+      fetchWeatherRadarMosaic(layerCache)
+        .then((mosaic) => {
+          if (!cancelled && mosaic) {
+            setRadarMosaic(mosaic);
+            setRadarTimeLabel(mosaic.timeLabel || 'LIVE');
+          }
+        })
+        .catch(() => {});
     } else {
       setStorms([]);
     }
@@ -1153,42 +1078,11 @@ export default function InteractiveCanvasGlobe3D({
     }
     ctx.globalAlpha = 1;
 
-    // 5. Spherical 3D Country Polygons (horizon-clamped + optional AI Regulation jurisdiction tint)
+    // 5. Spherical 3D Country Polygons (horizon-clamped; AI Regulation uses crisp markers only without recoloring countries)
     const countries = PREPARED_SPHERE_COUNTRIES || [];
     const normSelected = (selectedCountry || '').trim().toLowerCase();
     const normHovered = (hoveredCountryRef.current || '').trim().toLowerCase();
     let selectedCountryItem = null;
-
-    // Build optional AI Regulation country status map when layer is active
-    let regCountryTint = null;
-    if (aiRegulationsEnabled && Array.isArray(layerCache.aiRegulations?.aiRegulations)) {
-      const EU27 = [
-        'austria', 'belgium', 'bulgaria', 'croatia', 'cyprus', 'czech republic', 'czechia', 'denmark',
-        'estonia', 'finland', 'france', 'germany', 'greece', 'hungary', 'ireland', 'italy', 'latvia',
-        'lithuania', 'luxembourg', 'malta', 'netherlands', 'poland', 'portugal', 'romania', 'slovakia',
-        'slovenia', 'spain', 'sweden'
-      ];
-      const rank = { 'In effect': 4, Passed: 3, Proposed: 2, Policy: 1 };
-      const statusMap = new Map();
-      const setStatus = (k, status) => {
-        const prev = statusMap.get(k);
-        if (!prev || (rank[status] || 0) > (rank[prev] || 0)) statusMap.set(k, status);
-      };
-      for (const item of layerCache.aiRegulations.aiRegulations) {
-        const j = String(item.jurisdiction || '').trim().toLowerCase();
-        const st = item.status || 'Policy';
-        if (!j) continue;
-        setStatus(j, st);
-        if (j === 'european union' || j === 'eu') EU27.forEach((m) => setStatus(m, st));
-        if (j === 'united states' || j === 'usa' || j === 'us') {
-          setStatus('united states of america', st);
-          setStatus('united states', st);
-        }
-        if (j === 'uk' || j === 'united kingdom') setStatus('united kingdom', st);
-        if (j === 'south korea') setStatus('republic of korea', st);
-      }
-      regCountryTint = statusMap;
-    }
 
     ctx.lineJoin = 'round';
     ctx.lineWidth = Math.max(0.55, Math.min(1.45, 0.72 * Math.sqrt(zoom)));
@@ -1247,18 +1141,6 @@ export default function InteractiveCanvasGlobe3D({
       if (traceCountryRings(item)) {
         ctx.fillStyle = isHov ? palette.landHover : palette.landFill;
         ctx.fill();
-        if (regCountryTint && regCountryTint.has(nameLower)) {
-          const st = regCountryTint.get(nameLower);
-          ctx.fillStyle =
-            st === 'In effect'
-              ? 'rgba(16, 185, 129, 0.24)'
-              : st === 'Passed'
-                ? 'rgba(14, 165, 233, 0.20)'
-                : st === 'Proposed'
-                  ? 'rgba(245, 158, 11, 0.18)'
-                  : 'rgba(139, 92, 246, 0.18)';
-          ctx.fill();
-        }
         ctx.strokeStyle = palette.landStroke;
         ctx.stroke();
       }
@@ -1274,6 +1156,20 @@ export default function InteractiveCanvasGlobe3D({
       ctx.shadowBlur = 8;
       ctx.stroke();
       ctx.restore();
+    }
+
+    // 5B. Live Spherical Precipitation Radar Surface (NASA GIBS IMERG + RainViewer NEXRAD)
+    if (weatherEnabled && radarMosaic) {
+      renderSphericalRadarOverlay(ctx, radarCacheRef.current, radarMosaic, {
+        lon0,
+        lat0,
+        cx,
+        cy,
+        R,
+        width,
+        height,
+        isFast: isDraggingRef.current
+      });
     }
 
     // 6. Authentic Spherical Day/Night Solar Terminator + Twilight Curve + Night City Glows
@@ -1612,18 +1508,26 @@ export default function InteractiveCanvasGlobe3D({
       }
     }
 
-    // 8E. AI Regulations
+    // 8E. AI Regulations (Pins & markers only, never recoloring countries)
     if (aiRegulationsEnabled && layerCache.aiRegulations?.aiRegulations) {
+      const regBuckets = {};
       layerCache.aiRegulations.aiRegulations.forEach((item) => {
         if (typeof item.lat !== 'number' || typeof item.lon !== 'number') return;
-        const [sx, sy, z] = projLonLat(item.lon, item.lat);
+        const bk = `${item.lat.toFixed(1)},${item.lon.toFixed(1)}`;
+        const idx = regBuckets[bk] || 0;
+        regBuckets[bk] = idx + 1;
+        const angle = idx * 2.39996323;
+        const rad = idx === 0 ? 0 : Math.min(0.45, 0.18 * Math.sqrt(idx));
+        const pLat = item.lat + rad * Math.cos(angle);
+        const pLon = item.lon + (rad * Math.sin(angle)) / Math.max(0.3, Math.cos(item.lat * DEG2RAD));
+        const [sx, sy, z] = projLonLat(pLon, pLat);
         if (z < 0.04 || !onScreen(sx, sy)) return;
         const color = REG_COLORS[item.status] || '#8b5cf6';
         ctx.beginPath();
-        ctx.arc(sx, sy, 4.8, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 5.0, 0, Math.PI * 2);
         ctx.fillStyle = color;
         ctx.fill();
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.3;
         ctx.strokeStyle = '#ffffff';
         ctx.stroke();
         hitPoints.push({
@@ -1635,22 +1539,8 @@ export default function InteractiveCanvasGlobe3D({
       });
     }
 
-    // 8F. Live Global Weather Layer: RainViewer Doppler Precipitation Radar + NASA EONET Active Cyclones, Wildfires & Volcanoes
+    // 8F. Live Global Weather Telemetry: NASA EONET Active Cyclones, Wildfires & Volcanoes (Radar mosaic rendered on sphere surface above)
     if (weatherEnabled) {
-      if (radarCells.length > 0) {
-        const cellR = Math.max(2.6, Math.min(12.5, (R / 215) * 3.4));
-        for (let i = 0; i < radarCells.length; i++) {
-          const rc = radarCells[i];
-          const [rx, ry, rz] = projVec(rc.u[0], rc.u[1], rc.u[2]);
-          if (rz < 0.04 || !onScreen(rx, ry, 24)) continue;
-          const rScaled = cellR * (0.65 + 0.55 * rc.intensity) * (0.72 + 0.28 * Math.min(1, rz));
-          ctx.fillStyle = rc.color;
-          ctx.beginPath();
-          ctx.arc(rx, ry, rScaled, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
       if (storms.length > 0) {
         storms.forEach((ev) => {
           const latest = Array.isArray(ev.geometry) ? ev.geometry[ev.geometry.length - 1] : null;
@@ -2087,7 +1977,7 @@ export default function InteractiveCanvasGlobe3D({
     dayNightEnabled,
     weatherEnabled,
     storms,
-    radarCells,
+    radarMosaic,
     oilGasEnabled,
     internetCablesEnabled,
     gpsJammingEnabled,
@@ -2377,6 +2267,7 @@ export default function InteractiveCanvasGlobe3D({
       prevPinchDist = null;
       isDraggingRef.current = false;
       canvas.style.cursor = 'grab';
+      if (moved) requestDraw();
 
       if (!moved) {
         const rect = canvas.getBoundingClientRect();

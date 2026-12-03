@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { Shield, RefreshCw, User, LogOut, Heart, Share2, Globe, Copy, Check, Plus, Rss, Bookmark, ChevronLeft } from 'lucide-react';
+import { Shield, RefreshCw, User, LogOut, Heart, Share2, Globe, Copy, Check, Plus, Rss, Bookmark, ChevronLeft, Layers, GripVertical, X, Filter } from 'lucide-react';
 import EventDetailsWindow from './EventDetailsWindow';
 import Link from 'next/link';
 import DashboardTopMenus from './DashboardTopMenus';
@@ -2724,36 +2724,41 @@ export default function LiveMap({
         {selectedCountry && (
           <div className="sov-popover-shell" style={{
             position: 'absolute',
-            top: '20px',
+            top: '14px',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 1000,
-            background: 'var(--sov-panel-bg)',
-            backdropFilter: 'blur(12px)',
+            background: uiTheme === 'light' ? 'rgba(255, 255, 255, 0.94)' : 'rgba(8, 14, 28, 0.90)',
+            backdropFilter: 'blur(16px)',
             border: '1px solid var(--sov-border)',
-            borderRadius: '8px',
-            padding: '8px 14px',
+            borderRadius: '999px',
+            padding: '5px 8px 5px 12px',
             fontFamily: 'var(--font-jetbrains-fallback)',
             fontSize: '11px',
             color: 'var(--sov-text)',
-            boxShadow: 'var(--sov-shadow)',
+            boxShadow: '0 8px 28px rgba(0, 0, 0, 0.22)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             maxWidth: 'calc(100% - 28px)',
             pointerEvents: 'auto'
           }}>
-            <span style={{ 
-              width: '8px', 
-              height: '8px', 
-              borderRadius: '50%', 
+            <span style={{
+              width: '7px',
+              height: '7px',
+              borderRadius: '50%',
               backgroundColor: 'var(--sov-accent)',
               boxShadow: '0 0 8px var(--sov-accent)',
               display: 'inline-block',
-              animation: 'pulse 1.5s infinite'
+              animation: 'pulse 1.5s infinite',
+              flexShrink: 0
             }} />
-            <span>ACTIVE SECTOR MONITOR: <strong>{selectedCountry.toUpperCase()}</strong></span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <span style={{ fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--sov-muted)' }}>SECTOR</span>
+              <strong style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.02em' }}>{selectedCountry.toUpperCase()}</strong>
+            </span>
+            <span style={{ width: '1px', height: '14px', background: 'var(--sov-border)', flexShrink: 0 }} />
             {(() => {
               const jur = getJurisdictionBySlug(selectedCountry) || resolveJurisdictionForLocation(selectedCountry);
               if (!jur) return null;
@@ -2761,18 +2766,19 @@ export default function LiveMap({
                 <Link
                   href={`/jurisdiction/${jur.slug}`}
                   style={{
-                    background: 'rgba(168, 85, 247, 0.14)',
-                    border: '1px solid rgba(168, 85, 247, 0.45)',
-                    color: 'var(--sov-purple)',
+                    background: 'rgba(168, 85, 247, 0.12)',
+                    border: '1px solid rgba(168, 85, 247, 0.38)',
+                    color: uiTheme === 'light' ? '#7e22ce' : '#c084fc',
                     fontSize: '10px',
-                    fontWeight: 'bold',
-                    padding: '3px 7px',
-                    borderRadius: '4px',
-                    textDecoration: 'none'
+                    fontWeight: 700,
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap'
                   }}
                   title={`Open full AI Policy & Safety Dossier for ${jur.name}`}
                 >
-                  [DOSSIER ↗]
+                  Dossier ↗
                 </Link>
               );
             })()}
@@ -2802,22 +2808,29 @@ export default function LiveMap({
               style={{
                 background: searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase() ? 'var(--sov-accent)' : 'var(--sov-accent-soft)',
                 border: '1px solid var(--sov-accent)',
-                color: searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase() ? '#ffffff' : 'var(--sov-accent)',
+                color: searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase() ? (uiTheme === 'light' ? '#ffffff' : '#020617') : 'var(--sov-accent)',
                 cursor: 'pointer',
                 fontSize: '10px',
-                fontWeight: 'bold',
+                fontWeight: 700,
                 outline: 'none',
-                padding: '3px 8px',
-                borderRadius: '4px',
+                padding: '3px 9px',
+                borderRadius: '999px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                whiteSpace: 'nowrap',
                 transition: 'all 0.15s ease'
               }}
               title="Filter intelligence feed to this jurisdiction"
             >
-              {searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()
-                ? `[CLEAR FILTER (${filteredEvents.length})]`
-                : '[FILTER FEED]'}
+              <Filter size={10} />
+              <span>
+                {searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()
+                  ? `Filtered (${filteredEvents.length})`
+                  : 'Filter Feed'}
+              </span>
             </button>
-            <button 
+            <button
               type="button"
               onClick={() => {
                 if (searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()) {
@@ -2826,21 +2839,25 @@ export default function LiveMap({
                 }
                 setSelectedCountry(null);
               }}
+              aria-label="Dismiss sector monitor"
+              title="Clear selected country"
               style={{
-                color: 'var(--sov-danger)',
+                width: '22px',
+                height: '22px',
+                borderRadius: '50%',
+                border: '1px solid var(--sov-border)',
+                background: 'var(--sov-card-bg)',
+                color: 'var(--sov-muted)',
                 cursor: 'pointer',
-                fontSize: '10px',
-                fontWeight: 'bold',
-                marginLeft: '4px',
-                outline: 'none',
-                padding: '3px 7px',
-                border: '1px solid rgba(239, 68, 68, 0.35)',
-                borderRadius: '4px',
-                background: 'rgba(239, 68, 68, 0.12)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0,
+                flexShrink: 0,
                 transition: 'all 0.15s ease'
               }}
             >
-              [DISMISS]
+              <X size={12} />
             </button>
           </div>
         )}
@@ -2928,47 +2945,103 @@ export default function LiveMap({
       </div>
 
       {/* Overlay Controls */}
-      {!isMinimized && (
+      {!isMinimized && (() => {
+        const activeLayerCount = [
+          eventsEnabled,
+          autoRotate,
+          weatherEnabled,
+          gpsJammingEnabled,
+          dataCentersEnabled,
+          aiRegulationsEnabled,
+          oilGasEnabled,
+          internetCablesEnabled,
+          showSatellites,
+          dayNightEnabled,
+          censorshipEnabled,
+          envJusticeEnabled,
+          supplyChainEnabled,
+          biometricWelfareEnabled,
+          aiLaborEnabled
+        ].filter(Boolean).length;
+
+        return (
         <div
           className="overlay-panel"
           style={{
             transform: isMobile ? 'none' : `translate(${panelPos.x}px, ${panelPos.y}px)`,
-            cursor: isMobile ? 'auto' : (isDragging ? 'grabbing' : 'grab'),
             transition: isDragging ? 'none' : 'transform 0.1s ease',
             zIndex: 20,
             position: isMobile ? 'fixed' : 'absolute',
             right: isMobile ? '16px' : '20px',
             bottom: isMobile ? '80px' : '48px',
             left: isMobile ? '16px' : 'auto',
-            width: isMobile ? 'auto' : '260px',
-            maxWidth: isMobile ? 'none' : '260px'
+            width: isMobile ? 'auto' : '268px',
+            maxWidth: isMobile ? 'none' : '268px'
           }}
         >
           <div
             className="overlay-drag-handle"
             onMouseDown={handleDragStart}
             style={{
-              height: '24px', cursor: isDragging ? 'grabbing' : 'grab',
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '0 8px', background: 'var(--sov-card-bg)',
+              height: '40px',
+              cursor: isMobile ? 'default' : (isDragging ? 'grabbing' : 'grab'),
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '0 10px 0 12px',
+              background: 'var(--sov-card-bg)',
               borderBottom: '1px solid var(--sov-border)',
-              borderRadius: '6px 6px 0 0'
+              flexShrink: 0,
+              userSelect: 'none'
             }}
           >
-            <span style={{ fontSize: '9px', fontWeight: '800', color: '#38bdf8', letterSpacing: '0.05em' }}>
-              🛰️ OVERLAYS
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
+              {!isMobile && <GripVertical size={13} style={{ color: 'var(--sov-muted)', opacity: 0.7, flexShrink: 0 }} />}
+              <Layers size={14} style={{ color: 'var(--sov-accent)', flexShrink: 0 }} />
+              <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.09em', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                OVERLAYS
+              </span>
+              {activeLayerCount > 0 && (
+                <span style={{
+                  fontSize: '9.5px',
+                  fontWeight: 700,
+                  padding: '1px 7px',
+                  borderRadius: '999px',
+                  background: 'var(--sov-accent-soft)',
+                  border: '1px solid var(--sov-accent)',
+                  color: 'var(--sov-accent)',
+                  fontFamily: 'var(--font-jetbrains-fallback)'
+                }}>
+                  {activeLayerCount}
+                </span>
+              )}
+            </div>
             <button
+              type="button"
+              onMouseDown={(e) => e.stopPropagation()}
               onClick={(e) => { e.stopPropagation(); setIsMinimized(true); }}
+              aria-label="Close Overlays panel"
+              title="Close Overlays panel"
               style={{
-                background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer',
-                fontSize: '10px', display: 'flex', alignItems: 'center'
+                width: '26px',
+                height: '26px',
+                borderRadius: '7px',
+                background: 'var(--sov-panel-bg)',
+                border: '1px solid var(--sov-border)',
+                color: 'var(--sov-muted)',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                transition: 'all 0.15s ease'
               }}
             >
-              ▼
+              <X size={14} />
             </button>
           </div>
 
+          <div className="overlay-panel-scroll">
           <div className="overlay-section">
             <div className="overlay-title" style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span>CATEGORIES</span>
@@ -3634,6 +3707,7 @@ export default function LiveMap({
               </div>
             )}
           </div>
+          </div>
 
           {/* Tour Credit & Replay */}
           <div
@@ -3642,13 +3716,13 @@ export default function LiveMap({
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              padding: '6px 8px',
+              padding: '7px 12px',
               borderTop: '1px solid var(--sov-border)',
-              fontSize: '9px',
+              fontSize: '9.5px',
               color: 'var(--sov-muted)',
-              fontFamily: 'monospace',
+              fontFamily: 'var(--font-jetbrains-fallback)',
               background: 'var(--sov-card-bg)',
-              borderRadius: '0 0 6px 6px'
+              flexShrink: 0
             }}
           >
             <span>by <a href="https://aviperera.com" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Avi</a></span>
@@ -3660,7 +3734,8 @@ export default function LiveMap({
             </span>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* Floating Bottom Control Pill Bar (MTS Style) */}
       <div style={{

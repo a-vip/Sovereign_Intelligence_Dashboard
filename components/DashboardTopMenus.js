@@ -38,9 +38,8 @@ const OBSERVATORY_GROUPS = [
     ]
   },
   {
-    heading: 'RESEARCH, TEAM & API',
+    heading: 'RESEARCH & DEVELOPERS',
     links: [
-      { href: '/team', label: 'Team Workspace & Document RAG', color: '#34d399' },
       { href: '/brief', label: 'Executive Brief & Copilot', color: '#f472b6' },
       { href: '/watchlists', label: 'Watchlists, Geofences & Alerts', color: '#fb923c' },
       { href: '/developers', label: 'REST, GeoJSON & MCP API', color: '#22d3ee' },
@@ -251,15 +250,15 @@ export default function DashboardTopMenus({
             className="tour-login-button"
             onClick={() => {
               setOpenMenu(null);
-              onAvatarClick('overview');
+              onAvatarClick(currentUser.impersonatingTier ? 'simulate' : 'overview');
             }}
             style={{
               height: '30px',
               padding: isMobile ? '0 6px' : '0 9px 0 4px',
               borderRadius: '999px',
-              border: `1px solid ${currentUser.impersonatingTier ? 'rgba(245,158,11,0.65)' : currentUser.tier === 'team' ? 'rgba(52,211,153,0.55)' : currentUser.tier === 'pro' ? 'rgba(0,240,255,0.55)' : 'rgba(16,185,129,0.5)'}`,
+              border: `1px solid ${currentUser.impersonatingTier ? (isLightUi ? 'rgba(180,83,9,0.55)' : 'rgba(245,158,11,0.65)') : currentUser.tier === 'team' ? 'rgba(52,211,153,0.55)' : currentUser.tier === 'pro' ? 'rgba(0,240,255,0.55)' : 'rgba(16,185,129,0.5)'}`,
               background: currentUser.impersonatingTier ? 'rgba(245,158,11,0.16)' : 'rgba(16, 185, 129, 0.12)',
-              color: currentUser.impersonatingTier ? '#fbbf24' : '#34d399',
+              color: currentUser.impersonatingTier ? (isLightUi ? '#b45309' : '#fbbf24') : (isLightUi ? '#047857' : '#34d399'),
               fontSize: '10.5px',
               fontWeight: 800,
               fontFamily: 'var(--font-jetbrains-fallback)',

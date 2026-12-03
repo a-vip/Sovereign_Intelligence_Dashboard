@@ -629,26 +629,38 @@ body {
 /* Overlay panel */
 .overlay-panel {
   position: absolute; bottom: 48px; right: 16px; z-index: 500;
-  background: rgba(10,15,26,0.92); border: 1px solid rgba(0, 240, 255, 0.18) !important;
-  border-radius: var(--radius-md); padding: 16px; min-width: 220px;
+  background: rgba(10,15,26,0.94); border: 1px solid rgba(0, 240, 255, 0.18) !important;
+  border-radius: var(--radius-md); padding: 0; min-width: 220px;
   max-height: calc(100vh - 120px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 240, 255, 0.25) transparent;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 64px rgba(0,0,0,0.65), 0 0 24px rgba(0, 240, 255, 0.08) !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+.overlay-panel-scroll {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.25) transparent;
+}
+.overlay-panel-scroll::-webkit-scrollbar,
 .overlay-panel::-webkit-scrollbar {
   width: 4px;
 }
+.overlay-panel-scroll::-webkit-scrollbar-track,
 .overlay-panel::-webkit-scrollbar-track {
   background: transparent;
 }
+.overlay-panel-scroll::-webkit-scrollbar-thumb,
 .overlay-panel::-webkit-scrollbar-thumb {
   background: rgba(0, 240, 255, 0.25);
   border-radius: 2px;
 }
+.overlay-panel-scroll::-webkit-scrollbar-thumb:hover,
 .overlay-panel::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 240, 255, 0.45);
 }

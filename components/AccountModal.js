@@ -22,7 +22,8 @@ import {
   Sparkles,
   ExternalLink,
   CheckCircle2,
-  Users
+  Users,
+  EyeOff
 } from 'lucide-react';
 import SavedArchivePanel from './SavedArchivePanel';
 
@@ -109,10 +110,13 @@ export default function AccountModal({
   const [guestName, setGuestName] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
 
-  // Credential rotation wizard states
+  // Credential update wizard states
   const [wizardType, setWizardType] = useState('');
   const [wizardStep, setWizardStep] = useState(1);
+  const [pwAuthMode, setPwAuthMode] = useState('email'); // 'email' | 'password'
   const [authPassword, setAuthPassword] = useState('');
+  const [pwCode, setPwCode] = useState('');
+  const [pwCodeMeta, setPwCodeMeta] = useState(null);
   const [newName, setNewName] = useState(currentUser?.fullName || '');
   const [newEmail, setNewEmail] = useState(currentUser?.email || '');
   const [newPassword, setNewPassword] = useState('');
@@ -158,6 +162,7 @@ export default function AccountModal({
   // Admin Impersonation states
   const [simBusy, setSimBusy] = useState(false);
   const [simFeedback, setSimFeedback] = useState(null);
+  const [hideSimBar, setHideSimBar] = useState(false);
 
   const loadSessionInfo = useCallback(async () => {
     setLoadingSession(true);
@@ -243,7 +248,17 @@ export default function AccountModal({
     setMinSeverity(parseInt(localStorage.getItem('operator_pref_minSeverity') || '1', 10));
     setSavedViewMode(localStorage.getItem('operator_pref_savedViewMode') || 'cards');
     setSavedSortBy(localStorage.getItem('operator_pref_savedSortBy') || 'saved_desc');
+    setHideSimBar(localStorage.getItem('sov_admin_bar_hidden') === 'true');
   }, []);
+
+  const toggleSimBar = () => {
+    const next = !hideSimBar;
+    setHideSimBar(next);
+    try {
+      localStorage.setItem('sov_admin_bar_hidden', next ? 'true' : 'false');
+      window.dispatchEvent(new Event('sovereign_admin_bar_toggle'));
+    } catch {}
+  };
 
   const handlePreferenceChange = async (key, value) => {
     try {
@@ -427,7 +442,10 @@ export default function AccountModal({
   const startWizard = (type) => {
     setWizardType(type);
     setWizardStep(1);
+    setPwAuthMode('email');
     setAuthPassword('');
+    setPwCode('');
+    setPwCodeMeta(null);
     setError(null);
     setSuccess(false);
     if (type === 'name') setNewName(currentUser?.fullName || '');
@@ -435,6 +453,25 @@ export default function AccountModal({
     if (type === 'password') {
       setNewPassword('');
       setConfirmPassword('');
+    }
+  };
+
+  const handleRequestPwCode = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/auth/password-code', {
+        method: 'POST',
+        credentials: 'include'
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not send confirmation code.');
+      setPwCodeMeta(data);
+      setWizardStep(2);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -463,6 +500,11 @@ export default function AccountModal({
     setLoading(true);
     setError(null);
     if (wizardType === 'password') {
+      if (pwAuthMode === 'email' && !pwCode.trim()) {
+        setError('Please enter the 6-digit confirmation code sent to your email.');
+        setLoading(false);
+        return;
+      }
       if (newPassword !== confirmPassword) {
         setError('New passwords do not match.');
         setLoading(false);
@@ -475,7 +517,12 @@ export default function AccountModal({
       }
     }
     try {
-      const payload = { userId: currentUser.id, currentPassword: authPassword };
+      const payload = { userId: currentUser.id };
+      if (wizardType === 'password' && pwAuthMode === 'email') {
+        payload.verificationCode = pwCode.trim();
+      } else {
+        payload.currentPassword = authPassword;
+      }
       if (wizardType === 'name') payload.fullName = newName;
       if (wizardType === 'email') payload.email = newEmail;
       if (wizardType === 'password') payload.newPassword = newPassword;
@@ -483,18 +530,19 @@ export default function AccountModal({
       const res = await fetch('/api/auth/update', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(payload)
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to save configuration details.');
+      if (!res.ok) throw new Error(data.error || 'Failed to save changes.');
 
       setSuccess(true);
       setSuccessMsg(
         wizardType === 'name'
-          ? 'Operator handle updated successfully'
+          ? 'Name updated successfully'
           : wizardType === 'email'
-            ? 'Registered email updated successfully'
-            : 'Password rotated successfully'
+            ? 'Email updated successfully'
+            : 'Password updated successfully'
       );
       onAuthSuccess(data.user);
       setTimeout(() => {
@@ -513,6 +561,10 @@ export default function AccountModal({
   const quotas = sessionData?.quotas || {};
   const isRealAdmin = Boolean(sessionData?.isRealAdmin || currentUser?.isRealAdmin || (currentUser?.role === 'admin' && !currentUser?.impersonatingTier));
   const impersonatingTier = sessionData?.impersonatingTier || null;
+  const isLightTheme = uiTheme === 'light';
+  const amberInk = isLightTheme ? '#b45309' : '#fbbf24';
+  const emeraldInk = isLightTheme ? '#047857' : '#34d399';
+  const emeraldBannerInk = isLightTheme ? '#065f46' : '#6ee7b7';
   const tierColor = ent?.badgeColor || (tier === 'enterprise' ? '#c084fc' : tier === 'team' ? '#34d399' : tier === 'pro' ? '#00f0ff' : '#94a3b8');
 
   const navBtnStyle = (id) => {
@@ -658,7 +710,7 @@ export default function AccountModal({
             style={{
               width: '216px',
               borderRight: '1px solid var(--sov-border)',
-              background: 'rgba(2, 6, 23, 0.25)',
+              background: isLightTheme ? '#f1f5f9' : 'rgba(2, 6, 23, 0.25)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -700,22 +752,32 @@ export default function AccountModal({
                 <button type="button" onClick={() => { setActiveTab('billing'); setWizardType(''); }} style={navBtnStyle('billing')}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><CreditCard size={13} /> Billing &amp; Licenses</span>
                 </button>
-                <Link
-                  href="/team"
-                  onClick={onClose}
-                  style={{ ...navBtnStyle('__link'), textDecoration: 'none', color: '#34d399' }}
-                >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Users size={13} /> Team &amp; MCP Hub</span>
-                  <ExternalLink size={11} />
-                </Link>
                 <button type="button" onClick={() => { setActiveTab('suggestions'); setWizardType(''); }} style={navBtnStyle('suggestions')}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><MessageSquare size={13} /> Feedback</span>
                 </button>
               </div>
 
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                <div className="sidebar-group-label" style={{ fontSize: '9px', fontWeight: 800, color: 'var(--sov-muted)', letterSpacing: '0.12em', padding: '0 8px 4px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                  WORKSPACE
+                </div>
+                <Link
+                  href="/team"
+                  onClick={onClose}
+                  style={{ ...navBtnStyle('__link'), textDecoration: 'none', color: emeraldInk }}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Users size={13} /> Team &amp; MCP Hub</span>
+                  {tier === 'team' || tier === 'enterprise' ? (
+                    <ExternalLink size={11} />
+                  ) : (
+                    <span style={{ fontSize: '8.5px', fontWeight: 800, padding: '1px 5px', borderRadius: '4px', border: `1px solid ${emeraldInk}55`, color: emeraldInk }}>TEAM</span>
+                  )}
+                </Link>
+              </div>
+
               {isRealAdmin && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                  <div className="sidebar-group-label" style={{ fontSize: '9px', fontWeight: 800, color: '#fbbf24', letterSpacing: '0.12em', padding: '0 8px 4px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                  <div className="sidebar-group-label" style={{ fontSize: '9px', fontWeight: 800, color: amberInk, letterSpacing: '0.12em', padding: '0 8px 4px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
                     ADMIN SANDBOX
                   </div>
                   <button
@@ -723,9 +785,9 @@ export default function AccountModal({
                     onClick={() => { setActiveTab('simulate'); setWizardType(''); }}
                     style={{
                       ...navBtnStyle('simulate'),
-                      border: activeTab === 'simulate' || impersonatingTier ? '1px solid rgba(245,158,11,0.5)' : '1px solid transparent',
-                      background: activeTab === 'simulate' || impersonatingTier ? 'rgba(245,158,11,0.12)' : 'transparent',
-                      color: '#fbbf24'
+                      border: activeTab === 'simulate' || impersonatingTier ? `1px solid ${isLightTheme ? 'rgba(180,83,9,0.45)' : 'rgba(245,158,11,0.5)'}` : '1px solid transparent',
+                      background: activeTab === 'simulate' || impersonatingTier ? (isLightTheme ? 'rgba(217,119,6,0.12)' : 'rgba(245,158,11,0.12)') : 'transparent',
+                      color: amberInk
                     }}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Eye size={13} /> View As Tier</span>
@@ -805,13 +867,80 @@ export default function AccountModal({
                 )}
 
                 {success ? (
-                  <div style={{ padding: '24px', textAlign: 'center', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '9px', color: '#6ee7b7', fontSize: '12.5px', fontWeight: 700 }}>
+                  <div style={{ padding: '24px', textAlign: 'center', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '9px', color: emeraldInk, fontSize: '12.5px', fontWeight: 700 }}>
                     <Check size={24} style={{ marginBottom: '6px' }} />
                     <div>{successMsg}</div>
                   </div>
+                ) : wizardType === 'password' && pwAuthMode === 'email' ? (
+                  wizardStep === 1 ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--sov-muted)', lineHeight: 1.55 }}>
+                        We&apos;ll send a 6-digit confirmation code to <strong style={{ color: 'var(--sov-text)' }}>{currentUser?.email}</strong> to verify it&apos;s you before setting a new password.
+                      </p>
+                      <button
+                        type="button"
+                        disabled={loading}
+                        onClick={handleRequestPwCode}
+                        style={{ background: 'var(--sov-accent)', color: '#020617', border: 'none', borderRadius: '7px', padding: '10px 14px', fontSize: '12px', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '7px' }}
+                      >
+                        <Mail size={14} />
+                        <span>{loading ? 'Sending Code...' : 'Send Confirmation Code to Email'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setPwAuthMode('password'); setWizardStep(1); setError(null); }}
+                        style={{ background: 'transparent', border: 'none', color: 'var(--sov-muted)', fontSize: '11px', fontWeight: 600, cursor: 'pointer', alignSelf: 'flex-start', padding: 0, textDecoration: 'underline' }}
+                      >
+                        Or confirm with your current password instead
+                      </button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleCommitChange} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div style={{ padding: '10px 12px', borderRadius: '8px', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.3)', fontSize: '11.5px', color: emeraldBannerInk, lineHeight: 1.5 }}>
+                        {pwCodeMeta?.sent
+                          ? `Confirmation code sent to ${pwCodeMeta.maskedEmail}. Check your inbox (expires in ${pwCodeMeta.expiresInMinutes || 15} min).`
+                          : `Confirmation code prepared for ${pwCodeMeta?.maskedEmail || currentUser?.email}.${pwCodeMeta?.devCode ? ` Local verification code: ${pwCodeMeta.devCode}` : ''}`}
+                      </div>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        placeholder="6-digit email confirmation code"
+                        value={pwCode}
+                        onChange={(e) => setPwCode(e.target.value)}
+                        required
+                        autoFocus
+                        style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '13px', fontFamily: 'var(--font-jetbrains-fallback)', letterSpacing: '0.18em' }}
+                      />
+                      <input
+                        type="password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        required
+                        placeholder="New password (min 6 characters)"
+                        style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }}
+                      />
+                      <input
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        required
+                        placeholder="Confirm new password"
+                        style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }}
+                      />
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        <button type="button" disabled={loading} onClick={handleRequestPwCode} style={{ background: 'transparent', border: 'none', color: 'var(--sov-accent)', fontSize: '11px', fontWeight: 700, cursor: 'pointer', padding: 0 }}>
+                          Resend confirmation code
+                        </button>
+                        <button type="submit" disabled={loading} style={{ background: '#10b981', color: '#020617', border: 'none', borderRadius: '7px', padding: '9px 16px', fontSize: '11.5px', fontWeight: 800, cursor: 'pointer' }}>
+                          {loading ? 'Updating...' : 'Update Password'}
+                        </button>
+                      </div>
+                    </form>
+                  )
                 ) : wizardStep === 1 ? (
                   <form onSubmit={handleVerifyPassword} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    <p style={{ margin: 0, fontSize: '12px', color: 'var(--sov-muted)' }}>Confirm your current password to authorize this change.</p>
+                    <p style={{ margin: 0, fontSize: '12px', color: 'var(--sov-muted)' }}>Confirm your current password to continue.</p>
                     <input
                       type="password"
                       placeholder="Current password"
@@ -821,9 +950,16 @@ export default function AccountModal({
                       autoFocus
                       style={{ width: '100%', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 12px', color: 'var(--sov-text)', fontSize: '12.5px' }}
                     />
-                    <button type="submit" disabled={loading} style={{ background: 'var(--sov-accent)', color: '#020617', border: 'none', borderRadius: '7px', padding: '9px', fontSize: '11.5px', fontWeight: 800, cursor: 'pointer' }}>
-                      {loading ? 'Verifying...' : 'Verify Password →'}
-                    </button>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                      {wizardType === 'password' && (
+                        <button type="button" onClick={() => { setPwAuthMode('email'); setError(null); }} style={{ background: 'transparent', border: 'none', color: 'var(--sov-accent)', fontSize: '11px', fontWeight: 600, cursor: 'pointer', padding: 0 }}>
+                          Use email code instead
+                        </button>
+                      )}
+                      <button type="submit" disabled={loading} style={{ background: 'var(--sov-accent)', color: '#020617', border: 'none', borderRadius: '7px', padding: '9px 16px', fontSize: '11.5px', fontWeight: 800, cursor: 'pointer', marginLeft: 'auto' }}>
+                        {loading ? 'Verifying...' : 'Continue →'}
+                      </button>
+                    </div>
                   </form>
                 ) : (
                   <form onSubmit={handleCommitChange} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -956,7 +1092,7 @@ export default function AccountModal({
                         Profile, Security &amp; Cross-Domain Sync
                       </h3>
                       <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
-                        Your session is synced across both <strong>sovdash.com</strong> and <strong>app.sovdash.com</strong> via encrypted `.sovdash.com` cookies.
+                        Your session is synced across both <strong>sovdash.com</strong> and <strong>app.sovdash.com</strong>.
                       </p>
                     </div>
 
@@ -983,17 +1119,17 @@ export default function AccountModal({
 
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 15px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '9px' }}>
                         <div>
-                          <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)', fontWeight: 700 }}>PASSWORD &amp; ACCESS CODE</div>
-                          <div style={{ fontSize: '11.5px', color: 'var(--sov-muted)', marginTop: '2px' }}>Protected with PBKDF2-SHA512 (100,000 iterations) &amp; HMAC-SHA256 sessions</div>
+                          <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)', fontWeight: 700 }}>PASSWORD</div>
+                          <div style={{ fontSize: '11.5px', color: 'var(--sov-muted)', marginTop: '2px' }}>Update your password via email confirmation code</div>
                         </div>
                         <button type="button" onClick={() => startWizard('password')} style={{ background: 'var(--sov-accent)', color: '#020617', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '10.5px', fontWeight: 800, cursor: 'pointer' }}>
-                          Rotate Password
+                          Change Password
                         </button>
                       </div>
 
-                      <div style={{ padding: '12px 15px', background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.28)', borderRadius: '9px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px', color: '#6ee7b7' }}>
+                      <div style={{ padding: '12px 15px', background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.28)', borderRadius: '9px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px', color: emeraldBannerInk }}>
                         <CheckCircle2 size={15} />
-                        <span>Unified Cross-Subdomain SSO active (`sovdash.com` ↔ `app.sovdash.com`)</span>
+                        <span>Unified Cross-Subdomain SSO active (sovdash.com ↔ app.sovdash.com)</span>
                       </div>
                     </div>
                   </div>
@@ -1234,7 +1370,7 @@ export default function AccountModal({
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                       <div>
-                        <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', margin: '0 0 3px 0' }}>
+                        <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: amberInk, textTransform: 'uppercase', margin: '0 0 3px 0' }}>
                           Admin Account Tier Simulator (&quot;View As&quot;)
                         </h3>
                         <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
@@ -1246,7 +1382,7 @@ export default function AccountModal({
                           type="button"
                           disabled={simBusy}
                           onClick={handleResetSimQuotas}
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.45)', background: 'rgba(56,189,248,0.1)', color: '#38bdf8', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.45)', background: 'rgba(56,189,248,0.1)', color: isLightTheme ? '#0284c7' : '#38bdf8', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}
                         >
                           <RotateCcw size={11} /> Reset Sandbox Quotas
                         </button>
@@ -1261,6 +1397,38 @@ export default function AccountModal({
                           </button>
                         )}
                       </div>
+                    </div>
+
+                    {/* Quick-Switcher Floating Bar Visibility Toggle */}
+                    <div style={{ padding: '11px 14px', borderRadius: '10px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                      <div>
+                        <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--sov-text)' }}>
+                          Bottom Floating &quot;Viewing As&quot; Bar
+                        </div>
+                        <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)', marginTop: '2px' }}>
+                          Hide the bottom quick-switcher pill while testing tiers so it never covers map controls or the bottom bar.
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={toggleSimBar}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          padding: '6px 12px',
+                          borderRadius: '7px',
+                          border: `1px solid ${hideSimBar ? 'var(--sov-border)' : 'rgba(245,158,11,0.5)'}`,
+                          background: hideSimBar ? 'var(--sov-panel-bg)' : 'rgba(245,158,11,0.14)',
+                          color: hideSimBar ? 'var(--sov-text)' : amberInk,
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {hideSimBar ? <EyeOff size={13} /> : <Eye size={13} />}
+                        <span>{hideSimBar ? 'Hidden (Clean View)' : 'Visible on Screen'}</span>
+                      </button>
                     </div>
 
                     {simFeedback && (

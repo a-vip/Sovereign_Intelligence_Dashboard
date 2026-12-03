@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback } from 'react';
-import { Eye, RotateCcw, Shield, X } from 'lucide-react';
+import { Eye, EyeOff, RotateCcw, Shield, X } from 'lucide-react';
 
 const SIM_OPTIONS = [
   { id: 'explorer', label: 'Explorer ($0)' },
@@ -13,6 +13,7 @@ const SIM_OPTIONS = [
 export default function AdminViewAsBanner() {
   const [state, setState] = useState({ isRealAdmin: false, impersonatingTier: null });
   const [busy, setBusy] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   const checkSession = useCallback(async () => {
     try {
@@ -27,13 +28,35 @@ export default function AdminViewAsBanner() {
   }, []);
 
   useEffect(() => {
+    try {
+      setHidden(localStorage.getItem('sov_admin_bar_hidden') === 'true');
+    } catch {}
     checkSession();
     const onRefresh = () => checkSession();
+    const onBarToggle = () => {
+      try {
+        setHidden(localStorage.getItem('sov_admin_bar_hidden') === 'true');
+      } catch {}
+    };
     window.addEventListener('sovereign_session_refresh', onRefresh);
-    return () => window.removeEventListener('sovereign_session_refresh', onRefresh);
+    window.addEventListener('sovereign_admin_bar_toggle', onBarToggle);
+    window.addEventListener('storage', onBarToggle);
+    return () => {
+      window.removeEventListener('sovereign_session_refresh', onRefresh);
+      window.removeEventListener('sovereign_admin_bar_toggle', onBarToggle);
+      window.removeEventListener('storage', onBarToggle);
+    };
   }, [checkSession]);
 
-  if (!state.isRealAdmin || !state.impersonatingTier) return null;
+  if (!state.isRealAdmin || !state.impersonatingTier || hidden) return null;
+
+  const hideBanner = () => {
+    try {
+      localStorage.setItem('sov_admin_bar_hidden', 'true');
+    } catch {}
+    setHidden(true);
+    window.dispatchEvent(new Event('sovereign_admin_bar_toggle'));
+  };
 
   const switchTier = async (tier) => {
     setBusy(true);
@@ -73,22 +96,22 @@ export default function AdminViewAsBanner() {
       className="no-print"
       style={{
         position: 'fixed',
-        bottom: '14px',
+        bottom: '38px',
         left: '50%',
         transform: 'translateX(-50%)',
-        zIndex: 10080,
+        zIndex: 10040,
         display: 'flex',
         alignItems: 'center',
         flexWrap: 'wrap',
         justifyContent: 'center',
-        gap: '6px',
-        padding: '8px 14px',
-        borderRadius: '18px',
-        background: 'rgba(20, 14, 4, 0.94)',
-        border: '1px solid rgba(245, 158, 11, 0.6)',
-        boxShadow: '0 10px 34px rgba(0, 0, 0, 0.55), 0 0 20px rgba(245, 158, 11, 0.18)',
-        backdropFilter: 'blur(14px)',
-        maxWidth: 'calc(100vw - 20px)',
+        gap: '5px',
+        padding: '5px 10px',
+        borderRadius: '999px',
+        background: 'rgba(16, 12, 5, 0.90)',
+        border: '1px solid rgba(245, 158, 11, 0.5)',
+        boxShadow: '0 8px 28px rgba(0, 0, 0, 0.45)',
+        backdropFilter: 'blur(12px)',
+        maxWidth: 'calc(100vw - 24px)',
         fontFamily: 'var(--font-jetbrains-fallback), monospace'
       }}
     >
@@ -165,8 +188,31 @@ export default function AdminViewAsBanner() {
         }}
       >
         <Shield size={10} />
-        <span>Exit to Admin</span>
+        <span>Exit</span>
         <X size={10} />
+      </button>
+
+      <button
+        type="button"
+        onClick={hideBanner}
+        title="Hide this floating bar (toggle back on anytime in Account → View As Tier)"
+        aria-label="Hide floating View As bar"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '3px',
+          padding: '3px 8px',
+          borderRadius: '999px',
+          border: '1px solid rgba(148, 163, 184, 0.35)',
+          background: 'rgba(255, 255, 255, 0.06)',
+          color: '#cbd5e1',
+          fontSize: '9.5px',
+          fontWeight: 700,
+          cursor: 'pointer'
+        }}
+      >
+        <EyeOff size={10} />
+        <span>Hide</span>
       </button>
     </div>
   );
