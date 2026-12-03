@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -338,6 +338,51 @@ const NIGHT_CITY_HUBS = [
   [114.2, 22.3], [127.0, 37.5], [139.7, 35.7], [151.2, -33.9]
 ].map(([lon, lat]) => ({ lon, lat, u: lonLatToUnit(lon, lat) }));
 
+// DPR-scaled cached offscreen satellite emoji (`🛰️`) sprite factory for 60fps Canvas rendering
+const SAT_SPRITE_CACHE = new Map();
+function getSatelliteEmojiSprite(color = '#38bdf8', isSel = false, isStation = false, isLight = false) {
+  if (typeof document === 'undefined') return null;
+  const key = `${color}|${isSel ? 1 : 0}|${isStation ? 1 : 0}|${isLight ? 1 : 0}`;
+  if (SAT_SPRITE_CACHE.has(key)) return SAT_SPRITE_CACHE.get(key);
+  if (SAT_SPRITE_CACHE.size > 64) SAT_SPRITE_CACHE.clear();
+
+  const logicalSize = isSel ? 46 : isStation ? 36 : 30;
+  const dpr = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = logicalSize * dpr;
+  canvas.height = logicalSize * dpr;
+  const c2 = canvas.getContext('2d');
+  c2.scale(dpr, dpr);
+  const c = logicalSize / 2;
+
+  const grad = c2.createRadialGradient(c, c, 2, c, c, c * 0.92);
+  grad.addColorStop(0, `${color}${isLight ? '88' : 'bf'}`);
+  grad.addColorStop(0.45, `${color}${isLight ? '30' : '44'}`);
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  c2.fillStyle = grad;
+  c2.fillRect(0, 0, logicalSize, logicalSize);
+
+  if (isSel || isStation) {
+    c2.beginPath();
+    c2.arc(c, c, isSel ? 17 : 13, 0, Math.PI * 2);
+    c2.strokeStyle = isSel ? '#00f0ff' : color;
+    c2.lineWidth = isSel ? 1.5 : 1.0;
+    c2.stroke();
+  }
+
+  const iconPx = isSel ? 22 : isStation ? 18 : 15;
+  c2.shadowColor = isLight ? 'rgba(15, 23, 42, 0.35)' : color;
+  c2.shadowBlur = isSel ? 8 : 5;
+  c2.font = `${iconPx}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+  c2.textAlign = 'center';
+  c2.textBaseline = 'middle';
+  c2.fillText('🛰️', c, c + 0.8);
+
+  const entry = { canvas, logicalSize };
+  SAT_SPRITE_CACHE.set(key, entry);
+  return entry;
+}
+
 // Fast local Keplerian live-position interpolation matching /api/satellite so satellites glide smoothly at 24fps
 function getLiveSatelliteCoords(sat, nowMs) {
   const baseLon = Number(sat?.longitude);
@@ -566,6 +611,12 @@ export default function InteractiveCanvasGlobe3D({
     onHoverTooltip,
     onInteraction
   };
+
+  // Pre-sort event markers by severity only when repelledMarkers updates (avoids 60fps per-frame sort allocation)
+  const sortedMarkers = useMemo(() => {
+    if (!Array.isArray(repelledMarkers) || repelledMarkers.length === 0) return [];
+    return [...repelledMarkers].sort((a, b) => (a.severity || 1) - (b.severity || 1));
+  }, [repelledMarkers]);
 
   const [countriesReady, setCountriesReady] = useState(0);
   const [overlayTick, setOverlayTick] = useState(0);
@@ -1732,11 +1783,9 @@ export default function InteractiveCanvasGlobe3D({
     }
 
     // 8I. Live Threat / Intelligence Event Nodes (front hemisphere, crisp S1-S5 styling)
-    if (eventsEnabled && Array.isArray(repelledMarkers) && repelledMarkers.length > 0) {
-      // Draw lower severity first so S5 critical rings always sit cleanly on top
-      const sorted = [...repelledMarkers].sort((a, b) => (a.severity || 1) - (b.severity || 1));
-      for (let i = 0; i < sorted.length; i++) {
-        const m = sorted[i];
+    if (eventsEnabled && sortedMarkers.length > 0) {
+      for (let i = 0; i < sortedMarkers.length; i++) {
+        const m = sortedMarkers[i];
         const lat = Number(m.repelledLat ?? m.lat);
         const lon = Number(m.repelledLon ?? m.lon);
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
@@ -1954,44 +2003,6 @@ export default function InteractiveCanvasGlobe3D({
         }
       }
 
-      const drawSpacecraftGlyph = (sx, sy, col, isSel, isStation) => {
-        const s = isSel ? 1.45 : isStation ? 1.25 : 1.0;
-        ctx.save();
-        ctx.translate(sx, sy);
-
-        // Luminous orbital beacon halo
-        ctx.beginPath();
-        ctx.arc(0, 0, (isSel ? 11.5 : isStation ? 8.5 : 6.4) * s, 0, Math.PI * 2);
-        ctx.fillStyle = `${col}33`;
-        ctx.fill();
-        if (isSel || isStation) {
-          ctx.strokeStyle = col;
-          ctx.lineWidth = isSel ? 1.4 : 1.0;
-          ctx.stroke();
-        }
-
-        // Angled dual photovoltaic solar-panel wings (instantly recognizable spacecraft silhouette!)
-        ctx.rotate(-0.42);
-        ctx.fillStyle = palette.isLight ? '#0369a1' : '#38bdf8';
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 0.85;
-        // Left solar wing
-        ctx.fillRect(-9.2 * s, -2.2 * s, 5.2 * s, 4.4 * s);
-        ctx.strokeRect(-9.2 * s, -2.2 * s, 5.2 * s, 4.4 * s);
-        // Right solar wing
-        ctx.fillRect(4.0 * s, -2.2 * s, 5.2 * s, 4.4 * s);
-        ctx.strokeRect(4.0 * s, -2.2 * s, 5.2 * s, 4.4 * s);
-
-        // Central spacecraft bus
-        ctx.fillStyle = isSel ? '#ffffff' : col;
-        ctx.strokeStyle = palette.isLight ? '#0f172a' : '#ffffff';
-        ctx.lineWidth = 1.1;
-        ctx.fillRect(-2.6 * s, -2.8 * s, 5.2 * s, 5.6 * s);
-        ctx.strokeRect(-2.6 * s, -2.8 * s, 5.2 * s, 5.6 * s);
-
-        ctx.restore();
-      };
-
       const satLabelBoxes = [];
       satellites.forEach((sat) => {
         const live = getLiveSatelliteCoords(sat, nowMs);
@@ -2003,8 +2014,17 @@ export default function InteractiveCanvasGlobe3D({
         const isStation = sat.missionType === 'station';
         const col = MISSION_COLORS[sat.missionType] || '#38bdf8';
 
-        // Draw crisp spacecraft solar-panel glyph
-        drawSpacecraftGlyph(sx, sy, col, isSel, isStation);
+        // Draw crisp DPR-cached 🛰️ satellite emoji sprite with luminous mission halo
+        const sprite = getSatelliteEmojiSprite(col, Boolean(isSel), isStation, Boolean(palette.isLight));
+        if (sprite) {
+          const half = sprite.logicalSize / 2;
+          ctx.drawImage(sprite.canvas, sx - half, sy - half, sprite.logicalSize, sprite.logicalSize);
+        } else {
+          ctx.font = `${isSel ? 22 : 16}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🛰️', sx, sy + 0.5);
+        }
 
         // Crisp non-overlapping callsign labels for selected, flagship stations, and nearby sats on zoom
         const shouldLabel = isSel || isStation || sat.code === '20580' || zoom >= 2.2;

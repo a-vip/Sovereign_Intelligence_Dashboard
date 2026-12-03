@@ -107,6 +107,8 @@ export default function TeamWorkspaceClient() {
       if (tabParam && TABS.some((t) => t.id === tabParam)) setActiveTab(tabParam);
     }
     loadWorkspace();
+    window.addEventListener('sovereign_session_refresh', loadWorkspace);
+    return () => window.removeEventListener('sovereign_session_refresh', loadWorkspace);
   }, [loadWorkspace]);
 
   const copyText = (id, text) => {

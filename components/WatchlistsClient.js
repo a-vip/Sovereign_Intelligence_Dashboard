@@ -71,18 +71,22 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
   const [testResult, setTestResult] = useState(null);
 
   useEffect(() => {
-    fetch('/api/account/entitlements', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((acc) => {
-        if (!acc?.success) return;
-        setTier(acc.tier || 'explorer');
-        setEntitlements(acc.entitlements || null);
-        if (acc.user?.email) {
-          setOwnerEmail(acc.user.email);
-          fetchWatchlists(acc.user.email);
-        }
-      })
-      .catch(() => {});
+    const loadEntitlements = () => {
+      fetch('/api/account/entitlements', { cache: 'no-store', credentials: 'include' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((acc) => {
+          if (!acc?.success) return;
+          setTier(acc.tier || 'explorer');
+          setEntitlements(acc.entitlements || null);
+          if (acc.user?.email) {
+            setOwnerEmail(acc.user.email);
+            fetchWatchlists(acc.user.email);
+          }
+        })
+        .catch(() => {});
+    };
+    loadEntitlements();
+    window.addEventListener('sovereign_session_refresh', loadEntitlements);
 
     try {
       const savedEmail = localStorage.getItem('sovdash_watchlist_email') || '';
@@ -91,6 +95,7 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
         fetchWatchlists(savedEmail);
       }
     } catch {}
+    return () => window.removeEventListener('sovereign_session_refresh', loadEntitlements);
   }, []);
 
   const fetchWatchlists = async (targetEmail) => {

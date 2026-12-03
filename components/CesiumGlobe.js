@@ -237,10 +237,12 @@ const createSatelliteGlyphCanvas = (color = '#38bdf8', isSelected = false) => {
   if (canvasCache[cacheKey]) return canvasCache[cacheKey];
 
   const size = isSelected ? 52 : 38;
+  const dpr = 2;
   const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
   const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
   const c = size / 2;
 
   // Soft category-colored backlight glow only (no opaque circle or border ring)

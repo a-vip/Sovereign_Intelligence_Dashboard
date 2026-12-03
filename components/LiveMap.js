@@ -2856,7 +2856,7 @@ export default function LiveMap({
           onMapStyleChange={setMapStyle}
           autoRotate={autoRotate}
           onInteraction={() => setAutoRotate(false)}
-          isAdmin={currentUser?.role === 'admin' || currentUser?.email === 'workwithavip@gmail.com'}
+          isAdmin={Boolean(currentUser?.role === 'admin' && !currentUser?.impersonatingTier)}
           onPointClick={(point) => {
             // First check GDELT events
             let fullEvent = allFetchedEvents.find(ev => {

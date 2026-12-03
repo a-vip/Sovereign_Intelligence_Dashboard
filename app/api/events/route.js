@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
-import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArchived } from '@/lib/db';
+import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArchived, getUserById } from '@/lib/db';
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { getRouteCache, setRouteCache, clearRouteCache } from '@/lib/cache';
 import { geocodeText, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
 import { classifyTechPolicySignal } from '@/lib/policyClassifier';
+import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
+import { resolveEffectiveAccountContext } from '@/lib/teamWorkspaceDb';
+import { getTierSpec } from '@/lib/tierEntitlements';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -141,7 +144,7 @@ function calculateTitleFuzzySimilarity(title1, title2) {
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const ts = searchParams.get('timespan') || '24h';
+    const requestedTs = (searchParams.get('timespan') || '24h').toLowerCase();
     const forceRefresh = searchParams.get('refresh') === 'true' || searchParams.get('force') === 'true';
     const now = Date.now();
 
@@ -150,7 +153,29 @@ export async function GET(request) {
       isDbInitialized = true;
     }
 
-    const cached = getRouteCache(ts);
+    // Resolve requester tier & allowed historical signal depth (21d Explorer, 90d Pro, all Team/Enterprise)
+    let entitlements = getTierSpec('explorer');
+    try {
+      const session = extractSessionPayload(request);
+      if (session?.email) {
+        const dbUser = session.uid ? await getUserById(session.uid).catch(() => null) : null;
+        const account = await resolveEffectiveAccountContext(
+          dbUser || { id: session.uid || session.email, email: session.email, role: session.role || 'analyst', tier: session.tier || 'free' },
+          { impersonatedTier: extractImpersonatedTier(request, session) }
+        );
+        if (account?.entitlements) entitlements = account.entitlements;
+      }
+    } catch {}
+
+    const effectiveTier = entitlements.id || 'explorer';
+    const maxDays = entitlements.maxSignalDays || 21;
+    let ts = requestedTs;
+    if (effectiveTier === 'explorer' && (requestedTs === '90d' || requestedTs === 'all')) ts = '21d';
+    else if (effectiveTier === 'pro' && requestedTs === 'all') ts = '90d';
+    const markerCap = effectiveTier === 'team' || effectiveTier === 'enterprise' ? 240 : effectiveTier === 'pro' ? 200 : 160;
+    const cacheKey = `${ts}:${effectiveTier}`;
+
+    const cached = getRouteCache(cacheKey);
     if (!forceRefresh && cached && now - cached.time < CACHE_EXPIRY) {
       const archivedInfo = await getArchivedInfo();
       const filteredData = {
@@ -315,9 +340,9 @@ export async function GET(request) {
       return tb - ta;
     });
 
-    // Deduplicate by URL, normalized title, and 60% Jaccard fuzzy similarity + 21-day recency window
+    // Deduplicate by URL, normalized title, and 60% Jaccard fuzzy similarity + tier-gated recency window
     const deduplicated = [];
-    const maxAgeMs = 21 * 24 * 60 * 60 * 1000;
+    const maxAgeMs = maxDays * 24 * 60 * 60 * 1000;
 
     for (const e of validatedCandidates) {
       const isPinned = e.details?.isPinned === true || e.details?.laws_disarmament === true || e.edited === true;
@@ -359,7 +384,7 @@ export async function GET(request) {
     }
 
     // Apply deterministic, land-safe golden-angle dispersion & cap automated hub density (max 3 per city)
-    const normalizedDispersed = disperseCoLocatedEvents(deduplicated, 3).slice(0, 160).map((e) => {
+    const normalizedDispersed = disperseCoLocatedEvents(deduplicated, 3).slice(0, markerCap).map((e) => {
       const safeSource = String(e.source || e.details?.source || 'Sovereign Observatory').trim() || 'Sovereign Observatory';
       const safeUrl = e.url && String(e.url).startsWith('http') ? e.url : 'https://app.sovdash.com/methodology';
       const safeSummary =
@@ -408,13 +433,20 @@ export async function GET(request) {
     }
 
     const responseData = {
-      markers: finalMarkers.slice(0, 160),
+      markers: finalMarkers.slice(0, markerCap),
       events: normalizedDispersed,
+      meta: {
+        tier: effectiveTier,
+        maxSignalWindow: entitlements.maxSignalWindow,
+        maxSignalDays: maxDays,
+        manualExports: Boolean(entitlements.manualExports),
+        markerCount: Math.min(finalMarkers.length, markerCap)
+      },
       lastUpdated: new Date().toISOString(),
       status: 'success'
     };
 
-    setRouteCache(ts, { time: now, data: responseData });
+    setRouteCache(cacheKey, { time: now, data: responseData });
     return NextResponse.json(responseData, {
       headers: { 'Cache-Control': 'no-store, max-age=0' }
     });

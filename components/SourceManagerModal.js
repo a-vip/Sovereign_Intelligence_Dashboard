@@ -29,7 +29,7 @@ export default function SourceManagerModal({
   const [errorMsg, setErrorMsg] = useState('');
   const [ingestReport, setIngestReport] = useState(null);
 
-  const isAdmin = currentUser?.role === 'admin' || currentUser?.email === 'workwithavip@gmail.com';
+  const isAdmin = Boolean(currentUser?.role === 'admin' && !currentUser?.impersonatingTier);
 
   const loadSources = async () => {
     setLoadingRegistry(true);

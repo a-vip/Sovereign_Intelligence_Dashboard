@@ -64,13 +64,18 @@ export default function RegulatoryCompareClient() {
   const [brandHeader, setBrandHeader] = useState('');
 
   useEffect(() => {
-    fetch('/api/account/entitlements', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((acc) => {
-        if (acc?.entitlements?.legalDiffHistory) setHistoryUnlocked(true);
-        if (acc?.workspace?.brandName) setBrandHeader(acc.workspace.brandName);
-      })
-      .catch(() => {});
+    const loadEntitlements = () => {
+      fetch('/api/account/entitlements', { cache: 'no-store', credentials: 'include' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((acc) => {
+          setHistoryUnlocked(Boolean(acc?.entitlements?.legalDiffHistory));
+          setBrandHeader(acc?.workspace?.brandName || '');
+        })
+        .catch(() => {});
+    };
+    loadEntitlements();
+    window.addEventListener('sovereign_session_refresh', loadEntitlements);
+    return () => window.removeEventListener('sovereign_session_refresh', loadEntitlements);
   }, []);
 
   const selectedProfiles = useMemo(

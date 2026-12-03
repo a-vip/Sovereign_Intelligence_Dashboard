@@ -508,10 +508,10 @@ export default function AccountModal({
     }
   };
 
-  const tier = sessionData?.tier || (currentUser?.role === 'admin' ? 'enterprise' : currentUser?.tier || 'explorer');
+  const tier = currentUser?.impersonatingTier || sessionData?.tier || (currentUser?.role === 'admin' ? 'enterprise' : currentUser?.tier || 'explorer');
   const ent = sessionData?.entitlements || null;
   const quotas = sessionData?.quotas || {};
-  const isRealAdmin = Boolean(sessionData?.isRealAdmin || currentUser?.role === 'admin');
+  const isRealAdmin = Boolean(sessionData?.isRealAdmin || currentUser?.isRealAdmin || (currentUser?.role === 'admin' && !currentUser?.impersonatingTier));
   const impersonatingTier = sessionData?.impersonatingTier || null;
   const tierColor = ent?.badgeColor || (tier === 'enterprise' ? '#c084fc' : tier === 'team' ? '#34d399' : tier === 'pro' ? '#00f0ff' : '#94a3b8');
 

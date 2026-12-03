@@ -114,12 +114,10 @@ export default function EventDetailsWindow({
     try {
       const stored = localStorage.getItem('operator_session');
       const parsed = stored ? JSON.parse(stored) : null;
-      if (currentUser?.role === 'admin' || currentUser?.email === 'workwithavip@gmail.com') {
+      if (currentUser) {
         setActiveUser(currentUser);
-      } else if (parsed?.role === 'admin' || parsed?.email === 'workwithavip@gmail.com') {
-        setActiveUser(parsed);
       } else {
-        setActiveUser(currentUser || parsed);
+        setActiveUser(parsed || null);
       }
     } catch {
       setActiveUser(currentUser);
@@ -127,10 +125,9 @@ export default function EventDetailsWindow({
   }, [currentUser]);
 
   const isAdmin = Boolean(
-    currentUser?.role === 'admin' ||
-      currentUser?.email === 'workwithavip@gmail.com' ||
-      activeUser?.role === 'admin' ||
-      activeUser?.email === 'workwithavip@gmail.com'
+    !currentUser?.impersonatingTier &&
+      !activeUser?.impersonatingTier &&
+      (currentUser?.role === 'admin' || activeUser?.role === 'admin')
   );
 
   const [pos, setPos] = useState({ x: 100, y: 84 });

@@ -748,7 +748,7 @@ export default function DashboardTopMenus({
             >
               <MessageSquare size={13} /> Feedback
             </button>
-            {currentUser?.role === 'admin' && (
+            {currentUser?.role === 'admin' && !currentUser?.impersonatingTier && (
               <button
                 type="button"
                 onClick={() => { setOpenMenu(null); onOpenCms(); }}

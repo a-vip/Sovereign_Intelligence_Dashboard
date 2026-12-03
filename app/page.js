@@ -137,7 +137,7 @@ export default function DashboardPage() {
         />
       )}
 
-      {showCmsPanel && (currentUser?.role === 'admin' || currentUser?.isRealAdmin) && (
+      {showCmsPanel && currentUser?.role === 'admin' && !currentUser?.impersonatingTier && (
         <AdminCMS
           currentUser={currentUser}
           onClose={() => setShowCmsPanel(false)}

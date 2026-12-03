@@ -92,6 +92,48 @@ const REG_COLORS = {
   Policy: '#8b5cf6'
 };
 
+// DPR-cached offscreen 🛰️ sprite for fast 2D Equal Earth rendering
+const SAT_2D_SPRITE_CACHE = new Map();
+function getSat2DSprite(color = '#38bdf8', isSel = false) {
+  if (typeof document === 'undefined') return null;
+  const key = `${color}|${isSel ? 1 : 0}`;
+  if (SAT_2D_SPRITE_CACHE.has(key)) return SAT_2D_SPRITE_CACHE.get(key);
+  if (SAT_2D_SPRITE_CACHE.size > 48) SAT_2D_SPRITE_CACHE.clear();
+
+  const size = isSel ? 44 : 32;
+  const dpr = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+  const c2 = canvas.getContext('2d');
+  c2.scale(dpr, dpr);
+  const mid = size / 2;
+
+  const grad = c2.createRadialGradient(mid, mid, 1, mid, mid, mid * 0.9);
+  grad.addColorStop(0, `${color}aa`);
+  grad.addColorStop(0.5, `${color}38`);
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  c2.fillStyle = grad;
+  c2.fillRect(0, 0, size, size);
+
+  if (isSel) {
+    c2.beginPath();
+    c2.arc(mid, mid, 15, 0, Math.PI * 2);
+    c2.strokeStyle = '#00f0ff';
+    c2.lineWidth = 1.4;
+    c2.stroke();
+  }
+
+  c2.font = `${isSel ? 20 : 16}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+  c2.textAlign = 'center';
+  c2.textBaseline = 'middle';
+  c2.fillText('🛰️', mid, mid + 0.5);
+
+  const entry = { canvas, size };
+  SAT_2D_SPRITE_CACHE.set(key, entry);
+  return entry;
+}
+
 // Precomputed Equal Earth outer silhouette + graticules (computed once per module load)
 let STATIC_GRID_CACHE = null;
 function getStaticEqualEarthGrid() {
@@ -1388,21 +1430,17 @@ export default function EqualEarthMap2D({
         const isSel = selectedSatellite && selectedSatellite.code === sat.code;
         const satColor = MISSION_COLORS[sat.missionType] || '#38bdf8';
 
-        // Soft category backlight (no opaque circle or border ring)
-        const glowR = isSel ? 18 : 13;
-        const grad = ctx.createRadialGradient(sx, sy, 1, sx, sy, glowR);
-        grad.addColorStop(0, `${satColor}aa`);
-        grad.addColorStop(0.5, `${satColor}38`);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(sx, sy, glowR, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.font = `${isSel ? 19 : 15}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('🛰️', sx, sy + 0.5);
+        // Draw DPR-cached glowing 🛰️ satellite emoji sprite
+        const satSprite = getSat2DSprite(satColor, Boolean(isSel));
+        if (satSprite) {
+          const half = satSprite.size / 2;
+          ctx.drawImage(satSprite.canvas, sx - half, sy - half, satSprite.size, satSprite.size);
+        } else {
+          ctx.font = `${isSel ? 19 : 15}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🛰️', sx, sy + 0.5);
+        }
 
         if (isSel) {
           ctx.font = '700 10px monospace';
