@@ -85,7 +85,7 @@ const MCP_TOOLS = [
   {
     name: 'lex_get_provision',
     description:
-      '[Federated: Lex Machina MCP] Verbatim primary text of an article across 27 AI/cyber/privacy/IHL instruments with SHA-256 provenance and concordance resolution (e.g. instrument_path "eu/ai-act", provision "articles/article-050.md").',
+      '[Federated: Lex Machina MCP] Verbatim primary text of an article across 110 planetary AI/data-center/cyber/privacy/IHL instruments with SHA-256 provenance and concordance resolution (e.g. instrument_path "eu/ai-act", provision "articles/article-050.md").',
     inputSchema: {
       type: 'object',
       properties: {
@@ -126,7 +126,7 @@ const MCP_TOOLS = [
   },
   {
     name: 'lex_search_corpus',
-    description: '[Federated: Lex Machina MCP] BM25 search across all 80 global AI, privacy, cyber, CCW/TPNW/IHL treaties and 15 landmark court cases (CJEU/ECHR/ICJ/US).',
+    description: '[Federated: Lex Machina MCP] BM25 search across all 110 global AI, data-center/energy, privacy, cyber, CCW/TPNW/IHL treaties and 30 landmark court cases (CJEU/ECHR/ICJ/UK/DE/US).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -164,6 +164,31 @@ const MCP_TOOLS = [
         stage_b: { type: 'string' }
       },
       required: ['instrument_path', 'provision', 'stage_a', 'stage_b']
+    }
+  },
+  {
+    name: 'lex_fact_check_legal_claim',
+    description: '[Federated: Lex Machina MCP] Fact-check an AI, privacy, cybersecurity, or data-center legal claim against ABA Opinion 512 verification and the 20-entry primary-source fact-check ledger.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        claim: { type: 'string', description: 'Claim or legal assertion to verify (max 1,200 chars)' },
+        as_of_date: { type: 'string' }
+      },
+      required: ['claim']
+    }
+  },
+  {
+    name: 'lex_analyze_ai_case',
+    description: '[Federated: Lex Machina MCP] Analyze ongoing or new AI litigation scenarios (companions, radicalisation/s.230, cyber, data centers/FERC/xAI, privacy/scraping, copyright, hallucinations, healthcare/hiring, IHL) returning cases, primary excerpts, statutes & fact checks.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        issue_or_scenario: { type: 'string', description: 'Fact pattern or AI dispute scenario (max 1,200 chars)' },
+        topic: { type: 'string' },
+        jurisdiction: { type: 'string' }
+      },
+      required: ['issue_or_scenario']
     }
   },
   {
@@ -214,7 +239,7 @@ export async function GET() {
   return NextResponse.json(
     {
       name: 'sovereign-observatory-mcp',
-      version: '1.2.0',
+      version: '1.3.0',
       protocolVersion: '2025-03-26',
       transport: 'streamable-http-jsonrpc',
       endpoint: 'https://app.sovdash.com/api/mcp',
@@ -294,7 +319,7 @@ export async function POST(request) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: {
           name: 'sovereign-observatory-mcp',
-          version: '1.2.0',
+          version: '1.3.0',
           tier: access.tier,
           quota: access.quota
         }
@@ -519,7 +544,9 @@ export async function POST(request) {
       lex_verify_citations: 'verify_citations',
       lex_search_corpus: 'search_corpus',
       lex_diff_provisions: 'diff_provisions',
-      lex_get_jurisdiction_brief: 'get_jurisdiction_brief'
+      lex_get_jurisdiction_brief: 'get_jurisdiction_brief',
+      lex_fact_check_legal_claim: 'fact_check_legal_claim',
+      lex_analyze_ai_case: 'analyze_ai_case'
     };
     if (lexMap[toolName]) {
       const lex = await callLexMachinaTool(lexMap[toolName], args);
