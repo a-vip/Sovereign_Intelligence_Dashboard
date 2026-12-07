@@ -13,33 +13,86 @@ import { ExternalLink, Loader2, ChevronDown, ChevronRight, Check, X } from 'luci
 
 const REPO_URL = 'https://github.com/a-vip/lex-machina';
 
-/** SovDash jurisdiction slug → Lex Machina instrument paths. */
+/** SovDash jurisdiction slug → Lex Machina v4.0 instrument paths (100% 60-jurisdiction coverage). */
 export const LEX_INSTRUMENTS_BY_JURISDICTION = {
-  eu: ['eu/ai-act', 'eu/gdpr', 'eu/cyber/cra', 'eu/cyber/nis2', 'eu/cyber/dora'],
-  us: ['national/us/nist-ai-rmf', 'national/us/state-ai-laws'],
-  'us-ca': ['national/us/state-ai-laws'],
-  'us-co': ['national/us/state-ai-laws'],
-  'us-tx': ['national/us/state-ai-laws'],
-  gb: ['national/uk/ai-governance'],
-  uk: ['national/uk/ai-governance'],
-  cn: ['national/cn/cac-ai-measures'],
-  sg: ['national/sg/agentic-ai-governance'],
-  kr: ['national/kr/ai-basic-act'],
-  jp: ['national/jp/ai-promotion-act'],
-  br: ['national/br/ai-bill-pl2338'],
-  coe: ['coe/ai-convention', 'coe/budapest-convention'],
-  un: ['un/ai-governance', 'un/cybercrime-convention', 'un/ccw-laws']
+  eu: ['eu/ai-act', 'eu/ai-act-implementing-2026', 'eu/gdpr', 'eu/dsa', 'eu/data-act', 'eu/product-liability', 'eu/cyber/cra', 'eu/cyber/cra-guidance-2026', 'eu/cyber/nis2', 'eu/cyber/dora', 'caselaw/cjeu/schufa-c-634-21', 'caselaw/cjeu/dun-bradstreet-c-203-22', 'caselaw/cjeu/ai-act-preliminary-references'],
+  us: ['national/us/nist-ai-rmf', 'national/us/state-ai-laws', 'national/us/california-privacy-ai', 'national/us/ny-utah-illinois-ai', 'national/us/dod-3000-09', 'caselaw/us/ai-copyright-and-liability'],
+  'us-ca': ['national/us/california-privacy-ai', 'national/us/state-ai-laws', 'caselaw/us/ai-copyright-and-liability'],
+  'us-co': ['national/us/state-ai-laws', 'national/us/nist-ai-rmf'],
+  'us-tx': ['national/us/state-ai-laws', 'national/us/nist-ai-rmf'],
+  'us-ny': ['national/us/ny-utah-illinois-ai', 'national/us/nist-ai-rmf', 'caselaw/us/ai-copyright-and-liability'],
+  gb: ['national/uk/ai-governance', 'national/uk/dpa-and-online-safety', 'caselaw/uk/bridges-v-south-wales-police', 'coe/ai-convention'],
+  uk: ['national/uk/ai-governance', 'national/uk/dpa-and-online-safety', 'caselaw/uk/bridges-v-south-wales-police', 'coe/ai-convention'],
+  cn: ['national/cn/cac-ai-measures', 'national/cn/pipl-dsl-data-laws'],
+  sg: ['national/sg/agentic-ai-governance', 'national/sg/pdpa-and-ai', 'intl/oecd-unesco-asean-ai'],
+  kr: ['national/kr/ai-basic-act', 'national/kr/pipa-privacy'],
+  jp: ['national/jp/ai-promotion-act', 'national/jp/appi-privacy'],
+  br: ['national/br/lgpd-privacy', 'national/br/ai-bill-pl2338'],
+  in: ['national/in/dpdp-and-ai', 'standards/iso-iec-42001'],
+  ca: ['national/ca/privacy-and-ai', 'coe/ai-convention'],
+  au: ['national/au/privacy-and-ai', 'standards/iso-iec-42001'],
+  nz: ['national/nz/privacy-and-ai', 'intl/oecd-unesco-asean-ai'],
+  vn: ['national/vn/ai-and-data-law', 'intl/oecd-unesco-asean-ai'],
+  id: ['national/id/pdp-and-ai', 'intl/oecd-unesco-asean-ai'],
+  my: ['national/my/pdpa-and-ai', 'intl/oecd-unesco-asean-ai'],
+  ph: ['national/ph/privacy-and-ai', 'intl/oecd-unesco-asean-ai'],
+  th: ['national/th/pdpa-and-ai', 'intl/oecd-unesco-asean-ai'],
+  tw: ['national/tw/ai-and-privacy'],
+  cl: ['national/cl/data-and-ai'],
+  pe: ['national/pe/ai-law-31814'],
+  co: ['national/latam/ai-and-privacy'],
+  mx: ['national/latam/ai-and-privacy'],
+  ar: ['national/latam/ai-and-privacy'],
+  cr: ['national/latam/ai-and-privacy'],
+  ch: ['national/ch/fadp-and-ai', 'coe/ai-convention'],
+  it: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr'],
+  fr: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/la-quadrature-du-net-c-511-18'],
+  de: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/schufa-c-634-21', 'caselaw/cjeu/meta-bundeskartellamt-c-252-21'],
+  es: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/google-spain-c-131-12'],
+  nl: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/nl/njcm-v-netherlands-syri'],
+  ie: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/schrems-ii-c-311-18'],
+  at: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/dun-bradstreet-c-203-22', 'caselaw/cjeu/oesterreichische-post-c-300-21'],
+  pl: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/ai-act-preliminary-references'],
+  se: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr'],
+  fi: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr'],
+  ee: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr'],
+  no: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'coe/ai-convention'],
+  ua: ['national/eu-member-states/national-ai-laws', 'coe/budapest-convention', 'ihl/geneva-conventions'],
+  ae: ['national/ae/pdpl-and-ai'],
+  sa: ['national/sa/pdpl-and-ai'],
+  il: ['national/il/privacy-and-ai', 'caselaw/icj/ihl-and-genocide-obligations'],
+  qa: ['national/mena/data-and-ai'],
+  om: ['national/mena/data-and-ai'],
+  eg: ['national/mena/data-and-ai'],
+  ma: ['national/mena/data-and-ai'],
+  za: ['national/za/popia-and-ai', 'intl/african-union/malabo-and-ai', 'caselaw/icj/ihl-and-genocide-obligations'],
+  ke: ['national/ke/dpa-and-ai', 'intl/african-union/malabo-and-ai'],
+  ng: ['national/ng/ndpa-and-ai', 'intl/african-union/malabo-and-ai'],
+  rw: ['intl/african-union/malabo-and-ai'],
+  gh: ['intl/african-union/malabo-and-ai'],
+  'au-continent': ['intl/african-union/malabo-and-ai', 'national/za/popia-and-ai', 'national/ke/dpa-and-ai', 'national/ng/ndpa-and-ai'],
+  kz: ['national/central-south-asia/ai-and-data'],
+  uz: ['national/central-south-asia/ai-and-data'],
+  pk: ['national/central-south-asia/ai-and-data'],
+  bd: ['national/central-south-asia/ai-and-data'],
+  coe: ['coe/ai-convention', 'coe/budapest-convention', 'caselaw/echr/glukhin-v-russia'],
+  un: ['un/ai-governance', 'un/cybercrime-convention', 'un/ccw-laws', 'ihl/ccw-convention', 'ihl/tpnw', 'ihl/rome-statute', 'un/iccpr-and-ungps', 'ihl/geneva-conventions', 'caselaw/icj/nuclear-weapons-1996', 'intl/oecd-unesco-asean-ai']
 };
 
 export const LEX_DEFAULT_INSTRUMENTS = [
   'eu/ai-act',
   'eu/gdpr',
-  'national/us/state-ai-laws',
-  'national/uk/ai-governance',
+  'national/us/california-privacy-ai',
+  'national/in/dpdp-and-ai',
+  'national/uk/dpa-and-online-safety',
   'national/kr/ai-basic-act',
   'national/cn/cac-ai-measures',
-  'coe/ai-convention',
-  'ihl/geneva-conventions'
+  'ihl/tpnw',
+  'ihl/ccw-convention',
+  'un/ccw-laws',
+  'ihl/geneva-conventions',
+  'caselaw/cjeu/dun-bradstreet-c-203-22',
+  'caselaw/us/ai-copyright-and-liability'
 ];
 
 export async function callLex(tool, args) {
@@ -314,6 +367,7 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
 
   const meta = catalog[instrument];
   const versions = Array.isArray(meta?.versions) ? meta.versions : [];
+  const substantiveVersions = versions.filter((v) => !v.patch_mode);
   const provision = `articles/article-${String(parseInt(article, 10) || 1).padStart(3, '0')}.md`;
 
   const run = useCallback(
@@ -331,12 +385,13 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
             as_of_date: new Date().toISOString().slice(0, 10)
           });
         } else if (nextMode === 'redline') {
-          if (versions.length < 2) throw new Error('This instrument has a single tracked stage — no legislative redline available.');
+          const redlineVers = substantiveVersions.length >= 2 ? substantiveVersions : versions;
+          if (redlineVers.length < 2) throw new Error('This instrument has a single tracked stage — no legislative redline available.');
           json = await callLex('diff_provisions', {
             instrument_path: instrument,
             provision,
-            stage_a: versions[0].stage,
-            stage_b: versions[versions.length - 1].stage
+            stage_a: redlineVers[0].stage,
+            stage_b: redlineVers[redlineVers.length - 1].stage
           });
         } else {
           json = await callLex('get_provision', { instrument_path: instrument, provision });
@@ -350,7 +405,7 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         setLoading(false);
       }
     },
-    [instrument, provision, mode, versions]
+    [instrument, provision, mode, versions, substantiveVersions]
   );
 
   const inputStyle = {
@@ -383,7 +438,7 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
             <a href={REPO_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--sov-accent)' }}>
               Lex Machina MCP server
             </a>{' '}
-            — 27 primary instruments with SHA-256 provenance. The same server works in Claude, Cursor and any MCP client.
+            — 80 primary AI, privacy, cyber, CCW/TPNW/IHL statutes &amp; 15 landmark court cases across 60+ global jurisdictions with SHA-256 provenance. The same server works in Claude, Cursor and any MCP client.
           </div>
         </div>
         <span style={chip('#38bdf8')}>MODEL CONTEXT PROTOCOL</span>

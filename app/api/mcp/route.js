@@ -126,11 +126,30 @@ const MCP_TOOLS = [
   },
   {
     name: 'lex_search_corpus',
-    description: '[Federated: Lex Machina MCP] BM25 search across statutes, treaties, national frameworks and CJEU/ICJ case law.',
+    description: '[Federated: Lex Machina MCP] BM25 search across all 80 global AI, privacy, cyber, CCW/TPNW/IHL treaties and 15 landmark court cases (CJEU/ECHR/ICJ/US).',
     inputSchema: {
       type: 'object',
-      properties: { query: { type: 'string' }, jurisdiction: { type: 'string' } },
+      properties: {
+        query: { type: 'string' },
+        jurisdiction: { type: 'string' },
+        country: { type: 'string', description: 'Optional country name or ISO slug (e.g. in, vn, us-ca, za, br, eu)' },
+        domain: { type: 'string', description: 'Optional domain: ai, privacy, cyber, ihl, caselaw' }
+      },
       required: ['query']
+    }
+  },
+  {
+    name: 'lex_get_jurisdiction_brief',
+    description: '[Federated: Lex Machina MCP] Complete legal dossier for ANY country or SovDash slug (national AI/privacy/cyber laws, bitemporal enforceability, CCW/TPNW/IHL treaties, and landmark cases).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        country_or_slug: { type: 'string', description: 'Country name or SovDash slug (e.g. "in", "India", "vn", "za", "ae", "us-ca", "eu", "un")' },
+        include_multilateral: { type: 'boolean', default: true },
+        include_caselaw: { type: 'boolean', default: true },
+        as_of_date: { type: 'string' }
+      },
+      required: ['country_or_slug']
     }
   },
   {
@@ -499,7 +518,8 @@ export async function POST(request) {
       lex_check_applicability: 'check_applicability',
       lex_verify_citations: 'verify_citations',
       lex_search_corpus: 'search_corpus',
-      lex_diff_provisions: 'diff_provisions'
+      lex_diff_provisions: 'diff_provisions',
+      lex_get_jurisdiction_brief: 'get_jurisdiction_brief'
     };
     if (lexMap[toolName]) {
       const lex = await callLexMachinaTool(lexMap[toolName], args);

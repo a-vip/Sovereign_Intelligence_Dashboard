@@ -51,7 +51,7 @@ export async function GET() {
         tools: [...LEX_ALLOWED_TOOLS],
         repo: LEX_MACHINA_REPO_URL,
         description:
-          'SovDash consumes the Lex Machina MCP server (27 primary legal instruments, SHA-256 provenance, bitemporal applicability, ABA Opinion 512 citation verifier) over Streamable HTTP JSON-RPC 2.0.'
+          'SovDash consumes the Lex Machina v4.0 MCP server (80 primary global AI, privacy, cyber, CCW/TPNW/IHL statutes & 15 landmark court cases across all 60 SovDash jurisdictions, SHA-256 provenance, bitemporal applicability, ABA Opinion 512 verifier) over Streamable HTTP JSON-RPC 2.0.'
       },
       { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } }
     );
