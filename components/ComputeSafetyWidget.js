@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
-import { X, Cpu, ShieldCheck, MapPin, GripHorizontal, Search, LayoutGrid, Table2, Eye, Download } from 'lucide-react';
+import { X, Cpu, ShieldCheck, MapPin, GripHorizontal, Search, LayoutGrid, Table2, Eye, Download, ExternalLink } from 'lucide-react';
 import { classifyMitRiskDomain, MIT_RISK_DOMAINS } from '@/lib/mitRiskTaxonomy';
 import WidgetInfoTooltip from './WidgetInfoTooltip';
 
@@ -505,6 +505,29 @@ export default function ComputeSafetyWidget({
             ))}
           </>
         )}
+      </div>
+
+      {/* Verified Methodology & Primary Dataset Citations */}
+      <div style={{ padding: '7px 12px', borderTop: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+        <span style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-muted)', letterSpacing: '0.04em' }}>
+          SOURCES:
+        </span>
+        {[
+          { label: 'Li et al. Water (arXiv:2304.03271)', url: 'https://arxiv.org/abs/2304.03271' },
+          { label: 'Epoch AI Models', url: 'https://epoch.ai/data/notable-ai-models' },
+          { label: 'MIT AI Risk (arXiv:2408.12622)', url: 'https://airisk.mit.edu/' },
+          { label: 'WRI Aqueduct', url: 'https://www.wri.org/aqueduct' }
+        ].map((src) => (
+          <a
+            key={src.label}
+            href={src.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '9.5px', fontWeight: 600, color: 'var(--sov-accent)', textDecoration: 'none' }}
+          >
+            {src.label} <ExternalLink size={9} />
+          </a>
+        ))}
       </div>
     </aside>
   );

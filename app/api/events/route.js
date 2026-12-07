@@ -14,7 +14,9 @@ import path from 'path';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-const CACHE_EXPIRY = 300000; // 5 minutes server cache
+const CACHE_EXPIRY = 300000; // 5 minutes fresh server cache
+const STALE_MAX_AGE = 30 * 60 * 1000; // 30 minutes stale-while-revalidate window
+const inFlightRefresh = new Map();
 let isDbInitialized = false;
 
 const GDELT_DOC_API =
@@ -155,9 +157,11 @@ export async function GET(request) {
 
     // Resolve requester tier & allowed historical signal depth (21d Explorer, 90d Pro, all Team/Enterprise)
     let entitlements = getTierSpec('explorer');
+    let isAnonymous = true;
     try {
       const session = extractSessionPayload(request);
       if (session?.email) {
+        isAnonymous = false;
         const dbUser = session.uid ? await getUserById(session.uid).catch(() => null) : null;
         const account = await resolveEffectiveAccountContext(
           dbUser || { id: session.uid || session.email, email: session.email, role: session.role || 'analyst', tier: session.tier || 'free' },
@@ -167,6 +171,11 @@ export async function GET(request) {
       }
     } catch {}
 
+    const cacheControlHeader =
+      isAnonymous && !forceRefresh
+        ? 'public, s-maxage=45, stale-while-revalidate=300'
+        : 'private, no-store, max-age=0';
+
     const effectiveTier = entitlements.id || 'explorer';
     const maxDays = entitlements.maxSignalDays || 21;
     let ts = requestedTs;
@@ -175,26 +184,24 @@ export async function GET(request) {
     const markerCap = effectiveTier === 'team' || effectiveTier === 'enterprise' ? 240 : effectiveTier === 'pro' ? 200 : 160;
     const cacheKey = `${ts}:${effectiveTier}`;
 
-    const cached = getRouteCache(cacheKey);
-    if (!forceRefresh && cached && now - cached.time < CACHE_EXPIRY) {
-      const archivedInfo = await getArchivedInfo();
-      const filteredData = {
-        ...cached.data,
-        markers: (cached.data.markers || []).filter(m => !isEventArchived(m, archivedInfo)),
-        events: (cached.data.events || []).filter(e => !isEventArchived(e, archivedInfo))
-      };
-      return NextResponse.json(filteredData, {
-        headers: { 'Cache-Control': 'no-store, max-age=0' }
-      });
-    }
+    const buildFreshPayload = async () => {
+      const [gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
+        Promise.race([
+          fetchGdeltTechPolicy(),
+          new Promise(resolve => setTimeout(() => resolve([]), 1100))
+        ]),
+        getEvents(ts),
+        Promise.resolve(loadStaticEvents()),
+        getArchivedInfo(),
+        getRssItems(220).catch(() => [])
+      ]);
+      const payloadArgs = { gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss };
+      return payloadArgs;
+    };
 
-    const [gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
-      fetchGdeltTechPolicy(),
-      getEvents(ts),
-      Promise.resolve(loadStaticEvents()),
-      getArchivedInfo(),
-      getRssItems(220).catch(() => [])
-    ]);
+    const cached = getRouteCache(cacheKey);
+    const buildAndStore = async () => {
+      const { gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss } = await buildFreshPayload();
 
     const dbEventsList = (rawDbEvents || []).map(e => ({ ...e, fromDb: true }));
 
@@ -446,9 +453,29 @@ export async function GET(request) {
       status: 'success'
     };
 
-    setRouteCache(cacheKey, { time: now, data: responseData });
+      setRouteCache(cacheKey, { time: Date.now(), data: responseData });
+      return responseData;
+    };
+
+    if (!forceRefresh && cached && now - cached.time < STALE_MAX_AGE) {
+      if (now - cached.time >= CACHE_EXPIRY && !inFlightRefresh.has(cacheKey)) {
+        const p = buildAndStore().catch(() => null).finally(() => inFlightRefresh.delete(cacheKey));
+        inFlightRefresh.set(cacheKey, p);
+      }
+      const archivedInfo = await getArchivedInfo();
+      const filteredData = {
+        ...cached.data,
+        markers: (cached.data.markers || []).filter(m => !isEventArchived(m, archivedInfo)),
+        events: (cached.data.events || []).filter(e => !isEventArchived(e, archivedInfo))
+      };
+      return NextResponse.json(filteredData, {
+        headers: { 'Cache-Control': cacheControlHeader }
+      });
+    }
+
+    const responseData = await buildAndStore();
     return NextResponse.json(responseData, {
-      headers: { 'Cache-Control': 'no-store, max-age=0' }
+      headers: { 'Cache-Control': cacheControlHeader }
     });
   } catch (err) {
     console.error('API GET ERROR:', err);

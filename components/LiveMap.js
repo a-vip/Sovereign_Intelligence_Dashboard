@@ -18,6 +18,7 @@ const SourceManagerModal = dynamic(() => import('./SourceManagerModal'), { ssr: 
 const CommandPaletteModal = dynamic(() => import('./CommandPaletteModal'), { ssr: false });
 const TemporalReplayBar = dynamic(() => import('./TemporalReplayBar'), { ssr: false });
 const LegislativeCountdownWidget = dynamic(() => import('./LegislativeCountdownWidget'), { ssr: false });
+const AiCaseLawWidget = dynamic(() => import('./AiCaseLawWidget'), { ssr: false });
 const CensorshipPulseWidget = dynamic(() => import('./CensorshipPulseWidget'), { ssr: false });
 const ComputeSafetyWidget = dynamic(() => import('./ComputeSafetyWidget'), { ssr: false });
 const SovDashAiDrawer = dynamic(() => import('./SovDashAiDrawer'), { ssr: false });
@@ -92,7 +93,11 @@ const DEFAULT_RSS_SOURCE_LIST = [
   { id: 'r3d-mexico', name: 'R3D Digital Rights Mexico' },
   { id: 'icrc-law-policy', name: 'ICRC Humanitarian Law & Policy' },
   { id: 'datacenterdynamics', name: 'Data Center Dynamics' },
-  { id: 'subtelforum', name: 'Submarine Telecoms Forum' }
+  { id: 'subtelforum', name: 'Submarine Telecoms Forum' },
+  { id: 'researchictafrica', name: 'Research ICT Africa (Policy & AI)' },
+  { id: 'engagemedia', name: 'EngageMedia Asia-Pacific Digital Rights' },
+  { id: 'karisma-latam', name: 'Fundación Karisma (Andean / LATAM)' },
+  { id: 'disrupt-africa', name: 'Disrupt Africa Tech & Policy' }
 ];
 
 const REGION_VIEWPORTS = [
@@ -599,6 +604,7 @@ export default function LiveMap({
   }, [searchQuery]);
   const [showMarkets, setShowMarkets] = useState(false);
   const [showLegislativeTracker, setShowLegislativeTracker] = useState(false);
+  const [showAiCaseLaw, setShowAiCaseLaw] = useState(false);
   const [showCensorshipPulse, setShowCensorshipPulse] = useState(false);
   const [showComputeSafety, setShowComputeSafety] = useState(false);
   const hasSyncedBuiltInRef = useRef(false);
@@ -893,6 +899,7 @@ export default function LiveMap({
   const [gpsJammingEnabled, setGpsJammingEnabled] = useState(false);
   const [dataCentersEnabled, setDataCentersEnabled] = useState(false);
   const [aiRegulationsEnabled, setAiRegulationsEnabled] = useState(false);
+  const [aiCaseLawEnabled, setAiCaseLawEnabled] = useState(false);
   const [censorshipEnabled, setCensorshipEnabled] = useState(false);
   const [envJusticeEnabled, setEnvJusticeEnabled] = useState(false);
   const [supplyChainEnabled, setSupplyChainEnabled] = useState(false);
@@ -1235,6 +1242,14 @@ export default function LiveMap({
           }
         });
         setMarkers(data.markers || []);
+        if (apiTimespan === 'today' && typeof window !== 'undefined' && window.sessionStorage) {
+          try {
+            window.sessionStorage.setItem(
+              'sovdash_fast_boot_v1',
+              JSON.stringify({ events: data.events, markers: data.markers || [], savedAt: Date.now() })
+            );
+          } catch {}
+        }
       }
       setStatus(data.status === 'success' || data.status === 'live' ? 'live' : (data.status || 'live'));
     } catch { setStatus('error'); }
@@ -1421,10 +1436,37 @@ export default function LiveMap({
   const deepLinkAppliedRef = useRef(false);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      try {
+        const cachedRaw = window.sessionStorage.getItem('sovdash_fast_boot_v1');
+        if (cachedRaw) {
+          const parsed = JSON.parse(cachedRaw);
+          if (
+            parsed &&
+            Date.now() - Number(parsed.savedAt || 0) < 15 * 60 * 1000 &&
+            Array.isArray(parsed.events) &&
+            parsed.events.length > 0
+          ) {
+            setAllFetchedEvents(parsed.events);
+            setDisplayedEvents(
+              [...parsed.events].reverse().map((e, idx) => ({ ...e, _displayKey: `${e.id}-boot-${idx}` }))
+            );
+            setMarkers(Array.isArray(parsed.markers) ? parsed.markers : []);
+            setIsInitializing(false);
+          }
+        }
+      } catch {}
+    }
+
     fetchEvents();
-    fetchRss(false);
+    const rssDelayTimer = setTimeout(() => {
+      fetchRss(false);
+    }, 450);
     const interval = setInterval(fetchEvents, EVENTS_POLL);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(rssDelayTimer);
+      clearInterval(interval);
+    };
   }, [fetchEvents, fetchRss]);
 
   // Hydrate deep-linked ?signal=<id> or ?country=<name> query parameters once initial events arrive
@@ -2927,6 +2969,7 @@ export default function LiveMap({
           gpsJammingEnabled={gpsJammingEnabled}
           dataCentersEnabled={dataCentersEnabled}
           aiRegulationsEnabled={aiRegulationsEnabled}
+          aiCaseLawEnabled={aiCaseLawEnabled}
           censorshipEnabled={censorshipEnabled}
           envJusticeEnabled={envJusticeEnabled}
           supplyChainEnabled={supplyChainEnabled}
@@ -2953,6 +2996,7 @@ export default function LiveMap({
           gpsJammingEnabled,
           dataCentersEnabled,
           aiRegulationsEnabled,
+          aiCaseLawEnabled,
           oilGasEnabled,
           internetCablesEnabled,
           showSatellites,
@@ -3480,6 +3524,36 @@ export default function LiveMap({
                     }} />
                   </div>
 
+                  {/* Landmark AI Case Law Option */}
+                  <div 
+                    onClick={() => setAiCaseLawEnabled(!aiCaseLawEnabled)}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '3px 4px',
+                      cursor: 'pointer',
+                      borderRadius: '4px',
+                      transition: 'background 0.2s ease',
+                      userSelect: 'none'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
+                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10.5px', color: aiCaseLawEnabled ? 'var(--sov-text)' : 'var(--sov-muted)' }}>
+                      <span style={{ width: '14px', textAlign: 'center', fontSize: '11px', opacity: aiCaseLawEnabled ? 1 : 0.4 }}>🏛️</span>
+                      <span style={{ fontWeight: '500', fontFamily: 'var(--font-main)' }}>AI Case Law</span>
+                    </div>
+                    <div style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: aiCaseLawEnabled ? '#10b981' : '#334155',
+                      boxShadow: aiCaseLawEnabled ? '0 0 6px #10b981' : 'none',
+                      transition: 'all 0.2s ease'
+                    }} />
+                  </div>
+
 
 
                   {/* Oil & Gas Option */}
@@ -3668,6 +3742,7 @@ export default function LiveMap({
                     {[
                       { label: showMarkets ? 'DISABLE MARKETS' : 'MONITOR MARKETS', icon: '📊', on: showMarkets, toggle: () => setShowMarkets(!showMarkets), color: '#10b981' },
                       { label: 'ENFORCEMENT TRACKER', icon: '⚖️', on: showLegislativeTracker, toggle: () => setShowLegislativeTracker(!showLegislativeTracker), color: '#a855f7' },
+                      { label: 'AI CASE LAW', icon: '🏛️', on: showAiCaseLaw, toggle: () => setShowAiCaseLaw(!showAiCaseLaw), color: '#10b981' },
                       { label: 'SHUTDOWN & OONI PULSE', icon: '🔒', on: showCensorshipPulse, toggle: () => setShowCensorshipPulse(!showCensorshipPulse), color: '#f43f5e' },
                       { label: 'COMPUTE & SAFETY HUB', icon: '⚡', on: showComputeSafety, toggle: () => setShowComputeSafety(!showComputeSafety), color: '#f59e0b' }
                     ].map((w) => (
@@ -4217,6 +4292,19 @@ export default function LiveMap({
           isMobile={isMobile}
           aiRegulationsEnabled={aiRegulationsEnabled}
           onToggleAiRegLayer={() => setAiRegulationsEnabled(prev => !prev)}
+          onFocusLocation={(lat, lon) => {
+            setAutoRotate(false);
+            setFocusCoordinate({ lat: Number(lat), lon: Number(lon), timestamp: Date.now() });
+          }}
+        />
+      )}
+      {showAiCaseLaw && (
+        <AiCaseLawWidget
+          onClose={() => setShowAiCaseLaw(false)}
+          isMobile={isMobile}
+          aiCaseLawEnabled={aiCaseLawEnabled}
+          onToggleCaseLawLayer={() => setAiCaseLawEnabled(prev => !prev)}
+          onSelectCase={(caseObj) => setSelectedEvent(caseObj)}
           onFocusLocation={(lat, lon) => {
             setAutoRotate(false);
             setFocusCoordinate({ lat: Number(lat), lon: Number(lon), timestamp: Date.now() });

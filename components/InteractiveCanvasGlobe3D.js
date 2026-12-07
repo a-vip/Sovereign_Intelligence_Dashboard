@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { fetchWeatherRadarMosaic, renderSphericalRadarOverlay } from '@/lib/weatherRadarHelper';
+import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -563,9 +564,11 @@ export default function InteractiveCanvasGlobe3D({
   gpsJammingEnabled = false,
   dataCentersEnabled = false,
   aiRegulationsEnabled = false,
+  aiCaseLawEnabled = false,
   censorshipEnabled = false,
   envJusticeEnabled = false,
   supplyChainEnabled = false,
+  supplyChainStageFilter = 'all',
   biometricWelfareEnabled = false,
   aiLaborEnabled = false,
   temporalReplayActive = false,
@@ -718,6 +721,7 @@ export default function InteractiveCanvasGlobe3D({
     if (gpsJammingEnabled) fetchLayer('gpsJamming', '/api/gps-jamming');
     if (dataCentersEnabled) fetchLayer('dataCenters', '/api/datacenters');
     if (aiRegulationsEnabled) fetchLayer('aiRegulations', '/api/ai-regulations', regulationsUpdateTrigger > 0);
+    if (aiCaseLawEnabled) fetchLayer('aiCaseLaw', '/api/ai-cases');
     if (censorshipEnabled) fetchLayer('censorship', '/api/censorship');
     if (envJusticeEnabled) fetchLayer('environmental', '/api/ethics-layers?layer=environmental');
     if (supplyChainEnabled) fetchLayer('supplyChain', '/api/ethics-layers?layer=supply_chain');
@@ -755,9 +759,11 @@ export default function InteractiveCanvasGlobe3D({
     gpsJammingEnabled,
     dataCentersEnabled,
     aiRegulationsEnabled,
+    aiCaseLawEnabled,
     censorshipEnabled,
     envJusticeEnabled,
     supplyChainEnabled,
+    supplyChainStageFilter,
     biometricWelfareEnabled,
     aiLaborEnabled,
     weatherEnabled,
@@ -1412,33 +1418,73 @@ export default function InteractiveCanvasGlobe3D({
       });
     }
 
-    // 8C. GPS Jamming (Sharp Hexagonal Honeycomb Cells)
+    // 8C. GPS Jamming (True Geodesic H3 Resolution-4 Honeycomb Cells + Glow Nodes)
     if (gpsJammingEnabled && layerCache.gpsJamming?.cells) {
       layerCache.gpsJamming.cells
         .filter((cell) => cell.category && cell.category !== 'none' && cell.intensity > 0)
         .forEach((cell) => {
           const [sx, sy, z] = projLonLat(cell.lon, cell.lat);
-          if (z < 0.05 || !onScreen(sx, sy, 32)) return;
-          const radPx = Math.max(3.6, Math.min(20, ((cell.radiusKm || 14) * 1.45 / 6371) * R * 1.7));
-          ctx.beginPath();
-          for (let h = 0; h < 6; h++) {
-            const ang = (Math.PI / 3) * h + Math.PI / 6;
-            const hx = sx + radPx * Math.cos(ang);
-            const hy = sy + radPx * Math.sin(ang);
-            if (h === 0) ctx.moveTo(hx, hy);
-            else ctx.lineTo(hx, hy);
+          if (z < 0.05 || !onScreen(sx, sy, 36)) return;
+
+          let drawnExact = false;
+          if (Array.isArray(cell.boundary) && cell.boundary.length >= 6) {
+            const pts = [];
+            for (const [bLat, bLon] of cell.boundary) {
+              const [bx, by, bz] = projLonLat(bLon, bLat);
+              if (bz >= 0.0) pts.push([bx, by]);
+            }
+            if (pts.length >= 6) {
+              ctx.beginPath();
+              pts.forEach(([px, py], idx) => (idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+              ctx.closePath();
+              drawnExact = true;
+            }
           }
-          ctx.closePath();
-          ctx.fillStyle = cell.category === 'high' ? 'rgba(239,68,68,0.44)' : cell.category === 'medium' ? 'rgba(249,115,22,0.32)' : 'rgba(250,204,21,0.22)';
+
+          const radPx = Math.max(3.8, Math.min(22, ((cell.radiusKm || 23) * 1.35 / 6371) * R * 1.7));
+          if (!drawnExact) {
+            ctx.beginPath();
+            for (let h = 0; h < 6; h++) {
+              const ang = (Math.PI / 3) * h + Math.PI / 6;
+              const hx = sx + radPx * Math.cos(ang);
+              const hy = sy + radPx * Math.sin(ang);
+              if (h === 0) ctx.moveTo(hx, hy);
+              else ctx.lineTo(hx, hy);
+            }
+            ctx.closePath();
+          }
+
+          ctx.fillStyle = cell.category === 'high' ? 'rgba(239,68,68,0.52)' : cell.category === 'medium' ? 'rgba(249,115,22,0.36)' : 'rgba(250,204,21,0.22)';
           ctx.fill();
-          ctx.strokeStyle = cell.color || '#ef4444';
-          ctx.lineWidth = 0.85;
+          ctx.strokeStyle = cell.category === 'high' ? 'rgba(254,202,202,0.85)' : (cell.color || '#ef4444');
+          ctx.lineWidth = cell.category === 'high' ? 1.1 : 0.8;
           ctx.stroke();
+
+          if (cell.category === 'high') {
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.9, 0, Math.PI * 2);
+            ctx.fillStyle = '#fecaca';
+            ctx.fill();
+          }
+
+          const pctStr = cell.degradedPct != null ? `${cell.degradedPct}%` : `${Math.round((cell.intensity || 0) * 100)}%`;
+          const acStr = cell.badAircraft != null && cell.totalAircraft != null ? `${cell.badAircraft}/${cell.totalAircraft} flights` : 'ADS-B telemetry';
           hitPoints.push({
-            x: sx, y: sy, r: Math.max(7, radPx + 2), priority: 3, tooltipType: 'gps',
-            title: '📡 GPS Interference Corridor',
-            details: { Corridor: cell.source || cell.region || 'Contested Airspace', Severity: String(cell.category).toUpperCase(), Degradation: `${Math.round((cell.intensity || 0) * 100)}%` },
-            payload: { ...cell, title: cell.source || cell.region || 'GPS Interference Corridor', isGpsJamming: true, category: 'Conflict', severity: cell.category === 'high' ? 4 : 3 }
+            x: sx, y: sy, r: Math.max(7, radPx + 2), priority: 4, tooltipType: 'gps',
+            title: '📡 GNSS / GPS Interference Zone',
+            details: {
+              Corridor: cell.region || cell.source || 'Contested Airspace',
+              Severity: String(cell.category).toUpperCase(),
+              'NACp Degraded': `${pctStr} (${acStr})`,
+              ...(cell.hex ? { 'H3 Cell': cell.hex } : {})
+            },
+            payload: {
+              ...cell,
+              title: `${cell.region || 'GNSS Interference Zone'} (${pctStr} degraded)`,
+              isGpsJamming: true,
+              category: 'Conflict',
+              severity: cell.category === 'high' ? 4 : cell.category === 'medium' ? 3 : 2
+            }
           });
         });
     }
@@ -1539,6 +1585,56 @@ export default function InteractiveCanvasGlobe3D({
       });
     }
 
+    // 8E-2. Landmark AI Case Law & Judicial Precedents (Diamond markers)
+    if (aiCaseLawEnabled && Array.isArray(layerCache.aiCaseLaw?.cases)) {
+      const caseBuckets = {};
+      layerCache.aiCaseLaw.cases.forEach((c) => {
+        if (typeof c.lat !== 'number' || typeof c.lon !== 'number') return;
+        const bk = `${c.lat.toFixed(1)},${c.lon.toFixed(1)}`;
+        const idx = caseBuckets[bk] || 0;
+        caseBuckets[bk] = idx + 1;
+        const angle = idx * 2.39996323;
+        const rad = idx === 0 ? 0 : Math.min(0.6, 0.22 * Math.sqrt(idx));
+        const pLat = c.lat + rad * Math.cos(angle);
+        const pLon = c.lon + (rad * Math.sin(angle)) / Math.max(0.3, Math.cos(c.lat * DEG2RAD));
+        const [sx, sy, z] = projLonLat(pLon, pLat);
+        if (z < 0.04 || !onScreen(sx, sy)) return;
+        const statusLower = String(c.status || '').toLowerCase();
+        const isDecided = statusLower.includes('decided') || statusLower.includes('settled') || statusLower.includes('precedent');
+        const fill = isDecided ? '#10b981' : '#a855f7';
+        const r = 6.2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - r);
+        ctx.lineTo(sx + r, sy);
+        ctx.lineTo(sx, sy + r);
+        ctx.lineTo(sx - r, sy);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        if (zoom >= 1.85) {
+          ctx.font = 'bold 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillStyle = palette.isLight ? '#0f172a' : '#e2e8f0';
+          ctx.fillText(c.shortName || c.shortTitle || (c.name || c.caseName || '').slice(0, 22) || 'Case', sx + 8, sy + 3);
+        }
+        ctx.restore();
+        hitPoints.push({
+          x: sx, y: sy, r: 10, priority: 6, tooltipType: 'caselaw',
+          title: `⚖️ ${c.name || c.caseName || 'AI Case Law'}`,
+          details: {
+            Court: c.court || 'Court',
+            Status: String(c.status || 'Active').toUpperCase(),
+            Domain: c.domain || c.issueCategory || 'AI Law',
+            Year: c.year || 'Active'
+          },
+          payload: { ...c, title: c.name || c.caseName, isAiCaseLaw: true }
+        });
+      });
+    }
+
     // 8F. Live Global Weather Telemetry: NASA EONET Active Cyclones, Wildfires & Volcanoes (Radar mosaic rendered on sphere surface above)
     if (weatherEnabled) {
       if (storms.length > 0) {
@@ -1598,21 +1694,29 @@ export default function InteractiveCanvasGlobe3D({
       }
     }
 
-    // 8G. AI Ethics & Censorship Layers (including Supply Chain curved arcs!)
+    // 8G. AI Ethics & Censorship Layers (7-Stage Supply Chain maritime/air arcs + distinct node geometries!)
     if (supplyChainEnabled && Array.isArray(layerCache.supplyChain?.arcs)) {
       layerCache.supplyChain.arcs.forEach((arc) => {
         if (!Array.isArray(arc.from) || !Array.isArray(arc.to)) return;
-        const pts = [];
-        for (let step = 0; step <= 18; step++) {
-          const t = step / 18;
-          const lat = arc.from[0] + (arc.to[0] - arc.from[0]) * t;
-          let dLon = arc.to[1] - arc.from[1];
-          if (dLon > 180) dLon -= 360;
-          if (dLon < -180) dLon += 360;
-          const lon = ((arc.from[1] + dLon * t + 540) % 360) - 180;
-          pts.push([lon, lat]);
+        if (supplyChainStageFilter !== 'all' && arc.stageFrom !== supplyChainStageFilter && arc.stageTo !== supplyChainStageFilter) {
+          return;
         }
-        drawSphericalLine(pts, arc.color || '#f59e0b', 1.65, 0.72);
+        const pts = buildSupplyChainPathLonLat(arc, 9);
+        if (pts.length < 2) return;
+        const isEwaste = arc.stageTo === 'ewaste';
+        const lw = isEwaste ? 1.5 : arc.criticality === 'critical' ? 2.1 : 1.55;
+        ctx.save();
+        if (isEwaste) ctx.setLineDash([5, 4]);
+        drawSphericalLine(pts, arc.color || '#f59e0b', lw, isEwaste ? 0.78 : 0.74);
+        ctx.restore();
+
+        // Draw directional arrowhead near 65% along front-hemisphere path
+        const arrowIdx = Math.max(1, Math.min(pts.length - 1, Math.floor(pts.length * 0.65)));
+        const [sx1, sy1, z1] = projLonLat(pts[arrowIdx - 1][0], pts[arrowIdx - 1][1]);
+        const [sx2, sy2, z2] = projLonLat(pts[arrowIdx][0], pts[arrowIdx][1]);
+        if (z1 > 0.08 && z2 > 0.08 && onScreen(sx2, sy2)) {
+          drawCanvasArrowhead(ctx, sx1, sy1, sx2, sy2, arc.color || '#f59e0b', 6.0);
+        }
       });
     }
     const ethicsJobs = [
@@ -1626,24 +1730,43 @@ export default function InteractiveCanvasGlobe3D({
       if (!on || !layerCache[key]?.items) return;
       layerCache[key].items.forEach((item) => {
         if (typeof item.lat !== 'number' || typeof item.lon !== 'number') return;
+        if (key === 'supplyChain' && supplyChainStageFilter !== 'all' && item.stage !== supplyChainStageFilter) {
+          return;
+        }
         const [sx, sy, z] = projLonLat(item.lon, item.lat);
         if (z < 0.04 || !onScreen(sx, sy)) return;
         const col = item.color || '#a855f7';
         ctx.beginPath();
-        ctx.arc(sx, sy, 7.6, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 8.0, 0, Math.PI * 2);
         ctx.fillStyle = `${col}2a`;
         ctx.fill();
-        ctx.beginPath();
-        ctx.arc(sx, sy, 5.0, 0, Math.PI * 2);
-        ctx.fillStyle = col;
-        ctx.fill();
-        ctx.lineWidth = 1.3;
-        ctx.strokeStyle = '#ffffff';
-        ctx.stroke();
+        if (key === 'supplyChain') {
+          drawSupplyChainStageShape(ctx, item.stage || 'extraction', sx, sy, 5.2, col, '#ffffff');
+          if (zoom >= 1.55 || item.severity >= 5) {
+            ctx.font = 'bold 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.fillStyle = palette.isLight ? '#0f172a' : '#e2e8f0';
+            const shortLbl = item.mineral ? `${item.country?.slice(0, 10) || ''}: ${item.mineral.split('/')[0].trim().slice(0, 14)}` : (item.name || '').slice(0, 18);
+            ctx.fillText(shortLbl, sx + 8.5, sy + 3);
+          }
+        } else {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 5.0, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.lineWidth = 1.3;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
         hitPoints.push({
           x: sx, y: sy, r: 9.5, priority: 6, tooltipType: 'regulation',
           title: `${icon} ${item.title || item.name}`,
-          details: { Country: item.country || 'Global', Source: item.source || 'Observatory' },
+          details: key === 'supplyChain'
+            ? {
+                Stage: item.stageLabel || item.stage,
+                Input: item.mineral || 'Compute Feedstock',
+                Share: item.globalShare || 'Key Node'
+              }
+            : { Country: item.country || 'Global', Source: item.source || 'Observatory' },
           payload: { ...item, isEthicsOverlay: true, title: item.title || item.name }
         });
       });
@@ -1983,9 +2106,11 @@ export default function InteractiveCanvasGlobe3D({
     gpsJammingEnabled,
     dataCentersEnabled,
     aiRegulationsEnabled,
+    aiCaseLawEnabled,
     censorshipEnabled,
     envJusticeEnabled,
     supplyChainEnabled,
+    supplyChainStageFilter,
     biometricWelfareEnabled,
     aiLaborEnabled,
     temporalReplayActive,

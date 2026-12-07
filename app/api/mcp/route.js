@@ -14,6 +14,7 @@ import { computeAdmiraltyGrade, computeContentHash, normalizeSignalId } from '@/
 import { runSovDashAiTurn } from '@/lib/sovdashAiEngine';
 import { getMonthlyUsage, incrementMonthlyUsage, searchPrivateWorkspaceDocs } from '@/lib/teamWorkspaceDb';
 import { callLexMachinaTool } from '@/lib/lexMachinaClient';
+import { filterAiCaseLaw } from '@/lib/aiCaseLaw';
 
 export const dynamic = 'force-dynamic';
 
@@ -201,6 +202,19 @@ const MCP_TOOLS = [
         jurisdiction: { type: 'string', description: 'Optional jurisdiction code, e.g. eu, us, gb, cn, intl' },
         days: { type: 'integer', minimum: 1, maximum: 90, default: 14 },
         limit: { type: 'integer', minimum: 1, maximum: 50, default: 20 }
+      }
+    }
+  },
+  {
+    name: 'search_ai_caselaw',
+    description:
+      'Search landmark global AI litigation & court precedents (Copyright & Training, Biometrics & Privacy, Algorithmic Bias & Welfare, Safety/Hallucination Tort, Labor/Gig AI) with dockets, holdings, and verified court URLs.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Keyword query across case name, court, docket, or legal holding.' },
+        domain: { type: 'string', description: 'Optional legal domain filter.' },
+        region: { type: 'string', description: 'Optional region filter (Americas, Europe & UK, Asia-Pacific, Africa).' }
       }
     }
   }
@@ -567,6 +581,20 @@ export async function POST(request) {
       return rpcOk(
         id,
         { content: [{ type: 'text', text: JSON.stringify(changes, null, 2) }], structuredContent: changes },
+        access.responseHeaders
+      );
+    }
+
+    if (toolName === 'search_ai_caselaw') {
+      const cases = filterAiCaseLaw({
+        domain: args.domain || 'All',
+        region: args.region || 'All',
+        q: args.query || ''
+      });
+      const payload = { count: cases.length, cases, endpoint: 'https://app.sovdash.com/api/v1/cases', quota: access.quota };
+      return rpcOk(
+        id,
+        { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }], structuredContent: payload },
         access.responseHeaders
       );
     }

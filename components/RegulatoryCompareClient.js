@@ -2,16 +2,16 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { Copy, Check, Scale, History, Printer, Lock } from 'lucide-react';
+import { Copy, Check, Scale, History, Printer, Lock, Search, X } from 'lucide-react';
 import { DIFF_DIMENSIONS, REGULATORY_DIFF_PROFILES } from '@/lib/governanceIndex';
 
 const LEGAL_DIFF_VERSION_HISTORY = [
   {
     date: '2026-08-02',
     slug: 'eu',
-    jurisdiction: 'European Union (EU AI Act)',
-    changeType: 'STATUTORY ENFORCEMENT MILESTONE',
-    summary: 'Full applicability of High-Risk AI System obligations (Annex III) and national market surveillance penalties up to 7% global turnover.'
+    jurisdiction: 'European Union (EU AI Act Art. 50 & Omnibus Reg. 2026/1744)',
+    changeType: 'STATUTORY TRANSPARENCY & DEADLINE',
+    summary: 'Article 50 deepfake/synthetic labeling & national regulatory sandboxes active; High-Risk Annex III compliance aligned to Dec 2, 2027.'
   },
   {
     date: '2026-01-22',
@@ -23,9 +23,23 @@ const LEGAL_DIFF_VERSION_HISTORY = [
   {
     date: '2026-01-01',
     slug: 'us-ca',
-    jurisdiction: 'California (SB 53 · TFAIA)',
+    jurisdiction: 'California (SB 53 TFAIA & AB 2013)',
     changeType: 'TRANSPARENCY & WHISTLEBLOWER RULE',
-    summary: 'Frontier AI Safety Frameworks, catastrophic risk incident reporting (15-day standard / 24-hour imminent), and whistleblower protections active.'
+    summary: 'Frontier AI Safety Frameworks, catastrophic risk incident reporting (15-day standard / 24-hour imminent), training-data disclosures, and whistleblower protections active.'
+  },
+  {
+    date: '2026-01-01',
+    slug: 'us-tx',
+    jurisdiction: 'Texas (TRAIGA · HB 149)',
+    changeType: 'ENACTED STATE AI ACT',
+    summary: 'Prohibits social scoring, unlawful biometric tracking & manipulation; AG enforcement with $10k–$200k per uncured violation.'
+  },
+  {
+    date: '2025-09-01',
+    slug: 'cn',
+    jurisdiction: 'China (CAC Synthetic Labeling Measures)',
+    changeType: 'MANDATORY METADATA RULE',
+    summary: 'Mandatory explicit + implicit cryptographic metadata watermarking nationwide for generative AI services under CAC.'
   },
   {
     date: '2025-08-02',
@@ -59,6 +73,8 @@ const PRESETS = [
 
 export default function RegulatoryCompareClient() {
   const [selectedSlugs, setSelectedSlugs] = useState(['eu', 'us-ca', 'kr', 'gb']);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filterRowsBySearch, setFilterRowsBySearch] = useState(false);
   const [copiedMd, setCopiedMd] = useState(false);
   const [historyUnlocked, setHistoryUnlocked] = useState(false);
   const [brandHeader, setBrandHeader] = useState('');
@@ -82,6 +98,32 @@ export default function RegulatoryCompareClient() {
     () => selectedSlugs.map((s) => REGULATORY_DIFF_PROFILES.find((p) => p.slug === s)).filter(Boolean),
     [selectedSlugs]
   );
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const matchingProfiles = useMemo(() => {
+    if (!normalizedQuery) return REGULATORY_DIFF_PROFILES;
+    return REGULATORY_DIFF_PROFILES.filter((p) => {
+      const hay = `${p.name} ${p.iso} ${p.postureTag || ''} ${DIFF_DIMENSIONS.map((d) => `${d.label} ${p[d.key] || ''}`).join(' ')}`.toLowerCase();
+      return hay.includes(normalizedQuery);
+    });
+  }, [normalizedQuery]);
+
+  const displayedDimensions = useMemo(() => {
+    if (!normalizedQuery || !filterRowsBySearch) return DIFF_DIMENSIONS;
+    return DIFF_DIMENSIONS.filter((dim) => {
+      if (dim.label.toLowerCase().includes(normalizedQuery)) return true;
+      return selectedProfiles.some((p) => String(p[dim.key] || '').toLowerCase().includes(normalizedQuery));
+    });
+  }, [normalizedQuery, filterRowsBySearch, selectedProfiles]);
+
+  const filteredHistory = useMemo(() => {
+    const base = historyUnlocked ? LEGAL_DIFF_VERSION_HISTORY : LEGAL_DIFF_VERSION_HISTORY.slice(0, 3);
+    if (!normalizedQuery) return base;
+    return LEGAL_DIFF_VERSION_HISTORY.filter((item) =>
+      `${item.date} ${item.jurisdiction} ${item.changeType} ${item.summary}`.toLowerCase().includes(normalizedQuery)
+    );
+  }, [historyUnlocked, normalizedQuery]);
 
   const toggleJurisdiction = (slug) => {
     setSelectedSlugs((prev) => {
@@ -199,12 +241,99 @@ export default function RegulatoryCompareClient() {
           </div>
         </div>
 
+        {/* Jurisdiction & Clause Full-Text Search Bar */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+          <div style={{ position: 'relative', flex: '1 1 280px', minWidth: '220px' }}>
+            <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)', pointerEvents: 'none' }} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search jurisdictions, statutes, thresholds, obligations (e.g. biometric, FLOP, watermark, whistleblower, GDPR)..."
+              aria-label="Search regulatory comparison matrix"
+              style={{
+                width: '100%',
+                padding: '8px 30px 8px 32px',
+                borderRadius: '7px',
+                border: '1px solid var(--sov-border)',
+                background: 'var(--sov-card-bg)',
+                color: 'var(--sov-text)',
+                fontSize: '12px',
+                outline: 'none'
+              }}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear comparison search"
+                style={{
+                  position: 'absolute',
+                  right: '8px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--sov-muted)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  padding: '2px'
+                }}
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
+
+          {normalizedQuery && (
+            <>
+              <button
+                type="button"
+                onClick={() => setFilterRowsBySearch((v) => !v)}
+                style={{
+                  padding: '7px 11px',
+                  borderRadius: '6px',
+                  border: `1px solid ${filterRowsBySearch ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
+                  background: filterRowsBySearch ? 'var(--sov-accent-soft)' : 'var(--sov-card-bg)',
+                  color: filterRowsBySearch ? 'var(--sov-accent)' : 'var(--sov-muted)',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                {filterRowsBySearch ? 'Showing Matching Dimensions Only' : 'Highlight Only (All Rows)'}
+              </button>
+
+              {matchingProfiles.length >= 2 && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlugs(matchingProfiles.slice(0, 4).map((p) => p.slug))}
+                  style={{
+                    padding: '7px 11px',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(16, 185, 129, 0.45)',
+                    background: 'rgba(16, 185, 129, 0.12)',
+                    color: '#34d399',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  Load Top {Math.min(4, matchingProfiles.length)} Matching ({matchingProfiles.length} found)
+                </button>
+              )}
+            </>
+          )}
+        </div>
+
         {/* Jurisdiction Pills */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
           <span style={{ fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', fontWeight: 700 }}>
             SELECT 2–4 JURISDICTIONS ({selectedSlugs.length}/4):
           </span>
-          {REGULATORY_DIFF_PROFILES.map((j) => {
+          {matchingProfiles.length === 0 ? (
+            <span style={{ fontSize: '12px', color: 'var(--sov-muted)' }}>No tracked jurisdiction matches &ldquo;{searchQuery}&rdquo;.</span>
+          ) : matchingProfiles.map((j) => {
             const active = selectedSlugs.includes(j.slug);
             return (
               <button
@@ -277,24 +406,54 @@ export default function RegulatoryCompareClient() {
             </tr>
           </thead>
           <tbody>
-            {DIFF_DIMENSIONS.map((dim) => (
-              <tr key={dim.key} style={{ borderBottom: '1px solid var(--sov-border)' }}>
+            {displayedDimensions.length === 0 ? (
+              <tr>
+                <td colSpan={selectedProfiles.length + 1} style={{ padding: '20px', textAlign: 'center', color: 'var(--sov-muted)' }}>
+                  No statutory dimensions in the selected jurisdictions matched &ldquo;{searchQuery}&rdquo;.
+                </td>
+              </tr>
+            ) : displayedDimensions.map((dim) => {
+              const rowMatches = normalizedQuery && (
+                dim.label.toLowerCase().includes(normalizedQuery) ||
+                selectedProfiles.some((p) => String(p[dim.key] || '').toLowerCase().includes(normalizedQuery))
+              );
+              return (
+              <tr
+                key={dim.key}
+                style={{
+                  borderBottom: '1px solid var(--sov-border)',
+                  background: rowMatches ? 'rgba(56, 189, 248, 0.08)' : 'transparent'
+                }}
+              >
                 <td style={{ padding: '13px 16px', fontWeight: 700, color: 'var(--sov-sky)', verticalAlign: 'top' }}>
                   {dim.label}
                 </td>
-                {selectedProfiles.map((p) => (
-                  <td key={p.slug} style={{ padding: '13px 16px', color: 'var(--sov-text)', lineHeight: 1.55, verticalAlign: 'top' }}>
-                    {p[dim.key]}
-                  </td>
-                ))}
+                {selectedProfiles.map((p) => {
+                  const cellMatches = normalizedQuery && String(p[dim.key] || '').toLowerCase().includes(normalizedQuery);
+                  return (
+                    <td
+                      key={p.slug}
+                      style={{
+                        padding: '13px 16px',
+                        color: 'var(--sov-text)',
+                        lineHeight: 1.55,
+                        verticalAlign: 'top',
+                        borderLeft: cellMatches ? '2px solid var(--sov-accent)' : 'none'
+                      }}
+                    >
+                      {p[dim.key]}
+                    </td>
+                  );
+                })}
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>
 
       <div className="sov-mobile-cards">
-        {DIFF_DIMENSIONS.map((dim) => (
+        {displayedDimensions.map((dim) => (
           <div
             key={dim.key}
             style={{
@@ -372,7 +531,7 @@ export default function RegulatoryCompareClient() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '10px' }}>
-          {(historyUnlocked ? LEGAL_DIFF_VERSION_HISTORY : LEGAL_DIFF_VERSION_HISTORY.slice(0, 2)).map((item) => (
+          {filteredHistory.map((item) => (
             <div
               key={`${item.date}-${item.slug}`}
               style={{

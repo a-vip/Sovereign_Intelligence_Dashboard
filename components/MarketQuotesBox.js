@@ -18,16 +18,20 @@ import {
   Trash2,
   Lock,
   MapPin,
-  GitCompare
+  GitCompare,
+  Download
 } from 'lucide-react';
 import WidgetInfoTooltip from './WidgetInfoTooltip';
 
-const CATEGORIES = ['All', 'Watchlist', 'Indices', 'AI', 'Defense', 'Macro', 'Crypto'];
+const CATEGORIES = ['All', 'Watchlist', 'Indices', 'AI', 'Energy', 'Defense', 'Macro', 'FX', 'Crypto'];
 const RANGES = ['1D', '5D', '1M', '3M', '6M', '1Y', '5Y'];
+const GUEST_WATCHLIST_KEY = 'sovdash_market_watchlist_v1';
 const COMPARE_PEERS = [
   { ticker: '^GSPC', label: 'S&P 500' },
   { ticker: 'NVDA', label: 'NVIDIA' },
   { ticker: 'TSM', label: 'TSMC' },
+  { ticker: 'ASML', label: 'ASML' },
+  { ticker: 'CEG', label: 'Constellation' },
   { ticker: '^VIX', label: 'VIX' },
   { ticker: 'GC=F', label: 'Gold' },
   { ticker: 'BZ=F', label: 'Brent Oil' },
@@ -640,7 +644,7 @@ export default function MarketQuotesBox({
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState(null);
 
-  // Filter, Sort & Search states
+  // Filter, Sort & Search states (global search bar always accessible in list mode)
   const [category, setCategory] = useState('All');
   const [sortBy, setSortBy] = useState('default'); // 'default' | 'symbol' | 'price' | 'change'
   const [sortDir, setSortDir] = useState('desc');
@@ -648,6 +652,7 @@ export default function MarketQuotesBox({
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [searching, setSearching] = useState(false);
+  const [customCompareInput, setCustomCompareInput] = useState('');
 
   // Custom Watchlist state (account-persisted when signed in)
   const [watchlist, setWatchlist] = useState([]);
@@ -681,7 +686,7 @@ export default function MarketQuotesBox({
     if (window.innerWidth < 768) {
       setPosition({ x: 10, y: 62 });
     } else {
-      setPosition({ x: Math.max(16, window.innerWidth - 388), y: 74 });
+      setPosition({ x: Math.max(24, Math.min(window.innerWidth - 400, 355)), y: 86 });
     }
   }, []);
 
@@ -695,19 +700,30 @@ export default function MarketQuotesBox({
     }));
   }, [selectedQuote, expandedChart]);
 
-  // Load authenticated user's saved custom watchlist
+  // Load saved custom watchlist (localStorage for guests + Neon Postgres sync when signed in)
   useEffect(() => {
+    let localList = [];
+    try {
+      const raw = localStorage.getItem(GUEST_WATCHLIST_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) localList = parsed;
+    } catch {}
+
     if (!currentUser?.email) {
-      setWatchlist([]);
+      setWatchlist(localList);
       return;
     }
     let alive = true;
     fetch('/api/markets/watchlist', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (alive && Array.isArray(d?.watchlist)) setWatchlist(d.watchlist);
+        if (alive && Array.isArray(d?.watchlist)) {
+          setWatchlist(d.watchlist.length > 0 ? d.watchlist : localList);
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (alive) setWatchlist(localList);
+      });
     return () => {
       alive = false;
     };
@@ -744,14 +760,15 @@ export default function MarketQuotesBox({
     return () => clearInterval(interval);
   }, [watchlist, fetchQuotes]);
 
-  // Debounced live global ticker search
+  // Debounced live global ticker search (runs when drawer open OR user types into inline search box)
   useEffect(() => {
-    if (!searchOpen) return;
+    const qTrim = searchQuery.trim();
+    if (!searchOpen && !qTrim) return;
     let cancelled = false;
     const timer = setTimeout(async () => {
       setSearching(true);
       try {
-        const res = await fetch(`/api/markets/search?q=${encodeURIComponent(searchQuery.trim())}`);
+        const res = await fetch(`/api/markets/search?q=${encodeURIComponent(qTrim)}`);
         const data = await res.json();
         if (!cancelled && Array.isArray(data.results)) {
           setSearchResults(data.results);
@@ -761,7 +778,7 @@ export default function MarketQuotesBox({
       } finally {
         if (!cancelled) setSearching(false);
       }
-    }, searchQuery.trim() ? 220 : 0);
+    }, qTrim ? 200 : 0);
     return () => {
       cancelled = true;
       clearTimeout(timer);
@@ -856,13 +873,22 @@ export default function MarketQuotesBox({
 
   const handleToggleWatchlist = async (item, e) => {
     if (e) e.stopPropagation();
-    if (!currentUser?.email) {
-      if (onRequireAuth) onRequireAuth();
-      return;
-    }
     const ticker = String(item.ticker || '').toUpperCase();
     if (!ticker || watchlistBusy) return;
     const exists = watchlistSet.has(ticker);
+
+    // Local persistence works immediately for guests and signed-in users
+    if (!currentUser?.email) {
+      setWatchlist((prev) => {
+        const next = exists
+          ? prev.filter((w) => String(w.ticker || '').toUpperCase() !== ticker)
+          : [{ ticker, name: item.name || item.symbol || ticker, category: item.category || 'Custom' }, ...prev].slice(0, 25);
+        try { localStorage.setItem(GUEST_WATCHLIST_KEY, JSON.stringify(next)); } catch {}
+        return next;
+      });
+      return;
+    }
+
     setWatchlistBusy(true);
     try {
       const res = await fetch('/api/markets/watchlist', {
@@ -882,6 +908,7 @@ export default function MarketQuotesBox({
       const data = await res.json();
       if (Array.isArray(data.watchlist)) {
         setWatchlist(data.watchlist);
+        try { localStorage.setItem(GUEST_WATCHLIST_KEY, JSON.stringify(data.watchlist)); } catch {}
       }
     } catch (err) {
       console.error('Watchlist update failed:', err);
@@ -1044,6 +1071,37 @@ export default function MarketQuotesBox({
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+          {selectedQuote && Array.isArray(historyData?.candles) && historyData.candles.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                const rows = [
+                  ['Timestamp', 'Open', 'High', 'Low', 'Close', 'Volume'],
+                  ...historyData.candles.map((c) => [new Date(c.t).toISOString(), c.o, c.h, c.l, c.c, c.v || 0])
+                ];
+                const csv = rows.map((r) => r.join(',')).join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const u = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = u;
+                a.download = `${selectedQuote.ticker.replace(/[^a-zA-Z0-9.-]/g, '_')}-${chartRange}-ohlcv.csv`;
+                a.click();
+                URL.revokeObjectURL(u);
+              }}
+              title="Download OHLCV series as CSV"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: 'var(--sov-muted)',
+                cursor: 'pointer',
+                padding: '4px',
+                display: 'flex',
+                alignItems: 'center'
+              }}
+            >
+              <Download size={13} />
+            </button>
+          )}
           {!selectedQuote && (
             <button
               type="button"
@@ -1261,14 +1319,17 @@ export default function MarketQuotesBox({
               </div>
             </div>
 
-            {/* Peer % Compare + 1-Click Locate Geo-Hub Bar */}
+            {/* Peer % Compare + Custom Symbol Input + 1-Click Locate Geo-Hub Bar */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '9px', color: 'var(--sov-muted)' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '9px', color: 'var(--sov-muted)', flexWrap: 'wrap' }}>
                 <GitCompare size={11} color="#a855f7" />
                 <span>Compare %:</span>
                 <select
-                  value={compareTicker}
-                  onChange={(e) => setCompareTicker(e.target.value)}
+                  value={COMPARE_PEERS.some((p) => p.ticker === compareTicker) ? compareTicker : ''}
+                  onChange={(e) => {
+                    setCompareTicker(e.target.value);
+                    setCustomCompareInput(e.target.value);
+                  }}
                   style={{
                     background: 'var(--sov-card-bg)',
                     border: compareTicker ? '1px solid #a855f7' : '1px solid var(--sov-border)',
@@ -1276,22 +1337,59 @@ export default function MarketQuotesBox({
                     color: compareTicker ? '#c084fc' : 'var(--sov-text)',
                     fontSize: '9px',
                     fontWeight: 700,
-                    padding: '2px 6px',
+                    padding: '2px 5px',
                     fontFamily: 'inherit',
                     outline: 'none',
                     cursor: 'pointer'
                   }}
                 >
-                  <option value="">None (Price Mode)</option>
+                  <option value="">Peer preset…</option>
                   {COMPARE_PEERS.filter((p) => p.ticker !== selectedQuote.ticker).map((p) => (
                     <option key={p.ticker} value={p.ticker}>
                       vs {p.label} ({p.ticker})
                     </option>
                   ))}
                 </select>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const clean = customCompareInput.trim().toUpperCase();
+                    if (clean) setCompareTicker(clean);
+                  }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                >
+                  <input
+                    type="text"
+                    value={customCompareInput}
+                    onChange={(e) => setCustomCompareInput(e.target.value)}
+                    placeholder="or ticker…"
+                    aria-label="Custom comparison ticker"
+                    style={{
+                      width: '68px',
+                      background: 'var(--sov-card-bg)',
+                      border: '1px solid var(--sov-border)',
+                      borderRadius: '4px',
+                      padding: '2px 5px',
+                      fontSize: '8.5px',
+                      color: 'var(--sov-text)',
+                      fontFamily: 'inherit',
+                      outline: 'none'
+                    }}
+                  />
+                  {compareTicker && (
+                    <button
+                      type="button"
+                      onClick={() => { setCompareTicker(''); setCustomCompareInput(''); }}
+                      title="Clear comparison overlay"
+                      style={{ background: 'transparent', border: 'none', color: 'var(--sov-muted)', cursor: 'pointer', fontSize: '11px', padding: '0 2px' }}
+                    >
+                      ×
+                    </button>
+                  )}
+                </form>
                 {compareData && historyData && (
                   <span style={{ fontWeight: 800, color: '#c084fc' }}>
-                    Δ {((historyData.changePct || 0) - (compareData.changePct || 0)) >= 0 ? '+' : ''}
+                    {compareTicker}: Δ {((historyData.changePct || 0) - (compareData.changePct || 0)) >= 0 ? '+' : ''}
                     {((historyData.changePct || 0) - (compareData.changePct || 0)).toFixed(1)}%
                   </span>
                 )}
@@ -1447,59 +1545,71 @@ export default function MarketQuotesBox({
       ) : (
         /* VIEW 2: CLEAN SCANNABLE LIVE MARKETS LIST */
         <>
-          {/* Optional Collapsible Ticker Search & Add Drawer */}
-          {searchOpen && (
-            <div
-              style={{
-                padding: '9px 12px',
-                borderBottom: '1px solid var(--sov-border)',
-                background: 'var(--sov-card-bg)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '7px'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search symbol or company (e.g. AAPL, TSM, BTC, EURUSD)..."
-                  autoFocus
-                  style={{
-                    flex: 1,
-                    background: 'var(--sov-panel-bg)',
-                    border: '1px solid var(--sov-border)',
-                    borderRadius: '6px',
-                    padding: '6px 8px',
-                    fontSize: '10.5px',
-                    color: 'var(--sov-text)',
-                    fontFamily: 'inherit',
-                    outline: 'none'
+          {/* Always-Visible Global Ticker Search Bar + Live Exchange Results Drawer */}
+          <div
+            style={{
+              padding: '7px 11px',
+              borderBottom: '1px solid var(--sov-border)',
+              background: 'var(--sov-card-bg)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '6px'
+            }}
+          >
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <Search size={11} style={{ position: 'absolute', left: '8px', color: 'var(--sov-muted)', pointerEvents: 'none' }} />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (!searchOpen) setSearchOpen(true);
+                }}
+                onFocus={() => setSearchOpen(true)}
+                placeholder="Search ANY ticker (AAPL, 005930.KS, VRT, EURUSD=X)..."
+                aria-label="Search global market tickers"
+                style={{
+                  flex: 1,
+                  background: 'var(--sov-panel-bg)',
+                  border: '1px solid var(--sov-border)',
+                  borderRadius: '6px',
+                  padding: '5px 24px 5px 24px',
+                  fontSize: '10px',
+                  color: 'var(--sov-text)',
+                  fontFamily: 'inherit',
+                  outline: 'none'
+                }}
+              />
+              {(searchQuery || searchOpen) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSearchOpen(false);
                   }}
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      color: 'var(--sov-muted)',
-                      cursor: 'pointer',
-                      fontSize: '12px'
-                    }}
-                  >
-                    ×
-                  </button>
-                )}
-              </div>
+                  title="Close search results"
+                  style={{
+                    position: 'absolute',
+                    right: '6px',
+                    background: 'transparent',
+                    border: 'none',
+                    color: 'var(--sov-muted)',
+                    cursor: 'pointer',
+                    fontSize: '13px',
+                    lineHeight: 1
+                  }}
+                >
+                  ×
+                </button>
+              )}
+            </div>
 
-              <div style={{ maxHeight: '156px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            {(searchOpen || searchQuery.trim().length > 0) && (
+              <div style={{ maxHeight: '164px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 {searching ? (
-                  <div style={{ fontSize: '10px', color: 'var(--sov-muted)', padding: '6px 2px' }}>Searching global exchanges…</div>
+                  <div style={{ fontSize: '10px', color: 'var(--sov-muted)', padding: '5px 2px' }}>Searching global exchanges…</div>
                 ) : searchResults.length === 0 ? (
-                  <div style={{ fontSize: '10px', color: 'var(--sov-muted)', padding: '6px 2px' }}>No matching instruments found.</div>
+                  <div style={{ fontSize: '10px', color: 'var(--sov-muted)', padding: '5px 2px' }}>Type a ticker symbol or company name to look up live quotes.</div>
                 ) : (
                   searchResults.map((item) => {
                     const saved = watchlistSet.has(item.ticker);
@@ -1523,8 +1633,8 @@ export default function MarketQuotesBox({
                           onClick={() => {
                             setSelectedQuote({
                               ticker: item.ticker,
-                              symbol: item.name,
-                              name: item.name,
+                              symbol: item.isDirectLookup ? item.ticker : item.name,
+                              name: item.isDirectLookup ? item.ticker : item.name,
                               category: item.category || 'Custom',
                               price: null,
                               change: 0
@@ -1553,7 +1663,7 @@ export default function MarketQuotesBox({
                         <button
                           type="button"
                           onClick={(e) => handleToggleWatchlist(item, e)}
-                          title={currentUser ? (saved ? 'Remove from Watchlist' : 'Add to Watchlist') : 'Sign in to save to Watchlist'}
+                          title={saved ? 'Remove from Watchlist' : 'Pin to Watchlist'}
                           style={{
                             padding: '4px 7px',
                             borderRadius: '5px',
@@ -1569,16 +1679,16 @@ export default function MarketQuotesBox({
                             flexShrink: 0
                           }}
                         >
-                          {saved ? <Trash2 size={10} /> : currentUser ? <Plus size={10} /> : <Lock size={9} />}
-                          {saved ? 'Remove' : 'Watch'}
+                          {saved ? <Trash2 size={10} /> : <Plus size={10} />}
+                          {saved ? 'Remove' : 'Pin'}
                         </button>
                       </div>
                     );
                   })
                 )}
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* Compact Live Geopolitical Macro Regime Strip */}
           {marketRegime && !searchOpen && (
@@ -1680,38 +1790,8 @@ export default function MarketQuotesBox({
             </button>
           </div>
 
-          {/* Watchlist Signed-Out Gate / Empty State */}
-          {category === 'Watchlist' && !currentUser ? (
-            <div style={{ padding: '20px 16px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-              <Lock size={18} color="var(--sov-accent)" />
-              <div style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--sov-text)' }}>
-                Save Your Custom Watchlist
-              </div>
-              <div style={{ fontSize: '10px', lineHeight: 1.5, color: 'var(--sov-muted)', fontFamily: 'system-ui, sans-serif' }}>
-                Sign in or create a free account to add any global stock, ETF, commodity, or crypto ticker and sync your watchlist across sessions.
-              </div>
-              {onRequireAuth && (
-                <button
-                  type="button"
-                  onClick={onRequireAuth}
-                  style={{
-                    marginTop: '4px',
-                    padding: '6px 12px',
-                    borderRadius: '6px',
-                    border: '1px solid var(--sov-accent)',
-                    background: 'var(--sov-accent-soft)',
-                    color: 'var(--sov-accent)',
-                    fontSize: '10px',
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit'
-                  }}
-                >
-                  Sign In / Sign Up →
-                </button>
-              )}
-            </div>
-          ) : category === 'Watchlist' && displayedQuotes.length === 0 ? (
+          {/* Watchlist Empty State (works for both guests & signed-in accounts) */}
+          {category === 'Watchlist' && displayedQuotes.length === 0 ? (
             <div style={{ padding: '20px 16px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
               <Star size={18} color="#f59e0b" />
               <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--sov-text)' }}>Your Watchlist is Empty</div>
@@ -1776,7 +1856,7 @@ export default function MarketQuotesBox({
                         <button
                           type="button"
                           onClick={(e) => handleToggleWatchlist(q, e)}
-                          title={currentUser ? (isStarred ? 'Remove from Watchlist' : 'Save to Watchlist') : 'Sign in to customize Watchlist'}
+                          title={isStarred ? 'Remove from Watchlist' : 'Pin to Watchlist'}
                           style={{
                             marginLeft: 'auto',
                             background: 'transparent',
@@ -1784,7 +1864,7 @@ export default function MarketQuotesBox({
                             padding: '2px',
                             cursor: 'pointer',
                             color: isStarred ? '#f59e0b' : 'var(--sov-muted)',
-                            opacity: isStarred ? 1 : 0.35,
+                            opacity: isStarred ? 1 : 0.45,
                             display: 'inline-flex',
                             flexShrink: 0
                           }}
@@ -1818,16 +1898,10 @@ export default function MarketQuotesBox({
               color: 'var(--sov-muted)'
             }}
           >
-            <span>Click any ticker for OHLC candles & history</span>
+            <span>{displayedQuotes.length} assets · OHLCV candles &amp; technicals</span>
             <button
               type="button"
-              onClick={() => {
-                if (!currentUser && onRequireAuth) {
-                  onRequireAuth();
-                } else {
-                  setSearchOpen(true);
-                }
-              }}
+              onClick={() => setSearchOpen((o) => !o)}
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -1839,7 +1913,7 @@ export default function MarketQuotesBox({
                 padding: 0
               }}
             >
-              {currentUser ? '+ Add Ticker' : 'Customize →'}
+              + Global Ticker Search
             </button>
           </div>
         </>

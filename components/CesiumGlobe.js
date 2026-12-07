@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import EqualEarthMap2D from './EqualEarthMap2D';
 import InteractiveCanvasGlobe3D from './InteractiveCanvasGlobe3D';
+import SupplyChainStageBar, { drawSupplyChainStageShape } from './SupplyChainStageBar';
 
 const SEV_COLORS = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
 const GOOGLE_API_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '').replace(/['"]/g, '');
@@ -131,6 +132,7 @@ const createReticleCanvas = (color = '#00f0ff', size = 32) => {
   return canvas;
 };
 
+
 const createEmojiCanvas = (emoji, size = 32) => {
   if (typeof document === 'undefined') return null;
   const cacheKey = `emoji-${emoji}-${size}`;
@@ -150,6 +152,7 @@ const createEmojiCanvas = (emoji, size = 32) => {
   canvasCache[cacheKey] = canvas;
   return canvas;
 };
+
 
 const createCircleCanvas = (color, size = 16, outlineColor = '#ffffff', outlineWidth = 1.5) => {
   if (typeof document === 'undefined') return null;
@@ -183,6 +186,7 @@ const createCircleCanvas = (color, size = 16, outlineColor = '#ffffff', outlineW
   canvasCache[cacheKey] = canvas;
   return canvas;
 };
+
 
 const createDiamondCanvas = (color = '#f59e0b', size = 12, outlineColor = '#0f172a', outlineWidth = 1.4) => {
   if (typeof document === 'undefined') return null;
@@ -218,6 +222,21 @@ const createDiamondCanvas = (color = '#f59e0b', size = 12, outlineColor = '#0f17
   ctx.strokeStyle = outlineColor;
   ctx.stroke();
 
+  canvasCache[cacheKey] = canvas;
+  return canvas;
+};
+
+
+const createStageMarkerCanvas = (stage = 'extraction', color = '#f59e0b', outlineColor = '#0f172a') => {
+  if (typeof document === 'undefined') return null;
+  const cacheKey = `sc-stage-${stage}-${color}-${outlineColor}`;
+  if (canvasCache[cacheKey]) return canvasCache[cacheKey];
+  const size = 20;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  drawSupplyChainStageShape(ctx, stage, size / 2, size / 2, 5.2, color, outlineColor);
   canvasCache[cacheKey] = canvas;
   return canvas;
 };
@@ -265,6 +284,7 @@ const createSatelliteGlyphCanvas = (color = '#38bdf8', isSelected = false) => {
   return canvas;
 };
 
+
 const createClusterCanvas = (count, color = '#38bdf8') => {
   if (typeof document === 'undefined') return null;
   const label = count > 99 ? '99+' : String(count);
@@ -303,6 +323,7 @@ const createClusterCanvas = (count, color = '#38bdf8') => {
   return canvas;
 };
 
+
 const createDropletCanvas = (color, size = 32) => {
   if (typeof document === 'undefined') return null;
   const cacheKey = `droplet-${color}-${size}`;
@@ -324,6 +345,7 @@ const createDropletCanvas = (color, size = 32) => {
   return canvas;
 };
 
+
 const createPowerCanvas = (color, size = 32) => {
   if (typeof document === 'undefined') return null;
   const cacheKey = `power-${color}-${size}`;
@@ -344,6 +366,7 @@ const createPowerCanvas = (color, size = 32) => {
   canvasCache[cacheKey] = canvas;
   return canvas;
 };
+
 
 const CARTO_API_KEY = process.env.NEXT_PUBLIC_CARTO_API_KEY || 'cb1_2lpu_1_f2c6edda75611222b49c9464';
 const CARTO_DARK_MATTER_URL = `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`;
@@ -421,6 +444,7 @@ const GLOBE_LAYER_CACHE = {
   landingStations: null,
   dataCenters: null,
   aiRegulations: null,
+  aiCaseLaw: null,
   oilGas: null,
   gpsJamming: null,
   censorship: null,
@@ -619,6 +643,7 @@ export default function CesiumGlobe({
   gpsJammingEnabled = false,
   dataCentersEnabled = false,
   aiRegulationsEnabled = false,
+  aiCaseLawEnabled = false,
   censorshipEnabled = false,
   envJusticeEnabled = false,
   supplyChainEnabled = false,
@@ -643,6 +668,7 @@ export default function CesiumGlobe({
   const gpsJammingEntitiesRef = useRef([]);
   const dataCenterEntitiesRef = useRef([]);
   const aiRegulationsEntitiesRef = useRef([]);
+  const aiCaseLawEntitiesRef = useRef([]);
   const threatDataSourceRef = useRef(null);
   const threatEntitiesMapRef = useRef(new Map());
   const renderTimersRef = useRef([]);
@@ -685,6 +711,7 @@ export default function CesiumGlobe({
   const [forceHdWebgl, setForceHdWebgl] = useState(false);
   const [scriptsLoaded, setScriptsLoaded] = useState(() => typeof window !== 'undefined' && Boolean(window.Cesium));
   const [cesiumRetryNonce, setCesiumRetryNonce] = useState(0);
+  const [supplyChainStageFilter, setSupplyChainStageFilter] = useState('all');
   const contextLostRetriesRef = useRef(0);
   const prevMapModeRef = useRef(mapMode);
 
@@ -2100,13 +2127,37 @@ export default function CesiumGlobe({
           const isGpsJamming = getPropValue(props, 'isGpsJamming', false);
           const isDataCenter = getPropValue(props, 'isDataCenter', false);
           const isAiRegulation = getPropValue(props, 'isAiRegulation', false);
+          const isAiCaseLaw = getPropValue(props, 'isAiCaseLaw', false);
           const isWeatherStorm = getPropValue(props, 'isWeatherStorm', false);
           const isEthicsOverlay = getPropValue(props, 'isEthicsOverlay', false);
           const isTemporalMilestone = getPropValue(props, 'isTemporalMilestone', false);
           const title = getPropValue(props, 'title', hoveredEntity.name || '');
 
-          if (isCable || isLandingStation || isOilGas || isGpsJamming || isDataCenter || isAiRegulation || isWeatherStorm || isEthicsOverlay || isTemporalMilestone) {
-            if (isAiRegulation) {
+          if (isCable || isLandingStation || isOilGas || isGpsJamming || isDataCenter || isAiRegulation || isAiCaseLaw || isWeatherStorm || isEthicsOverlay || isTemporalMilestone) {
+            if (isAiCaseLaw) {
+              document.body.style.cursor = 'pointer';
+              const court = getPropValue(props, 'court', 'Court');
+              const docket = getPropValue(props, 'docket', '');
+              const domain = getPropValue(props, 'domain', 'AI Jurisprudence');
+              const status = getPropValue(props, 'status', 'Active');
+              const tooltipContent = `🏛️ ${title}\nCourt: ${court}\nDocket: ${docket}\nStatus: ${status}`;
+              if (typeof setHoverTooltipRef.current === 'function') {
+                setHoverTooltipRef.current({
+                  show: true,
+                  x: movement.endPosition.x,
+                  y: movement.endPosition.y,
+                  content: tooltipContent,
+                  type: 'regulation',
+                  title: `🏛️ ${title}`,
+                  details: {
+                    Court: court,
+                    Docket: docket,
+                    Domain: domain,
+                    Status: status
+                  }
+                });
+              }
+            } else if (isAiRegulation) {
               document.body.style.cursor = 'pointer';
               const status = getPropValue(props, 'status', 'Proposed');
               const jurisdiction = getPropValue(props, 'jurisdiction', 'Global');
@@ -2155,7 +2206,6 @@ export default function CesiumGlobe({
             } else if (isGpsJamming) {
               const catVal = getPropValue(props, 'category', 'none');
               if (catVal === 'none') {
-                // Ignore background honeycomb grid during interactive hover picks
                 document.body.style.cursor = 'default';
                 if (typeof setHoverTooltipRef.current === 'function') {
                   setHoverTooltipRef.current({ show: false, x: 0, y: 0, content: '', type: 'generic', title: '', details: null });
@@ -2164,8 +2214,14 @@ export default function CesiumGlobe({
               }
               
               document.body.style.cursor = 'pointer';
-              const intensityVal = getPropValue(props, 'intensity', 0);
-              const tooltipContent = `📡 GPS Interference Corridor\nRegion: ${title}\nSeverity: ${catVal.toUpperCase()}\nDegradation: ${(intensityVal * 100).toFixed(0)}%`;
+              const degPct = getPropValue(props, 'degradedPct', null);
+              const badAc = getPropValue(props, 'badAircraft', null);
+              const totAc = getPropValue(props, 'totalAircraft', null);
+              const hexId = getPropValue(props, 'hex', '');
+              const obsDate = getPropValue(props, 'date', '');
+              const pctLabel = degPct != null ? `${degPct}%` : `${(getPropValue(props, 'intensity', 0) * 100).toFixed(0)}%`;
+              const acLabel = badAc != null && totAc != null ? `${badAc} / ${totAc} aircraft` : 'ADS-B telemetry';
+              const tooltipContent = `📡 GPS Interference Corridor\nAirspace: ${title}\nSeverity: ${catVal.toUpperCase()}\nNACp Degraded: ${pctLabel} (${acLabel})`;
               
               if (typeof setHoverTooltipRef.current === 'function') {
                 setHoverTooltipRef.current({
@@ -2174,11 +2230,13 @@ export default function CesiumGlobe({
                   y: movement.endPosition.y,
                   content: tooltipContent,
                   type: 'gps',
-                  title: 'GPS Interference Corridor',
+                  title: '📡 GNSS / GPS Interference Zone',
                   details: {
-                    'Region': title,
+                    'Corridor': title,
                     'Severity': catVal.toUpperCase(),
-                    'Degradation': `${(intensityVal * 100).toFixed(0)}%`
+                    'Degraded Rate': `${pctLabel} (${acLabel})`,
+                    ...(hexId ? { 'H3 Cell': hexId } : {}),
+                    ...(obsDate ? { 'Date': obsDate } : {})
                   }
                 });
               }
@@ -2428,13 +2486,14 @@ export default function CesiumGlobe({
           const isGpsJamming = props && getPropValue(props, 'isGpsJamming', false);
           const isDataCenter = props && getPropValue(props, 'isDataCenter', false);
           const isAiRegulation = props && getPropValue(props, 'isAiRegulation', false);
+          const isAiCaseLaw = props && getPropValue(props, 'isAiCaseLaw', false);
           const isEthicsOverlay = props && getPropValue(props, 'isEthicsOverlay', false);
           const isTemporalMilestone = props && getPropValue(props, 'isTemporalMilestone', false);
           const isSat = getIsSatellite(entity);
           const isThreat = entity.id && entity.id.startsWith('threat-');
           const isLandmark = props && getPropValue(props, 'isLandmark', false);
 
-          if (isThreat || isSat || isCable || isLandingStation || isOilGas || isGpsJamming || isDataCenter || isAiRegulation || isEthicsOverlay || isTemporalMilestone) {
+          if (isThreat || isSat || isCable || isLandingStation || isOilGas || isGpsJamming || isDataCenter || isAiRegulation || isAiCaseLaw || isEthicsOverlay || isTemporalMilestone) {
             if (lastPickedFeatureRef.current && !lastPickedFeatureRef.current.isDestroyed?.()) {
               try { lastPickedFeatureRef.current.color = Cesium.Color.WHITE; } catch (e) {}
             }
@@ -3659,41 +3718,67 @@ export default function CesiumGlobe({
       const newEntities = [];
 
       data.cells.filter(cell => cell.category && cell.category !== 'none' && Number(cell.intensity) > 0).forEach(cell => {
-        const points = getHexagonPoints(cell.lat, cell.lon, cell.radiusKm);
-        
-        // Configurable opacity: less translucency representing more GPS jamming (severe is highly opaque, low is very translucent)
-        let opacity = 0.0; // Background mesh cells are empty/fully transparent by default
-        let outlineColor = Cesium.Color.fromCssColorString('#eab308').withAlpha(0.08); // Subtle, thin gold grid outline
-        
+        let points;
+        if (Array.isArray(cell.boundary) && cell.boundary.length >= 6) {
+          points = [];
+          cell.boundary.forEach(([bLat, bLon]) => {
+            if (Number.isFinite(bLat) && Number.isFinite(bLon)) {
+              points.push(bLon, bLat);
+            }
+          });
+          if (points.length < 12) points = getHexagonPoints(cell.lat, cell.lon, cell.radiusKm);
+        } else {
+          points = getHexagonPoints(cell.lat, cell.lon, cell.radiusKm);
+        }
+
+        let opacity = 0.0;
+        let outlineColor = Cesium.Color.fromCssColorString('#eab308').withAlpha(0.15);
+        let outlineWidth = 1.0;
+
         if (cell.category === 'high') {
-          opacity = 0.85; // Highly opaque crimson red
-          outlineColor = Cesium.Color.fromCssColorString('#ef4444').withAlpha(0.4);
+          opacity = 0.62;
+          outlineColor = Cesium.Color.fromCssColorString('#fca5a5').withAlpha(0.75);
+          outlineWidth = 1.3;
         } else if (cell.category === 'medium') {
-          opacity = 0.55; // Deep translucent orange
-          outlineColor = Cesium.Color.fromCssColorString('#f97316').withAlpha(0.35);
+          opacity = 0.44;
+          outlineColor = Cesium.Color.fromCssColorString('#fb923c').withAlpha(0.55);
+          outlineWidth = 1.0;
         } else if (cell.category === 'low') {
-          opacity = 0.28; // Neon translucent gold/yellow
-          outlineColor = Cesium.Color.fromCssColorString('#eab308').withAlpha(0.25);
+          opacity = 0.24;
+          outlineColor = Cesium.Color.fromCssColorString('#facc15').withAlpha(0.4);
+          outlineWidth = 0.85;
         }
 
         try {
           const entity = viewer.entities.add({
-            name: cell.source,
+            name: cell.source || cell.region,
             polygon: {
               hierarchy: Cesium.Cartesian3.fromDegreesArray(points),
-              material: opacity > 0 
-                ? Cesium.Color.fromCssColorString(cell.color).withAlpha(opacity)
+              material: opacity > 0
+                ? Cesium.Color.fromCssColorString(cell.color || '#ef4444').withAlpha(opacity)
                 : Cesium.Color.TRANSPARENT,
               outline: true,
-              outlineColor: outlineColor,
-              outlineWidth: 0.8, // Elegant hairline outline
+              outlineColor,
+              outlineWidth,
               heightReference: Cesium.HeightReference.CLAMP_TO_GROUND
             },
             properties: {
               isGpsJamming: true,
-              title: cell.source,
+              title: `${cell.region || cell.source || 'GNSS Interference Zone'} (${cell.degradedPct ?? Math.round((cell.intensity || 0) * 100)}% degraded)`,
+              region: cell.region || cell.source || 'Contested Airspace',
+              lat: cell.lat,
+              lon: cell.lon,
+              hex: cell.hex || '',
+              date: cell.date || '',
+              goodAircraft: cell.goodAircraft ?? null,
+              badAircraft: cell.badAircraft ?? null,
+              totalAircraft: cell.totalAircraft ?? null,
+              degradedPct: cell.degradedPct ?? null,
               intensity: cell.intensity,
-              category: cell.category
+              category: cell.category,
+              severity: cell.category === 'high' ? 4 : cell.category === 'medium' ? 3 : 2,
+              source: cell.source || 'GPSJam.org Live ADS-B (H3 Res-4)',
+              url: cell.url || 'https://gpsjam.org/'
             }
           });
           newEntities.push(entity);
@@ -3953,6 +4038,100 @@ export default function CesiumGlobe({
     };
   }, [aiRegulationsEnabled, scriptsLoaded, mapError, viewerReady, regulationsUpdateTrigger, mapMode, mapStyle]);
 
+  // E2. Landmark Global AI Case Law & Court Dockets Layer
+  useEffect(() => {
+    if (!viewerRef.current || !scriptsLoaded || mapError || !viewerReady) return;
+    const viewer = viewerRef.current;
+    const Cesium = window.Cesium;
+    if (!Cesium) return;
+
+    const is3DActive = mapMode === '3d' && mapStyle === 'buildings';
+    const targetHeight = is3DActive ? 0 : 18500.0;
+    const targetHeightRef = is3DActive
+      ? (Cesium.HeightReference.CLAMP_TO_3D_TILE || Cesium.HeightReference.CLAMP_TO_GROUND)
+      : Cesium.HeightReference.NONE;
+    const targetDisableDepthTest = is3DActive ? 0.0 : 1200000.0;
+    const eyeOffsetCase = new Cesium.Cartesian3(0.0, 0.0, -3200.0);
+
+    const clearAiCases = () => {
+      if (aiCaseLawEntitiesRef.current.length > 0) {
+        aiCaseLawEntitiesRef.current.forEach((entity) => {
+          if (viewer && !viewer.isDestroyed()) viewer.entities.remove(entity);
+        });
+        aiCaseLawEntitiesRef.current = [];
+        try { if (viewer && !viewer.isDestroyed()) viewer.scene.requestRender(); } catch {}
+      }
+    };
+
+    if (!aiCaseLawEnabled) {
+      clearAiCases();
+      return;
+    }
+
+    const drawAiCases = (data) => {
+      if (!data?.cases) return;
+      clearAiCases();
+      const buckets = {};
+      const newEntities = [];
+      data.cases.forEach((c) => {
+        if (typeof c.lon !== 'number' || typeof c.lat !== 'number') return;
+        const bk = `${c.lat.toFixed(1)},${c.lon.toFixed(1)}`;
+        const idx = buckets[bk] || 0;
+        buckets[bk] = idx + 1;
+        const angle = idx * 2.39996323;
+        const r = idx === 0 ? 0 : Math.min(0.45, 0.16 * Math.sqrt(idx));
+        const dLat = c.lat + r * Math.cos(angle);
+        const dLon = c.lon + (r * Math.sin(angle)) / Math.max(0.3, Math.cos((c.lat * Math.PI) / 180));
+        const isDecided = /decided|approved|settled/i.test(c.status || '');
+        const col = isDecided ? '#10b981' : '#a855f7';
+
+        try {
+          const ent = viewer.entities.add({
+            id: `case-${c.id}`,
+            name: c.name,
+            position: Cesium.Cartesian3.fromDegrees(dLon, dLat, targetHeight),
+            billboard: {
+              image: createDiamondCanvas(col, 11.5, '#fef08a', 1.6),
+              scaleByDistance: new Cesium.NearFarScalar(1.2e6, 1.05, 1.4e7, 0.72),
+              heightReference: targetHeightRef,
+              disableDepthTestDistance: targetDisableDepthTest,
+              horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+              verticalOrigin: Cesium.VerticalOrigin.CENTER,
+              eyeOffset: eyeOffsetCase
+            },
+            properties: {
+              ...c,
+              isAiCaseLaw: true,
+              title: c.name,
+              location: c.jurisdiction
+            }
+          });
+          newEntities.push(ent);
+        } catch {}
+      });
+      aiCaseLawEntitiesRef.current = newEntities;
+      scheduleSceneRenders(viewer);
+    };
+
+    if (GLOBE_LAYER_CACHE.aiCaseLaw) {
+      drawAiCases(GLOBE_LAYER_CACHE.aiCaseLaw);
+    } else {
+      fetch('/api/ai-cases')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d) {
+            GLOBE_LAYER_CACHE.aiCaseLaw = d;
+            drawAiCases(d);
+          }
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      clearAiCases();
+    };
+  }, [aiCaseLawEnabled, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle]);
+
   // F. Undersea Internet Fiber Optic Cables (TeleGeography Submarine Cable API)
   useEffect(() => {
     if (!viewerRef.current || !scriptsLoaded || mapError || !viewerReady) return;
@@ -4185,22 +4364,38 @@ export default function CesiumGlobe({
           if (!data) return;
           (data.arcs || []).forEach((arc, aIdx) => {
             if (!Array.isArray(arc.from) || !Array.isArray(arc.to)) return;
+            if (kind === 'supplyChain' && supplyChainStageFilter !== 'all' && arc.stageFrom !== supplyChainStageFilter && arc.stageTo !== supplyChainStageFilter) {
+              return;
+            }
+            const arcAnchors = [arc.from, ...(Array.isArray(arc.waypoints) ? arc.waypoints : []), arc.to];
+            const degPairs = [];
+            arcAnchors.forEach((pt) => {
+              if (Array.isArray(pt) && typeof pt[0] === 'number' && typeof pt[1] === 'number') {
+                degPairs.push(pt[1], pt[0]);
+              }
+            });
+            if (degPairs.length < 4) return;
+            const isEwasteArc = arc.stageTo === 'ewaste';
+            const cssCol = Cesium.Color.fromCssColorString(arc.color || '#38bdf8');
+            const material = isEwasteArc
+              ? new Cesium.PolylineDashMaterialProperty({ color: cssCol.withAlpha(0.85), dashLength: 14 })
+              : new Cesium.PolylineArrowMaterialProperty(cssCol.withAlpha(0.82));
             try {
               const ent = viewer.entities.add({
                 id: `ethics-arc-${kind}-${aIdx}`,
                 name: arc.name,
                 polyline: {
-                  positions: Cesium.Cartesian3.fromDegreesArray([arc.from[1], arc.from[0], arc.to[1], arc.to[0]]),
-                  width: 1.7,
+                  positions: Cesium.Cartesian3.fromDegreesArray(degPairs),
+                  width: isEwasteArc ? 2.1 : (arc.criticality === 'critical' ? 5.2 : 4.0),
                   arcType: Cesium.ArcType.GEODESIC,
-                  material: Cesium.Color.fromCssColorString(arc.color || '#38bdf8').withAlpha(0.75)
+                  material
                 },
                 properties: {
                   isEthicsOverlay: true,
                   title: arc.name,
                   country: 'Global Supply Chain',
-                  metricLabel: 'Corridor',
-                  metricValue: 'Extractive / Semiconductor Flow',
+                  metricLabel: arc.transportMode || 'Corridor',
+                  metricValue: `${arc.stageFrom || ''} -> ${arc.stageTo || ''} (${arc.material || 'Compute'})`,
                   source: 'USGS / ASML / CSET'
                 }
               });
@@ -4210,29 +4405,35 @@ export default function CesiumGlobe({
 
           (data.items || []).forEach(item => {
             if (typeof item.lat !== 'number' || typeof item.lon !== 'number') return;
+            if (kind === 'supplyChain' && supplyChainStageFilter !== 'all' && item.stage !== supplyChainStageFilter) {
+              return;
+            }
             const color = item.color || '#a855f7';
             const metricLabel =
               kind === 'censorship' ? 'OONI Blocks'
                 : kind === 'environmental' ? 'Water / Carbon'
-                : kind === 'supplyChain' ? 'Mineral / Stage'
+                : kind === 'supplyChain' ? 'Stage / Mineral'
                 : kind === 'biometricWelfare' ? 'Legal Status'
                 : 'Hourly Wage';
             const metricValue =
               kind === 'censorship' ? `${(item.confirmedBlocks || 0).toLocaleString()} (${item.blockRatePct || 0}%)`
                 : kind === 'environmental' ? `${item.waterStress} · ${item.carbonIntensity}g/kWh`
-                : kind === 'supplyChain' ? `${item.stage?.toUpperCase()} · ${item.mineral}`
+                : kind === 'supplyChain' ? `${item.stageLabel || item.stage?.toUpperCase()} · ${item.mineral}`
                 : kind === 'biometricWelfare' ? (item.status || 'Active')
                 : (item.typicalHourlyUsd || 'Verified');
 
             try {
+              const markerImage = kind === 'supplyChain'
+                ? createStageMarkerCanvas(item.stage || 'extraction', color, '#ffffff')
+                : kind === 'environmental'
+                  ? createDiamondCanvas(color, 11.5, '#0f172a', 1.4)
+                  : createCircleCanvas(color, 10.5, '#0f172a', 1.4);
               const ent = viewer.entities.add({
                 id: `ethics-${kind}-${item.id}`,
                 name: item.name,
                 position: Cesium.Cartesian3.fromDegrees(item.lon, item.lat, is3DActive ? 0 : 14500.0),
                 billboard: {
-                  image: kind === 'supplyChain' || kind === 'environmental'
-                    ? createDiamondCanvas(color, 11.5, '#0f172a', 1.4)
-                    : createCircleCanvas(color, 10.5, '#0f172a', 1.4),
+                  image: markerImage,
                   scaleByDistance: new Cesium.NearFarScalar(1.2e6, 1.05, 1.8e7, 0.76),
                   horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
                   verticalOrigin: Cesium.VerticalOrigin.CENTER,
@@ -4267,7 +4468,7 @@ export default function CesiumGlobe({
       cancelled = true;
       clearEthics();
     };
-  }, [censorshipEnabled, envJusticeEnabled, supplyChainEnabled, biometricWelfareEnabled, aiLaborEnabled, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle]);
+  }, [censorshipEnabled, envJusticeEnabled, supplyChainEnabled, supplyChainStageFilter, biometricWelfareEnabled, aiLaborEnabled, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle]);
 
   // I. Longitudinal Temporal Replay & Before/After Compute-Regulation Globe Layer
   useEffect(() => {
@@ -4487,9 +4688,11 @@ export default function CesiumGlobe({
         gpsJammingEnabled={gpsJammingEnabled}
         dataCentersEnabled={dataCentersEnabled}
         aiRegulationsEnabled={aiRegulationsEnabled}
+        aiCaseLawEnabled={aiCaseLawEnabled}
         censorshipEnabled={censorshipEnabled}
         envJusticeEnabled={envJusticeEnabled}
         supplyChainEnabled={supplyChainEnabled}
+        supplyChainStageFilter={supplyChainStageFilter}
         biometricWelfareEnabled={biometricWelfareEnabled}
         aiLaborEnabled={aiLaborEnabled}
         temporalReplayActive={temporalReplayActive}
@@ -4528,9 +4731,11 @@ export default function CesiumGlobe({
         gpsJammingEnabled={gpsJammingEnabled}
         dataCentersEnabled={dataCentersEnabled}
         aiRegulationsEnabled={aiRegulationsEnabled}
+        aiCaseLawEnabled={aiCaseLawEnabled}
         censorshipEnabled={censorshipEnabled}
         envJusticeEnabled={envJusticeEnabled}
         supplyChainEnabled={supplyChainEnabled}
+        supplyChainStageFilter={supplyChainStageFilter}
         biometricWelfareEnabled={biometricWelfareEnabled}
         aiLaborEnabled={aiLaborEnabled}
         temporalReplayActive={temporalReplayActive}
@@ -4565,6 +4770,15 @@ export default function CesiumGlobe({
           transition: 'opacity 0.3s ease'
         }} 
       />
+
+      {/* 7-Stage AI Supply Chain Legend & Interactive Stage Filter Bar */}
+      {supplyChainEnabled && (
+        <SupplyChainStageBar
+          activeStage={supplyChainStageFilter}
+          onSelectStage={setSupplyChainStageFilter}
+          isCompact={typeof window !== 'undefined' && window.innerWidth < 768}
+        />
+      )}
 
       {/* 2D Equal Earth Mode / 3D Globe Quick Switcher Badge */}
       {is2DActive && (

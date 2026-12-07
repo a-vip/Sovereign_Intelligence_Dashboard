@@ -9,7 +9,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Loader2, ChevronDown, ChevronRight, Check, X } from 'lucide-react';
+import { ExternalLink, Loader2, ChevronDown, ChevronRight, Check, X, Search } from 'lucide-react';
 
 const REPO_URL = 'https://github.com/a-vip/lex-machina';
 
@@ -350,11 +350,23 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
   const [catalog, setCatalog] = useState({}); // path -> instrument meta
   const [instrument, setInstrument] = useState(instrumentPaths[0]);
   const [article, setArticle] = useState(defaultArticle || (instrumentPaths[0] === 'eu/ai-act' ? '50' : '1'));
-  const [mode, setMode] = useState('text'); // text | applicability | redline
+  const [mode, setMode] = useState('text'); // text | applicability | redline | search
+  const [corpusQuery, setCorpusQuery] = useState('');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [traces, setTraces] = useState([]);
+
+  const filteredInstrumentPaths = useMemo(() => {
+    const q = corpusQuery.trim().toLowerCase();
+    if (!q) return instrumentPaths;
+    const allPaths = Object.keys(catalog).length ? Object.keys(catalog) : instrumentPaths;
+    const matches = allPaths.filter((p) => {
+      const m = catalog[p];
+      return `${p} ${m?.short_title || ''} ${m?.title || ''} ${m?.jurisdiction || ''}`.toLowerCase().includes(q);
+    });
+    return matches.length ? matches : instrumentPaths;
+  }, [corpusQuery, instrumentPaths, catalog]);
 
   useEffect(() => {
     setInstrument(instrumentPaths[0]);
@@ -389,7 +401,14 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
       setResult(null);
       try {
         let json;
-        if (nextMode === 'applicability') {
+        if (nextMode === 'search') {
+          const q = corpusQuery.trim();
+          if (q.length < 2) throw new Error('Enter at least 2 characters to search primary law & case law.');
+          json = await callLex('search_corpus', {
+            query: q,
+            ...(jurisdiction ? { jurisdiction } : {})
+          });
+        } else if (nextMode === 'applicability') {
           json = await callLex('check_applicability', {
             instrument_path: instrument,
             provision,
@@ -416,7 +435,7 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         setLoading(false);
       }
     },
-    [instrument, provision, mode, versions, substantiveVersions]
+    [instrument, provision, mode, versions, substantiveVersions, corpusQuery, jurisdiction]
   );
 
   const inputStyle = {
@@ -455,9 +474,32 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         <span style={chip('#38bdf8')}>MODEL CONTEXT PROTOCOL</span>
       </header>
 
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          run('search');
+        }}
+        style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}
+      >
+        <div style={{ position: 'relative', flex: '1 1 240px', minWidth: '200px' }}>
+          <Search size={13} style={{ position: 'absolute', left: '9px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)', pointerEvents: 'none' }} />
+          <input
+            type="text"
+            value={corpusQuery}
+            onChange={(e) => setCorpusQuery(e.target.value)}
+            placeholder="Search primary law & case law corpus (e.g. Article 50, fair use, Clearview, PNT)..."
+            aria-label="Search primary law corpus"
+            style={{ ...inputStyle, width: '100%', paddingLeft: '28px' }}
+          />
+        </div>
+        <button type="submit" style={btn(mode === 'search' && !!result)}>
+          Search Corpus
+        </button>
+      </form>
+
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
         <select value={instrument} onChange={(e) => setInstrument(e.target.value)} style={{ ...inputStyle, minWidth: '220px' }} aria-label="Instrument">
-          {instrumentPaths.map((p) => (
+          {filteredInstrumentPaths.map((p) => (
             <option key={p} value={p}>
               {catalog[p]?.short_title || p}
             </option>
@@ -493,6 +535,50 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
       </div>
 
       {error && <div style={{ fontSize: '11.5px', color: '#ef4444' }}>{error}</div>}
+
+      {result && mode === 'search' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)' }}>
+            Matched {(result.results || result.hits || []).length} primary clauses / cases for &ldquo;{corpusQuery}&rdquo;
+          </div>
+          <div style={{ maxHeight: '300px', overflow: 'auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            {(result.results || result.hits || []).slice(0, 12).map((hit, idx) => (
+              <div
+                key={idx}
+                style={{
+                  padding: '8px 10px',
+                  borderRadius: '7px',
+                  background: 'var(--sov-panel-bg)',
+                  border: '1px solid var(--sov-border)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '11px' }}>
+                  <strong style={{ color: 'var(--sov-accent)' }}>{hit.instrument_path || hit.path || 'Instrument'}</strong>
+                  {hit.provision && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (hit.instrument_path) setInstrument(hit.instrument_path);
+                        const num = String(hit.provision).match(/\d+/)?.[0];
+                        if (num) setArticle(num);
+                      }}
+                      style={{ ...btn(false), fontSize: '9.5px', padding: '2px 7px' }}
+                    >
+                      Load {hit.provision}
+                    </button>
+                  )}
+                </div>
+                <div style={{ fontSize: '11.5px', color: 'var(--sov-text)', lineHeight: 1.45 }}>
+                  {hit.snippet || hit.excerpt || hit.title || JSON.stringify(hit).slice(0, 220)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {result && mode === 'text' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>

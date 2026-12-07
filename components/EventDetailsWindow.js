@@ -193,10 +193,12 @@ export default function EventDetailsWindow({
   }, [isDragging, handleDragMove, handleDragEnd]);
 
   const isDataCenter = Boolean(event?.isDataCenter);
-  const isRegulation = Boolean(!isDataCenter && (event?.isAiRegulation || (event?.jurisdiction && event?.area && (event?.description || event?.summary))));
-  const isEthicsOverlay = Boolean(!isDataCenter && !isRegulation && event?.isEthicsOverlay);
-  const isTemporalMilestone = Boolean(!isDataCenter && !isRegulation && !isEthicsOverlay && event?.isTemporalMilestone);
-  const isOsintSignal = !isDataCenter && !isRegulation && !isEthicsOverlay && !isTemporalMilestone;
+  const isAiCaseLaw = Boolean(!isDataCenter && event?.isAiCaseLaw);
+  const isGpsJamming = Boolean(!isDataCenter && !isAiCaseLaw && event?.isGpsJamming);
+  const isRegulation = Boolean(!isDataCenter && !isAiCaseLaw && !isGpsJamming && (event?.isAiRegulation || (event?.jurisdiction && event?.area && (event?.description || event?.summary))));
+  const isEthicsOverlay = Boolean(!isDataCenter && !isAiCaseLaw && !isGpsJamming && !isRegulation && event?.isEthicsOverlay);
+  const isTemporalMilestone = Boolean(!isDataCenter && !isAiCaseLaw && !isGpsJamming && !isRegulation && !isEthicsOverlay && event?.isTemporalMilestone);
+  const isOsintSignal = !isDataCenter && !isAiCaseLaw && !isGpsJamming && !isRegulation && !isEthicsOverlay && !isTemporalMilestone;
 
   const [dcEnrich, setDcEnrich] = useState({ loading: false, data: null });
 
@@ -276,31 +278,39 @@ export default function EventDetailsWindow({
 
   const catColor = isDataCenter
     ? (event?.isFrontierCluster ? '#f59e0b' : '#0ea5e9')
-    : isRegulation
-      ? '#a855f7'
-      : isEthicsOverlay
-        ? ethicsMeta.color
-        : isTemporalMilestone
-          ? temporalColor
-          : CAT_COLORS[event.category] || '#00f0ff';
+    : isAiCaseLaw
+      ? (event?.color || '#10b981')
+      : isGpsJamming
+        ? (event?.color || '#ef4444')
+        : isRegulation
+          ? '#a855f7'
+          : isEthicsOverlay
+            ? ethicsMeta.color
+            : isTemporalMilestone
+              ? temporalColor
+              : CAT_COLORS[event.category] || '#00f0ff';
 
   const sev = Number(event.severity) || 2;
   const sevColor = SEV_COLORS[sev] || '#38bdf8';
   const cleanId = normalizeSignalId(event.id);
   const adm = isOsintSignal ? computeAdmiraltyGrade(event) : null;
   const mit = isOsintSignal ? (event.details?.mitRisk || classifyMitRiskDomain(event.title || '', editDraft.summary || '', event.details?.domainPillar || '')) : null;
-  const displaySource = event.details?.source || event.source || (isRegulation ? 'AI Regulation Registry' : 'Sovereign OSINT');
-  const displayDate = isRegulation || isTemporalMilestone ? event.date : formatTime(event.original_post_time || event.timestamp);
+  const displaySource = event.details?.source || event.source || (isAiCaseLaw ? 'Judicial Docket' : isRegulation ? 'AI Regulation Registry' : 'Sovereign OSINT');
+  const displayDate = isAiCaseLaw ? (event.year ? String(event.year) : 'Active') : (isRegulation || isTemporalMilestone ? event.date : formatTime(event.original_post_time || event.timestamp));
 
   const readableType = isDataCenter
     ? (event?.isFrontierCluster ? 'Frontier AI Cluster' : 'Data Center')
-    : isRegulation
-      ? 'AI Regulation'
-      : isEthicsOverlay
-        ? ethicsMeta.label
-        : isTemporalMilestone
-          ? 'Compute–Regulation Milestone'
-          : event.details?.domainPillar || event.category || 'Policy Signal';
+    : isAiCaseLaw
+      ? 'Landmark AI Case Law'
+      : isGpsJamming
+        ? 'GNSS / GPS Interference'
+        : isRegulation
+          ? 'AI Regulation'
+          : isEthicsOverlay
+            ? ethicsMeta.label
+            : isTemporalMilestone
+              ? 'Compute–Regulation Milestone'
+              : event.details?.domainPillar || event.category || 'Policy Signal';
 
   const getOperatorId = () => {
     let userId = activeUser?.id || currentUser?.id;
@@ -860,6 +870,184 @@ export default function EventDetailsWindow({
               </>
             )}
 
+            {/* GPS JAMMING / GNSS INTERFERENCE CARD */}
+            {isGpsJamming && (
+              <>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
+                  <InfoCell label="AIRSPACE CORRIDOR" value={event.region || event.source || 'Contested FIR'} color="#ef4444" />
+                  <InfoCell
+                    label="INTERFERENCE RATE"
+                    value={event.degradedPct != null ? `${event.degradedPct}% NACp Degraded` : `${Math.round((event.intensity || 0) * 100)}% Index`}
+                    color="#f97316"
+                  />
+                  <InfoCell
+                    label="AFFECTED AIRCRAFT"
+                    value={event.badAircraft != null && event.totalAircraft != null ? `${event.badAircraft} / ${event.totalAircraft} flights` : String(event.category || 'active').toUpperCase()}
+                    color="var(--sov-amber)"
+                  />
+                  <InfoCell label="H3 RES-4 CELL / DATE" value={[event.hex, event.date].filter(Boolean).join(' · ') || 'Live H3'} color="var(--sov-sky)" />
+                </div>
+
+                <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: 'var(--sov-text)' }}>
+                  ADS-B aircraft transponders in this H3 Resolution-4 hexagonal cell reported degraded Navigation Accuracy Category for Position (NACp &lt; 8), consistent with terrestrial electronic-warfare GNSS jamming or spoofing corridors.
+                </p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
+                  <a
+                    href={event.url || 'https://gpsjam.org/'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      flex: '1 1 auto',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                      padding: '8px 12px',
+                      borderRadius: '7px',
+                      border: '1px solid #ef4444',
+                      background: 'rgba(239, 68, 68, 0.14)',
+                      color: '#ef4444',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <span>Inspect Cell on GPSJam.org</span>
+                    <ExternalLink size={12} />
+                  </a>
+                  {onFocusLocation && hasLocateCoords && (
+                    <button
+                      type="button"
+                      onClick={() => onFocusLocation(Number(rawLat), Number(rawLon))}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: '8px 10px',
+                        borderRadius: '7px',
+                        border: '1px solid var(--sov-border)',
+                        background: 'var(--sov-card-bg)',
+                        color: 'var(--sov-muted)',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <MapPin size={12} />
+                      <span>Locate</span>
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* LANDMARK AI CASE LAW DOSSIER CARD */}
+            {isAiCaseLaw && (
+              <>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
+                  <InfoCell label="COURT &amp; FORUM" value={event.court || event.jurisdiction} color="var(--sov-text)" />
+                  <InfoCell label="DOCKET / CITATION" value={event.citation || event.docket} color="var(--sov-sky)" />
+                  <InfoCell label="LEGAL DOMAIN" value={event.domain || 'AI Jurisprudence'} color="var(--sov-purple)" />
+                  <InfoCell label="JUDICIAL STATUS" value={event.status || 'Active'} color="#10b981" />
+                </div>
+
+                {event.holding && (
+                  <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderLeft: '3px solid #10b981', borderRadius: '7px', padding: '9px 11px' }}>
+                    <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: '#10b981', marginBottom: '3px' }}>
+                      CORE HOLDING / ISSUE
+                    </div>
+                    <div style={{ fontSize: '12.5px', lineHeight: 1.55, color: 'var(--sov-text)' }}>
+                      {event.holding}
+                    </div>
+                  </div>
+                )}
+
+                {event.policyImpact && (
+                  <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 11px' }}>
+                    <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-sky)', marginBottom: '3px' }}>
+                      PRECEDENT &amp; POLICY IMPACT
+                    </div>
+                    <div style={{ fontSize: '12px', lineHeight: 1.5, color: 'var(--sov-muted)' }}>
+                      {event.policyImpact}
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
+                  {event.url && (
+                    <a
+                      href={event.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        flex: '1 1 auto',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        padding: '8px 12px',
+                        borderRadius: '7px',
+                        border: '1px solid #10b981',
+                        background: 'rgba(16, 185, 129, 0.14)',
+                        color: '#10b981',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <span>Court Opinion / Docket</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+                  {event.secondaryUrl && (
+                    <a
+                      href={event.secondaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        padding: '8px 11px',
+                        borderRadius: '7px',
+                        border: '1px solid var(--sov-border)',
+                        background: 'var(--sov-card-bg)',
+                        color: 'var(--sov-text)',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        textDecoration: 'none'
+                      }}
+                    >
+                      Court Portal ↗
+                    </a>
+                  )}
+                  {onFocusLocation && hasLocateCoords && (
+                    <button
+                      type="button"
+                      onClick={() => onFocusLocation(Number(rawLat), Number(rawLon))}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: '8px 10px',
+                        borderRadius: '7px',
+                        border: '1px solid var(--sov-border)',
+                        background: 'var(--sov-card-bg)',
+                        color: 'var(--sov-muted)',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <MapPin size={12} />
+                      <span>Locate</span>
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+
             {/* AI REGULATION STRUCTURED CARD */}
             {isRegulation && regInfo && (
               <>
@@ -976,12 +1164,50 @@ export default function EventDetailsWindow({
                   </div>
                 )}
                 {event.ethicsKind === 'supply_chain' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
-                    <InfoCell label="SUPPLY STAGE" value={String(event.stage || 'Node').toUpperCase()} color="#f59e0b" />
-                    <InfoCell label="CRITICAL INPUT" value={event.mineral || 'Semiconductor Material'} color="var(--sov-sky)" />
-                    <InfoCell label="GLOBAL SHARE" value={event.globalShare || 'Key Node'} color="var(--sov-emerald)" />
-                    <InfoCell label="CHOKEPOINT & OPERATORS" value={`${event.chokepointRisk || 'Monitored'} · ${event.operators || ''}`} color="var(--sov-text)" />
-                  </div>
+                  <>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '3px', padding: '6px 8px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px' }}>
+                      {[
+                        { id: 'extraction', l: '1.Ore', c: '#f59e0b' },
+                        { id: 'refining', l: '2.Wfr', c: '#eab308' },
+                        { id: 'tooling', l: '3.EUV', c: '#a855f7' },
+                        { id: 'foundry', l: '4.Fab', c: '#38bdf8' },
+                        { id: 'packaging', l: '5.Pkg', c: '#10b981' },
+                        { id: 'assembly', l: '6.Rck', c: '#6366f1' },
+                        { id: 'ewaste', l: '7.End', c: '#f43f5e' }
+                      ].map((st) => {
+                        const activeStage = st.id === event.stage;
+                        return (
+                          <div
+                            key={st.id}
+                            style={{
+                              textAlign: 'center',
+                              padding: '3px 2px',
+                              borderRadius: '4px',
+                              fontSize: '8.5px',
+                              fontFamily: 'var(--font-jetbrains-fallback)',
+                              fontWeight: activeStage ? 800 : 600,
+                              color: activeStage ? '#ffffff' : 'var(--sov-muted)',
+                              background: activeStage ? st.c : 'transparent',
+                              border: `1px solid ${activeStage ? st.c : 'var(--sov-border)'}`
+                            }}
+                          >
+                            {st.l}
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
+                      <InfoCell label="PIPELINE STAGE" value={event.stageLabel || String(event.stage || 'Node').toUpperCase()} color={event.color || '#f59e0b'} />
+                      <InfoCell label="CRITICAL INPUT" value={event.mineral || 'Semiconductor Material'} color="var(--sov-sky)" />
+                      <InfoCell label="GLOBAL SHARE" value={event.globalShare || 'Key Node'} color="var(--sov-emerald)" />
+                      <InfoCell label="CHOKEPOINT &amp; OPERATORS" value={`${event.chokepointRisk || 'Monitored'} · ${event.operators || ''}`} color="var(--sov-text)" />
+                    </div>
+                    {event.roleInAiStack && (
+                      <div style={{ fontSize: '11.5px', color: 'var(--sov-sky)', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '7px 9px' }}>
+                        <strong>Role in AI Compute Stack:</strong> {event.roleInAiStack}
+                      </div>
+                    )}
+                  </>
                 )}
                 {event.ethicsKind === 'biometric_welfare' && (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
@@ -1011,6 +1237,12 @@ export default function EventDetailsWindow({
                 <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: 'var(--sov-text)', whiteSpace: 'pre-wrap' }}>
                   {summaryText}
                 </p>
+
+                {event.paperRef && (
+                  <div style={{ fontSize: '11px', color: 'var(--sov-muted)', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 9px' }}>
+                    <strong>Reference:</strong> {event.paperRef}
+                  </div>
+                )}
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
                   {(event.url || event.ooniExplorerUrl) && (
@@ -1139,6 +1371,12 @@ export default function EventDetailsWindow({
                 <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: 'var(--sov-text)', whiteSpace: 'pre-wrap' }}>
                   {summaryText}
                 </p>
+
+                {event.paperRef && (
+                  <div style={{ fontSize: '11px', color: 'var(--sov-muted)', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 9px' }}>
+                    <strong>Reference:</strong> {event.paperRef}
+                  </div>
+                )}
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
                   {editDraft.url && (

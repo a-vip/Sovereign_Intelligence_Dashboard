@@ -94,8 +94,8 @@ export async function GET(request) {
     }
     const isStale = dbItems.length === 0 || (now - newestTs > STALE_REFRESH_MS && now - lastLiveScrapeAt > STALE_REFRESH_MS);
 
-    // 2. Scrape live feeds if forced, empty, or stale (>45 min) — deduplicated & time-bounded
-    if (forceRefresh || isStale) {
+    // 2. Scrape live feeds: synchronous (bounded) only if forced or DB is empty; otherwise non-blocking background SWR
+    if (forceRefresh || dbItems.length === 0) {
       try {
         if (!inFlightScrape) {
           inFlightScrape = runLiveIngestPass().finally(() => {
@@ -104,7 +104,7 @@ export async function GET(request) {
         }
         const scrapedCount = await Promise.race([
           inFlightScrape,
-          new Promise((resolve) => setTimeout(() => resolve(-1), 9500))
+          new Promise((resolve) => setTimeout(() => resolve(-1), 6500))
         ]);
         if (scrapedCount > 0) {
           dbItems = await getRssItems(240);
@@ -113,6 +113,16 @@ export async function GET(request) {
       } catch (e) {
         console.error('Failed to scrape live RSS feeds:', e.message);
       }
+    } else if (isStale) {
+      if (!inFlightScrape) {
+        inFlightScrape = runLiveIngestPass().catch((e) => {
+          console.warn('Background RSS refresh failed:', e.message);
+          return 0;
+        }).finally(() => {
+          inFlightScrape = null;
+        });
+      }
+      status = 'database_swr';
     }
 
     // 3. Robust self-healing fallback
@@ -173,12 +183,21 @@ export async function GET(request) {
         };
       });
 
-    return NextResponse.json({
-      success: true,
-      status,
-      count: filteredItems.length,
-      items: filteredItems
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        status,
+        count: filteredItems.length,
+        items: filteredItems
+      },
+      {
+        headers: {
+          'Cache-Control': forceRefresh
+            ? 'no-store, max-age=0'
+            : 'public, s-maxage=60, stale-while-revalidate=300'
+        }
+      }
+    );
   } catch (error) {
     console.error('RSS API route error:', error);
     return NextResponse.json({

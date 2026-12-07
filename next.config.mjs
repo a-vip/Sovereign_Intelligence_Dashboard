@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  serverExternalPackages: ['h3-js'],
   experimental: {
     webpackBuildWorker: false,
     webpackMemoryOptimizations: true,

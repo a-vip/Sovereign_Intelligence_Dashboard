@@ -155,6 +155,20 @@ export default function SatelliteDetailWindow({
           <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', fontWeight: 700 }}>
             NORAD #{satellite.code}
           </span>
+          <span
+            style={{
+              fontSize: '8.5px',
+              fontFamily: 'var(--font-jetbrains-fallback)',
+              fontWeight: 800,
+              padding: '2px 6px',
+              borderRadius: '4px',
+              color: satellite.ephemerisLive ? '#10b981' : '#f59e0b',
+              background: satellite.ephemerisLive ? 'rgba(16,185,129,0.14)' : 'rgba(245,158,11,0.14)',
+              border: `1px solid ${satellite.ephemerisLive ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.4)'}`
+            }}
+          >
+            {satellite.ephemerisLive ? 'CELESTRAK GP' : 'VERIFIED CATALOG'}
+          </span>
         </div>
 
         <button
@@ -239,7 +253,8 @@ export default function SatelliteDetailWindow({
           <div>
             <span style={{ color: 'var(--sov-muted)' }}>Operator: </span>
             <strong style={{ color: 'var(--sov-text)' }}>{satellite.operator || satellite.country}</strong>
-            {satellite.launchDate && <span style={{ color: 'var(--sov-muted)' }}> · {satellite.launchDate}</span>}
+            {satellite.launchDate && <span style={{ color: 'var(--sov-muted)' }}> · Launch {satellite.launchDate}</span>}
+            {satellite.epoch && <span style={{ color: 'var(--sov-muted)' }}> · GP {String(satellite.epoch).slice(0, 10)}</span>}
           </div>
           <div style={{ fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '10.5px', color: 'var(--sov-sky)', fontWeight: 700 }}>
             {latStr}°, {lonStr}°
@@ -320,8 +335,34 @@ export default function SatelliteDetailWindow({
             </button>
           )}
 
+          {satellite.officialUrl && (
+            <a
+              href={satellite.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '4px',
+                padding: '7px 9px',
+                borderRadius: '6px',
+                border: `1px solid ${mission.color}55`,
+                background: `${mission.color}16`,
+                color: mission.color,
+                fontSize: '10px',
+                fontFamily: 'var(--font-jetbrains-fallback)',
+                fontWeight: 800,
+                textDecoration: 'none'
+              }}
+            >
+              <span>Mission</span>
+              <ExternalLink size={10} />
+            </a>
+          )}
+
           <a
-            href={`https://www.n2yo.com/satellite/?s=${encodeURIComponent(satellite.code)}`}
+            href={satellite.celestrakUrl || `https://celestrak.org/NORAD/elements/gp.php?CATNR=${encodeURIComponent(satellite.code)}&FORMAT=TLE`}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -329,19 +370,43 @@ export default function SatelliteDetailWindow({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '4px',
-              padding: '7px 10px',
+              padding: '7px 9px',
+              borderRadius: '6px',
+              border: '1px solid var(--sov-border)',
+              background: 'var(--sov-card-bg)',
+              color: 'var(--sov-emerald)',
+              fontSize: '10px',
+              fontFamily: 'var(--font-jetbrains-fallback)',
+              fontWeight: 700,
+              textDecoration: 'none'
+            }}
+          >
+            <span>TLE</span>
+            <ExternalLink size={10} />
+          </a>
+
+          <a
+            href={satellite.n2yoUrl || `https://www.n2yo.com/satellite/?s=${encodeURIComponent(satellite.code)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '4px',
+              padding: '7px 9px',
               borderRadius: '6px',
               border: '1px solid var(--sov-border)',
               background: 'var(--sov-card-bg)',
               color: 'var(--sov-sky)',
-              fontSize: '10.5px',
+              fontSize: '10px',
               fontFamily: 'var(--font-jetbrains-fallback)',
               fontWeight: 700,
               textDecoration: 'none'
             }}
           >
             <span>N2YO</span>
-            <ExternalLink size={11} />
+            <ExternalLink size={10} />
           </a>
         </div>
       </div>
