@@ -5,7 +5,7 @@ const nextConfig = {
   experimental: {
     webpackBuildWorker: false,
     webpackMemoryOptimizations: true,
-    ...(process.platform === 'win32' ? { cpus: 2 } : {})
+    ...(process.platform === 'win32' ? { cpus: 1 } : {})
   },
   async headers() {
     return [

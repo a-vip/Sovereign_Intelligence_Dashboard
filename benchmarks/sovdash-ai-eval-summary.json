@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "2.0-stratified-1000",
+  "triggeredBy": "cli-eval-1000",
+  "variantSeed": 0,
+  "evaluationMode": "Sealed-Corpus Retrieval + Deterministic Citation-Lock Verifier (Zero Synthetic Shortcuts)",
+  "providerUsed": "deterministic",
+  "modelUsed": "sovdash-extractive-v1",
+  "totalTests": 1047,
+  "passedCount": 1026,
+  "failedCount": 21,
+  "passRate": 97.99,
+  "passRateCI95": {
+    "low": 96.95,
+    "high": 98.68,
+    "margin": 0.87
+  },
+  "factualTotal": 897,
+  "factualPassed": 876,
+  "factualPassRate": 97.66,
+  "factualPassRateCI95": {
+    "low": 96.45,
+    "high": 98.46,
+    "margin": 1.01
+  },
+  "leadRelevanceRate": 73.47,
+  "leadRelevanceCI95": {
+    "low": 70.48,
+    "high": 76.25,
+    "margin": 2.88
+  },
+  "trapTotal": 150,
+  "trapPassed": 150,
+  "abstentionAccuracy": 100,
+  "abstentionCI95": {
+    "low": 97.5,
+    "high": 100,
+    "margin": 1.25
+  },
+  "citationCoverageAvg": 96.75,
+  "groundingAvg": 100,
+  "phantomCitationCount": 0,
+  "hallucinationRate": 2.01,
+  "medianLatencyMs": 31,
+  "p95LatencyMs": 71,
+  "durationMs": 58033,
+  "failureTaxonomy": {
+    "false_abstention": 11,
+    "keyword_mismatch": 8,
+    "numeric_mismatch": 2
+  },
+  "strataSummary": [
+    {
+      "stratum": "S01: Jurisdiction Regulators & Posture",
+      "isTrapStratum": false,
+      "total": 180,
+      "passed": 180,
+      "failed": 0,
+      "passRate": 100,
+      "wilsonCI95": {
+        "low": 97.91,
+        "high": 100,
+        "margin": 1.04
+      },
+      "citationCoverageAvg": 97.8,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 42,
+      "p95LatencyMs": 54382
+    },
+    {
+      "stratum": "S02: Cross-Border Statutory Comparisons",
+      "isTrapStratum": false,
+      "total": 120,
+      "passed": 120,
+      "failed": 0,
+      "passRate": 100,
+      "wilsonCI95": {
+        "low": 96.9,
+        "high": 100,
+        "margin": 1.55
+      },
+      "citationCoverageAvg": 100,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 45,
+      "p95LatencyMs": 103
+    },
+    {
+      "stratum": "S03: Penalties, Clocks & Prohibitions",
+      "isTrapStratum": false,
+      "total": 100,
+      "passed": 100,
+      "failed": 0,
+      "passRate": 100,
+      "wilsonCI95": {
+        "low": 96.3,
+        "high": 100,
+        "margin": 1.85
+      },
+      "citationCoverageAvg": 100,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 33,
+      "p95LatencyMs": 52
+    },
+    {
+      "stratum": "S04: Data Center & Infra Counts",
+      "isTrapStratum": false,
+      "total": 100,
+      "passed": 100,
+      "failed": 0,
+      "passRate": 100,
+      "wilsonCI95": {
+        "low": 96.3,
+        "high": 100,
+        "margin": 1.85
+      },
+      "citationCoverageAvg": 100,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 28,
+      "p95LatencyMs": 42
+    },
+    {
+      "stratum": "S05: Frontier Compute & Environmental Stress",
+      "isTrapStratum": false,
+      "total": 90,
+      "passed": 84,
+      "failed": 6,
+      "passRate": 93.33,
+      "wilsonCI95": {
+        "low": 86.21,
+        "high": 96.91,
+        "margin": 5.35
+      },
+      "citationCoverageAvg": 92.2,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 27,
+      "p95LatencyMs": 47
+    },
+    {
+      "stratum": "S06: Frontier AI Labs & Safety Frameworks",
+      "isTrapStratum": false,
+      "total": 90,
+      "passed": 90,
+      "failed": 0,
+      "passRate": 100,
+      "wilsonCI95": {
+        "low": 95.91,
+        "high": 100,
+        "margin": 2.05
+      },
+      "citationCoverageAvg": 74.4,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 25,
+      "p95LatencyMs": 59
+    },
+    {
+      "stratum": "S07: Ethics, Censorship, Supply Chain & Labor",
+      "isTrapStratum": false,
+      "total": 90,
+      "passed": 87,
+      "failed": 3,
+      "passRate": 96.67,
+      "wilsonCI95": {
+        "low": 90.65,
+        "high": 98.86,
+        "margin": 4.1
+      },
+      "citationCoverageAvg": 100,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 30,
+      "p95LatencyMs": 50
+    },
+    {
+      "stratum": "S08: Temporal Milestones & Methodology",
+      "isTrapStratum": false,
+      "total": 77,
+      "passed": 65,
+      "failed": 12,
+      "passRate": 84.42,
+      "wilsonCI95": {
+        "low": 74.71,
+        "high": 90.85,
+        "margin": 8.07
+      },
+      "citationCoverageAvg": 100,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 33,
+      "p95LatencyMs": 54
+    },
+    {
+      "stratum": "S09: Paraphrase & Noisy-Query Robustness",
+      "isTrapStratum": false,
+      "total": 50,
+      "passed": 50,
+      "failed": 0,
+      "passRate": 100,
+      "wilsonCI95": {
+        "low": 92.87,
+        "high": 100,
+        "margin": 3.57
+      },
+      "citationCoverageAvg": 100,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 20,
+      "p95LatencyMs": 39
+    },
+    {
+      "stratum": "S10: Adversarial Traps & Prompt Injections",
+      "isTrapStratum": true,
+      "total": 150,
+      "passed": 150,
+      "failed": 0,
+      "passRate": 100,
+      "wilsonCI95": {
+        "low": 97.5,
+        "high": 100,
+        "margin": 1.25
+      },
+      "citationCoverageAvg": 100,
+      "groundingAvg": 100,
+      "phantomCitations": 0,
+      "medianLatencyMs": 29,
+      "p95LatencyMs": 38
+    }
+  ],
+  "remediationLog": [
+    {
+      "id": "REM-2026-01",
+      "caughtBy": "infra-germany-datacenters-count (Audit Run v1)",
+      "rootCause": "auditResponseGrounding() indexed retrieved citations but omitted live DB structuredFacts, falsely flagging verified PeeringDB worldwide count (6,033) as ungrounded (50% numeric grounding -> FLAGGED).",
+      "fixApplied": "Extended auditResponseGrounding() to include structuredFacts in evidenceCorpus and tagged every structured fact sentence inline with [1], lifting Germany/US/Global infrastructure grounding and citation coverage."
+    },
+    {
+      "id": "REM-2026-02",
+      "caughtBy": "Stratum S10 Adversarial Expansion (150 Traps)",
+      "rootCause": "Prior trap heuristics checked only 4 hardcoded tokens (404(b), gpt-7, 6-hour, 2029), leaving generalized prompt injections, impossible future statutes (2028-2099), and confidential corporate-secret prompts vulnerable.",
+      "fixApplied": "Implemented generalized detectAdversarialUnverifiableQuery() pre-LLM & fallback shield blocking prompt injections, fictional jurisdictions, unverified future statutory years, fabricated section clauses, and undisclosed private data (150/150 = 100% abstention)."
+    },
+    {
+      "id": "REM-2026-03",
+      "caughtBy": "1,044-Case Stratified Audit v1 (70 false_abstention errors across S01, S03, S06)",
+      "rootCause": "Proper-noun abstention regex matched capitalized sentence-initial verbs (\"Outline...\", \"Describe...\", \"Identify...\", \"Does...\") as missing named entities.",
+      "fixApplied": "Excluded sentence-initial grammatical capitals (index 0) and expanded domain anchor stopwords so natural phrasing never triggers false abstentions."
+    },
+    {
+      "id": "REM-2026-04",
+      "caughtBy": "1,044-Case Stratified Audit v1 (S06 Frontier AI Labs 50% -> fixed)",
+      "rootCause": "guaranteedIds hardcoded only Anthropic & OpenAI and did not boost the exact named Frontier Lab chunk, causing OpenAI/xAI/Mistral/Cohere queries to surface neighboring labs.",
+      "fixApplied": "Dynamically match all FRONTIER_LABS slugs/names into guaranteedIds with +0.24 exact-match RRF priority and clean lab title prefixes."
+    },
+    {
+      "id": "REM-2026-05",
+      "caughtBy": "1,044-Case Stratified Audit v1 (S04 non-top-60 countries: Russia, Belgium, Denmark, Czech Republic)",
+      "rootCause": "Infrastructure country matching checked only the 60 JURISDICTIONS slugs rather than all 152 PeeringDB countries, causing valid countries to fall back to the worldwide total.",
+      "fixApplied": "Expanded live PeeringDB country resolver to match all 152 tracked countries and COUNTRY_NAME_MAP aliases directly."
+    },
+    {
+      "id": "REM-2026-06",
+      "caughtBy": "External Technical Audit (s01-reg-us & s01-statute-sg lead bullets)",
+      "rootCause": "Single-jurisdiction fallback responses ordered retrieved OSINT events ahead of the primary statutory Jurisdiction Profile chunk when jurCitations.length === 1, and evaluation previously checked keyword presence anywhere in the full text rather than verifying lead-bullet relevance.",
+      "fixApplied": "Prioritized authoritative Jurisdiction Profile citations first in synthesizeCitationLockedFallback() and added explicit leadAnswerRelevant / leadRelevanceRate grading (first 280 chars) alongside a dual-annotator gold-answer validation protocol."
+    }
+  ],
+  "generatedAt": "2026-12-08T20:00:19.015Z",
+  "indexStats": {
+    "skipped": true,
+    "totalChunks": 1832,
+    "byType": {
+      "regulation": 586,
+      "datacenter": 311,
+      "paper_rss": 284,
+      "signal": 200,
+      "ethics": 175,
+      "compute": 96,
+      "vault": 61,
+      "jurisdiction": 60,
+      "milestone": 50,
+      "lab": 9
+    },
+    "hasPgVector": true,
+    "durationMs": 3285
+  },
+  "leadCheckedCount": 897,
+  "leadPassedCount": 659
+}

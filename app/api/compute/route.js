@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getFrontierClusters, getFrontierModels, saveFrontierClusters, saveFrontierModels } from '@/lib/db';
-import { fetchEpochFrontierClusters, fetchEpochFrontierModels, computeGovernanceCoverage } from '@/lib/epochSync';
+import { fetchEpochFrontierClusters, fetchEpochFrontierModels, computeGovernanceCoverage, resolveClusterJurisdiction } from '@/lib/epochSync';
 import { verifyAdmin } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
@@ -44,6 +44,11 @@ export async function GET(request) {
         console.warn('Epoch model auto-hydration fallback:', e.message);
       }
     }
+
+    clusters = (clusters || []).map((c) => ({
+      ...c,
+      jurisdictionSlug: resolveClusterJurisdiction(c.address, c.country) || c.jurisdictionSlug
+    }));
 
     const coverage = computeGovernanceCoverage(clusters);
 

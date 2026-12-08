@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { resolveApiAccess } from '@/lib/apiAuth';
 import { getFrontierClusters, getFrontierModels } from '@/lib/db';
-import { computeGovernanceCoverage } from '@/lib/epochSync';
+import { computeGovernanceCoverage, resolveClusterJurisdiction } from '@/lib/epochSync';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,13 +31,18 @@ export async function GET(request) {
       getFrontierModels(Math.min(100, access.maxLimit)).catch(() => [])
     ]);
 
+    const normalizedClusters = (clusters || []).map((c) => ({
+      ...c,
+      jurisdictionSlug: resolveClusterJurisdiction(c.address, c.country) || c.jurisdictionSlug
+    }));
+
     const filteredClusters = jurisdictionParam
-      ? clusters.filter(
+      ? normalizedClusters.filter(
           (c) =>
             String(c.jurisdictionSlug || '').toLowerCase() === jurisdictionParam ||
             String(c.country || '').toLowerCase().includes(jurisdictionParam)
         )
-      : clusters;
+      : normalizedClusters;
 
     const coverage = computeGovernanceCoverage(filteredClusters);
 

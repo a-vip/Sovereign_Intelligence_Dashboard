@@ -35,6 +35,15 @@ async function main() {
   const outFile = path.join(benchDir, 'sovdash-ai-eval-1000.json');
   fs.writeFileSync(outFile, JSON.stringify({ ...summary, indexStats: syncRes }, null, 2), 'utf8');
 
+  const leadChecked = (summary.results || []).filter((r) => !r.isTrap && typeof r.leadAnswerRelevant === 'boolean');
+  const leadPassed = leadChecked.filter((r) => r.leadAnswerRelevant).length;
+  const { results: _omittedResults, ...summaryOnly } = summary;
+  fs.writeFileSync(
+    path.join(benchDir, 'sovdash-ai-eval-summary.json'),
+    JSON.stringify({ ...summaryOnly, indexStats: syncRes, leadCheckedCount: leadChecked.length, leadPassedCount: leadPassed }, null, 2),
+    'utf8'
+  );
+
   // Update longitudinal scaling ledger (tracks cumulative audited turns scaling 1,050 -> 10,000 -> 100,000)
   const ledgerPath = path.join(benchDir, 'sovdash-ai-longitudinal.json');
   let ledger = {
