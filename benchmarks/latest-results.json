@@ -1,62 +1,144 @@
 {
-  "benchmarkVersion": "1.0.0",
-  "generatedAt": "2026-11-24T19:06:49.936Z",
-  "totalItems": 200,
-  "positiveItems": 120,
-  "negativeItems": 80,
+  "benchmarkVersion": "2.0.0",
+  "generatedAt": "2026-12-08T19:59:16.472Z",
+  "totalItems": 224,
+  "positiveItems": 132,
+  "negativeItems": 92,
   "confusionMatrix": {
-    "tp": 116,
-    "fp": 0,
-    "tn": 80,
-    "fn": 4
+    "tp": 125,
+    "fp": 1,
+    "tn": 91,
+    "fn": 7
   },
   "metrics": {
-    "precision": 1,
-    "recall": 0.9667,
-    "f1": 0.9831,
-    "trueNegativeRate": 1,
-    "pillarAccuracy": 0.9138,
-    "geocodingAccuracy": 0.981,
+    "precision": 0.9921,
+    "recall": 0.947,
+    "f1": 0.969,
+    "trueNegativeRate": 0.9891,
+    "pillarAccuracy": 0.904,
+    "geocodingAccuracy": 0.9741,
+    "geocodingAccuracy25km": 0.9569,
     "zeroFabricationRate": 1
   },
   "counts": {
-    "pillarCorrect": 106,
-    "pillarTotal": 116,
-    "geoLocatedCorrect": 103,
-    "geoLocatedTotal": 105,
-    "zeroFabCorrect": 15,
-    "zeroFabTotal": 15
+    "pillarCorrect": 113,
+    "pillarTotal": 125,
+    "geoLocatedCorrect": 113,
+    "geoLocatedCorrect25": 111,
+    "geoLocatedTotal": 116,
+    "zeroFabCorrect": 16,
+    "zeroFabTotal": 16
+  },
+  "splitMetrics": {
+    "dev": {
+      "totalItems": 200,
+      "positiveItems": 120,
+      "negativeItems": 80,
+      "confusionMatrix": {
+        "tp": 116,
+        "fp": 0,
+        "tn": 80,
+        "fn": 4
+      },
+      "metrics": {
+        "precision": 1,
+        "recall": 0.9667,
+        "f1": 0.9831,
+        "trueNegativeRate": 1,
+        "pillarAccuracy": 0.9138,
+        "geocodingAccuracy": 0.981,
+        "geocodingAccuracy25km": 0.9619,
+        "zeroFabricationRate": 1
+      },
+      "counts": {
+        "pillarCorrect": 106,
+        "pillarTotal": 116,
+        "geoLocatedCorrect": 103,
+        "geoLocatedCorrect25": 101,
+        "geoLocatedTotal": 105,
+        "zeroFabCorrect": 15,
+        "zeroFabTotal": 15
+      }
+    },
+    "heldOut": {
+      "totalItems": 24,
+      "positiveItems": 12,
+      "negativeItems": 12,
+      "confusionMatrix": {
+        "tp": 9,
+        "fp": 1,
+        "tn": 11,
+        "fn": 3
+      },
+      "metrics": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.8182,
+        "trueNegativeRate": 0.9167,
+        "pillarAccuracy": 0.7778,
+        "geocodingAccuracy": 0.9091,
+        "geocodingAccuracy25km": 0.9091,
+        "zeroFabricationRate": 1
+      },
+      "counts": {
+        "pillarCorrect": 7,
+        "pillarTotal": 9,
+        "geoLocatedCorrect": 10,
+        "geoLocatedCorrect25": 10,
+        "geoLocatedTotal": 11,
+        "zeroFabCorrect": 1,
+        "zeroFabTotal": 1
+      }
+    }
   },
   "perPillar": {
     "AI Governance & Policy": {
-      "total": 24,
-      "correct": 24,
-      "accuracy": 1
+      "total": 29,
+      "correct": 27,
+      "falseNegatives": 1,
+      "pillarMismatches": 1,
+      "accuracy": 0.931
     },
     "Autonomous & Defense": {
-      "total": 24,
-      "correct": 24,
+      "total": 25,
+      "correct": 25,
+      "falseNegatives": 0,
+      "pillarMismatches": 0,
       "accuracy": 1
     },
     "Cyber & Espionage": {
-      "total": 24,
-      "correct": 22,
-      "accuracy": 0.9167
+      "total": 26,
+      "correct": 24,
+      "falseNegatives": 0,
+      "pillarMismatches": 2,
+      "accuracy": 0.9231
     },
     "Digital Rights & Surveillance": {
-      "total": 23,
+      "total": 26,
       "correct": 17,
-      "accuracy": 0.7391
+      "falseNegatives": 3,
+      "pillarMismatches": 6,
+      "accuracy": 0.6538
     },
     "Compute & Semiconductors": {
-      "total": 21,
-      "correct": 19,
-      "accuracy": 0.9048
+      "total": 26,
+      "correct": 20,
+      "falseNegatives": 3,
+      "pillarMismatches": 3,
+      "accuracy": 0.7692
     }
+  },
+  "perPillarErrorNotes": {
+    "AI Governance & Policy": "1 cross-pillar route(s); 1 false negative exclusion(s) — sample: missed (ho-pos-07: No AI, cyber, or tech policy nexus); re-routed to Digital Rights & Surveillance (ho-pos-12).",
+    "Autonomous & Defense": "All 25/25 positives matched expected pillar with 0 false negatives and 0 pillar re-routes.",
+    "Cyber & Espionage": "2 cross-pillar route(s) — sample: re-routed to Critical Infra Cyber (cyb-09); re-routed to Critical Infra Cyber (cyb-14).",
+    "Digital Rights & Surveillance": "6 cross-pillar route(s); 3 false negative exclusion(s) — sample: re-routed to Cyber & Espionage (sur-02); re-routed to Cyber & Espionage (sur-06).",
+    "Compute & Semiconductors": "3 cross-pillar route(s); 3 false negative exclusion(s) — sample: re-routed to Subsea & Compute Infra (cmp-05); re-routed to Subsea & Compute Infra (cmp-06)."
   },
   "failures": [
     {
       "id": "cyb-09",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Cyber & Espionage",
       "got": "Critical Infra Cyber",
@@ -64,12 +146,14 @@
     },
     {
       "id": "cyb-11",
+      "split": "dev",
       "issue": "geo_distance_exceeded",
       "distKm": 526,
       "title": "Nigeria banking sector counters coordinated phishing and supply chain malware in Lagos"
     },
     {
       "id": "cyb-14",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Cyber & Espionage",
       "got": "Critical Infra Cyber",
@@ -77,6 +161,7 @@
     },
     {
       "id": "sur-02",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Digital Rights & Surveillance",
       "got": "Cyber & Espionage",
@@ -84,6 +169,7 @@
     },
     {
       "id": "sur-06",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Digital Rights & Surveillance",
       "got": "Cyber & Espionage",
@@ -91,6 +177,7 @@
     },
     {
       "id": "sur-07",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Digital Rights & Surveillance",
       "got": "Cyber & Espionage",
@@ -98,6 +185,7 @@
     },
     {
       "id": "sur-17",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Digital Rights & Surveillance",
       "got": "Cyber & Espionage",
@@ -105,12 +193,15 @@
     },
     {
       "id": "sur-19",
+      "split": "dev",
       "issue": "false_negative",
+      "expectedPillar": "Digital Rights & Surveillance",
       "reason": "No AI, cyber, or tech policy nexus",
       "title": "Vietnam enforces strict social media user ID verification mandates in Hanoi"
     },
     {
       "id": "sur-23",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Digital Rights & Surveillance",
       "got": "Cyber & Espionage",
@@ -118,6 +209,7 @@
     },
     {
       "id": "sur-24",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Digital Rights & Surveillance",
       "got": "Cyber & Espionage",
@@ -125,6 +217,7 @@
     },
     {
       "id": "cmp-05",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Compute & Semiconductors",
       "got": "Subsea & Compute Infra",
@@ -132,6 +225,7 @@
     },
     {
       "id": "cmp-06",
+      "split": "dev",
       "issue": "pillar_mismatch",
       "expected": "Compute & Semiconductors",
       "got": "Subsea & Compute Infra",
@@ -139,21 +233,87 @@
     },
     {
       "id": "cmp-10",
+      "split": "dev",
       "issue": "geo_distance_exceeded",
       "distKm": 651,
       "title": "EU approves European Chips Act foundry subsidies in Germany"
     },
     {
       "id": "cmp-12",
+      "split": "dev",
       "issue": "false_negative",
+      "expectedPillar": "Compute & Semiconductors",
       "reason": "No AI, cyber, or tech policy nexus",
       "title": "Abu Dhabi sovereign compute fund partners on multi-gigawatt AI cluster in UAE"
     },
     {
       "id": "cmp-17",
+      "split": "dev",
       "issue": "false_negative",
+      "expectedPillar": "Compute & Semiconductors",
       "reason": "No AI, cyber, or tech policy nexus",
       "title": "London unveils UK AI Compute Strategy targeting national exascale clusters"
+    },
+    {
+      "id": "cmp-22",
+      "split": "dev",
+      "issue": "false_negative",
+      "expectedPillar": "Compute & Semiconductors",
+      "reason": "No AI, cyber, or tech policy nexus",
+      "title": "Hardware-enabled compute governance mechanisms for verifying frontier training FLOPs"
+    },
+    {
+      "id": "ho-pos-04",
+      "split": "heldOut",
+      "issue": "false_negative",
+      "expectedPillar": "Digital Rights & Surveillance",
+      "reason": "No AI, cyber, or tech policy nexus",
+      "title": "Civil liberties groups challenge ICE Palantir ELITE biometric targeting using Medicaid records in Washington D.C."
+    },
+    {
+      "id": "ho-pos-05",
+      "split": "heldOut",
+      "issue": "pillar_mismatch",
+      "expected": "Compute & Semiconductors",
+      "got": "AI Governance & Policy",
+      "title": "xAI Colossus frontier training cluster scales gas turbine power in Memphis Tennessee"
+    },
+    {
+      "id": "ho-pos-05",
+      "split": "heldOut",
+      "issue": "geo_missing",
+      "title": "xAI Colossus frontier training cluster scales gas turbine power in Memphis Tennessee"
+    },
+    {
+      "id": "ho-pos-07",
+      "split": "heldOut",
+      "issue": "false_negative",
+      "expectedPillar": "AI Governance & Policy",
+      "reason": "No AI, cyber, or tech policy nexus",
+      "title": "Supreme Court of Chile enforces constitutional neurorights against Emotiv neurodata in Santiago"
+    },
+    {
+      "id": "ho-pos-10",
+      "split": "heldOut",
+      "issue": "false_negative",
+      "expectedPillar": "Digital Rights & Surveillance",
+      "reason": "No AI, cyber, or tech policy nexus",
+      "title": "Kenyan AI content moderators petition Parliament over RLHF trauma protections in Nairobi"
+    },
+    {
+      "id": "ho-pos-12",
+      "split": "heldOut",
+      "issue": "pillar_mismatch",
+      "expected": "AI Governance & Policy",
+      "got": "Digital Rights & Surveillance",
+      "title": "European Court of Human Rights examines automated border screening compliance in Copenhagen"
+    },
+    {
+      "id": "ho-neg-02",
+      "split": "heldOut",
+      "issue": "false_positive",
+      "pillar": "AI Governance & Policy",
+      "title": "Adobe adds generative AI photo background remover to Photoshop consumer plan"
     }
   ]
 }

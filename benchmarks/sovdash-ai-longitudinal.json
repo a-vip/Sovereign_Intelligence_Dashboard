@@ -1,27 +1,28 @@
 {
   "targetScale": 100000,
-  "cumulativeAuditedCases": 1044,
-  "cumulativePassedCases": 1035,
+  "cumulativeAuditedCases": 1047,
+  "cumulativePassedCases": 1026,
   "cumulativePhantomCitations": 0,
   "batches": [
     {
-      "batchId": "batch-1795878924903",
-      "generatedAt": "2026-11-28T15:15:24.895Z",
+      "batchId": "batch-1796760019025",
+      "generatedAt": "2026-12-08T20:00:19.015Z",
       "variantSeed": 0,
-      "totalTests": 1044,
-      "passedCount": 1035,
-      "passRate": 99.14,
+      "totalTests": 1047,
+      "passedCount": 1026,
+      "passRate": 97.99,
       "abstentionAccuracy": 100,
-      "citationCoverageAvg": 96.74,
+      "citationCoverageAvg": 96.75,
       "groundingAvg": 100,
       "phantomCitationCount": 0,
-      "durationMs": 44174,
+      "durationMs": 58033,
       "failureTaxonomy": {
+        "false_abstention": 11,
         "keyword_mismatch": 8,
-        "false_abstention": 1
+        "numeric_mismatch": 2
       }
     }
   ],
-  "cumulativePassRate": 99.14,
-  "updatedAt": "2026-11-28T15:15:24.895Z"
+  "cumulativePassRate": 97.99,
+  "updatedAt": "2026-12-08T20:00:19.015Z"
 }

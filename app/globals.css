@@ -1270,3 +1270,51 @@ html[data-ui-theme="emerald"] .editorial-page {
 .sov-hide-scroll::-webkit-scrollbar {
   display: none;
 }
+
+/* ═══ EMBED WIDGET THEME ISOLATION (WCAG AA CONTRAST GUARANTEE) ═══ */
+html[data-ui-theme="light"] .sov-embed-root[data-embed-theme="dark"],
+.sov-embed-root[data-embed-theme="dark"] {
+  background: #080e1a !important;
+  color: #f8fafc !important;
+}
+html[data-ui-theme="light"] .sov-embed-root[data-embed-theme="dark"] .sov-embed-card {
+  background: #0b1120 !important;
+  border-color: rgba(56, 189, 248, 0.32) !important;
+  color: #f8fafc !important;
+}
+html[data-ui-theme="light"] .sov-embed-root[data-embed-theme="dark"] .sov-embed-kpi,
+html[data-ui-theme="light"] .sov-embed-root[data-embed-theme="dark"] .sov-embed-row {
+  background: #0f172a !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+  color: #f8fafc !important;
+}
+html[data-ui-theme="light"] .sov-embed-root[data-embed-theme="dark"] .sov-embed-title,
+html[data-ui-theme="light"] .sov-embed-root[data-embed-theme="dark"] strong {
+  color: #f8fafc !important;
+}
+html[data-ui-theme="light"] .sov-embed-root[data-embed-theme="dark"] .sov-embed-muted {
+  color: #cbd5e1 !important;
+}
+
+.sov-embed-root[data-embed-theme="light"] {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+.sov-embed-root[data-embed-theme="light"] .sov-embed-card {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.sov-embed-root[data-embed-theme="light"] .sov-embed-kpi,
+.sov-embed-root[data-embed-theme="light"] .sov-embed-row {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.sov-embed-root[data-embed-theme="light"] .sov-embed-title,
+.sov-embed-root[data-embed-theme="light"] strong {
+  color: #0f172a !important;
+}
+.sov-embed-root[data-embed-theme="light"] .sov-embed-muted {
+  color: #334155 !important;
+}

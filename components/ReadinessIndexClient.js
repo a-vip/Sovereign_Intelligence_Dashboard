@@ -14,7 +14,7 @@ import {
   Cell
 } from 'recharts';
 import { Download, RotateCcw, Search } from 'lucide-react';
-import { DEFAULT_SAGRI_WEIGHTS, computeSagriScores } from '@/lib/governanceIndex';
+import { DEFAULT_SAGRI_WEIGHTS, computeSagriScores, computeSagriSensitivity } from '@/lib/governanceIndex';
 
 const WEIGHT_SLIDERS = [
   { key: 'statutory', label: 'Statutory Enforceability', color: 'var(--sov-emerald)' },
@@ -29,14 +29,21 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
   const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [regionFilter, setRegionFilter] = useState('All');
+  const [scope, setScope] = useState('all'); // 'all' | 'sovereign' | 'supranational_subnational'
+  const [includeBonus, setIncludeBonus] = useState(true);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const ranked = useMemo(
-    () => computeSagriScores(weights, liveMetricsBySlug),
-    [weights, liveMetricsBySlug]
+    () => computeSagriScores(weights, liveMetricsBySlug, { includeBonus, scope }),
+    [weights, liveMetricsBySlug, includeBonus, scope]
+  );
+
+  const sensitivityBySlug = useMemo(
+    () => computeSagriSensitivity(liveMetricsBySlug, { iterations: 200, includeBonus, scope }),
+    [liveMetricsBySlug, includeBonus, scope]
   );
 
   const summaryStats = useMemo(() => {
@@ -60,10 +67,15 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
     if (typeof window === 'undefined') return;
     const headers = [
       'Rank',
+      'Base_Rank',
+      'Rank_90pct_Interval',
       'Jurisdiction',
       'ISO',
       'Region',
+      'Scope',
       'SAGRI_Score',
+      'Base_Score',
+      'Live_Bonus',
       'Tier',
       'Statutory',
       'Evaluation',
@@ -74,22 +86,31 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
       'Tracked_Laws',
       'Compute_MW'
     ];
-    const rows = ranked.map((r, i) => [
-      i + 1,
-      `"${r.name.replace(/"/g, '""')}"`,
-      r.iso,
-      `"${r.region}"`,
-      r.score,
-      `"${r.tier}"`,
-      r.pillars.statutory,
-      r.pillars.evaluation,
-      r.pillars.treaty,
-      r.pillars.compute,
-      r.pillars.transparency,
-      r.live.signalCount || 0,
-      r.live.regulationCount || 0,
-      r.live.powerMw || 0
-    ]);
+    const rows = ranked.map((r, i) => {
+      const sens = sensitivityBySlug[r.slug];
+      const ciLabel = sens ? `${sens.rankP05}-${sens.rankP95}` : `${i + 1}`;
+      return [
+        i + 1,
+        r.baseRank,
+        `"${ciLabel}"`,
+        `"${r.name.replace(/"/g, '""')}"`,
+        r.iso,
+        `"${r.region}"`,
+        r.isSupranationalOrSubnational ? 'Supranational_or_Subnational' : 'Sovereign_State',
+        r.score,
+        r.baseScore,
+        r.bonusPoints,
+        `"${r.tier}"`,
+        r.pillars.statutory,
+        r.pillars.evaluation,
+        r.pillars.treaty,
+        r.pillars.compute,
+        r.pillars.transparency,
+        r.live.signalCount || 0,
+        r.live.regulationCount || 0,
+        r.live.powerMw || 0
+      ];
+    });
     const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -187,6 +208,63 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
           </div>
         </div>
 
+        {/* Construct Validity, Scope Separation & Bonus Controls */}
+        <div className="no-print" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'space-between', alignItems: 'center', padding: '10px 12px', borderRadius: '8px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+            <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', fontWeight: 700, marginRight: '4px' }}>
+              JURISDICTION SCOPE:
+            </span>
+            {[
+              { id: 'all', label: 'All (60)' },
+              { id: 'sovereign', label: 'Sovereign States Only (53)' },
+              { id: 'supranational_subnational', label: 'EU / Multilateral / US States (7)' }
+            ].map((tab) => {
+              const active = scope === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setScope(tab.id)}
+                  style={{
+                    padding: '4px 9px',
+                    borderRadius: '6px',
+                    border: active ? '1px solid var(--sov-accent)' : '1px solid var(--sov-border)',
+                    background: active ? 'var(--sov-accent-soft)' : 'transparent',
+                    color: active ? 'var(--sov-accent)' : 'var(--sov-text)',
+                    fontSize: '11px',
+                    fontWeight: active ? 800 : 600,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIncludeBonus((prev) => !prev)}
+            style={{
+              padding: '5px 10px',
+              borderRadius: '6px',
+              border: `1px solid ${includeBonus ? 'rgba(16,185,129,0.45)' : 'var(--sov-amber)'}`,
+              background: includeBonus ? 'rgba(16,185,129,0.12)' : 'rgba(250,204,21,0.12)',
+              color: includeBonus ? 'var(--sov-emerald)' : 'var(--sov-amber)',
+              fontSize: '11px',
+              fontFamily: 'var(--font-jetbrains-fallback)',
+              fontWeight: 700,
+              cursor: 'pointer'
+            }}
+          >
+            {includeBonus ? 'MODE: BASE + LIVE BONUS (+0–2.0)' : 'MODE: BASE SCORE ONLY (UNWEIGHTED BONUS OFF)'}
+          </button>
+        </div>
+
+        <div style={{ padding: '10px 14px', borderRadius: '8px', background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.25)', fontSize: '12px', color: 'var(--sov-muted)', lineHeight: 1.55 }}>
+          <strong style={{ color: 'var(--sov-text)' }}>Construct Validity &amp; EU JRC Audit Readiness:</strong> SAGRI measures <em>regulatory &amp; institutional AI governance intensity</em> (distinct from Oxford Insights&apos; commercial/digital-capacity <em>Government AI Readiness Index</em>). Because EU member states share harmonized EU AI Act provisions, toggle <strong>Sovereign States Only</strong> above to inspect sovereign rankings without EU-level double-counting, and inspect <strong>90% Rank Intervals</strong> derived from 200 deterministic ±25% Monte Carlo weight perturbations (OECD/JRC COIN composite-indicator methodology).
+        </div>
+
         {/* Search & Region Filters */}
         <div className="no-print" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ position: 'relative', flex: '1 1 220px' }}>
@@ -261,8 +339,10 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
             <thead>
               <tr style={{ borderBottom: '1px solid var(--sov-border)', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '10px', textTransform: 'uppercase' }}>
                 <th style={{ padding: '10px 10px' }}>#</th>
+                <th style={{ padding: '10px 10px' }}>90% Rank Int.</th>
                 <th style={{ padding: '10px 10px' }}>Jurisdiction</th>
-                <th style={{ padding: '10px 10px' }}>SAGRI Score</th>
+                <th style={{ padding: '10px 10px' }}>Composite</th>
+                <th style={{ padding: '10px 10px' }}>Base + Bonus</th>
                 <th style={{ padding: '10px 10px' }}>Tier</th>
                 <th style={{ padding: '10px 10px' }}>Statutory</th>
                 <th style={{ padding: '10px 10px' }}>Eval Cap</th>
@@ -273,10 +353,18 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
               </tr>
             </thead>
             <tbody>
-              {filteredRanked.map((row, idx) => (
+              {filteredRanked.map((row, idx) => {
+                const sens = sensitivityBySlug[row.slug];
+                return (
                 <tr key={row.slug} style={{ borderBottom: '1px solid var(--sov-border)' }}>
                   <td style={{ padding: '9px 10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
                     {idx + 1}
+                    {includeBonus && row.baseRank !== idx + 1 && (
+                      <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)' }}>base #{row.baseRank}</div>
+                    )}
+                  </td>
+                  <td style={{ padding: '9px 10px', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px', color: 'var(--sov-sky)', whiteSpace: 'nowrap' }}>
+                    {sens ? `[#${sens.rankP05}–#${sens.rankP95}]` : '—'}
                   </td>
                   <td style={{ padding: '9px 10px', fontWeight: 700 }}>
                     <Link href={`/jurisdiction/${row.slug}`} style={{ color: 'var(--sov-text)', textDecoration: 'none' }}>
@@ -296,6 +384,9 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
                       </div>
                     </div>
                   </td>
+                  <td style={{ padding: '9px 10px', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+                    {row.baseScore} <span style={{ color: row.bonusPoints > 0 ? 'var(--sov-emerald)' : 'var(--sov-muted)' }}>+{row.bonusPoints}</span>
+                  </td>
                   <td style={{ padding: '9px 10px', fontSize: '11px', color: row.tierColor, fontWeight: 600 }}>{row.tier}</td>
                   <td style={{ padding: '9px 10px', fontFamily: 'var(--font-jetbrains-fallback)' }}>{row.pillars.statutory}</td>
                   <td style={{ padding: '9px 10px', fontFamily: 'var(--font-jetbrains-fallback)' }}>{row.pillars.evaluation}</td>
@@ -306,7 +397,8 @@ export default function ReadinessIndexClient({ liveMetricsBySlug, parityData, to
                     {row.live.signalCount} sig • {row.live.regulationCount} law{row.live.powerMw ? ` • ${Math.round(row.live.powerMw)}MW` : ''}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

@@ -8,7 +8,7 @@ export default function EmbedCopyCard({
   title = 'Embed Institutional Widget',
   height = 290
 }) {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
   const [copied, setCopied] = useState(false);
 
   const srcUrl = `https://app.sovdash.com${embedPath}${theme === 'light' ? (embedPath.includes('?') ? '&theme=light' : '?theme=light') : ''}`;

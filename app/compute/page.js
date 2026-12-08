@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import { getFrontierClusters, getFrontierModels, saveFrontierClusters, saveFrontierModels } from '@/lib/db';
-import { fetchEpochFrontierClusters, fetchEpochFrontierModels, computeGovernanceCoverage } from '@/lib/epochSync';
+import {
+  fetchEpochFrontierClusters,
+  fetchEpochFrontierModels,
+  computeGovernanceCoverage,
+  resolveClusterJurisdiction
+} from '@/lib/epochSync';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
 
 export const dynamic = 'force-dynamic';
@@ -86,30 +91,67 @@ export default async function ComputeObservatoryPage() {
           ))}
         </section>
 
-        {/* Empirical Compute-Governance Coverage Breakdown */}
-        <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        {/* Dual-Axis Empirical Compute-Governance Coverage Breakdown */}
+        <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <h2 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--sov-text)' }}>Compute–Governance Coverage Distribution (By Cluster Power Share)</h2>
-            <span style={{ fontSize: '11px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>SOURCE: EPOCH AI OPEN DATA</span>
+            <div>
+              <h2 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--sov-text)', margin: 0 }}>
+                Dual-Axis Compute–Governance Gap: Host-State Site vs. Developer Extraterritorial Reach
+              </h2>
+              <p style={{ fontSize: '12px', color: 'var(--sov-muted)', margin: '4px 0 0' }}>
+                Because California SB 53 and NY RAISE follow the frontier developer (&ge;10^26 FLOP / $500M) and the EU AI Act follows EU market placement (Art. 2(1)), Sovereign reports both legal axes side-by-side.
+              </p>
+            </div>
+            <span style={{ fontSize: '11px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>SOURCE: EPOCH AI (~44% GLOBAL COVERAGE)</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {coverage.buckets.map((b) => (
-              <div key={b.label} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', gap: '12px', flexWrap: 'wrap' }}>
-                  <span style={{ color: 'var(--sov-text)', fontWeight: 600 }}>{b.label}</span>
-                  <span style={{ color: b.color, fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700 }}>
-                    {b.sharePct}% ({b.powerGw} GW • {b.clusters} clusters)
-                  </span>
-                </div>
-                <div style={{ width: '100%', height: '8px', borderRadius: '999px', background: 'var(--sov-card-bg)', overflow: 'hidden' }}>
-                  <div style={{ width: `${Math.min(100, Math.max(2, b.sharePct))}%`, height: '100%', background: b.color }} />
-                </div>
+
+          {/* Two Side-by-Side Comparison Cards */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '14px' }}>
+            <div style={{ padding: '14px', borderRadius: '8px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--sov-sky)', fontFamily: 'var(--font-jetbrains-fallback)' }}>AXIS A · HOST-STATE INFRASTRUCTURE POWERS</span>
+                <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--sov-sky)', fontFamily: 'var(--font-jetbrains-fallback)' }}>{coverage.hostStateOversight.coveredPct}% covered</span>
               </div>
-            ))}
+              {coverage.hostStateOversight.buckets.map((b) => (
+                <div key={b.label} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{ color: 'var(--sov-text)', fontWeight: 600 }}>{b.label}</span>
+                    <span style={{ color: b.color, fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700 }}>
+                      {b.sharePct}% ({b.powerGw} GW · {b.clusters})
+                    </span>
+                  </div>
+                  <div style={{ width: '100%', height: '6px', borderRadius: '999px', background: 'var(--sov-panel-bg)', overflow: 'hidden' }}>
+                    <div style={{ width: `${Math.min(100, Math.max(2, b.sharePct))}%`, height: '100%', background: b.color }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ padding: '14px', borderRadius: '8px', background: 'var(--sov-card-bg)', border: '1px solid rgba(16, 185, 129, 0.35)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--sov-emerald)', fontFamily: 'var(--font-jetbrains-fallback)' }}>AXIS B · DEVELOPER EXTRATERRITORIAL COVERAGE</span>
+                <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--sov-emerald)', fontFamily: 'var(--font-jetbrains-fallback)' }}>{coverage.developerCoverage.coveredPct}% bound</span>
+              </div>
+              {coverage.developerCoverage.buckets.map((b) => (
+                <div key={b.label} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{ color: 'var(--sov-text)', fontWeight: 600 }}>{b.label}</span>
+                    <span style={{ color: b.color, fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700 }}>
+                      {b.sharePct}% ({b.powerGw} GW · {b.clusters})
+                    </span>
+                  </div>
+                  <div style={{ width: '100%', height: '6px', borderRadius: '999px', background: 'var(--sov-panel-bg)', overflow: 'hidden' }}>
+                    <div style={{ width: `${Math.min(100, Math.max(2, b.sharePct))}%`, height: '100%', background: b.color }} />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div style={{ marginTop: '4px', padding: '12px 14px', borderRadius: '8px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', fontSize: '12.5px', color: 'var(--sov-muted)', lineHeight: 1.6 }}>
-            <strong style={{ color: 'var(--sov-text)' }}>How to interpret this gap:</strong> <strong>GW / MW</strong> measures electric power load required to train and serve frontier AI models; <strong>H100e</strong> normalizes diverse GPUs/TPUs into NVIDIA H100 equivalents; <strong>FLOP</strong> measures cumulative mathematical operations used during training. Currently <strong>{coverage.sectoralPct}%</strong> of tracked global AI cluster power operates outside comprehensive national AI statutes—see our full empirical analysis in{' '}
-            <Link href="/whitepaper#sec-2" style={{ color: 'var(--sov-accent)', fontWeight: 700, textDecoration: 'none' }}>Whitepaper v2.0 →</Link>
+
+          <div style={{ padding: '12px 14px', borderRadius: '8px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', fontSize: '12.5px', color: 'var(--sov-muted)', lineHeight: 1.6 }}>
+            <strong style={{ color: 'var(--sov-text)' }}>The {coverage.extraterritorialityGapPct >= 0 ? `+${coverage.extraterritorialityGapPct}` : coverage.extraterritorialityGapPct}% Extraterritoriality Gap &amp; Denominator Caveat:</strong> While only <strong>{coverage.hostStateOversight.coveredPct}%</strong> of tracked MW sits inside jurisdictions holding comprehensive or sub-national territorial compute laws, <strong>{coverage.developerCoverage.coveredPct}%</strong> is operated by developers subject to extraterritorial frontier duties (EU AI Act Art. 2(1), CA SB 53, NY RAISE).{' '}
+            <em>Caveat:</em> {coverage.denominatorCaveat}{' '}
+            <Link href="/whitepaper#sec-2" style={{ color: 'var(--sov-accent)', fontWeight: 700, textDecoration: 'none' }}>Read full empirical analysis in Whitepaper v2.1 →</Link>
           </div>
         </section>
 
@@ -130,7 +172,9 @@ export default async function ComputeObservatoryPage() {
                 </tr>
               </thead>
               <tbody>
-                {clusters.slice(0, 45).map((c) => (
+                {clusters.slice(0, 45).map((c) => {
+                  const jurSlug = resolveClusterJurisdiction(c.address, c.country) || c.jurisdictionSlug;
+                  return (
                   <tr key={c.id} style={{ borderBottom: '1px solid var(--sov-border)' }}>
                     <td style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--sov-text)' }}>
                       <a href={c.sourceUrl || 'https://epoch.ai/data/data-centers'} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sov-text)', textDecoration: 'none' }}>
@@ -150,25 +194,28 @@ export default async function ComputeObservatoryPage() {
                     </td>
                     <td style={{ padding: '10px 12px', color: 'var(--sov-muted)' }}>{c.chipTypes || '—'}</td>
                     <td style={{ padding: '10px 12px' }}>
-                      {c.jurisdictionSlug ? (
+                      {jurSlug ? (
                         <Link
-                          href={`/jurisdiction/${c.jurisdictionSlug}`}
+                          href={`/jurisdiction/${jurSlug}`}
                           style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-purple)', textDecoration: 'none', fontWeight: 700 }}
                         >
-                          {c.jurisdictionSlug.toUpperCase()} DOSSIER →
+                          {jurSlug.toUpperCase()} DOSSIER →
                         </Link>
                       ) : (
                         <span style={{ color: 'var(--sov-muted)' }}>{c.country}</span>
                       )}
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
 
           <div className="sov-mobile-cards">
-            {clusters.slice(0, 30).map((c) => (
+            {clusters.slice(0, 30).map((c) => {
+              const jurSlug = resolveClusterJurisdiction(c.address, c.country) || c.jurisdictionSlug;
+              return (
               <div key={c.id} style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '7px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
                   <a href={c.sourceUrl || 'https://epoch.ai/data/data-centers'} target="_blank" rel="noopener noreferrer" style={{ fontSize: '14px', fontWeight: 800, color: 'var(--sov-text)', textDecoration: 'none' }}>
@@ -184,14 +231,15 @@ export default async function ComputeObservatoryPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
                   <span style={{ color: 'var(--sov-accent)' }}>{c.h100Equivalents ? `${c.h100Equivalents.toLocaleString()} H100e` : 'Hardware TBA'}</span>
                   <span style={{ color: 'var(--sov-emerald)' }}>{c.capexBillions ? `$${c.capexBillions}B` : ''}</span>
-                  {c.jurisdictionSlug && (
-                    <Link href={`/jurisdiction/${c.jurisdictionSlug}`} style={{ color: 'var(--sov-purple)', fontWeight: 700, textDecoration: 'none' }}>
-                      {c.jurisdictionSlug.toUpperCase()} DOSSIER →
+                  {jurSlug && (
+                    <Link href={`/jurisdiction/${jurSlug}`} style={{ color: 'var(--sov-purple)', fontWeight: 700, textDecoration: 'none' }}>
+                      {jurSlug.toUpperCase()} DOSSIER →
                     </Link>
                   )}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

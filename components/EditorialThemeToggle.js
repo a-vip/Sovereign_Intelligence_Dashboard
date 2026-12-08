@@ -11,13 +11,13 @@ const THEMES = [
 ];
 
 export default function EditorialThemeToggle() {
-  const [activeTheme, setActiveTheme] = useState('obsidian');
+  const [activeTheme, setActiveTheme] = useState('light');
 
   useEffect(() => {
     try {
       const uiTheme = localStorage.getItem('sovdash_ui_theme');
       const savedEditorial = localStorage.getItem('sovdash_editorial_theme');
-      const resolved = uiTheme || (savedEditorial === 'light' ? 'light' : 'obsidian');
+      const resolved = uiTheme || (savedEditorial === 'dark' ? 'obsidian' : 'light');
       setActiveTheme(resolved);
       document.documentElement.setAttribute('data-ui-theme', resolved);
       if (resolved === 'light') {

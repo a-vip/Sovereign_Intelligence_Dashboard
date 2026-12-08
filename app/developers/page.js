@@ -209,10 +209,10 @@ export default function DevelopersPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '18px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <iframe
-                src="/embed/jurisdiction/eu"
+                src="/embed/jurisdiction/eu?theme=light"
                 width="100%"
                 height="280"
-                style={{ border: '1px solid var(--sov-border)', borderRadius: '10px', background: 'var(--sov-bg)' }}
+                style={{ border: '1px solid var(--sov-border)', borderRadius: '10px', background: '#ffffff' }}
                 title="EU Jurisdiction Widget Preview"
               />
               <EmbedCopyCard embedPath="/embed/jurisdiction/eu" title="Jurisdiction Scorecard Widget (EU Example)" height={280} />
@@ -220,14 +220,40 @@ export default function DevelopersPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <iframe
-                src="/embed/readiness?limit=5"
+                src="/embed/readiness?limit=5&theme=light"
                 width="100%"
                 height="340"
-                style={{ border: '1px solid var(--sov-border)', borderRadius: '10px', background: 'var(--sov-bg)' }}
+                style={{ border: '1px solid var(--sov-border)', borderRadius: '10px', background: '#ffffff' }}
                 title="SAGRI Readiness Leaderboard Preview"
               />
-              <EmbedCopyCard embedPath="/embed/readiness?limit=6" title="SAGRI Global Readiness Leaderboard Widget" height={380} />
+              <EmbedCopyCard embedPath="/embed/readiness?limit=5" title="SAGRI Global Readiness Leaderboard Widget" height={340} />
             </div>
+          </div>
+        </section>
+
+        {/* Data Licenses & Upstream Reuse Terms */}
+        <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div>
+            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)', margin: 0 }}>Upstream Data Licenses &amp; Commercial Redistribution Terms</h2>
+            <p style={{ fontSize: '13px', color: 'var(--sov-muted)', marginTop: '4px', lineHeight: 1.55 }}>
+              Before redistributing exports or API streams in downstream institutional workflows, Sovereign enforces strict upstream license compliance across all ingested datasets:
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '10px', fontSize: '12px' }}>
+            {[
+              { name: 'Sovereign Annotations, SAGRI & Benchmarks', license: 'CC-BY-4.0 Open License', note: 'Permits academic & commercial reuse with attribution to Sovereign Observatory.' },
+              { name: 'Epoch AI Data Centers & Notable Models', license: 'CC-BY-4.0 (Epoch AI)', note: 'Required attribution: Epoch AI (2026); ~44% global compute coverage caveat applies.' },
+              { name: 'PeeringDB Interconnection Facilities', license: 'PeeringDB Data License / ToS', note: 'Facility names & coordinates queried as metadata; commercial API consumers obtain PeeringDB enterprise permission where applicable.' },
+              { name: 'OONI & IODA Censorship Probes', license: 'OONI Data License (CC0 / CC-BY)', note: 'Open public measurement telemetry attributed to Open Observatory of Network Interference.' },
+              { name: 'Statutory Laws & Primary Case Decisions', license: 'Public Domain / Official Portals', note: 'EUR-Lex, US Federal Register, LegInfo CA, and Supreme Court dockets linked directly.' },
+              { name: 'News & Specialist Journalism Feeds', license: 'Headline + Fair-Dealing Abstract Only', note: 'Full articles are never scraped or resold; API serves metadata, Admiralty grade, and outbound canonical publisher URLs.' }
+            ].map((item) => (
+              <div key={item.name} style={{ padding: '11px 13px', borderRadius: '8px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)' }}>
+                <div style={{ fontWeight: 700, color: 'var(--sov-text)' }}>{item.name}</div>
+                <div style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-emerald)', fontWeight: 700, margin: '3px 0' }}>{item.license}</div>
+                <div style={{ color: 'var(--sov-muted)', lineHeight: 1.45 }}>{item.note}</div>
+              </div>
+            ))}
           </div>
         </section>
       </div>

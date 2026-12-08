@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-12-08T19:59:15.575Z",
+  "totalReferences": 24,
+  "checkedAcademicIds": 4,
+  "passedIds": 4,
+  "failedIds": 0,
+  "allAcademicIdsVerified": true,
+  "results": [
+    {
+      "id": 17,
+      "identifierType": "arxiv",
+      "identifier": "2602.19141",
+      "expectedTitle": "Sycophantic Chatbots Cause Delusional Spiraling, Even in Ideal Bayesians",
+      "resolvedTitle": "Sycophantic Chatbots Cause Delusional Spiraling, Even in Ideal Bayesians",
+      "tokenF1": 1,
+      "status": "VERIFIED",
+      "resolverUrl": "https://export.arxiv.org/api/query?id_list=2602.19141"
+    },
+    {
+      "id": 18,
+      "identifierType": "arxiv",
+      "identifier": "2603.16567",
+      "expectedTitle": "Characterizing Delusional Spirals through Human-LLM Chat Logs",
+      "resolvedTitle": "Characterizing Delusional Spirals through Human-LLM Chat Logs",
+      "tokenF1": 1,
+      "status": "VERIFIED",
+      "resolverUrl": "https://export.arxiv.org/api/query?id_list=2603.16567"
+    },
+    {
+      "id": 19,
+      "identifierType": "doi",
+      "identifier": "10.1126/science.aec8352",
+      "expectedTitle": "Sycophantic AI decreases prosocial intentions and promotes dependence",
+      "resolvedTitle": "Sycophantic AI decreases prosocial intentions and promotes dependence",
+      "tokenF1": 1,
+      "status": "VERIFIED",
+      "resolverUrl": "https://api.crossref.org/works/10.1126%2Fscience.aec8352"
+    },
+    {
+      "id": 20,
+      "identifierType": "doi",
+      "identifier": "10.1038/s41746-025-02008-z",
+      "expectedTitle": "When helpfulness backfires: LLMs and the risk of false medical information due to sycophantic behavior",
+      "resolvedTitle": "When helpfulness backfires: LLMs and the risk of false medical information due to sycophantic behavior",
+      "tokenF1": 1,
+      "status": "VERIFIED",
+      "resolverUrl": "https://api.crossref.org/works/10.1038%2Fs41746-025-02008-z"
+    }
+  ]
+}

@@ -13,7 +13,8 @@
     "eval:ai": "node scripts/eval-sovdash-ai.mjs",
     "eval:ai:1000": "node scripts/eval-sovdash-ai-1000.mjs",
     "eval:ai:continuous": "node scripts/eval-sovdash-ai-continuous.mjs",
-    "export:zenodo": "node scripts/generate-zenodo-bundle.mjs"
+    "export:zenodo": "node scripts/generate-zenodo-bundle.mjs",
+    "verify:refs": "node scripts/verify-references.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

@@ -1,7 +1,8 @@
-import fs from 'fs';
-import path from 'path';
 import Link from 'next/link';
 import { getObservatoryMetrics } from '@/lib/db';
+import { getAdminAiAnalytics } from '@/lib/sovdashAiDb';
+import { wilsonCI95 } from '@/lib/sovdashEval1000';
+import { getCanonicalBenchmarkManifest } from '@/lib/observatoryMetricsManifest';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
 
 export const dynamic = 'force-dynamic';
@@ -9,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Methodology, Codebook & Verification Protocol',
   description:
-    'Transparent codebook documenting Sovereign AI Observatory taxonomy pillars, deterministic geocoding guarantees, NATO Admiralty grading, SHA-256 provenance, and known epistemic limitations.',
+    'Transparent codebook documenting Sovereign AI Observatory taxonomy pillars, deterministic geocoding, adapted NATO Admiralty source grading, SHA-256 integrity hashing, held-out classifier benchmarks, and canonical AI audit metrics.',
   alternates: { canonical: '/methodology' }
 };
 
@@ -18,13 +19,13 @@ const PILLARS = [
     name: 'AI Governance & Policy',
     category: 'Political',
     scope:
-      'Binding statutory frameworks (EU AI Act Reg. 2024/1689 & Digital Omnibus 2026/1744, South Korea AI Basic Act, California SB 53), national AI Safety/Security Institutes (UK AISI, US CAISI), bilateral treaties (Council of Europe CETS No. 225), GDPR/DSA algorithmic enforcement, and synthetic media rules.'
+      'Binding statutory frameworks (EU AI Act Reg. 2024/1689 & Digital Omnibus Reg. 2026/1744, South Korea AI Basic Act, California SB 53, NY RAISE Act Ch. 96/2026), national AI Safety/Security Institutes (UK AISI, US CAISI), bilateral treaties (Council of Europe CETS No. 225), GDPR/DSA algorithmic enforcement, and synthetic media rules.'
   },
   {
     name: 'Autonomous & Defense',
     category: 'Conflict',
     scope:
-      'UN CCW Group of Governmental Experts on Lethal Autonomous Weapons Systems (LAWS), UNGA First Committee resolutions, algorithmic battlefield targeting decision-support systems, autonomous UAV swarms, electronic warfare, and GNSS spoofing/jamming affecting civil aviation.'
+      'UN CCW Group of Governmental Experts (2027–2028 LAWS instrument mandate), UNGA First Committee resolutions (A/RES/79/62, A/RES/79/239, A/C.1/81/L.37), algorithmic battlefield targeting decision-support systems, autonomous UAV swarms, electronic warfare, and GNSS spoofing/jamming.'
   },
   {
     name: 'Cyber & Espionage',
@@ -48,28 +49,35 @@ const PILLARS = [
 
 const ADMIRALTY_SOURCES = [
   { code: 'A', label: 'Primary Statutory / Institutional', examples: '.gov, .europa.eu, un.org, coe.int, cisa.gov, ncsc.gov.uk, nist.gov, sipri.org, imda.gov.sg' },
-  { code: 'B', label: 'Peer-Reviewed / Specialist Observatory', examples: 'Nature MI, arXiv cs.CY, The Citizen Lab, Epoch AI, METR, HRW, EFF, Access Now, MIT Tech Review' },
-  { code: 'C', label: 'Established Tech & Security Journalism', examples: 'Wired Security, Rest of World, The Register, BleepingComputer, The Hacker News, Ars Technica, Krebs, +972' },
+  { code: 'B', label: 'Journals, Preprints (Non-Refereed) & Specialist Observatories', examples: 'Nature MI, Science, npj Digital Medicine (peer-reviewed); arXiv preprints (non-refereed); Citizen Lab, Epoch AI, METR, HRW, EFF, Access Now' },
+  { code: 'C', label: 'Established Tech & Security Journalism', examples: 'Wired, Rest of World, 404 Media, +972 Magazine, BleepingComputer, The Register, Krebs on Security, Ars Technica' },
   { code: 'D', label: 'Community / Custom Operator Feed', examples: 'User-submitted RSS/Atom endpoints awaiting multi-source corroboration' }
 ];
 
 export default async function MethodologyPage() {
-  const metrics = await getObservatoryMetrics();
-  let benchmark = null;
-  try {
-    const bp = path.join(process.cwd(), 'benchmarks', 'latest-results.json');
-    if (fs.existsSync(bp)) benchmark = JSON.parse(fs.readFileSync(bp, 'utf8'));
-  } catch {}
+  const [metrics, prodAnalytics] = await Promise.all([
+    getObservatoryMetrics().catch(() => ({ activeSignals: 0, archivedSignals: 0, totalRegulations: 0, totalDataCenters: 0, customSourcesCount: 0 })),
+    getAdminAiAnalytics().catch(() => ({ totalTurns: 0, passRate: 100, avgCitationCoverage: 100, flaggedCount: 0 }))
+  ]);
+
+  const manifest = getCanonicalBenchmarkManifest();
+  const bench = manifest.classifierBenchmark;
+  const devSplit = bench?.splitMetrics?.dev;
+  const heldOutSplit = bench?.splitMetrics?.heldOut;
+  const sealed = manifest.sealedCorpusAudit;
+  const prodTotal = Number(prodAnalytics.totalTurns || 0);
+  const prodPassed = Math.max(0, prodTotal - Number(prodAnalytics.flaggedCount || 0));
+  const prodPassRate = prodTotal > 0 ? Number(((prodPassed / prodTotal) * 100).toFixed(1)) : 100;
+  const prodCI = prodTotal > 0 ? wilsonCI95(prodPassed, prodTotal) : { low: 0, high: 0 };
 
   return (
     <div className="editorial-page" style={{ minHeight: '100vh', background: 'var(--sov-bg)', color: 'var(--sov-text)', padding: '32px 20px 64px' }}>
       <div style={{ maxWidth: '1020px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '28px' }}>
         <ObservatorySubNav active="methodology" />
 
-        {/* Title Block */}
         <header style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <span style={{ color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px', letterSpacing: '0.16em', fontWeight: 700 }}>
-            SOVEREIGN OBSERVATORY // OPEN CODEBOOK &amp; RESEARCH PROTOCOL
+            SOVEREIGN OBSERVATORY // OPEN CODEBOOK &amp; RESEARCH PROTOCOL (AS OF {manifest.asOfDate})
           </span>
           <h1 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', fontWeight: 800, color: 'var(--sov-text)', lineHeight: 1.2 }}>
             Methodology, Verification &amp; Epistemic Standards
@@ -101,7 +109,7 @@ export default async function MethodologyPage() {
         <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '22px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>1. Five-Pillar Inclusion Gate &amp; Noise Exclusion</h2>
           <p style={{ fontSize: '13.5px', color: 'var(--sov-text)', lineHeight: 1.65 }}>
-            Every ingested RSS/Atom item and GDELT record passes through a strict word-boundary domain gate before entering the observatory. Consumer product promotions, sports/entertainment items, routine weather hazards lacking critical digital infrastructure nexus, and purely theoretical optimization preprints without governance, security, or rights relevance are excluded by rule.
+            Every ingested RSS/Atom item and GDELT record passes through a deterministic word-boundary domain gate before entering the observatory (classified with reference to the MIT AI Risk Repository taxonomy). Consumer product promos, sports/entertainment items, routine weather hazards lacking digital-infrastructure nexus, and theoretical optimization preprints without governance, security, or rights relevance are excluded.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
             {PILLARS.map((p) => (
@@ -116,21 +124,21 @@ export default async function MethodologyPage() {
           </div>
         </section>
 
-        {/* 2. Position-Aware Geocoding & Zero-Fabrication Guarantee */}
+        {/* 2. Position-Aware Geocoding & Visual Decluttering */}
         <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid rgba(16, 185, 129, 0.22)', borderRadius: '10px', padding: '22px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>2. Zero-Fabrication Sovereign Geocoding Protocol</h2>
+          <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>2. Explicit-Mention Geocoding Protocol &amp; Cartographic Decluttering</h2>
           <ul style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13.5px', color: 'var(--sov-text)', lineHeight: 1.6 }}>
-            <li><strong>No Random or Publisher-HQ Pins:</strong> Reports lacking an explicit territorial jurisdiction, city, semiconductor/research hub, or national agency resolve as <em>Global / Non-Territorial</em> and remain in the live reading wire without receiving synthetic globe coordinates.</li>
-            <li><strong>Position-Aware Priority Matching:</strong> Leading headline datelines and earliest unambiguous headline mentions take strict precedence over secondary summary clauses, with publisher self-mentions stripped prior to resolution.</li>
-            <li><strong>Land-Verified Dispersion:</strong> Co-located dossiers use deterministic golden-angle micro-offsets clamped well within urban land boundaries (<code>&le; 0.28&deg;</code>) so coastal capitals never drift offshore.</li>
+            <li><strong>No Random or Publisher-HQ Pins:</strong> Reports lacking an explicit territorial jurisdiction, city, semiconductor/research hub, or national agency resolve as <em>Global / Non-Territorial</em> and remain in the reading wire without receiving synthetic globe coordinates.</li>
+            <li><strong>Position-Aware Priority Matching:</strong> Leading headline datelines and earliest unambiguous headline mentions take precedence over secondary summary clauses, with publisher self-mentions stripped prior to resolution.</li>
+            <li><strong>Canonical vs. Display Dispersion:</strong> Exact canonical coordinates are preserved in exported datasets (<code>canonicalLat</code>/<code>canonicalLon</code>). Visual map rendering applies tightened golden-angle display offsets (<code>0.06&deg;–0.16&deg;</code>, ~6.5–17 km) to separate co-located pins inside dense capitals while preventing offshore drift.</li>
           </ul>
         </section>
 
-        {/* 3. NATO Admiralty Grading */}
+        {/* 3. Adapted NATO STANAG 2511 & Content Integrity */}
         <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid rgba(168, 85, 247, 0.22)', borderRadius: '10px', padding: '22px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>3. NATO Admiralty Two-Axis Reliability Grading</h2>
+          <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>3. Adapted NATO STANAG 2511 Reliability Grading &amp; SHA-256 Integrity Hashing</h2>
           <p style={{ fontSize: '13.5px', color: 'var(--sov-text)', lineHeight: 1.6 }}>
-            Every dossier receives a standardized two-character Admiralty code combining <strong>Source Reliability (A–D)</strong> and <strong>Information Corroboration (1–4)</strong>, alongside a deterministic <strong>SHA-256 content fingerprint</strong> and Internet Archive Wayback snapshot controls.
+            Each dossier receives a two-character reliability/corroboration tag <strong>adapted from NATO STANAG 2511</strong> (Source Grade <code>A–D</code> + Evidence/Corroboration Tier <code>1–4</code>) alongside a deterministic <strong>SHA-256 content integrity digest</strong> and Internet Archive Wayback snapshot links. Note: Sovereign&apos;s adapted grading distinguishes source class cleanly and explicitly treats preprints (such as arXiv) as non-refereed until peer-reviewed publication; SHA-256 hashes verify content integrity rather than cryptographic origin signing.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {ADMIRALTY_SOURCES.map((row) => (
@@ -143,47 +151,48 @@ export default async function MethodologyPage() {
               </div>
             ))}
           </div>
-          <div style={{ fontSize: '12.5px', color: 'var(--sov-muted)', marginTop: '4px' }}>
-            <strong>Corroboration Scale:</strong> <code>1</code> = Curated/Administrator-Verified Dossier • <code>2</code> = Primary Statutory/Academic Source Direct • <code>3</code> = Specialist Secondary Reporting • <code>4</code> = Uncorroborated Custom Feed.
-          </div>
         </section>
 
-        {/* 4. Non-Destructive Archival Policy & Known Limitations */}
+        {/* 4. Longitudinal Preservation & Known Corpus Limitations */}
         <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid rgba(250, 204, 21, 0.22)', borderRadius: '10px', padding: '22px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>4. Longitudinal Preservation &amp; Known Corpus Limitations</h2>
           <p style={{ fontSize: '13.5px', color: 'var(--sov-text)', lineHeight: 1.65 }}>
-            Active signals age off the real-time tactical map after 21 days by transitioning to <code>lifecycle_state = &apos;archived&apos;</code> rather than deletion, preserving longitudinal continuity for policy diffusion research. Pinned treaty dossiers remain visible continuously.
+            Active signals age off the 21-day tactical map into <code>lifecycle_state = &apos;archived&apos;</code> without deletion. Pinned treaty dossiers remain visible continuously.
           </p>
           <p style={{ fontSize: '13px', color: 'var(--sov-muted)', lineHeight: 1.65 }}>
-            <strong>Epistemic Caveat:</strong> Current live wire feeds skew toward English-language policy disclosures, North American/European statutory filings, and anglophone civil-society monitors. Direct machine-readable ingestion spans 65+ authoritative global feeds—including the US Federal Register API, US NIST/CAISI, UK NCSC, EUR-Lex, Epoch AI compute clusters, PeeringDB facilities, OONI/IODA censorship probes, arXiv (`cs.AI`/`cs.CY`/`cs.CR`/`cs.LG`/`cs.CL`), Nature Machine Intelligence, TechPolicy.Press, AIID incidents, and Global South civil-society monitors (CIPESA, Access Now, Advox, Derechos Digitales, Rest of World).
+            <strong>Epistemic Caveat:</strong> Current live wire feeds skew toward English-language disclosures, North American/European statutory filings, and anglophone civil-society monitors, alongside dedicated Global South feeds (CIPESA, Access Now, Advox, Derechos Digitales, Rest of World).
           </p>
         </section>
 
-        {/* 5. Reproducible 200-Item Benchmark & Open Dataset Releases */}
+        {/* 5. Dev + Held-Out Benchmark (Strict 25km & 200km) */}
         <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid rgba(16, 185, 129, 0.25)', borderRadius: '10px', padding: '22px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>5. Reproducible 200-Item Evaluation Benchmark &amp; CC-BY-4.0 Releases</h2>
-            <Link href="/whitepaper" style={{ fontSize: '12px', color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}>
-              READ WHITEPAPER V2.0 ↗
+            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>
+              5. Reproducible Classifier &amp; Geocoder Benchmark ({devSplit?.totalItems || 200} Dev + {heldOutSplit?.totalItems || 24} Held-Out Q4 2026)
+            </h2>
+            <Link href="/whitepaper#sec-7" style={{ fontSize: '12px', color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}>
+              READ WHITEPAPER V2.1 ↗
             </Link>
           </div>
-          {benchmark ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '10px' }}>
-              {[
-                { label: 'Precision', value: `${(benchmark.metrics.precision * 100).toFixed(1)}%`, hint: 'Zero off-topic noise admitted' },
-                { label: 'Recall', value: `${(benchmark.metrics.recall * 100).toFixed(1)}%`, hint: 'Relevant policy signals caught' },
-                { label: 'F1 Score', value: `${(benchmark.metrics.f1 * 100).toFixed(1)}%`, hint: 'Balanced overall accuracy' },
-                { label: 'Noise Rejection (TNR)', value: `${(benchmark.metrics.trueNegativeRate * 100).toFixed(1)}%`, hint: 'Distractors & promos blocked' },
-                { label: 'Geocoding (<=200km)', value: `${(benchmark.metrics.geocodingAccuracy * 100).toFixed(1)}%`, hint: 'Verified real-world pin accuracy' },
-                { label: 'Zero-Fabrication', value: `${(benchmark.metrics.zeroFabricationRate * 100).toFixed(1)}%`, hint: 'No invented coordinates' }
-              ].map((stat) => (
-                <div key={stat.label} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '10px 12px' }}>
-                  <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)' }}>{stat.label}</div>
-                  <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--sov-emerald)', fontFamily: 'var(--font-jetbrains-fallback)' }}>{stat.value}</div>
-                  <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)', marginTop: '2px' }}>{stat.hint}</div>
-                </div>
-              ))}
-            </div>
+          {bench ? (
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '10px' }}>
+                {[
+                  { label: 'Dev Precision / TNR', value: `${(devSplit.metrics.precision * 100).toFixed(1)}% / ${(devSplit.metrics.trueNegativeRate * 100).toFixed(1)}%`, hint: `${devSplit.totalItems} dev baseline items` },
+                  { label: 'Held-Out Precision / TNR', value: `${(heldOutSplit.metrics.precision * 100).toFixed(1)}% / ${(heldOutSplit.metrics.trueNegativeRate * 100).toFixed(1)}%`, hint: `${heldOutSplit.totalItems} held-out near-misses` },
+                  { label: 'Held-Out Recall / F1', value: `${(heldOutSplit.metrics.recall * 100).toFixed(1)}% / ${(heldOutSplit.metrics.f1 * 100).toFixed(1)}%`, hint: 'Un-gamed Q4 2026 generalization' },
+                  { label: 'Geocoding (<=25km)', value: `${(bench.geocodingAccuracy25km * 100).toFixed(1)}%`, hint: 'Strict municipal city-radius' },
+                  { label: 'Geocoding (<=200km)', value: `${(bench.geocodingAccuracy200km * 100).toFixed(1)}%`, hint: 'Regional / national corridor' },
+                  { label: 'Zero-Fabrication', value: `${(bench.zeroFabricationRate * 100).toFixed(1)}%`, hint: 'Non-territorial kept lat=null' }
+                ].map((stat) => (
+                  <div key={stat.label} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '10px 12px' }}>
+                    <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)' }}>{stat.label}</div>
+                    <div style={{ fontSize: '17px', fontWeight: 800, color: 'var(--sov-emerald)', fontFamily: 'var(--font-jetbrains-fallback)', marginTop: '2px' }}>{stat.value}</div>
+                    <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)', marginTop: '2px' }}>{stat.hint}</div>
+                  </div>
+                ))}
+              </div>
+            </>
           ) : null}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '4px' }}>
             <a
@@ -195,42 +204,29 @@ export default async function MethodologyPage() {
               DATAPACKAGE.JSON (CC-BY-4.0) ↗
             </a>
             <a
-              href="/api/v1/export/dataset?format=csv"
+              href="/api/v1/metrics"
+              target="_blank"
+              rel="noopener noreferrer"
               style={{ padding: '7px 12px', borderRadius: '6px', background: 'rgba(16, 185, 129, 0.14)', border: '1px solid rgba(16, 185, 129, 0.4)', color: 'var(--sov-emerald)', fontSize: '11.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}
             >
-              DOWNLOAD CSV SNAPSHOT
+              CANONICAL METRICS JSON ↗
             </a>
           </div>
         </section>
 
-        {/* 6. Large-Scale Ask SovDash AI Grounding Audit (1,050+ Cases -> 100k Longitudinal Protocol) */}
+        {/* 6. Ask SovDash AI Canonical Audit */}
         <section style={{ background: 'var(--sov-panel-bg)', border: '1px solid rgba(56, 189, 248, 0.28)', borderRadius: '10px', padding: '22px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>6. Ask SovDash AI Stratified Grounding Audit (1,050+ Cases → 100k Protocol)</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>
+              6. Ask SovDash AI Production &amp; Sealed-Corpus Audit ({prodTotal} Live + {sealed?.totalTests?.toLocaleString() || '1,044'} Sealed Cases)
+            </h2>
             <Link href="/ai-report" style={{ fontSize: '12px', color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}>
               OPEN LIVE AUDIT REPORT ↗
             </Link>
           </div>
           <p style={{ fontSize: '13.5px', color: 'var(--sov-text)', lineHeight: 1.65 }}>
-            In addition to the 200-item classifier and geocoder benchmark above, Sovereign continuously audits its citation-locked RAG research assistant across a <strong>1,050-case stratified evaluation matrix</strong> (spanning all 60 jurisdictions, multi-country comparisons, PeeringDB facility counts, Frontier Compute, Frontier Labs, Ethics/OONI overlays, noisy paraphrases, and 150 adversarial hallucination &amp; prompt-injection traps) with exact <strong>95% Wilson Score confidence intervals</strong> and automated failure-mode classification.
+            Live production turns currently achieve <strong>{prodPassRate}%</strong> ({prodPassed}/{prodTotal}, 95% Wilson CI [{prodCI.low}%–{prodCI.high}%]). Alongside field telemetry, Sovereign runs a canonical <strong>{(sealed?.totalTests || 0).toLocaleString()}-case sealed-corpus stratified audit</strong> achieving <strong>{sealed?.passRate}%</strong> overall pass rate (95% Wilson CI [{sealed?.passRateCI95?.low}%–{sealed?.passRateCI95?.high}%]), <strong>{sealed?.citationCoverageAvg}%</strong> citation coverage, <strong>{sealed?.abstentionAccuracy}%</strong> adversarial abstention ({sealed?.trapPassed}/{sealed?.trapTotal}), and <strong>{sealed?.leadRelevanceRate ?? '—'}%</strong> lead-answer topical relevance.
           </p>
-          <p style={{ fontSize: '13px', color: 'var(--sov-muted)', lineHeight: 1.65 }}>
-            Seeded longitudinal batches (<code style={{ color: 'var(--sov-accent)' }}>npm run eval:ai:continuous</code>) scale cumulative verification across corpus updates from 1,050 toward 10,000 and 100,000 audited turns, logging every observed edge case to guide empirical improvements.
-          </p>
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '4px' }}>
-            <Link
-              href="/ai-report"
-              style={{ padding: '7px 12px', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.14)', border: '1px solid rgba(56, 189, 248, 0.4)', color: 'var(--sov-accent)', fontSize: '11.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}
-            >
-              INSPECT 1,050+ CASE AUDIT EXPLORER →
-            </Link>
-            <a
-              href="/api/ai-report?format=csv"
-              style={{ padding: '7px 12px', borderRadius: '6px', background: 'rgba(168, 85, 247, 0.14)', border: '1px solid rgba(168, 85, 247, 0.4)', color: '#c084fc', fontSize: '11.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, textDecoration: 'none' }}
-            >
-              DOWNLOAD FULL AI AUDIT CSV ↗
-            </a>
-          </div>
         </section>
       </div>
     </div>

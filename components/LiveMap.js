@@ -1694,15 +1694,17 @@ export default function LiveMap({
         continue;
       }
 
-      // Golden-angle (137.508 deg) land-safe micro-spiral separating co-located markers clearly
+      // Tightened display-only golden-angle (137.508 deg) decluttering (~6.5 km base, max ~17 km) preserving canonical coords
       const angle = count * 2.39996323;
-      const radius = Math.min(0.65, 0.28 * Math.sqrt(count));
+      const radius = Math.min(0.16, 0.06 * Math.sqrt(count));
       const dLat = radius * Math.cos(angle);
       const cosLat = Math.max(0.25, Math.cos((latVal * Math.PI) / 180.0));
       const dLon = (radius * Math.sin(angle)) / cosLat;
 
       dispersed.push({
         ...m,
+        canonicalLat: latVal,
+        canonicalLon: lonVal,
         lat: Number((latVal + dLat).toFixed(5)),
         lon: Number((lonVal + dLon).toFixed(5))
       });
