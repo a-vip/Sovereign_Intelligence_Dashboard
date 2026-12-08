@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { fetchWeatherRadarMosaic, buildEqualEarthRadarCanvas } from '@/lib/weatherRadarHelper';
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
+import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
 
 /**
  * Exact Equal Earth pseudocylindrical equal-area projection
@@ -1332,14 +1333,8 @@ export default function EqualEarthMap2D({
       layerCache.censorship.items.forEach((item) => {
         if (typeof item.lat !== 'number' || typeof item.lon !== 'number') return;
         const [sx, sy] = lonLatToScreen(item.lon, item.lat);
-        const r = 4.8 + Math.min(3.5, (item.severity || 2) * 0.7);
-        ctx.beginPath();
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        ctx.fillStyle = item.color || '#f43f5e';
-        ctx.fill();
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
+        const r = 5.0 + Math.min(3.2, (item.severity || 2) * 0.6);
+        drawEthicsLayerPinCanvas(ctx, 'censorship', sx, sy, r, item.color || '#f43f5e', palette.isLight);
 
         hitPoints.push({
           x: sx,
@@ -1411,13 +1406,7 @@ export default function EqualEarthMap2D({
             ctx.restore();
           }
         } else {
-          ctx.beginPath();
-          ctx.arc(sx, sy, 5.8, 0, Math.PI * 2);
-          ctx.fillStyle = pt.color || '#a855f7';
-          ctx.fill();
-          ctx.lineWidth = 1.4;
-          ctx.strokeStyle = '#0f172a';
-          ctx.stroke();
+          drawEthicsLayerPinCanvas(ctx, key, sx, sy, 6.0, pt.color || '#a855f7', palette.isLight);
         }
 
         hitPoints.push({
@@ -1456,7 +1445,7 @@ export default function EqualEarthMap2D({
       temporalMilestones.forEach((m) => {
         if (typeof m.lat !== 'number' || typeof m.lon !== 'number') return;
         const [sx, sy] = lonLatToScreen(m.lon, m.lat);
-        const tColor = m.track === 'law' ? '#10b981' : m.track === 'institute' ? '#a855f7' : '#f59e0b';
+        const tColor = m.track === 'law' ? '#10b981' : m.track === 'caselaw' ? '#06b6d4' : m.track === 'institute' ? '#a855f7' : '#f59e0b';
         const r = m.powerMw ? Math.min(10, 5 + Math.sqrt(m.powerMw) * 0.16) : 6.0;
         ctx.beginPath();
         ctx.arc(sx, sy, r, 0, Math.PI * 2);

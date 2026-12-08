@@ -41,9 +41,9 @@ const OBSERVATORY_GROUPS = [
     heading: 'RESEARCH & DEVELOPERS',
     links: [
       { href: '/brief', label: 'Executive Brief & Copilot', color: '#f472b6' },
-      { href: '/watchlists', label: 'Watchlists, Geofences & Alerts', color: '#fb923c' },
+      { href: '/watchlists', label: 'Watchlists & Alerts', color: '#fb923c' },
       { href: '/developers', label: 'REST, GeoJSON & MCP API', color: '#22d3ee' },
-      { href: '/ai-report', label: 'SovDash AI Hallucination Audit', color: '#10b981' },
+      { href: '/ai-report', label: 'AI Hallucination Audit', color: '#10b981' },
       { href: '/whitepaper', label: 'Whitepaper #1 (Academic)', color: '#e2e8f0' },
       { href: '/methodology', label: 'Methodology & Codebook', color: '#94a3b8' }
     ]

@@ -27,23 +27,118 @@ import {
 } from '@/lib/aiCaseLaw';
 
 const DOMAIN_BADGE_COLORS = {
-  'AI Copyright & Training Data': '#f59e0b',
-  'Algorithmic Fairness & Rights': '#a855f7',
-  'Surveillance & Biometrics': '#ef4444',
-  'Liability, Safety & Agency': '#06b6d4',
-  'Platform & Speech Algorithms': '#3b82f6',
-  'Data Protection & Cross-Border': '#10b981',
-  'Constitutional & Public AI': '#ec4899'
+  'AI Copyright & Training Data': '#d97706',
+  'Algorithmic Fairness & Rights': '#9333ea',
+  'Surveillance & Biometrics': '#dc2626',
+  'Liability, Safety & Agency': '#0891b2',
+  'Platform & Speech Algorithms': '#2563eb',
+  'Data Protection & Cross-Border': '#059669',
+  'Constitutional & Public AI': '#db2777'
 };
 
 export default function AiCaseLawWidget({
   onClose,
   isMobile = false,
+  uiTheme = 'light',
   aiCaseLawEnabled = false,
   onToggleCaseLawLayer,
   onSelectCase,
   onFocusLocation
 }) {
+  const isLight = uiTheme === 'light' || uiTheme === 'paper';
+
+  const palette = isLight
+    ? {
+        bgShell: 'rgba(255, 255, 255, 0.98)',
+        bgHeader: '#f8fafc',
+        bgKpiBar: '#f1f5f9',
+        bgKpiCard: '#ffffff',
+        bgFilterBar: '#ffffff',
+        bgList: '#f8fafc',
+        bgCard: '#ffffff',
+        bgSubBox: '#f1f5f9',
+        bgInput: '#ffffff',
+        borderMain: '#cbd5e1',
+        borderCard: '#cbd5e1',
+        borderSub: '#e2e8f0',
+        textPrimary: '#0f172a',
+        textSecondary: '#334155',
+        textMuted: '#475569',
+        btnBg: '#f1f5f9',
+        btnBorder: '#cbd5e1',
+        btnText: '#0f172a',
+        chipActiveText: '#ffffff',
+        citationColor: '#0369a1',
+        takeawayBg: '#fffbeb',
+        takeawayBorder: '#fde68a',
+        takeawayLabel: '#b45309',
+        takeawayText: '#78350f',
+        apexBg: '#fef9c3',
+        apexBorder: '#eab308',
+        apexText: '#854d0e',
+        gsBg: '#d1fae5',
+        gsBorder: '#34d399',
+        gsText: '#065f46',
+        statusBg: '#e0f2fe',
+        statusBorder: '#7dd3fc',
+        statusText: '#0369a1',
+        primaryLinkBg: '#ecfdf5',
+        primaryLinkBorder: '#10b981',
+        primaryLinkText: '#047857',
+        statuteBg: '#eef2ff',
+        statuteBorder: '#a5b4fc',
+        statuteText: '#3730a3',
+        discoveryBg: '#f0f9ff',
+        discoveryBorder: '#bae6fd',
+        discoveryText: '#0369a1',
+        shadow: '0 24px 64px rgba(15, 23, 42, 0.22)'
+      }
+    : {
+        bgShell: 'rgba(11, 18, 34, 0.97)',
+        bgHeader: 'rgba(15, 23, 42, 0.98)',
+        bgKpiBar: '#080e1b',
+        bgKpiCard: 'rgba(15, 23, 42, 0.9)',
+        bgFilterBar: '#0c1426',
+        bgList: '#070c18',
+        bgCard: 'rgba(14, 22, 40, 0.96)',
+        bgSubBox: 'rgba(15, 23, 42, 0.95)',
+        bgInput: '#0f172a',
+        borderMain: 'rgba(245, 158, 11, 0.42)',
+        borderCard: '#1e293b',
+        borderSub: '#334155',
+        textPrimary: '#ffffff',
+        textSecondary: '#e2e8f0',
+        textMuted: '#94a3b8',
+        btnBg: '#1e293b',
+        btnBorder: '#475569',
+        btnText: '#e2e8f0',
+        chipActiveText: '#090f1d',
+        citationColor: '#7dd3fc',
+        takeawayBg: 'rgba(245, 158, 11, 0.1)',
+        takeawayBorder: 'rgba(245, 158, 11, 0.25)',
+        takeawayLabel: '#fbbf24',
+        takeawayText: '#fef3c7',
+        apexBg: 'rgba(250, 204, 21, 0.16)',
+        apexBorder: 'rgba(250, 204, 21, 0.45)',
+        apexText: '#fde047',
+        gsBg: 'rgba(16, 185, 129, 0.18)',
+        gsBorder: 'rgba(52, 211, 153, 0.45)',
+        gsText: '#34d399',
+        statusBg: 'rgba(56, 189, 248, 0.15)',
+        statusBorder: 'rgba(56, 189, 248, 0.35)',
+        statusText: '#7dd3fc',
+        primaryLinkBg: 'rgba(16, 185, 129, 0.16)',
+        primaryLinkBorder: 'rgba(52, 211, 153, 0.45)',
+        primaryLinkText: '#34d399',
+        statuteBg: 'rgba(67, 56, 202, 0.25)',
+        statuteBorder: 'rgba(99, 102, 241, 0.4)',
+        statuteText: '#a5b4fc',
+        discoveryBg: 'rgba(15, 23, 42, 0.92)',
+        discoveryBorder: 'rgba(56, 189, 248, 0.3)',
+        discoveryText: '#7dd3fc',
+        shadow: '0 24px 64px rgba(0, 0, 0, 0.72)'
+      };
+
   const [cases, setCases] = useState([]);
   const [discovered, setDiscovered] = useState([]);
   const [meta, setMeta] = useState({
@@ -60,7 +155,7 @@ export default function AiCaseLawWidget({
   const [selectedDomain, setSelectedDomain] = useState('All');
   const [selectedRegion, setSelectedRegion] = useState('All');
   const [selectedTier, setSelectedTier] = useState('All');
-  const [quickChip, setQuickChip] = useState('all'); // 'all' | 'apex' | 'globalSouth'
+  const [quickChip, setQuickChip] = useState('all');
   const [copiedId, setCopiedId] = useState(null);
   const [showDiscovered, setShowDiscovered] = useState(false);
 
@@ -145,45 +240,18 @@ export default function AiCaseLawWidget({
 
   const handleExportCsv = () => {
     const headers = [
-      'id',
-      'caseName',
-      'court',
-      'courtTier',
-      'authorityScore',
-      'jurisdiction',
-      'region',
-      'globalSouth',
-      'decisionDate',
-      'domain',
-      'status',
-      'citation',
-      'bluebookCitation',
-      'legalPrinciples',
-      'statutesConstrued',
-      'holding',
-      'practitionerTakeaway',
-      'sourceUrl'
+      'id', 'caseName', 'court', 'courtTier', 'authorityScore', 'jurisdiction',
+      'region', 'globalSouth', 'decisionDate', 'domain', 'status', 'citation',
+      'bluebookCitation', 'legalPrinciples', 'statutesConstrued', 'holding',
+      'practitionerTakeaway', 'sourceUrl'
     ];
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = filteredCases.map((c) =>
       [
-        c.id,
-        c.caseName,
-        c.court,
-        c.courtTier,
-        c.authorityScore,
-        c.jurisdiction,
-        c.region,
-        c.globalSouth ? 'true' : 'false',
-        c.decisionDate,
-        c.domain,
-        c.status,
-        c.citation,
-        c.bluebookCitation,
-        (c.legalPrinciples || []).join('; '),
-        (c.statutesConstrued || []).join('; '),
-        c.holding,
-        c.practitionerTakeaway,
+        c.id, c.caseName, c.court, c.courtTier, c.authorityScore, c.jurisdiction,
+        c.region, c.globalSouth ? 'true' : 'false', c.decisionDate, c.domain, c.status,
+        c.citation, c.bluebookCitation, (c.legalPrinciples || []).join('; '),
+        (c.statutesConstrued || []).join('; '), c.holding, c.practitionerTakeaway,
         c.sourceUrl || c.url
       ]
         .map(esc)
@@ -276,10 +344,10 @@ export default function AiCaseLawWidget({
               borderTopRightRadius: '16px',
               display: 'flex',
               flexDirection: 'column',
-              background: 'rgba(11, 18, 34, 0.98)',
-              border: '1px solid rgba(245, 158, 11, 0.42)',
-              color: '#f1f5f9',
-              boxShadow: '0 -12px 44px rgba(0, 0, 0, 0.75)',
+              background: palette.bgShell,
+              border: `1px solid ${palette.borderMain}`,
+              color: palette.textPrimary,
+              boxShadow: palette.shadow,
               backdropFilter: 'blur(16px)',
               overflow: 'hidden'
             }
@@ -293,10 +361,10 @@ export default function AiCaseLawWidget({
               borderRadius: '14px',
               display: 'flex',
               flexDirection: 'column',
-              background: 'rgba(11, 18, 34, 0.97)',
-              border: '1px solid rgba(245, 158, 11, 0.42)',
-              color: '#f1f5f9',
-              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.72)',
+              background: palette.bgShell,
+              border: `1px solid ${palette.borderMain}`,
+              color: palette.textPrimary,
+              boxShadow: palette.shadow,
               backdropFilter: 'blur(16px)',
               overflow: 'hidden'
             }
@@ -312,8 +380,8 @@ export default function AiCaseLawWidget({
           justifyContent: 'space-between',
           gap: '8px',
           padding: isMobile ? '10px 12px' : '11px 16px',
-          borderBottom: '1px solid rgba(51, 65, 85, 0.85)',
-          background: 'rgba(15, 23, 42, 0.98)',
+          borderBottom: `1px solid ${palette.borderSub}`,
+          background: palette.bgHeader,
           cursor: isMobile ? 'default' : 'move',
           userSelect: isMobile ? 'auto' : 'none',
           flexShrink: 0
@@ -325,19 +393,19 @@ export default function AiCaseLawWidget({
               width: '32px',
               height: '32px',
               borderRadius: '8px',
-              background: 'rgba(245, 158, 11, 0.16)',
-              border: '1px solid rgba(245, 158, 11, 0.45)',
+              background: isLight ? '#fef3c7' : 'rgba(245, 158, 11, 0.16)',
+              border: isLight ? '1px solid #f59e0b' : '1px solid rgba(245, 158, 11, 0.45)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0
             }}
           >
-            <Scale size={16} color="#fbbf24" />
+            <Scale size={16} color={isLight ? '#b45309' : '#fbbf24'} />
           </div>
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: isMobile ? '12.5px' : '13.5px', fontWeight: 800, color: '#ffffff', letterSpacing: '0.03em' }}>
+              <span style={{ fontSize: isMobile ? '12.5px' : '13.5px', fontWeight: 800, color: palette.textPrimary, letterSpacing: '0.03em' }}>
                 GLOBAL AI CASE LAW &amp; PRECEDENT ARCHIVE
               </span>
               <span
@@ -347,15 +415,15 @@ export default function AiCaseLawWidget({
                   fontSize: '9.5px',
                   fontFamily: 'var(--font-jetbrains-fallback)',
                   fontWeight: 700,
-                  background: 'rgba(16, 185, 129, 0.18)',
-                  color: '#34d399',
-                  border: '1px solid rgba(52, 211, 153, 0.35)'
+                  background: palette.gsBg,
+                  color: palette.gsText,
+                  border: `1px solid ${palette.gsBorder}`
                 }}
               >
                 {meta.remoteSynced ? 'GITHUB ENGINE LIVE' : 'VERIFIED CORPUS'}
               </span>
             </div>
-            <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: '11px', color: palette.textMuted, marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               Supreme, Constitutional &amp; Global South AI rulings with verified citations
             </div>
           </div>
@@ -375,9 +443,9 @@ export default function AiCaseLawWidget({
                 fontSize: '11px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                background: aiCaseLawEnabled ? 'rgba(16, 185, 129, 0.2)' : '#1e293b',
-                border: aiCaseLawEnabled ? '1px solid rgba(52, 211, 153, 0.55)' : '1px solid #475569',
-                color: aiCaseLawEnabled ? '#34d399' : '#cbd5e1'
+                background: aiCaseLawEnabled ? palette.gsBg : palette.btnBg,
+                border: aiCaseLawEnabled ? `1px solid ${palette.gsBorder}` : `1px solid ${palette.btnBorder}`,
+                color: aiCaseLawEnabled ? palette.gsText : palette.btnText
               }}
             >
               <Layers size={13} />
@@ -397,12 +465,12 @@ export default function AiCaseLawWidget({
               fontSize: '11px',
               fontWeight: 600,
               cursor: 'pointer',
-              background: '#1e293b',
-              border: '1px solid #475569',
-              color: '#e2e8f0'
+              background: palette.btnBg,
+              border: `1px solid ${palette.btnBorder}`,
+              color: palette.btnText
             }}
           >
-            <Download size={13} color="#fbbf24" />
+            <Download size={13} color={isLight ? '#b45309' : '#fbbf24'} />
             <span>CSV</span>
           </button>
           <button
@@ -418,12 +486,12 @@ export default function AiCaseLawWidget({
               fontSize: '11px',
               fontWeight: 600,
               cursor: 'pointer',
-              background: '#1e293b',
-              border: '1px solid #475569',
-              color: '#e2e8f0'
+              background: palette.btnBg,
+              border: `1px solid ${palette.btnBorder}`,
+              color: palette.btnText
             }}
           >
-            <BookOpen size={13} color="#38bdf8" />
+            <BookOpen size={13} color={isLight ? '#0284c7' : '#38bdf8'} />
             <span>.bib</span>
           </button>
           <button
@@ -437,9 +505,9 @@ export default function AiCaseLawWidget({
               padding: '6px',
               borderRadius: '8px',
               cursor: 'pointer',
-              background: '#1e293b',
-              border: '1px solid #475569',
-              color: '#e2e8f0'
+              background: palette.btnBg,
+              border: `1px solid ${palette.btnBorder}`,
+              color: palette.btnText
             }}
           >
             <X size={15} />
@@ -454,36 +522,36 @@ export default function AiCaseLawWidget({
           gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
           gap: '8px',
           padding: '10px 14px',
-          background: '#080e1b',
-          borderBottom: '1px solid rgba(30, 41, 59, 0.9)',
+          background: palette.bgKpiBar,
+          borderBottom: `1px solid ${palette.borderSub}`,
           flexShrink: 0
         }}
       >
-        <div style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid #1e293b', borderRadius: '8px', padding: '7px 10px' }}>
-          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#94a3b8', textTransform: 'uppercase' }}>
+        <div style={{ background: palette.bgKpiCard, border: `1px solid ${palette.borderCard}`, borderRadius: '8px', padding: '7px 10px' }}>
+          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: palette.textMuted, textTransform: 'uppercase' }}>
             Verified Rulings
           </div>
-          <div style={{ fontSize: '16px', fontWeight: 800, color: '#fbbf24' }}>
-            {filteredCases.length} <span style={{ fontSize: '11px', fontWeight: 500, color: '#64748b' }}>/ {cases.length}</span>
+          <div style={{ fontSize: '16px', fontWeight: 800, color: isLight ? '#b45309' : '#fbbf24' }}>
+            {filteredCases.length} <span style={{ fontSize: '11px', fontWeight: 500, color: palette.textMuted }}>/ {cases.length}</span>
           </div>
         </div>
-        <div style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid #1e293b', borderRadius: '8px', padding: '7px 10px' }}>
-          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#94a3b8', textTransform: 'uppercase' }}>
+        <div style={{ background: palette.bgKpiCard, border: `1px solid ${palette.borderCard}`, borderRadius: '8px', padding: '7px 10px' }}>
+          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: palette.textMuted, textTransform: 'uppercase' }}>
             Apex / Supreme
           </div>
-          <div style={{ fontSize: '16px', fontWeight: 800, color: '#fde047' }}>{apexCountFiltered}</div>
+          <div style={{ fontSize: '16px', fontWeight: 800, color: isLight ? '#a16207' : '#fde047' }}>{apexCountFiltered}</div>
         </div>
-        <div style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid #1e293b', borderRadius: '8px', padding: '7px 10px' }}>
-          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#94a3b8', textTransform: 'uppercase' }}>
+        <div style={{ background: palette.bgKpiCard, border: `1px solid ${palette.borderCard}`, borderRadius: '8px', padding: '7px 10px' }}>
+          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: palette.textMuted, textTransform: 'uppercase' }}>
             Global South
           </div>
-          <div style={{ fontSize: '16px', fontWeight: 800, color: '#34d399' }}>{globalSouthFiltered}</div>
+          <div style={{ fontSize: '16px', fontWeight: 800, color: isLight ? '#047857' : '#34d399' }}>{globalSouthFiltered}</div>
         </div>
-        <div style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid #1e293b', borderRadius: '8px', padding: '7px 10px' }}>
-          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#94a3b8', textTransform: 'uppercase' }}>
+        <div style={{ background: palette.bgKpiCard, border: `1px solid ${palette.borderCard}`, borderRadius: '8px', padding: '7px 10px' }}>
+          <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: palette.textMuted, textTransform: 'uppercase' }}>
             Jurisdictions
           </div>
-          <div style={{ fontSize: '16px', fontWeight: 800, color: '#38bdf8' }}>{jurisdictionCount}</div>
+          <div style={{ fontSize: '16px', fontWeight: 800, color: isLight ? '#0284c7' : '#38bdf8' }}>{jurisdictionCount}</div>
         </div>
       </div>
 
@@ -491,8 +559,8 @@ export default function AiCaseLawWidget({
       <div
         style={{
           padding: '10px 14px',
-          background: '#0c1426',
-          borderBottom: '1px solid rgba(30, 41, 59, 0.9)',
+          background: palette.bgFilterBar,
+          borderBottom: `1px solid ${palette.borderSub}`,
           display: 'flex',
           flexDirection: 'column',
           gap: '8px',
@@ -503,7 +571,7 @@ export default function AiCaseLawWidget({
           <div style={{ position: 'relative', flex: '1 1 220px', minWidth: 0 }}>
             <Search
               size={14}
-              color="#94a3b8"
+              color={palette.textMuted}
               style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
             />
             <input
@@ -516,20 +584,20 @@ export default function AiCaseLawWidget({
                 boxSizing: 'border-box',
                 padding: '7px 10px 7px 31px',
                 borderRadius: '8px',
-                background: '#0f172a',
-                border: '1px solid #334155',
-                color: '#f1f5f9',
+                background: palette.bgInput,
+                border: `1px solid ${palette.borderSub}`,
+                color: palette.textPrimary,
                 fontSize: '12px',
                 outline: 'none'
               }}
             />
           </div>
 
-          <div className="no-scrollbar" style={{ display: 'flex', alignItems: 'center', gap: '5px', overflowX: 'auto', maxWidth: '100%' }}>
+          <div className="sov-hide-scroll" style={{ display: 'flex', alignItems: 'center', gap: '5px', overflowX: 'auto', maxWidth: '100%' }}>
             {[
-              { id: 'all', label: `All (${cases.length})`, activeBg: '#f59e0b' },
-              { id: 'apex', label: `Apex / Supreme (${apexCountFiltered})`, activeBg: '#fde047' },
-              { id: 'globalSouth', label: `Global South (${globalSouthFiltered})`, activeBg: '#10b981' }
+              { id: 'all', label: `All (${cases.length})`, activeBg: isLight ? '#d97706' : '#f59e0b' },
+              { id: 'apex', label: `Apex / Supreme (${apexCountFiltered})`, activeBg: isLight ? '#ca8a04' : '#fde047' },
+              { id: 'globalSouth', label: `Global South (${globalSouthFiltered})`, activeBg: isLight ? '#059669' : '#10b981' }
             ].map((chip) => {
               const isAct = quickChip === chip.id;
               return (
@@ -545,9 +613,9 @@ export default function AiCaseLawWidget({
                     whiteSpace: 'nowrap',
                     cursor: 'pointer',
                     flexShrink: 0,
-                    border: '1px solid transparent',
-                    background: isAct ? chip.activeBg : '#1e293b',
-                    color: isAct ? '#090f1d' : '#cbd5e1'
+                    border: `1px solid ${isAct ? chip.activeBg : palette.btnBorder}`,
+                    background: isAct ? chip.activeBg : palette.btnBg,
+                    color: isAct ? palette.chipActiveText : palette.btnText
                   }}
                 >
                   {chip.label}
@@ -572,9 +640,9 @@ export default function AiCaseLawWidget({
               width: '100%',
               padding: '6px 9px',
               borderRadius: '8px',
-              background: '#0f172a',
-              border: '1px solid #334155',
-              color: '#e2e8f0',
+              background: palette.bgInput,
+              border: `1px solid ${palette.borderSub}`,
+              color: palette.textPrimary,
               fontSize: '11.5px',
               outline: 'none'
             }}
@@ -593,9 +661,9 @@ export default function AiCaseLawWidget({
               width: '100%',
               padding: '6px 9px',
               borderRadius: '8px',
-              background: '#0f172a',
-              border: '1px solid #334155',
-              color: '#e2e8f0',
+              background: palette.bgInput,
+              border: `1px solid ${palette.borderSub}`,
+              color: palette.textPrimary,
               fontSize: '11.5px',
               outline: 'none'
             }}
@@ -614,9 +682,9 @@ export default function AiCaseLawWidget({
               width: '100%',
               padding: '6px 9px',
               borderRadius: '8px',
-              background: '#0f172a',
-              border: '1px solid #334155',
-              color: '#e2e8f0',
+              background: palette.bgInput,
+              border: `1px solid ${palette.borderSub}`,
+              color: palette.textPrimary,
               fontSize: '11.5px',
               outline: 'none'
             }}
@@ -631,7 +699,7 @@ export default function AiCaseLawWidget({
 
         {/* Discovered Automated Engine Candidates Strip */}
         {discovered.length > 0 && (
-          <div style={{ borderRadius: '8px', background: 'rgba(15, 23, 42, 0.92)', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '6px 10px' }}>
+          <div style={{ borderRadius: '8px', background: palette.discoveryBg, border: `1px solid ${palette.discoveryBorder}`, padding: '6px 10px' }}>
             <button
               type="button"
               onClick={() => setShowDiscovered((v) => !v)}
@@ -643,7 +711,7 @@ export default function AiCaseLawWidget({
                 gap: '8px',
                 background: 'transparent',
                 border: 'none',
-                color: '#7dd3fc',
+                color: palette.discoveryText,
                 fontSize: '11px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -652,7 +720,7 @@ export default function AiCaseLawWidget({
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
-                <Sparkles size={13} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <Sparkles size={13} color={palette.discoveryText} style={{ flexShrink: 0 }} />
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   Live Discovery Pipeline: {discovered.length} monitored judicial filings (HUDOC / UK Judiciary / EUR-Lex / EFF)
                 </span>
@@ -674,15 +742,15 @@ export default function AiCaseLawWidget({
                       gap: '8px',
                       padding: '5px 8px',
                       borderRadius: '6px',
-                      background: 'rgba(30, 41, 59, 0.85)',
-                      border: '1px solid #334155',
-                      color: '#e2e8f0',
+                      background: palette.bgCard,
+                      border: `1px solid ${palette.borderSub}`,
+                      color: palette.textPrimary,
                       fontSize: '11px',
                       textDecoration: 'none'
                     }}
                   >
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.title}</span>
-                    <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#38bdf8', flexShrink: 0 }}>
+                    <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: palette.discoveryText, flexShrink: 0 }}>
                       {d.publishedAt} ↗
                     </span>
                   </a>
@@ -702,20 +770,20 @@ export default function AiCaseLawWidget({
           display: 'flex',
           flexDirection: 'column',
           gap: '11px',
-          background: '#070c18'
+          background: palette.bgList
         }}
       >
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '44px 12px', fontSize: '12px', color: '#94a3b8', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+          <div style={{ textAlign: 'center', padding: '44px 12px', fontSize: '12px', color: palette.textMuted, fontFamily: 'var(--font-jetbrains-fallback)' }}>
             Loading verified global AI precedents...
           </div>
         ) : filteredCases.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '44px 12px', fontSize: '12.5px', color: '#94a3b8' }}>
+          <div style={{ textAlign: 'center', padding: '44px 12px', fontSize: '12.5px', color: palette.textMuted }}>
             No rulings match the active filters. Try clearing search or tier filters.
           </div>
         ) : (
           filteredCases.map((c) => {
-            const domainColor = DOMAIN_BADGE_COLORS[c.domain] || '#f59e0b';
+            const domainColor = DOMAIN_BADGE_COLORS[c.domain] || '#d97706';
             const isApex = c.courtTier === 'Apex / Constitutional';
             const primaryUrl = c.sourceUrl || c.url;
             return (
@@ -723,8 +791,8 @@ export default function AiCaseLawWidget({
                 key={c.id}
                 style={{
                   borderRadius: '11px',
-                  border: '1px solid #1e293b',
-                  background: 'rgba(14, 22, 40, 0.96)',
+                  border: `1px solid ${palette.borderCard}`,
+                  background: palette.bgCard,
                   padding: isMobile ? '11px 12px' : '13px 15px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -736,7 +804,7 @@ export default function AiCaseLawWidget({
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px' }}>
                     <span
                       style={{
-                        backgroundColor: `${domainColor}22`,
+                        backgroundColor: isLight ? `${domainColor}18` : `${domainColor}26`,
                         color: domainColor,
                         border: `1px solid ${domainColor}55`,
                         padding: '2px 7px',
@@ -759,9 +827,9 @@ export default function AiCaseLawWidget({
                           borderRadius: '5px',
                           fontSize: '10px',
                           fontWeight: 700,
-                          background: 'rgba(250, 204, 21, 0.16)',
-                          color: '#fde047',
-                          border: '1px solid rgba(250, 204, 21, 0.45)'
+                          background: palette.apexBg,
+                          color: palette.apexText,
+                          border: `1px solid ${palette.apexBorder}`
                         }}
                       >
                         <Gavel size={10} />
@@ -778,9 +846,9 @@ export default function AiCaseLawWidget({
                           borderRadius: '5px',
                           fontSize: '10px',
                           fontWeight: 700,
-                          background: 'rgba(16, 185, 129, 0.18)',
-                          color: '#34d399',
-                          border: '1px solid rgba(52, 211, 153, 0.45)'
+                          background: palette.gsBg,
+                          color: palette.gsText,
+                          border: `1px solid ${palette.gsBorder}`
                         }}
                       >
                         <Globe2 size={10} />
@@ -793,9 +861,9 @@ export default function AiCaseLawWidget({
                         borderRadius: '5px',
                         fontSize: '10px',
                         fontFamily: 'var(--font-jetbrains-fallback)',
-                        background: '#1e293b',
-                        color: '#cbd5e1',
-                        border: '1px solid #334155'
+                        background: palette.bgSubBox,
+                        color: palette.textSecondary,
+                        border: `1px solid ${palette.borderSub}`
                       }}
                     >
                       AUTH {c.authorityScore || 90}
@@ -807,9 +875,9 @@ export default function AiCaseLawWidget({
                       borderRadius: '5px',
                       fontSize: '10px',
                       fontWeight: 700,
-                      background: 'rgba(56, 189, 248, 0.15)',
-                      color: '#7dd3fc',
-                      border: '1px solid rgba(56, 189, 248, 0.35)'
+                      background: palette.statusBg,
+                      color: palette.statusText,
+                      border: `1px solid ${palette.statusBorder}`
                     }}
                   >
                     {c.status}
@@ -818,11 +886,11 @@ export default function AiCaseLawWidget({
 
                 {/* Case Name & Court */}
                 <div>
-                  <h3 style={{ margin: 0, fontSize: isMobile ? '13.5px' : '14.5px', fontWeight: 700, color: '#ffffff', lineHeight: 1.35, wordBreak: 'break-word' }}>
+                  <h3 style={{ margin: 0, fontSize: isMobile ? '13.5px' : '14.5px', fontWeight: 700, color: palette.textPrimary, lineHeight: 1.35, wordBreak: 'break-word' }}>
                     {c.caseName}
                   </h3>
-                  <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '3px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    <span style={{ fontWeight: 600, color: '#e2e8f0' }}>{c.court}</span>
+                  <div style={{ fontSize: '11px', color: palette.textMuted, marginTop: '3px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    <span style={{ fontWeight: 600, color: palette.textSecondary }}>{c.court}</span>
                     <span>•</span>
                     <span>{c.jurisdiction}</span>
                     <span>•</span>
@@ -838,12 +906,12 @@ export default function AiCaseLawWidget({
                     justifyContent: 'space-between',
                     gap: '8px',
                     borderRadius: '8px',
-                    background: 'rgba(15, 23, 42, 0.95)',
-                    border: '1px solid #1e293b',
+                    background: palette.bgSubBox,
+                    border: `1px solid ${palette.borderSub}`,
                     padding: '6px 9px'
                   }}
                 >
-                  <span style={{ fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#7dd3fc', wordBreak: 'break-word' }}>
+                  <span style={{ fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', color: palette.citationColor, wordBreak: 'break-word' }}>
                     {c.bluebookCitation || c.citation}
                   </span>
                   <button
@@ -857,9 +925,9 @@ export default function AiCaseLawWidget({
                       borderRadius: '6px',
                       fontSize: '10px',
                       fontWeight: 700,
-                      background: '#1e293b',
-                      color: copiedId === c.id ? '#34d399' : '#e2e8f0',
-                      border: '1px solid #334155',
+                      background: palette.btnBg,
+                      color: copiedId === c.id ? palette.gsText : palette.btnText,
+                      border: `1px solid ${palette.btnBorder}`,
                       flexShrink: 0,
                       cursor: 'pointer'
                     }}
@@ -870,20 +938,20 @@ export default function AiCaseLawWidget({
                 </div>
 
                 {/* Holding & Practitioner Takeaway */}
-                <p style={{ margin: 0, fontSize: '12px', color: '#e2e8f0', lineHeight: 1.5 }}>{c.holding}</p>
+                <p style={{ margin: 0, fontSize: '12px', color: palette.textSecondary, lineHeight: 1.5 }}>{c.holding}</p>
                 {c.practitionerTakeaway && (
                   <div
                     style={{
                       borderRadius: '8px',
-                      background: 'rgba(245, 158, 11, 0.1)',
-                      border: '1px solid rgba(245, 158, 11, 0.25)',
+                      background: palette.takeawayBg,
+                      border: `1px solid ${palette.takeawayBorder}`,
                       padding: '7px 10px',
                       fontSize: '11.5px',
-                      color: '#fef3c7',
+                      color: palette.takeawayText,
                       lineHeight: 1.48
                     }}
                   >
-                    <span style={{ fontWeight: 800, color: '#fbbf24', fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', marginRight: '6px' }}>
+                    <span style={{ fontWeight: 800, color: palette.takeawayLabel, fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', marginRight: '6px' }}>
                       PRACTITIONER TAKEAWAY:
                     </span>
                     {c.practitionerTakeaway}
@@ -901,9 +969,9 @@ export default function AiCaseLawWidget({
                           borderRadius: '999px',
                           fontSize: '10px',
                           fontWeight: 600,
-                          background: '#1e293b',
-                          color: '#cbd5e1',
-                          border: '1px solid #334155'
+                          background: palette.bgSubBox,
+                          color: palette.textSecondary,
+                          border: `1px solid ${palette.borderSub}`
                         }}
                       >
                         {p}
@@ -917,9 +985,9 @@ export default function AiCaseLawWidget({
                           borderRadius: '999px',
                           fontSize: '10px',
                           fontFamily: 'var(--font-jetbrains-fallback)',
-                          background: 'rgba(67, 56, 202, 0.25)',
-                          color: '#a5b4fc',
-                          border: '1px solid rgba(99, 102, 241, 0.4)'
+                          background: palette.statuteBg,
+                          color: palette.statuteText,
+                          border: `1px solid ${palette.statuteBorder}`
                         }}
                       >
                         § {s}
@@ -945,9 +1013,9 @@ export default function AiCaseLawWidget({
                         borderRadius: '8px',
                         fontSize: '11.5px',
                         fontWeight: 700,
-                        background: 'rgba(16, 185, 129, 0.16)',
-                        color: '#34d399',
-                        border: '1px solid rgba(52, 211, 153, 0.45)',
+                        background: palette.primaryLinkBg,
+                        color: palette.primaryLinkText,
+                        border: `1px solid ${palette.primaryLinkBorder}`,
                         textDecoration: 'none'
                       }}
                     >
@@ -971,9 +1039,9 @@ export default function AiCaseLawWidget({
                         borderRadius: '8px',
                         fontSize: '11.5px',
                         fontWeight: 600,
-                        background: '#1e293b',
-                        color: '#e2e8f0',
-                        border: '1px solid #334155',
+                        background: palette.btnBg,
+                        color: palette.btnText,
+                        border: `1px solid ${palette.btnBorder}`,
                         textDecoration: 'none'
                       }}
                     >
@@ -998,9 +1066,9 @@ export default function AiCaseLawWidget({
                         borderRadius: '8px',
                         fontSize: '11.5px',
                         fontWeight: 600,
-                        background: '#1e293b',
-                        color: '#fcd34d',
-                        border: '1px solid #334155',
+                        background: palette.btnBg,
+                        color: isLight ? '#b45309' : '#fcd34d',
+                        border: `1px solid ${palette.btnBorder}`,
                         cursor: 'pointer'
                       }}
                     >
@@ -1030,9 +1098,9 @@ export default function AiCaseLawWidget({
                         borderRadius: '8px',
                         fontSize: '11.5px',
                         fontWeight: 700,
-                        background: 'rgba(245, 158, 11, 0.16)',
-                        color: '#fbbf24',
-                        border: '1px solid rgba(245, 158, 11, 0.42)',
+                        background: palette.apexBg,
+                        color: palette.apexText,
+                        border: `1px solid ${palette.apexBorder}`,
                         cursor: 'pointer'
                       }}
                     >
@@ -1056,10 +1124,10 @@ export default function AiCaseLawWidget({
           justifyContent: 'space-between',
           gap: '8px',
           padding: '8px 14px',
-          borderTop: '1px solid #1e293b',
-          background: '#0b1222',
+          borderTop: `1px solid ${palette.borderSub}`,
+          background: palette.bgHeader,
           fontSize: '10.5px',
-          color: '#94a3b8',
+          color: palette.textMuted,
           flexShrink: 0
         }}
       >
@@ -1076,7 +1144,7 @@ export default function AiCaseLawWidget({
             gap: '4px',
             fontFamily: 'var(--font-jetbrains-fallback)',
             fontWeight: 700,
-            color: '#fbbf24',
+            color: isLight ? '#b45309' : '#fbbf24',
             textDecoration: 'none',
             flexShrink: 0
           }}

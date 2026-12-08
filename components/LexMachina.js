@@ -289,16 +289,34 @@ export function LexMachinaVerifyButton({ text }) {
 
       {state.status === 'done' && checks.length === 0 && quotes.length === 0 && (
         <div style={{ color: 'var(--sov-muted)' }}>
-          No statutory citations detected in this answer (Lex Machina checks references like “Article 50 of the EU AI Act”, “GDPR Art. 22”, “EO 14110”).
+          No statutory or judicial citations detected in this answer (Lex Machina + SovDash Case Law Engine check statutes like “Article 50 of the EU AI Act”, “GDPR Art. 22”, and verified court precedents like “Schrems II”, “Girardi v. Emotiv”, “Puttaswamy”).
         </div>
       )}
 
       {checks.map((c, i) => (
         <div key={`c${i}`} style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
           <span style={chip(verdictColor(c.verdict))}>{String(c.verdict || '?').replace(/_/g, ' ')}</span>
-          <span>{c.citation_match}</span>
+          <span style={{ fontWeight: c.verdict === 'VERIFIED_CASE_LAW' ? 700 : 500 }}>{c.citation_match}</span>
+          {c.court && (
+            <span style={{ color: 'var(--sov-muted)', fontSize: '10px' }}>· {c.court}</span>
+          )}
+          {c.authority_score && (
+            <span style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#fbbf24', fontWeight: 700 }}>
+              AUTH {c.authority_score}
+            </span>
+          )}
           {c.bitemporal_status && (
             <span style={{ color: 'var(--sov-muted)', fontSize: '10px' }}>· {String(c.bitemporal_status).replace(/_/g, ' ').toLowerCase()}</span>
+          )}
+          {c.source_url && (
+            <a
+              href={c.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--sov-accent)', fontSize: '10px', fontWeight: 700, textDecoration: 'none' }}
+            >
+              Official Court File ↗
+            </a>
           )}
         </div>
       ))}

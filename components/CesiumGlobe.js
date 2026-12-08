@@ -4,6 +4,7 @@ import EqualEarthMap2D from './EqualEarthMap2D';
 import InteractiveCanvasGlobe3D from './InteractiveCanvasGlobe3D';
 import SupplyChainStageBar, { drawSupplyChainStageShape } from './SupplyChainStageBar';
 import { AiCaseLawLegendBar, disperseCaseLawCoords, createCaseLawBillboardCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
+import EthicsLayersLegendBar, { createEthicsBillboardCanvas } from './EthicsLayersLegendBar';
 
 const SEV_COLORS = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
 const GOOGLE_API_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '').replace(/['"]/g, '');
@@ -4455,9 +4456,7 @@ export default function CesiumGlobe({
             try {
               const markerImage = kind === 'supplyChain'
                 ? createStageMarkerCanvas(item.stage || 'extraction', color, '#ffffff')
-                : kind === 'environmental'
-                  ? createDiamondCanvas(color, 11.5, '#0f172a', 1.4)
-                  : createCircleCanvas(color, 10.5, '#0f172a', 1.4);
+                : createEthicsBillboardCanvas(kind, color, 32) || createCircleCanvas(color, 10.5, '#0f172a', 1.4);
               const ent = viewer.entities.add({
                 id: `ethics-${kind}-${item.id}`,
                 name: item.name,
@@ -4539,7 +4538,7 @@ export default function CesiumGlobe({
     try {
       temporalMilestones.forEach((m, idx) => {
         if (typeof m.lat !== 'number' || typeof m.lon !== 'number') return;
-        const color = m.track === 'law' ? '#10b981' : m.track === 'institute' ? '#a855f7' : '#f59e0b';
+        const color = m.track === 'law' ? '#10b981' : m.track === 'caselaw' ? '#06b6d4' : m.track === 'institute' ? '#a855f7' : '#f59e0b';
         const dotSize = m.powerMw ? Math.min(16, 7 + Math.sqrt(m.powerMw) * 0.22) : 9.5;
         // Slight deterministic offset when two milestones sit on the same capital
         const a = (idx % 7) * 2.39996323;
@@ -4812,6 +4811,24 @@ export default function CesiumGlobe({
         />
       )}
 
+      {/* AI Ethics & Society Collapsible Shape + Color Legend Key */}
+      {(censorshipEnabled || envJusticeEnabled || biometricWelfareEnabled || aiLaborEnabled) && (
+        <EthicsLayersLegendBar
+          censorshipEnabled={censorshipEnabled}
+          envJusticeEnabled={envJusticeEnabled}
+          biometricWelfareEnabled={biometricWelfareEnabled}
+          aiLaborEnabled={aiLaborEnabled}
+          isCompact={typeof window !== 'undefined' && window.innerWidth < 768}
+          bottomOffsetPx={supplyChainEnabled ? 114 : 62}
+          isLight={
+            uiTheme === 'light' ||
+            uiTheme === 'paper' ||
+            (isVectorGlobeStyle && ['editorial', 'paper', 'atlas'].includes(vectorTheme)) ||
+            (!isVectorGlobeStyle && mapStyle === 'light')
+          }
+        />
+      )}
+
       {/* Global AI Case Law Interactive Quick-Filter & Precedent Bar */}
       {aiCaseLawEnabled && (
         <AiCaseLawLegendBar
@@ -4823,7 +4840,12 @@ export default function CesiumGlobe({
           globalSouthCount={caseLawCounts.globalSouth}
           onOpenWidget={onOpenCaseLawWidget}
           topOffsetPx={52}
-          isLight={uiTheme === 'paper' || (isVectorGlobeStyle && ['paper', 'editorial', 'atlas'].includes(vectorTheme))}
+          isLight={
+            uiTheme === 'light' ||
+            uiTheme === 'paper' ||
+            (isVectorGlobeStyle && ['editorial', 'paper', 'atlas'].includes(vectorTheme)) ||
+            (!isVectorGlobeStyle && mapStyle === 'light')
+          }
         />
       )}
 

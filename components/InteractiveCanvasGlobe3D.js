@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { fetchWeatherRadarMosaic, renderSphericalRadarOverlay } from '@/lib/weatherRadarHelper';
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
+import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -1725,12 +1726,12 @@ export default function InteractiveCanvasGlobe3D({
         const [sx, sy, z] = projLonLat(item.lon, item.lat);
         if (z < 0.04 || !onScreen(sx, sy)) return;
         const col = item.color || '#a855f7';
-        ctx.beginPath();
-        ctx.arc(sx, sy, 8.0, 0, Math.PI * 2);
-        ctx.fillStyle = `${col}2a`;
-        ctx.fill();
         if (key === 'supplyChain') {
-          drawSupplyChainStageShape(ctx, item.stage || 'extraction', sx, sy, 5.2, col, '#ffffff');
+          ctx.beginPath();
+          ctx.arc(sx, sy, 8.0, 0, Math.PI * 2);
+          ctx.fillStyle = `${col}2a`;
+          ctx.fill();
+          drawSupplyChainStageShape(ctx, item.stage || 'extraction', sx, sy, 5.2, col, palette.isLight ? '#0f172a' : '#ffffff');
           if (zoom >= 1.55 || item.severity >= 5) {
             ctx.font = 'bold 9px ui-monospace, SFMono-Regular, Menlo, monospace';
             ctx.fillStyle = palette.isLight ? '#0f172a' : '#e2e8f0';
@@ -1738,13 +1739,7 @@ export default function InteractiveCanvasGlobe3D({
             ctx.fillText(shortLbl, sx + 8.5, sy + 3);
           }
         } else {
-          ctx.beginPath();
-          ctx.arc(sx, sy, 5.0, 0, Math.PI * 2);
-          ctx.fillStyle = col;
-          ctx.fill();
-          ctx.lineWidth = 1.3;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
+          drawEthicsLayerPinCanvas(ctx, key, sx, sy, 6.2, col, palette.isLight);
         }
         hitPoints.push({
           x: sx, y: sy, r: 9.5, priority: 6, tooltipType: 'regulation',
@@ -1767,7 +1762,7 @@ export default function InteractiveCanvasGlobe3D({
         if (typeof m.lat !== 'number' || typeof m.lon !== 'number') return;
         const [sx, sy, z] = projLonLat(m.lon, m.lat);
         if (z < 0.04) return;
-        const color = m.track === 'law' ? '#10b981' : m.track === 'institute' ? '#a855f7' : '#f59e0b';
+        const color = m.track === 'law' ? '#10b981' : m.track === 'caselaw' ? '#06b6d4' : m.track === 'institute' ? '#a855f7' : '#f59e0b';
         ctx.beginPath();
         ctx.arc(sx, sy, 5.2, 0, Math.PI * 2);
         ctx.fillStyle = color;

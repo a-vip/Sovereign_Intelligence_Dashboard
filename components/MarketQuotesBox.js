@@ -19,9 +19,29 @@ import {
   Lock,
   MapPin,
   GitCompare,
-  Download
+  Download,
+  Scale,
+  ExternalLink
 } from 'lucide-react';
 import WidgetInfoTooltip from './WidgetInfoTooltip';
+
+const TICKER_CASELAW_HINTS = {
+  GOOGL: ['Google', 'Alphabet', 'Gemini', 'YouTube'],
+  GOOG: ['Google', 'Alphabet', 'Gemini', 'YouTube'],
+  META: ['Meta', 'Facebook', 'LLaMA'],
+  MSFT: ['Microsoft', 'OpenAI'],
+  NVDA: ['Nvidia', 'AI'],
+  AMZN: ['Amazon', 'Anthropic', 'Clearview'],
+  AAPL: ['Apple', 'AI'],
+  TSLA: ['xAI', 'Autonomous'],
+  ORCL: ['Oracle'],
+  PLTR: ['Palantir', 'Biometric'],
+  TSM: ['Taiwan', 'Copyright'],
+  ASML: ['Netherlands', 'SyRI'],
+  BIDU: ['Beijing', 'China'],
+  BABA: ['China', 'Hangzhou'],
+  'ACN': ['Clearview', 'Content Moderator']
+};
 
 const CATEGORIES = ['All', 'Watchlist', 'Indices', 'AI', 'Energy', 'Defense', 'Macro', 'FX', 'Crypto'];
 const RANGES = ['1D', '5D', '1M', '3M', '6M', '1Y', '5Y'];
@@ -567,12 +587,19 @@ function MarketProChart({
       ctx.strokeStyle = '#ffffff';
       ctx.stroke();
 
-      const tagH = 16;
+      const tagH = 17;
       const tagY = Math.max(padTop, Math.min(padTop + priceH - tagH, hy - tagH / 2));
-      ctx.fillStyle = accentCol;
-      ctx.fillRect(padLeft + plotW + 2, tagY, padRight - 4, tagH);
-      ctx.fillStyle = '#020617';
-      ctx.font = '800 9px var(--font-jetbrains-fallback), monospace';
+      const isLightCanvas = document.documentElement.getAttribute('data-ui-theme') === 'light';
+      ctx.fillStyle = isLightCanvas ? '#0369a1' : accentCol;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(padLeft + plotW + 2, tagY, padRight - 4, tagH, 3);
+      } else {
+        ctx.rect(padLeft + plotW + 2, tagY, padRight - 4, tagH);
+      }
+      ctx.fill();
+      ctx.fillStyle = isLightCanvas ? '#ffffff' : '#020617';
+      ctx.font = '800 9.5px var(--font-jetbrains-fallback), monospace';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillText(
@@ -674,6 +701,7 @@ export default function MarketQuotesBox({
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState('');
   const [hoveredCandle, setHoveredCandle] = useState(null);
+  const [aiCaseCatalog, setAiCaseCatalog] = useState([]);
 
   // Viewport-clamped draggable positioning
   const [position, setPosition] = useState({ x: 16, y: 74 });
@@ -840,6 +868,108 @@ export default function MarketQuotesBox({
       cancelled = true;
     };
   }, [selectedQuote?.ticker, compareTicker, chartRange]);
+
+  // Fetch & cache verified AI case law once for correlated equity catalysts
+  useEffect(() => {
+    if (!selectedQuote?.ticker || aiCaseCatalog.length > 0) return;
+    let active = true;
+    fetch('/api/ai-cases')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (active && Array.isArray(d?.cases)) setAiCaseCatalog(d.cases);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [selectedQuote?.ticker, aiCaseCatalog.length]);
+
+  const correlatedCases = useMemo(() => {
+    if (!selectedQuote?.ticker || !aiCaseCatalog.length) return [];
+    const sym = String(selectedQuote.ticker || '').toUpperCase();
+    const hints = TICKER_CASELAW_HINTS[sym] || [String(selectedQuote.name || '').split(' ')[0]].filter((w) => w.length >= 4);
+    if (!hints.length) return [];
+    const matches = aiCaseCatalog.filter((c) => {
+      const hay = `${c.caseName || ''} ${c.holding || ''} ${c.practitionerTakeaway || ''} ${c.jurisdiction || ''}`.toLowerCase();
+      return hints.some((h) => hay.includes(h.toLowerCase()));
+    });
+    return (matches.length ? matches : aiCaseCatalog.filter((c) => c.courtTier === 'Apex / Constitutional')).slice(0, 3);
+  }, [selectedQuote?.ticker, selectedQuote?.name, aiCaseCatalog]);
+
+  const quantStats = useMemo(() => {
+    const candles = historyData?.candles;
+    if (!Array.isArray(candles) || candles.length < 3) return null;
+    const closes = candles.map((c) => Number(c.c)).filter((v) => Number.isFinite(v) && v > 0);
+    if (closes.length < 3) return null;
+    const last = closes[closes.length - 1];
+    const first = closes[0];
+    const periodRet = ((last - first) / first) * 100;
+
+    const rets = [];
+    for (let i = 1; i < closes.length; i++) {
+      rets.push(Math.log(closes[i] / closes[i - 1]));
+    }
+    const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
+    const variance = rets.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, rets.length - 1);
+    const annVolPct = Math.sqrt(variance) * Math.sqrt(252) * 100;
+
+    const w20 = closes.slice(-Math.min(20, closes.length));
+    const sma20 = w20.reduce((a, b) => a + b, 0) / w20.length;
+
+    let gains = 0;
+    let losses = 0;
+    const rWin = Math.min(14, closes.length - 1);
+    for (let i = closes.length - rWin; i < closes.length; i++) {
+      const diff = closes[i] - closes[i - 1];
+      if (diff >= 0) gains += diff;
+      else losses -= diff;
+    }
+    const rs = losses === 0 ? 100 : gains / losses;
+    const rsi = losses === 0 ? 100 : 100 - 100 / (1 + rs);
+
+    let signalLabel = 'NEUTRAL';
+    let signalColor = '#f59e0b';
+    if (rsi >= 70) {
+      signalLabel = `OVERBOUGHT · ${Math.round(rsi)}`;
+      signalColor = '#f97316';
+    } else if (rsi <= 30) {
+      signalLabel = `OVERSOLD · ${Math.round(rsi)}`;
+      signalColor = '#10b981';
+    } else if (last >= sma20) {
+      signalLabel = `BULLISH · RSI ${Math.round(rsi)}`;
+      signalColor = '#10b981';
+    } else {
+      signalLabel = `PULLBACK · RSI ${Math.round(rsi)}`;
+      signalColor = '#ef4444';
+    }
+
+    const high52 = Number(historyData?.fiftyTwoWeekHigh || 0);
+    const drawdownPct = high52 > 0 ? ((last - high52) / high52) * 100 : null;
+
+    return {
+      periodRet,
+      annVolPct,
+      signalLabel,
+      signalColor,
+      drawdownPct
+    };
+  }, [historyData]);
+
+  const sectorRotation = useMemo(() => {
+    if (!quotes.length) return [];
+    const buckets = [
+      { label: 'AI Chips', targetCat: 'AI', tickers: ['NVDA', 'TSM', 'ASML', 'AMD', 'AVGO', 'INTC'] },
+      { label: 'Hyperscalers', targetCat: 'AI', tickers: ['MSFT', 'GOOGL', 'META', 'AMZN', 'ORCL', 'AAPL'] },
+      { label: 'Grid & Energy', targetCat: 'Energy', tickers: ['CEG', 'VST', 'CCJ', 'BZ=F', 'CL=F', 'NG=F'] },
+      { label: 'Defense & Cyber', targetCat: 'Defense', tickers: ['LMT', 'RTX', 'PLTR', 'CRWD', 'PANW'] }
+    ];
+    return buckets
+      .map((b) => {
+        const matched = quotes.filter((q) => b.tickers.includes(String(q.ticker || '').toUpperCase()));
+        if (!matched.length) return null;
+        const avg = matched.reduce((acc, q) => acc + (Number(q.change) || 0), 0) / matched.length;
+        return { ...b, avg };
+      })
+      .filter(Boolean);
+  }, [quotes]);
 
   // Compute live Market Macro Regime from S&P 500, VIX, Gold & Brent quotes
   const marketRegime = useMemo(() => {
@@ -1165,6 +1295,7 @@ export default function MarketQuotesBox({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close Markets"
             title="Close Markets"
             style={{
               background: 'var(--sov-card-bg)',
@@ -1539,6 +1670,76 @@ export default function MarketQuotesBox({
                   </div>
                 </div>
               )}
+
+              {/* Quantitative Risk & Momentum Analytics Strip */}
+              {quantStats && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '5px' }}>
+                  <div style={{ padding: '5px 7px', borderRadius: '6px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)' }}>
+                    <div style={{ fontSize: '8px', color: 'var(--sov-muted)', fontWeight: 700 }}>ANN. VOL</div>
+                    <div style={{ fontSize: '10.5px', fontWeight: 800, color: 'var(--sov-text)', marginTop: '2px' }}>
+                      {quantStats.annVolPct.toFixed(1)}%
+                    </div>
+                  </div>
+                  <div style={{ padding: '5px 7px', borderRadius: '6px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)' }}>
+                    <div style={{ fontSize: '8px', color: 'var(--sov-muted)', fontWeight: 700 }}>VS 52W HI</div>
+                    <div style={{ fontSize: '10.5px', fontWeight: 800, color: quantStats.drawdownPct != null && quantStats.drawdownPct > -5 ? '#10b981' : '#f59e0b', marginTop: '2px' }}>
+                      {quantStats.drawdownPct != null ? `${quantStats.drawdownPct >= 0 ? '+' : ''}${quantStats.drawdownPct.toFixed(1)}%` : '—'}
+                    </div>
+                  </div>
+                  <div style={{ padding: '5px 7px', borderRadius: '6px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)' }}>
+                    <div style={{ fontSize: '8px', color: 'var(--sov-muted)', fontWeight: 700 }}>{chartRange} RET</div>
+                    <div style={{ fontSize: '10.5px', fontWeight: 800, color: quantStats.periodRet >= 0 ? '#10b981' : '#ef4444', marginTop: '2px' }}>
+                      {quantStats.periodRet >= 0 ? '+' : ''}{quantStats.periodRet.toFixed(1)}%
+                    </div>
+                  </div>
+                  <div style={{ padding: '5px 7px', borderRadius: '6px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)' }}>
+                    <div style={{ fontSize: '8px', color: 'var(--sov-muted)', fontWeight: 700 }}>TECH SIGNAL</div>
+                    <div style={{ fontSize: '9.5px', fontWeight: 800, color: quantStats.signalColor, marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {quantStats.signalLabel}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Correlated AI Legal & Regulatory Catalysts */}
+              {correlatedCases.length > 0 && (
+                <div style={{ padding: '7px 9px', borderRadius: '6px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '8.5px', fontWeight: 800, color: 'var(--sov-amber, #f59e0b)', letterSpacing: '0.04em' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <Scale size={11} /> AI LEGAL &amp; POLICY CATALYSTS ({selectedQuote.ticker})
+                    </span>
+                  </div>
+                  {correlatedCases.map((cs) => (
+                    <a
+                      key={cs.id}
+                      href={cs.sourceUrl || cs.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '6px',
+                        padding: '4px 6px',
+                        borderRadius: '5px',
+                        border: '1px solid var(--sov-border)',
+                        background: 'var(--sov-panel-bg)',
+                        color: 'var(--sov-text)',
+                        textDecoration: 'none',
+                        fontSize: '9.5px'
+                      }}
+                    >
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>
+                        {cs.caseName}
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '8.5px', color: 'var(--sov-accent)', flexShrink: 0, fontWeight: 700 }}>
+                        {String(cs.decisionDate || '').slice(0, 4)}
+                        <ExternalLink size={9} />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </>
           )}
         </div>
@@ -1713,6 +1914,53 @@ export default function MarketQuotesBox({
                 {marketRegime.spxChg ? ` · S&P ${marketRegime.spxChg}` : ''}
                 {marketRegime.goldChg ? ` · Au ${marketRegime.goldChg}` : ''}
               </span>
+            </div>
+          )}
+
+          {/* AI Sector Rotation Pulse Strip */}
+          {sectorRotation.length > 0 && !searchOpen && (
+            <div
+              className="sov-hide-scroll"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 11px',
+                borderBottom: '1px solid var(--sov-border)',
+                background: 'var(--sov-panel-bg)',
+                overflowX: 'auto'
+              }}
+            >
+              {sectorRotation.map((s) => {
+                const up = s.avg >= 0;
+                return (
+                  <button
+                    key={s.label}
+                    type="button"
+                    onClick={() => setCategory(s.targetCat)}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      padding: '2px 6px',
+                      borderRadius: '4px',
+                      border: '1px solid var(--sov-border)',
+                      background: 'var(--sov-card-bg)',
+                      fontSize: '8.5px',
+                      fontWeight: 700,
+                      color: 'var(--sov-text)',
+                      whiteSpace: 'nowrap',
+                      cursor: 'pointer',
+                      flexShrink: 0
+                    }}
+                  >
+                    <span>{s.label}</span>
+                    <span style={{ color: up ? '#10b981' : '#ef4444' }}>
+                      {up ? '+' : ''}{s.avg.toFixed(2)}%
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           )}
 

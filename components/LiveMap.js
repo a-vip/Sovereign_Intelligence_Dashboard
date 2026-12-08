@@ -642,7 +642,7 @@ export default function LiveMap({
   const [isMinimized, setIsMinimized] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 900 : false));
   const [feedType, setFeedType] = useState('live'); // 'live' | 'papers' | 'rss' | 'satellites'
   const [vaultPapers, setVaultPapers] = useState([]);
-  const [uiTheme, setUiTheme] = useState('obsidian');
+  const [uiTheme, setUiTheme] = useState('light');
   const [rssItems, setRssItems] = useState([]);
   const [onlineCount, setOnlineCount] = useState(null);
   const [rssStatus, setRssStatus] = useState('loading');
@@ -670,19 +670,25 @@ export default function LiveMap({
   const [mapStyle, setMapStyle] = useState(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('operator_pref_mapStyle');
-      return (!stored || stored === 'dark' || stored === 'vector') ? 'tactical' : stored;
+      if (!stored) {
+        const uiT = localStorage.getItem('sovdash_ui_theme') || 'light';
+        return uiT === 'light' ? 'light' : 'tactical';
+      }
+      return (stored === 'dark' || stored === 'vector') ? 'tactical' : stored;
     }
-    return 'tactical';
+    return 'light';
   });
   const [vectorTheme, setVectorTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
         const stored = localStorage.getItem('operator_pref_vectorTheme');
         const valid = ['obsidian', 'editorial', 'blueprint', 'thermal', 'emerald', 'solaris'];
-        return valid.includes(stored) ? stored : 'obsidian';
+        if (valid.includes(stored)) return stored;
+        const uiT = localStorage.getItem('sovdash_ui_theme') || 'light';
+        return uiT === 'light' ? 'editorial' : 'obsidian';
       } catch {}
     }
-    return 'obsidian';
+    return 'editorial';
   });
   const [autoRotate, setAutoRotate] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -707,9 +713,14 @@ export default function LiveMap({
   // Hydrate & apply global UI color theme + idle-warm Ask SovDash AI chunk for 0ms drawer open
   useEffect(() => {
     try {
-      const savedTheme = localStorage.getItem('sovdash_ui_theme') || 'obsidian';
+      const savedTheme = localStorage.getItem('sovdash_ui_theme') || 'light';
       setUiTheme(savedTheme);
       document.documentElement.setAttribute('data-ui-theme', savedTheme);
+      if (savedTheme === 'light') {
+        document.documentElement.classList.add('editorial-light');
+      } else {
+        document.documentElement.classList.remove('editorial-light');
+      }
     } catch {}
     const warmTimer = setTimeout(() => {
       import('./SovDashAiDrawer').catch(() => {});
@@ -722,6 +733,11 @@ export default function LiveMap({
     try {
       localStorage.setItem('sovdash_ui_theme', nextTheme);
       document.documentElement.setAttribute('data-ui-theme', nextTheme);
+      if (nextTheme === 'light') {
+        document.documentElement.classList.add('editorial-light');
+      } else {
+        document.documentElement.classList.remove('editorial-light');
+      }
     } catch {}
     if (nextTheme === 'light') {
       if (mapMode === 'vector') {
@@ -910,7 +926,7 @@ export default function LiveMap({
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
   const [temporalBaselineYm, setTemporalBaselineYm] = useState('2022-10');
-  const [temporalTracks, setTemporalTracks] = useState({ law: true, institute: true, compute: true });
+  const [temporalTracks, setTemporalTracks] = useState({ law: true, caselaw: true, institute: true, compute: true });
   const temporalSnapshot = useMemo(() => {
     if (!temporalReplayActive) {
       return { milestones: EMPTY_MILESTONES, metrics: null };
@@ -4303,6 +4319,7 @@ export default function LiveMap({
         <AiCaseLawWidget
           onClose={() => setShowAiCaseLaw(false)}
           isMobile={isMobile}
+          uiTheme={uiTheme}
           aiCaseLawEnabled={aiCaseLawEnabled}
           onToggleCaseLawLayer={() => setAiCaseLawEnabled(prev => !prev)}
           onSelectCase={(caseObj) => setSelectedEvent(caseObj)}

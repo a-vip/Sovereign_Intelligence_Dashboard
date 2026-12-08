@@ -1262,3 +1262,11 @@ html[data-ui-theme="emerald"] .editorial-page {
     gap: 12px;
   }
 }
+
+.sov-hide-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.sov-hide-scroll::-webkit-scrollbar {
+  display: none;
+}

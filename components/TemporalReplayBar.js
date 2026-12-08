@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { Play, Pause, RotateCcw, X, Clock, Scale, Cpu, ShieldCheck } from 'lucide-react';
+import { Play, Pause, RotateCcw, X, Clock, Scale, Cpu, ShieldCheck, Gavel } from 'lucide-react';
 import { MONTHS_2020_2026, formatMonthLabel, computeTemporalSnapshot } from '@/lib/temporalMilestones';
 
 const BASELINE_OPTIONS = [
@@ -146,13 +146,19 @@ export default function TemporalReplayBar({
       </div>
 
       {/* Live Metrics Strip */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '6px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))', gap: '6px' }}>
         {[
           {
             label: 'BINDING LAWS',
             val: metrics.laws,
             delta: baselineYm && metrics.deltaLaws > 0 ? `+${metrics.deltaLaws}` : null,
             color: 'var(--sov-emerald)'
+          },
+          {
+            label: 'CASE PRECEDENTS',
+            val: metrics.caselawCount || 0,
+            delta: baselineYm && metrics.deltaCaselaw > 0 ? `+${metrics.deltaCaselaw}` : null,
+            color: '#06b6d4'
           },
           {
             label: 'SAFETY INSTITUTES',
@@ -316,6 +322,7 @@ export default function TemporalReplayBar({
         <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
           {[
             { key: 'law', label: 'Laws', color: '#10b981', Icon: Scale },
+            { key: 'caselaw', label: 'Precedents', color: '#06b6d4', Icon: Gavel },
             { key: 'institute', label: 'AISIs', color: '#a855f7', Icon: ShieldCheck },
             { key: 'compute', label: 'GW Compute', color: '#f59e0b', Icon: Cpu }
           ].map(({ key, label, color, Icon }) => {
@@ -362,7 +369,7 @@ export default function TemporalReplayBar({
                 textAlign: 'left',
                 background: 'var(--sov-card-bg)',
                 border: '1px solid var(--sov-border)',
-                borderLeft: `3px solid ${m.track === 'law' ? '#10b981' : m.track === 'institute' ? '#a855f7' : '#f59e0b'}`,
+                borderLeft: `3px solid ${m.track === 'law' ? '#10b981' : m.track === 'caselaw' ? '#06b6d4' : m.track === 'institute' ? '#a855f7' : '#f59e0b'}`,
                 borderRadius: '5px',
                 padding: '5px 8px',
                 color: 'var(--sov-text)',
