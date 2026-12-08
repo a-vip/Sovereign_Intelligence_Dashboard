@@ -2970,6 +2970,7 @@ export default function LiveMap({
           dataCentersEnabled={dataCentersEnabled}
           aiRegulationsEnabled={aiRegulationsEnabled}
           aiCaseLawEnabled={aiCaseLawEnabled}
+          onOpenCaseLawWidget={() => setShowAiCaseLaw(true)}
           censorshipEnabled={censorshipEnabled}
           envJusticeEnabled={envJusticeEnabled}
           supplyChainEnabled={supplyChainEnabled}

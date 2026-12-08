@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import EqualEarthMap2D from './EqualEarthMap2D';
 import InteractiveCanvasGlobe3D from './InteractiveCanvasGlobe3D';
 import SupplyChainStageBar, { drawSupplyChainStageShape } from './SupplyChainStageBar';
+import { AiCaseLawLegendBar, disperseCaseLawCoords, createCaseLawBillboardCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 
 const SEV_COLORS = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
 const GOOGLE_API_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '').replace(/['"]/g, '');
@@ -644,6 +645,7 @@ export default function CesiumGlobe({
   dataCentersEnabled = false,
   aiRegulationsEnabled = false,
   aiCaseLawEnabled = false,
+  onOpenCaseLawWidget = null,
   censorshipEnabled = false,
   envJusticeEnabled = false,
   supplyChainEnabled = false,
@@ -712,6 +714,8 @@ export default function CesiumGlobe({
   const [scriptsLoaded, setScriptsLoaded] = useState(() => typeof window !== 'undefined' && Boolean(window.Cesium));
   const [cesiumRetryNonce, setCesiumRetryNonce] = useState(0);
   const [supplyChainStageFilter, setSupplyChainStageFilter] = useState('all');
+  const [caseLawQuickFilter, setCaseLawQuickFilter] = useState('all');
+  const [caseLawCounts, setCaseLawCounts] = useState({ total: 90, visible: 90, apex: 34, globalSouth: 25 });
   const contextLostRetriesRef = useRef(0);
   const prevMapModeRef = useRef(mapMode);
 
@@ -4069,29 +4073,29 @@ export default function CesiumGlobe({
     }
 
     const drawAiCases = (data) => {
-      if (!data?.cases) return;
+      if (!Array.isArray(data?.cases)) return;
       clearAiCases();
-      const buckets = {};
+      const total = data.cases.length;
+      const apex = data.cases.filter((c) => c.courtTier === 'Apex / Constitutional').length;
+      const globalSouth = data.cases.filter((c) => Boolean(c.globalSouth)).length;
+      const filtered = data.cases.filter((c) => matchesCaseLawQuickFilter(c, caseLawQuickFilter));
+      setCaseLawCounts({ total, visible: filtered.length, apex, globalSouth });
+
+      const dispersed = disperseCaseLawCoords(filtered);
       const newEntities = [];
-      data.cases.forEach((c) => {
-        if (typeof c.lon !== 'number' || typeof c.lat !== 'number') return;
-        const bk = `${c.lat.toFixed(1)},${c.lon.toFixed(1)}`;
-        const idx = buckets[bk] || 0;
-        buckets[bk] = idx + 1;
-        const angle = idx * 2.39996323;
-        const r = idx === 0 ? 0 : Math.min(0.45, 0.16 * Math.sqrt(idx));
-        const dLat = c.lat + r * Math.cos(angle);
-        const dLon = c.lon + (r * Math.sin(angle)) / Math.max(0.3, Math.cos((c.lat * Math.PI) / 180));
-        const isDecided = /decided|approved|settled/i.test(c.status || '');
-        const col = isDecided ? '#10b981' : '#a855f7';
+      dispersed.forEach((c) => {
+        const dLat = c.displayLat;
+        const dLon = c.displayLon;
+        if (typeof dLon !== 'number' || typeof dLat !== 'number') return;
+        const displayTitle = c.caseName || c.name || 'AI Legal Precedent';
 
         try {
           const ent = viewer.entities.add({
             id: `case-${c.id}`,
-            name: c.name,
+            name: displayTitle,
             position: Cesium.Cartesian3.fromDegrees(dLon, dLat, targetHeight),
             billboard: {
-              image: createDiamondCanvas(col, 11.5, '#fef08a', 1.6),
+              image: createCaseLawBillboardCanvas(c, 34) || createDiamondCanvas('#f59e0b', 11.5, '#fef08a', 1.6),
               scaleByDistance: new Cesium.NearFarScalar(1.2e6, 1.05, 1.4e7, 0.72),
               heightReference: targetHeightRef,
               disableDepthTestDistance: targetDisableDepthTest,
@@ -4102,7 +4106,7 @@ export default function CesiumGlobe({
             properties: {
               ...c,
               isAiCaseLaw: true,
-              title: c.name,
+              title: displayTitle,
               location: c.jurisdiction
             }
           });
@@ -4130,7 +4134,33 @@ export default function CesiumGlobe({
     return () => {
       clearAiCases();
     };
-  }, [aiCaseLawEnabled, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle]);
+  }, [aiCaseLawEnabled, caseLawQuickFilter, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle]);
+
+  useEffect(() => {
+    if (!aiCaseLawEnabled) return;
+    const syncCounts = (cases) => {
+      if (!Array.isArray(cases)) return;
+      setCaseLawCounts({
+        total: cases.length,
+        visible: cases.filter((c) => matchesCaseLawQuickFilter(c, caseLawQuickFilter)).length,
+        apex: cases.filter((c) => c.courtTier === 'Apex / Constitutional').length,
+        globalSouth: cases.filter((c) => Boolean(c.globalSouth)).length
+      });
+    };
+    if (Array.isArray(GLOBE_LAYER_CACHE.aiCaseLaw?.cases)) {
+      syncCounts(GLOBE_LAYER_CACHE.aiCaseLaw.cases);
+    } else {
+      fetch('/api/ai-cases')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.cases) {
+            GLOBE_LAYER_CACHE.aiCaseLaw = d;
+            syncCounts(d.cases);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [aiCaseLawEnabled, caseLawQuickFilter]);
 
   // F. Undersea Internet Fiber Optic Cables (TeleGeography Submarine Cable API)
   useEffect(() => {
@@ -4689,6 +4719,7 @@ export default function CesiumGlobe({
         dataCentersEnabled={dataCentersEnabled}
         aiRegulationsEnabled={aiRegulationsEnabled}
         aiCaseLawEnabled={aiCaseLawEnabled}
+        caseLawQuickFilter={caseLawQuickFilter}
         censorshipEnabled={censorshipEnabled}
         envJusticeEnabled={envJusticeEnabled}
         supplyChainEnabled={supplyChainEnabled}
@@ -4732,6 +4763,7 @@ export default function CesiumGlobe({
         dataCentersEnabled={dataCentersEnabled}
         aiRegulationsEnabled={aiRegulationsEnabled}
         aiCaseLawEnabled={aiCaseLawEnabled}
+        caseLawQuickFilter={caseLawQuickFilter}
         censorshipEnabled={censorshipEnabled}
         envJusticeEnabled={envJusticeEnabled}
         supplyChainEnabled={supplyChainEnabled}
@@ -4777,6 +4809,21 @@ export default function CesiumGlobe({
           activeStage={supplyChainStageFilter}
           onSelectStage={setSupplyChainStageFilter}
           isCompact={typeof window !== 'undefined' && window.innerWidth < 768}
+        />
+      )}
+
+      {/* Global AI Case Law Interactive Quick-Filter & Precedent Bar */}
+      {aiCaseLawEnabled && (
+        <AiCaseLawLegendBar
+          activeFilter={caseLawQuickFilter}
+          onFilterChange={setCaseLawQuickFilter}
+          totalCount={caseLawCounts.total}
+          visibleCount={caseLawCounts.visible}
+          apexCount={caseLawCounts.apex}
+          globalSouthCount={caseLawCounts.globalSouth}
+          onOpenWidget={onOpenCaseLawWidget}
+          topOffsetPx={52}
+          isLight={uiTheme === 'paper' || (isVectorGlobeStyle && ['paper', 'editorial', 'atlas'].includes(vectorTheme))}
         />
       )}
 

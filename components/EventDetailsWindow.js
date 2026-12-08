@@ -20,7 +20,8 @@ import {
   Scale,
   Database,
   Building2,
-  ShieldAlert
+  ShieldAlert,
+  Copy
 } from 'lucide-react';
 import CitationProvenanceCard from './CitationProvenanceCard';
 import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
@@ -201,6 +202,7 @@ export default function EventDetailsWindow({
   const isOsintSignal = !isDataCenter && !isAiCaseLaw && !isGpsJamming && !isRegulation && !isEthicsOverlay && !isTemporalMilestone;
 
   const [dcEnrich, setDcEnrich] = useState({ loading: false, data: null });
+  const [caseCitationCopied, setCaseCitationCopied] = useState(false);
 
   useEffect(() => {
     if (!isDataCenter || event?.isFrontierCluster) {
@@ -943,110 +945,189 @@ export default function EventDetailsWindow({
             )}
 
             {/* LANDMARK AI CASE LAW DOSSIER CARD */}
-            {isAiCaseLaw && (
-              <>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
-                  <InfoCell label="COURT &amp; FORUM" value={event.court || event.jurisdiction} color="var(--sov-text)" />
-                  <InfoCell label="DOCKET / CITATION" value={event.citation || event.docket} color="var(--sov-sky)" />
-                  <InfoCell label="LEGAL DOMAIN" value={event.domain || 'AI Jurisprudence'} color="var(--sov-purple)" />
-                  <InfoCell label="JUDICIAL STATUS" value={event.status || 'Active'} color="#10b981" />
-                </div>
+            {isAiCaseLaw && (() => {
+              const primaryCaseUrl = event.sourceUrl || event.url;
+              const takeaway = event.practitionerTakeaway || event.policyImpact;
+              const citationText = event.bluebookCitation || event.citation || event.docket || '';
+              const principles = Array.isArray(event.legalPrinciples) ? event.legalPrinciples : [];
+              const statutes = Array.isArray(event.statutesConstrued) ? event.statutesConstrued : [];
+              const isApexCourt = event.courtTier === 'Apex / Constitutional';
 
-                {event.holding && (
-                  <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderLeft: '3px solid #10b981', borderRadius: '7px', padding: '9px 11px' }}>
-                    <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: '#10b981', marginBottom: '3px' }}>
-                      CORE HOLDING / ISSUE
+              return (
+                <>
+                  {(isApexCourt || event.globalSouth || event.authorityScore) && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '2px' }}>
+                      {isApexCourt && (
+                        <span style={{ padding: '3px 8px', borderRadius: '999px', fontSize: '10px', fontWeight: 800, background: 'rgba(250, 204, 21, 0.16)', color: '#fde047', border: '1px solid rgba(250, 204, 21, 0.45)' }}>
+                          ⚖️ APEX / CONSTITUTIONAL
+                        </span>
+                      )}
+                      {event.globalSouth && (
+                        <span style={{ padding: '3px 8px', borderRadius: '999px', fontSize: '10px', fontWeight: 800, background: 'rgba(16, 185, 129, 0.18)', color: '#34d399', border: '1px solid rgba(52, 211, 153, 0.45)' }}>
+                          🌍 GLOBAL SOUTH
+                        </span>
+                      )}
+                      {event.authorityScore && (
+                        <span style={{ padding: '3px 8px', borderRadius: '999px', fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, background: 'var(--sov-card-bg)', color: 'var(--sov-sky)', border: '1px solid var(--sov-border)' }}>
+                          AUTHORITY {event.authorityScore}/100
+                        </span>
+                      )}
                     </div>
-                    <div style={{ fontSize: '12.5px', lineHeight: 1.55, color: 'var(--sov-text)' }}>
-                      {event.holding}
-                    </div>
+                  )}
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '7px' }}>
+                    <InfoCell label="COURT &amp; FORUM" value={event.court || event.jurisdiction} color="var(--sov-text)" />
+                    <InfoCell label="COURT TIER" value={event.courtTier || 'Precedent Court'} color={isApexCourt ? '#fde047' : 'var(--sov-text)'} />
+                    <InfoCell label="DOCKET / CITATION" value={event.citation || event.docket} color="var(--sov-sky)" />
+                    <InfoCell label="JURISDICTION" value={event.jurisdiction || event.region || 'Global'} color="var(--sov-text)" />
+                    <InfoCell label="LEGAL DOMAIN" value={event.domain || 'AI Jurisprudence'} color="var(--sov-purple)" />
+                    <InfoCell label="JUDICIAL STATUS" value={event.status || 'Active'} color="#10b981" />
                   </div>
-                )}
 
-                {event.policyImpact && (
-                  <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '9px 11px' }}>
-                    <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-sky)', marginBottom: '3px' }}>
-                      PRECEDENT &amp; POLICY IMPACT
+                  {event.holding && (
+                    <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderLeft: '3px solid #10b981', borderRadius: '7px', padding: '9px 11px' }}>
+                      <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: '#10b981', marginBottom: '3px' }}>
+                        CORE HOLDING / ISSUE
+                      </div>
+                      <div style={{ fontSize: '12.5px', lineHeight: 1.55, color: 'var(--sov-text)' }}>
+                        {event.holding}
+                      </div>
                     </div>
-                    <div style={{ fontSize: '12px', lineHeight: 1.5, color: 'var(--sov-muted)' }}>
-                      {event.policyImpact}
+                  )}
+
+                  {takeaway && (
+                    <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderLeft: '3px solid #f59e0b', borderRadius: '7px', padding: '9px 11px' }}>
+                      <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: '#f59e0b', marginBottom: '3px' }}>
+                        PRACTITIONER TAKEAWAY
+                      </div>
+                      <div style={{ fontSize: '12px', lineHeight: 1.5, color: 'var(--sov-muted)' }}>
+                        {takeaway}
+                      </div>
                     </div>
+                  )}
+
+                  {(principles.length > 0 || statutes.length > 0) && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                      {principles.map((p) => (
+                        <span key={p} style={{ fontSize: '10px', padding: '3px 7px', borderRadius: '999px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-text)', fontWeight: 600 }}>
+                          {p}
+                        </span>
+                      ))}
+                      {statutes.map((s) => (
+                        <span key={s} style={{ fontSize: '10px', padding: '3px 7px', borderRadius: '999px', background: 'rgba(99, 102, 241, 0.14)', border: '1px solid rgba(99, 102, 241, 0.35)', color: '#a5b4fc', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                          § {s}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {citationText && (
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '7px 10px' }}>
+                      <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-sky)', wordBreak: 'break-word' }}>
+                        {citationText}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          try { navigator.clipboard?.writeText(citationText); } catch {}
+                          setCaseCitationCopied(true);
+                          setTimeout(() => setCaseCitationCopied(false), 1500);
+                        }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          padding: '5px 8px',
+                          borderRadius: '6px',
+                          border: '1px solid var(--sov-border)',
+                          background: 'rgba(15, 23, 42, 0.65)',
+                          color: caseCitationCopied ? '#34d399' : 'var(--sov-text)',
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          flexShrink: 0
+                        }}
+                      >
+                        {caseCitationCopied ? <Check size={11} /> : <Copy size={11} />}
+                        <span>{caseCitationCopied ? 'Copied' : 'Copy Citation'}</span>
+                      </button>
+                    </div>
+                  )}
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
+                    {primaryCaseUrl && (
+                      <a
+                        href={primaryCaseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          flex: '1 1 auto',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '6px',
+                          padding: '8px 12px',
+                          borderRadius: '7px',
+                          border: '1px solid #10b981',
+                          background: 'rgba(16, 185, 129, 0.14)',
+                          color: '#10b981',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          textDecoration: 'none'
+                        }}
+                      >
+                        <span>{event.primaryDocLabel || 'Court Opinion / Docket'}</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    )}
+                    {event.secondaryUrl && (
+                      <a
+                        href={event.secondaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          padding: '8px 11px',
+                          borderRadius: '7px',
+                          border: '1px solid var(--sov-border)',
+                          background: 'var(--sov-card-bg)',
+                          color: 'var(--sov-text)',
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          textDecoration: 'none'
+                        }}
+                      >
+                        Court Portal ↗
+                      </a>
+                    )}
+                    {onFocusLocation && hasLocateCoords && (
+                      <button
+                        type="button"
+                        onClick={() => onFocusLocation(Number(rawLat), Number(rawLon))}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          padding: '8px 10px',
+                          borderRadius: '7px',
+                          border: '1px solid var(--sov-border)',
+                          background: 'var(--sov-card-bg)',
+                          color: 'var(--sov-muted)',
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <MapPin size={12} />
+                        <span>Locate</span>
+                      </button>
+                    )}
                   </div>
-                )}
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
-                  {event.url && (
-                    <a
-                      href={event.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        flex: '1 1 auto',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '6px',
-                        padding: '8px 12px',
-                        borderRadius: '7px',
-                        border: '1px solid #10b981',
-                        background: 'rgba(16, 185, 129, 0.14)',
-                        color: '#10b981',
-                        fontSize: '12px',
-                        fontWeight: 700,
-                        textDecoration: 'none'
-                      }}
-                    >
-                      <span>Court Opinion / Docket</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  )}
-                  {event.secondaryUrl && (
-                    <a
-                      href={event.secondaryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                        padding: '8px 11px',
-                        borderRadius: '7px',
-                        border: '1px solid var(--sov-border)',
-                        background: 'var(--sov-card-bg)',
-                        color: 'var(--sov-text)',
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        textDecoration: 'none'
-                      }}
-                    >
-                      Court Portal ↗
-                    </a>
-                  )}
-                  {onFocusLocation && hasLocateCoords && (
-                    <button
-                      type="button"
-                      onClick={() => onFocusLocation(Number(rawLat), Number(rawLon))}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        padding: '8px 10px',
-                        borderRadius: '7px',
-                        border: '1px solid var(--sov-border)',
-                        background: 'var(--sov-card-bg)',
-                        color: 'var(--sov-muted)',
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      <MapPin size={12} />
-                      <span>Locate</span>
-                    </button>
-                  )}
-                </div>
-              </>
-            )}
+                </>
+              );
+            })()}
 
             {/* AI REGULATION STRUCTURED CARD */}
             {isRegulation && regInfo && (

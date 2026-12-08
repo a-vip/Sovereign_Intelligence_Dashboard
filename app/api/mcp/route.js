@@ -14,7 +14,7 @@ import { computeAdmiraltyGrade, computeContentHash, normalizeSignalId } from '@/
 import { runSovDashAiTurn } from '@/lib/sovdashAiEngine';
 import { getMonthlyUsage, incrementMonthlyUsage, searchPrivateWorkspaceDocs } from '@/lib/teamWorkspaceDb';
 import { callLexMachinaTool } from '@/lib/lexMachinaClient';
-import { filterAiCaseLaw } from '@/lib/aiCaseLaw';
+import { filterAiCaseLaw, getLiveAiCaseLaw } from '@/lib/aiCaseLaw';
 
 export const dynamic = 'force-dynamic';
 
@@ -214,7 +214,8 @@ const MCP_TOOLS = [
       properties: {
         query: { type: 'string', description: 'Keyword query across case name, court, docket, or legal holding.' },
         domain: { type: 'string', description: 'Optional legal domain filter.' },
-        region: { type: 'string', description: 'Optional region filter (Americas, Europe & UK, Asia-Pacific, Africa).' }
+        region: { type: 'string', description: 'Optional region filter (Global South, North America, Europe & UK, Asia-Pacific, Africa & MENA, Latin America, International / Multilateral).' },
+        tier: { type: 'string', description: 'Optional court tier filter (Apex / Constitutional, High Court / Appellate, Trial / Regulatory / Tribunal).' }
       }
     }
   }
@@ -586,12 +587,25 @@ export async function POST(request) {
     }
 
     if (toolName === 'search_ai_caselaw') {
-      const cases = filterAiCaseLaw({
-        domain: args.domain || 'All',
-        region: args.region || 'All',
-        q: args.query || ''
-      });
-      const payload = { count: cases.length, cases, endpoint: 'https://app.sovdash.com/api/v1/cases', quota: access.quota };
+      const live = await getLiveAiCaseLaw();
+      const cases = filterAiCaseLaw(
+        {
+          domain: args.domain || 'All',
+          region: args.region || 'All',
+          tier: args.tier || 'All',
+          q: args.query || ''
+        },
+        live.cases
+      );
+      const payload = {
+        count: cases.length,
+        apexCount: cases.filter((c) => c.courtTier === 'Apex / Constitutional').length,
+        globalSouthCount: cases.filter((c) => Boolean(c.globalSouth)).length,
+        engineRepo: live.engineRepo,
+        cases,
+        endpoint: 'https://app.sovdash.com/api/v1/cases',
+        quota: access.quota
+      };
       return rpcOk(
         id,
         { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }], structuredContent: payload },

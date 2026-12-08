@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { fetchWeatherRadarMosaic, buildEqualEarthRadarCanvas } from '@/lib/weatherRadarHelper';
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
+import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 
 /**
  * Exact Equal Earth pseudocylindrical equal-area projection
@@ -460,6 +461,7 @@ export default function EqualEarthMap2D({
   dataCentersEnabled = false,
   aiRegulationsEnabled = false,
   aiCaseLawEnabled = false,
+  caseLawQuickFilter = 'all',
   censorshipEnabled = false,
   envJusticeEnabled = false,
   supplyChainEnabled = false,
@@ -616,6 +618,7 @@ export default function EqualEarthMap2D({
     dataCentersEnabled,
     aiRegulationsEnabled,
     aiCaseLawEnabled,
+    caseLawQuickFilter,
     censorshipEnabled,
     envJusticeEnabled,
     supplyChainEnabled,
@@ -1284,56 +1287,42 @@ export default function EqualEarthMap2D({
       });
     }
 
-    // 6F-2. Landmark AI Case Law & Judicial Precedents (Diamond markers)
+    // 6F-2. Landmark AI Case Law & Judicial Precedents (Domain-coded Apex/Global South Diamond markers)
     if (aiCaseLawEnabled && Array.isArray(layerCache.aiCaseLaw?.cases)) {
-      const caseBuckets = {};
-      layerCache.aiCaseLaw.cases.forEach((c) => {
-        if (typeof c.lat !== 'number' || typeof c.lon !== 'number') return;
-        const bk = `${c.lat.toFixed(1)},${c.lon.toFixed(1)}`;
-        const idx = caseBuckets[bk] || 0;
-        caseBuckets[bk] = idx + 1;
-        const angle = idx * 2.39996323;
-        const rad = idx === 0 ? 0 : Math.min(0.42, 0.16 * Math.sqrt(idx));
-        const pLat = c.lat + rad * Math.cos(angle);
-        const pLon = c.lon + (rad * Math.sin(angle)) / Math.max(0.3, Math.cos(c.lat * DEG2RAD));
+      const filteredCases = layerCache.aiCaseLaw.cases.filter((c) => matchesCaseLawQuickFilter(c, caseLawQuickFilter));
+      const dispersedCases = disperseCaseLawCoords(filteredCases);
+      dispersedCases.forEach((c) => {
+        const pLat = c.displayLat;
+        const pLon = c.displayLon;
+        if (typeof pLat !== 'number' || typeof pLon !== 'number') return;
         const [sx, sy] = lonLatToScreen(pLon, pLat);
-        const statusLower = String(c.status || '').toLowerCase();
-        const isDecided = statusLower.includes('decided') || statusLower.includes('settled') || statusLower.includes('precedent');
-        const fill = isDecided ? '#10b981' : '#a855f7';
-        const r = 6.0;
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(sx, sy - r);
-        ctx.lineTo(sx + r, sy);
-        ctx.lineTo(sx, sy + r);
-        ctx.lineTo(sx - r, sy);
-        ctx.closePath();
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
+        drawCaseLawPinCanvas(ctx, sx, sy, c, {
+          scale: zoom >= 2.0 ? 1.1 : 0.95,
+          lightBackground: palette.isLight
+        });
         if (zoom >= 1.55) {
+          ctx.save();
           ctx.font = 'bold 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
           ctx.fillStyle = palette.isLight ? '#0f172a' : '#e2e8f0';
-          ctx.fillText(c.shortName || c.shortTitle || (c.name || c.caseName || '').slice(0, 22) || 'Case', sx + 8, sy + 3);
+          ctx.fillText(c.shortName || c.shortTitle || (c.caseName || c.name || '').slice(0, 24) || 'Case', sx + 10, sy + 3);
+          ctx.restore();
         }
-        ctx.restore();
 
         hitPoints.push({
           x: sx,
           y: sy,
-          r: 10,
+          r: 16,
           priority: 6,
           tooltipType: 'caselaw',
-          title: `⚖️ ${c.name || c.caseName || 'AI Case Law'}`,
+          title: `⚖️ ${c.caseName || c.name || 'AI Case Law'}`,
           details: {
             Court: c.court || 'Court',
-            Status: String(c.status || 'Active').toUpperCase(),
-            Domain: c.domain || c.issueCategory || 'AI Law',
-            Year: c.year || 'Active'
+            Tier: c.courtTier || 'Precedent',
+            Jurisdiction: c.jurisdiction || 'Global',
+            Domain: c.domain || 'AI Law',
+            Year: String(c.decisionDate || c.year || 'Active').slice(0, 4)
           },
-          payload: { ...c, title: c.name || c.caseName, isAiCaseLaw: true }
+          payload: { ...c, title: c.caseName || c.name, isAiCaseLaw: true }
         });
       });
     }
@@ -1692,6 +1681,7 @@ export default function EqualEarthMap2D({
     dataCentersEnabled,
     aiRegulationsEnabled,
     aiCaseLawEnabled,
+    caseLawQuickFilter,
     censorshipEnabled,
     envJusticeEnabled,
     supplyChainEnabled,
