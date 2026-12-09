@@ -819,6 +819,10 @@ body {
 /* ═══ EDITORIAL RESEARCH LIGHT MODE & PRINT STYLESHEET ═══ */
 .editorial-page {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
   background: #060a12;
   color: #e2e8f0;
   transition: background-color 0.2s ease, color 0.2s ease;

@@ -118,7 +118,7 @@ export default async function JurisdictionDossierPage({ params }) {
         padding: 'clamp(12px, 3vw, 28px) clamp(12px, 3vw, 20px) 56px'
       }}
     >
-      <div style={{ maxWidth: '1060px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      <div style={{ width: '100%', maxWidth: '1060px', minWidth: 0, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <ObservatorySubNav active="jurisdictions" />
 
         {/* Streamlined Interactive Dossier Breadcrumb & Quick Actions */}
@@ -212,10 +212,13 @@ export default async function JurisdictionDossierPage({ params }) {
             border: '1px solid var(--sov-border)',
             borderTop: `4px solid ${postureAccent}`,
             borderRadius: '14px',
-            padding: 'clamp(16px, 3vw, 24px)',
+            padding: 'clamp(14px, 3vw, 24px)',
             display: 'flex',
             flexDirection: 'column',
             gap: '14px',
+            minWidth: 0,
+            maxWidth: '100%',
+            boxSizing: 'border-box',
             boxShadow: '0 8px 28px rgba(0, 0, 0, 0.06)'
           }}
         >
@@ -265,7 +268,7 @@ export default async function JurisdictionDossierPage({ params }) {
           </h1>
 
           {/* Compact 4-Tile KPI Strip (2x2 on mobile, 4-col on desktop) */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '8px', minWidth: 0 }}>
             {[
               { label: 'TRACKED SIGNALS', val: combinedSignals.length, color: 'var(--sov-accent)' },
               { label: 'STATUTORY ENTRIES', val: matchedRegulations.length + (jurisdiction.flagshipInstruments?.length || 0), color: 'var(--sov-purple)' },

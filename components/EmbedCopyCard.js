@@ -23,7 +23,7 @@ export default function EmbedCopyCard({
   };
 
   return (
-    <div style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+    <div style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Code2 size={15} style={{ color: 'var(--sov-accent)' }} />
@@ -49,7 +49,7 @@ export default function EmbedCopyCard({
         </div>
       </div>
 
-      <pre style={{ margin: 0, padding: '10px 12px', borderRadius: '6px', background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', overflowX: 'auto' }}>
+      <pre style={{ margin: 0, padding: '10px 12px', borderRadius: '6px', background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', overflowX: 'auto', maxWidth: '100%', boxSizing: 'border-box' }}>
         {snippet}
       </pre>
 
