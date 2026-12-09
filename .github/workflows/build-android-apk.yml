@@ -25,26 +25,59 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.10.2'
-
-      - name: Build Android Release APK
-        working-directory: android-app
-        run: gradle :app:assembleRelease --no-daemon
-
-      - name: Align and Sign Release APK
+      - name: Compile and Sign Android APK using Preinstalled SDK Build Tools
         run: |
-          UNSIGNED_APK="android-app/app/build/outputs/apk/release/app-release-unsigned.apk"
+          set -euo pipefail
           BUILD_TOOLS_DIR="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)"
+          PLATFORM_DIR="$(find "$ANDROID_HOME/platforms" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)"
+          ANDROID_JAR="$PLATFORM_DIR/android.jar"
           echo "Using build-tools: $BUILD_TOOLS_DIR"
+          echo "Using platform: $ANDROID_JAR"
+
+          WORK="/tmp/apkbuild"
+          rm -rf "$WORK"
+          mkdir -p "$WORK/compiled" "$WORK/gen" "$WORK/classes" "$WORK/dex"
+
+          # 1. Compile Android resources cleanly with aapt2
+          "$BUILD_TOOLS_DIR/aapt2" compile \
+            --dir android-app/app/src/main/res \
+            -o "$WORK/res.zip"
+
+          # 2. Link resources and generate base unaligned APK + R.java
+          "$BUILD_TOOLS_DIR/aapt2" link \
+            -o "$WORK/base-unaligned.apk" \
+            -I "$ANDROID_JAR" \
+            --manifest android-app/app/src/main/AndroidManifest.xml \
+            --java "$WORK/gen" \
+            -R "$WORK/res.zip" \
+            --auto-add-overlay
+
+          # 3. Compile Java sources
+          javac --release 11 \
+            -cp "$ANDROID_JAR" \
+            -d "$WORK/classes" \
+            $(find "$WORK/gen" android-app/app/src/main/java -name "*.java")
+
+          # 4. Dex compiled classes via d8
+          "$BUILD_TOOLS_DIR/d8" \
+            --release \
+            --lib "$ANDROID_JAR" \
+            --output "$WORK/dex" \
+            $(find "$WORK/classes" -name "*.class")
+
+          # 5. Package classes.dex into base APK
+          cp "$WORK/base-unaligned.apk" "$WORK/app-unsigned.apk"
+          (cd "$WORK/dex" && zip -uj "$WORK/app-unsigned.apk" classes.dex)
+
+          # 6. Zipalign and sign APK so Android devices install it directly
+          "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$WORK/app-unsigned.apk" "$WORK/app-aligned.apk"
+
           KEY_PASS="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
           if [ -z "$KEY_PASS" ]; then
             KEY_PASS="SovereignObservatory2026"
           fi
           keytool -genkeypair -v \
-            -keystore /tmp/sovdash-release.jks \
+            -keystore "$WORK/sovdash-release.jks" \
             -storetype PKCS12 \
             -alias sovereign \
             -keyalg RSA \
@@ -53,15 +86,17 @@ jobs:
             -storepass "$KEY_PASS" \
             -keypass "$KEY_PASS" \
             -dname "CN=Sovereign Observatory, OU=Research, O=SovDash, L=London, C=GB"
-          "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$UNSIGNED_APK" /tmp/app-aligned.apk
+
           "$BUILD_TOOLS_DIR/apksigner" sign \
-            --ks /tmp/sovdash-release.jks \
+            --ks "$WORK/sovdash-release.jks" \
             --ks-pass "pass:$KEY_PASS" \
             --ks-key-alias sovereign \
             --key-pass "pass:$KEY_PASS" \
             --out Sovereign-Observatory.apk \
-            /tmp/app-aligned.apk
+            "$WORK/app-aligned.apk"
+
           "$BUILD_TOOLS_DIR/apksigner" verify --verbose Sovereign-Observatory.apk
+          ls -lh Sovereign-Observatory.apk
 
       - name: Upload APK Workflow Artifact
         uses: actions/upload-artifact@v4
