@@ -592,6 +592,7 @@ export default function AccountModal({
   return (
     <div
       onClick={onClose}
+      className="account-modal-backdrop"
       style={{
         position: 'fixed',
         inset: 0,
@@ -611,7 +612,7 @@ export default function AccountModal({
           position: 'relative',
           width: '100%',
           maxWidth: '960px',
-          height: 'min(690px, 92vh)',
+          height: 'min(690px, calc(100dvh - 20px))',
           background: 'var(--sov-panel-bg)',
           border: '1px solid var(--sov-border)',
           borderRadius: '16px',
@@ -623,6 +624,7 @@ export default function AccountModal({
       >
         {/* Top Command Header */}
         <div
+          className="account-modal-header"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -630,11 +632,13 @@ export default function AccountModal({
             padding: '14px 20px',
             borderBottom: '1px solid var(--sov-border)',
             background: 'var(--sov-card-bg)',
-            gap: '12px'
+            gap: '10px',
+            flexShrink: 0
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1 }}>
             <div
+              className="account-modal-avatar"
               style={{
                 width: '32px',
                 height: '32px',
@@ -652,10 +656,10 @@ export default function AccountModal({
             >
               {currentUser ? (currentUser.fullName || currentUser.email || 'S').charAt(0).toUpperCase() : <Shield size={15} />}
             </div>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <h2 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.06em', textTransform: 'uppercase', margin: 0 }}>
-                  Sovereign Account &amp; Archive Center
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'nowrap', minWidth: 0 }}>
+                <h2 className="account-modal-title" style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.05em', textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  Sovereign Account &amp; Archive
                 </h2>
                 <span
                   style={{
@@ -664,18 +668,20 @@ export default function AccountModal({
                     background: `${tierColor}1a`,
                     border: `1px solid ${tierColor}55`,
                     color: tierColor,
-                    fontSize: '9.5px',
+                    fontSize: '9px',
                     fontWeight: 800,
-                    fontFamily: 'var(--font-jetbrains-fallback)'
+                    fontFamily: 'var(--font-jetbrains-fallback)',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0
                   }}
                 >
                   {impersonatingTier ? `SIM: ${(ent?.shortLabel || tier).toUpperCase()}` : (ent?.shortLabel || tier).toUpperCase()}
                 </span>
               </div>
-              <div style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', marginTop: '2px' }}>
+              <div style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {currentUser?.email
-                  ? `${currentUser.email} · Synced across sovdash.com & app.sovdash.com`
-                  : 'Guest Session · Sign in to sync bookmarks, preferences & licenses'}
+                  ? `${currentUser.email} · Synced across sovdash.com`
+                  : 'Guest Session · Sign in to sync bookmarks & plans'}
               </div>
             </div>
           </div>
@@ -797,7 +803,7 @@ export default function AccountModal({
               )}
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '12px', borderTop: '1px solid var(--sov-border)' }}>
+            <div className="sidebar-footer-wrap" style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '12px', borderTop: '1px solid var(--sov-border)' }}>
               {currentUser ? (
                 <button
                   type="button"
@@ -1580,21 +1586,40 @@ export default function AccountModal({
 
       <style jsx global>{`
         @media (max-width: 720px) {
+          .account-modal-backdrop { padding: 6px !important; }
+          .account-modal-shell {
+            height: min(720px, calc(100dvh - 12px)) !important;
+            border-radius: 13px !important;
+          }
+          .account-modal-header { padding: 10px 12px !important; }
+          .account-modal-avatar { width: 28px !important; height: 28px !important; border-radius: 8px !important; font-size: 12px !important; }
+          .account-modal-title { font-size: 12px !important; letter-spacing: 0.04em !important; }
           .settings-body { flex-direction: column !important; }
           .settings-sidebar {
             width: 100% !important;
             border-right: none !important;
             border-bottom: 1px solid var(--sov-border) !important;
             flex-direction: row !important;
+            align-items: center !important;
             overflow-x: auto !important;
-            padding: 8px 10px !important;
+            overflow-y: hidden !important;
+            padding: 7px 10px !important;
             gap: 6px !important;
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
           }
-          .settings-sidebar > div { flex-direction: row !important; gap: 6px !important; align-items: center; }
-          .settings-sidebar > div > div { flex-direction: row !important; }
+          .settings-sidebar::-webkit-scrollbar { display: none !important; }
+          .settings-sidebar > div { flex-direction: row !important; gap: 5px !important; align-items: center !important; flex-shrink: 0 !important; }
+          .settings-sidebar > div > div { flex-direction: row !important; gap: 5px !important; }
+          .sidebar-footer-wrap { border-top: none !important; padding-top: 0 !important; margin-left: 2px !important; }
           .sidebar-group-label { display: none !important; }
-          .settings-sidebar button, .settings-sidebar a { white-space: nowrap !important; width: auto !important; padding: 6px 10px !important; }
-          .settings-content { padding: 16px !important; }
+          .settings-sidebar button, .settings-sidebar a { white-space: nowrap !important; width: auto !important; padding: 5px 9px !important; font-size: 10.5px !important; border-radius: 999px !important; }
+          .settings-content { padding: 12px 12px 20px !important; }
+        }
+        @media (max-width: 520px) {
+          .settings-content form > div[style*="grid-template-columns"] {
+            grid-template-columns: 1fr !important;
+          }
         }
       `}</style>
     </div>

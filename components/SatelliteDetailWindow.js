@@ -29,9 +29,10 @@ export default function SatelliteDetailWindow({
     const syncSize = () => {
       const mobile = window.innerWidth < 680;
       setIsMobile(mobile);
+      const cardHeight = Math.min(340, Math.round(window.innerHeight * 0.44));
       setPos({
         x: mobile ? 10 : Math.max(24, window.innerWidth - 430),
-        y: mobile ? Math.max(60, window.innerHeight - 430) : 86
+        y: mobile ? Math.max(56, window.innerHeight - cardHeight - 14) : 86
       });
     };
     syncSize();
@@ -94,7 +95,7 @@ export default function SatelliteDetailWindow({
     const lon = Number(satellite.longitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
     if (typeof onFocusLocation === 'function') {
-      onFocusLocation({ lat, lon, timestamp: Date.now() });
+      onFocusLocation({ lat, lon, isSatellite: true, altitudeKm: altKm, timestamp: Date.now() });
     }
   };
 
@@ -108,6 +109,7 @@ export default function SatelliteDetailWindow({
         top: `${pos.y}px`,
         width: isMobile ? 'calc(100vw - 20px)' : '388px',
         maxWidth: '400px',
+        maxHeight: isMobile ? '44dvh' : 'calc(100vh - 110px)',
         zIndex: 1650,
         background: 'var(--sov-panel-bg)',
         border: '1px solid var(--sov-border)',
@@ -116,7 +118,8 @@ export default function SatelliteDetailWindow({
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         color: 'var(--sov-text)',
-        overflow: 'hidden',
+        overflowX: 'hidden',
+        overflowY: 'auto',
         pointerEvents: 'auto'
       }}
     >

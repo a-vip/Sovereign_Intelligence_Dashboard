@@ -1,0 +1,84 @@
+name: Build Signed Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/build-android-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build Android Release APK
+        working-directory: android-app
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Align and Sign Release APK
+        run: |
+          UNSIGNED_APK="android-app/app/build/outputs/apk/release/app-release-unsigned.apk"
+          BUILD_TOOLS_DIR="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)"
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+          KEY_PASS="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
+          if [ -z "$KEY_PASS" ]; then
+            KEY_PASS="SovereignObservatory2026"
+          fi
+          keytool -genkeypair -v \
+            -keystore /tmp/sovdash-release.jks \
+            -storetype PKCS12 \
+            -alias sovereign \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$KEY_PASS" \
+            -keypass "$KEY_PASS" \
+            -dname "CN=Sovereign Observatory, OU=Research, O=SovDash, L=London, C=GB"
+          "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$UNSIGNED_APK" /tmp/app-aligned.apk
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks /tmp/sovdash-release.jks \
+            --ks-pass "pass:$KEY_PASS" \
+            --ks-key-alias sovereign \
+            --key-pass "pass:$KEY_PASS" \
+            --out Sovereign-Observatory.apk \
+            /tmp/app-aligned.apk
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose Sovereign-Observatory.apk
+
+      - name: Upload APK Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sovereign-Observatory-apk
+          path: Sovereign-Observatory.apk
+          retention-days: 90
+
+      - name: Publish or Update GitHub Release Download Asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view android-latest >/dev/null 2>&1; then
+            gh release upload android-latest Sovereign-Observatory.apk --clobber
+          else
+            gh release create android-latest Sovereign-Observatory.apk \
+              --title "Sovereign Observatory Android App" \
+              --notes "Signed Android wrapper connecting live to https://app.sovdash.com with full WebGL map support, safe-area inset handling, and offline fallback." \
+              --latest=false
+          fi

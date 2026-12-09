@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { Globe, Users } from 'lucide-react';
 import EditorialThemeToggle from './EditorialThemeToggle';
 
 const NAV_ITEMS = [
@@ -48,39 +49,45 @@ export default function ObservatorySubNav({ active = '' }) {
         display: 'flex',
         flexDirection: 'column',
         gap: '10px',
-        borderBottom: '1px solid var(--sov-border)',
-        paddingBottom: '14px'
+        padding: '12px 14px',
+        borderRadius: '14px',
+        border: '1px solid var(--sov-border)',
+        background: 'var(--sov-panel-bg)',
+        boxShadow: '0 6px 22px rgba(0, 0, 0, 0.08)'
       }}
     >
+      {/* Top Bar: Brand + Live Globe + Clean Light/Dark & PDF Actions */}
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '10px',
-          flexWrap: 'wrap'
+          gap: '8px',
+          minWidth: 0
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
           <Link
             href="/"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
+              gap: '7px',
               padding: '6px 11px',
-              borderRadius: '6px',
-              border: '1px solid var(--sov-border)',
-              background: 'var(--sov-panel-bg)',
+              borderRadius: '8px',
+              border: '1px solid var(--sov-accent)',
+              background: 'var(--sov-accent-soft)',
               color: 'var(--sov-accent)',
               textDecoration: 'none',
               fontFamily: 'var(--font-jetbrains-fallback)',
-              fontSize: '11.5px',
-              fontWeight: 700,
+              fontSize: '11px',
+              fontWeight: 800,
               whiteSpace: 'nowrap'
             }}
           >
-            ← LIVE 3D GLOBE
+            <img src="/icon.svg" alt="" style={{ width: '15px', height: '15px', borderRadius: '4px' }} />
+            <Globe size={12} />
+            <span>Live Globe</span>
           </Link>
 
           {(hasTeamAccess || active === 'team') && (
@@ -90,19 +97,20 @@ export default function ObservatorySubNav({ active = '' }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '5px',
-                padding: '6px 11px',
-                borderRadius: '6px',
-                border: active === 'team' ? '1px solid #34d399' : '1px solid rgba(52, 211, 153, 0.4)',
+                padding: '6px 10px',
+                borderRadius: '8px',
+                border: active === 'team' ? '1px solid var(--sov-emerald)' : '1px solid rgba(16, 185, 129, 0.4)',
                 background: active === 'team' ? 'rgba(16, 185, 129, 0.16)' : 'rgba(16, 185, 129, 0.08)',
-                color: '#10b981',
+                color: 'var(--sov-emerald)',
                 textDecoration: 'none',
                 fontFamily: 'var(--font-jetbrains-fallback)',
-                fontSize: '11.5px',
+                fontSize: '11px',
                 fontWeight: 700,
                 whiteSpace: 'nowrap'
               }}
             >
-              Team Workspace
+              <Users size={12} />
+              <span>Team</span>
             </Link>
           )}
         </div>
@@ -110,7 +118,8 @@ export default function ObservatorySubNav({ active = '' }) {
         <EditorialThemeToggle />
       </div>
 
-      <div className="sov-subnav-scroll" aria-label="Observatory modules">
+      {/* Horizontal Scrollable Observatory Pill Rail */}
+      <div className="sov-subnav-scroll" aria-label="Observatory modules" style={{ borderTop: '1px solid var(--sov-border)', paddingTop: '9px' }}>
         {NAV_ITEMS.map((item) => {
           const isActive = item.key === active;
           return (
@@ -119,14 +128,15 @@ export default function ObservatorySubNav({ active = '' }) {
               href={item.href}
               style={{
                 padding: '5px 11px',
-                borderRadius: '6px',
+                borderRadius: '999px',
                 fontFamily: 'var(--font-jetbrains-fallback)',
-                fontSize: '11.5px',
+                fontSize: '11px',
                 fontWeight: isActive ? 800 : 600,
                 textDecoration: 'none',
                 whiteSpace: 'nowrap',
+                flexShrink: 0,
                 border: isActive ? '1px solid var(--sov-accent)' : '1px solid var(--sov-border)',
-                background: isActive ? 'var(--sov-card-bg)' : 'transparent',
+                background: isActive ? 'var(--sov-accent-soft)' : 'var(--sov-card-bg)',
                 color: isActive ? 'var(--sov-accent)' : 'var(--sov-text)'
               }}
             >

@@ -1,13 +1,14 @@
 'use client';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { Shield, RefreshCw, User, LogOut, Heart, Share2, Globe, Copy, Check, Plus, Rss, Bookmark, ChevronLeft, Layers, GripVertical, X, Filter } from 'lucide-react';
+import { Shield, RefreshCw, User, LogOut, Heart, Share2, Globe, Copy, Check, Plus, Rss, Bookmark, ChevronLeft, Layers, GripVertical, X, Filter, Landmark, Compass, MapPin, Sun, Scale, Network, Building2, Award } from 'lucide-react';
 import EventDetailsWindow from './EventDetailsWindow';
 import Link from 'next/link';
 import DashboardTopMenus from './DashboardTopMenus';
 import { MONTHS_2020_2026, computeTemporalSnapshot } from '@/lib/temporalMilestones';
 import { getJurisdictionBySlug, resolveJurisdictionForLocation } from '@/lib/jurisdictions';
 import { normalizeSignalId } from '@/lib/provenance';
+import { REGION_AND_BLOC_FILTERS, matchesRegionOrBloc } from '@/lib/regionBlocs';
 
 const CesiumGlobe = dynamic(() => import('./CesiumGlobe'), { ssr: false });
 const MarketQuotesBox = dynamic(() => import('./MarketQuotesBox'), { ssr: false });
@@ -100,13 +101,22 @@ const DEFAULT_RSS_SOURCE_LIST = [
   { id: 'disrupt-africa', name: 'Disrupt Africa Tech & Policy' }
 ];
 
-const REGION_VIEWPORTS = [
-  { id: 'global', label: '🌍 GLOBAL', lat: 20.0, lon: 12.0, reset: true },
-  { id: 'europe', label: '🇪🇺 EUROPE', lat: 50.85, lon: 8.5 },
-  { id: 'americas', label: '🌎 AMERICAS', lat: 34.0, lon: -92.0 },
-  { id: 'indopac', label: '🌏 ASIA-PAC', lat: 24.5, lon: 118.0 },
-  { id: 'mena', label: '🌐 MENA/AFR', lat: 18.0, lon: 32.0 }
-];
+const renderRegionBlocIcon = (iconKey, size = 11) => {
+  switch (iconKey) {
+    case 'globe': return <Globe size={size} />;
+    case 'landmark': return <Landmark size={size} />;
+    case 'compass': return <Compass size={size} />;
+    case 'map-pin': return <MapPin size={size} />;
+    case 'sun': return <Sun size={size} />;
+    case 'scale': return <Scale size={size} />;
+    case 'shield': return <Shield size={size} />;
+    case 'layers': return <Layers size={size} />;
+    case 'network': return <Network size={size} />;
+    case 'building-2': return <Building2 size={size} />;
+    case 'award': return <Award size={size} />;
+    default: return <Globe size={size} />;
+  }
+};
 
 const CAT_COLORS = {
   Conflict: '#ff2d55',
@@ -997,7 +1007,7 @@ export default function LiveMap({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showSovDashAi, showCommandPalette, showSourceModal, showResourcesModal, showChangelog, selectedEvent, selectedCountry]);
 
-  // Historical Timeline Playback Scrubber (12 chronological steps scoped to timeWindowDays)
+  // Historical Timeline Playback Scrubber (16 chronological steps scoped to selected timeWindowDays)
   useEffect(() => {
     if (!isTimelinePlaying) return;
     const now = Date.now();
@@ -1014,7 +1024,7 @@ export default function LiveMap({
     const maxTs = Math.max(times[times.length - 1], minTs + 86400000);
     const span = maxTs - minTs;
     let step = 1;
-    const totalSteps = 12;
+    const totalSteps = 16;
     setTimelineCutoffMs(minTs + Math.round(span / totalSteps));
     const id = setInterval(() => {
       step += 1;
@@ -1025,9 +1035,9 @@ export default function LiveMap({
         return;
       }
       setTimelineCutoffMs(minTs + Math.round((span * step) / totalSteps));
-    }, 750);
+    }, 680);
     return () => clearInterval(id);
-  }, [isTimelinePlaying, timeWindowDays]);
+  }, [isTimelinePlaying, timeWindowDays, markers, allFetchedEvents]);
 
   // Dynamic 15-second visibility-gated telemetry polling interval for space satellites
   useEffect(() => {
@@ -1225,21 +1235,47 @@ export default function LiveMap({
       .catch(() => {});
   }, [feedType, vaultPapers.length]);
 
+  const handleSelectSatellite = useCallback((sat) => {
+    if (!sat) return;
+    setSelectedSatellite(sat);
+    setIsTracked(false);
+    setAutoRotate(false);
+    const lat = Number(sat.latitude);
+    const lon = Number(sat.longitude);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) {
+      setFocusCoordinate({
+        lat,
+        lon,
+        isSatellite: true,
+        altitudeKm: Number(sat.altitude || 550),
+        timestamp: Date.now()
+      });
+    }
+  }, []);
+
+  const lastHorizonRef = useRef('21d');
+  const [horizonMeta, setHorizonMeta] = useState(null);
+
   const fetchEvents = useCallback(async (refresh = false) => {
     if (!isVisible) return; // Don't fetch if tab is hidden
     try {
-      const apiTimespan = timeWindowDays >= 365 ? 'all' : timeWindowDays >= 90 ? '90d' : 'today';
+      const apiTimespan = timeWindowDays >= 365 ? 'all' : timeWindowDays >= 90 ? '90d' : timeWindowDays <= 7 ? '7d' : '21d';
+      const horizonChanged = lastHorizonRef.current !== apiTimespan;
+      lastHorizonRef.current = apiTimespan;
       const res = await fetch(`/api/events?timespan=${apiTimespan}${refresh ? '&refresh=true' : ''}`, { cache: 'no-store' });
       const data = await res.json();
       if (data.events?.length) {
         setAllFetchedEvents(data.events);
+        if (data.meta?.dateRange) {
+          setHorizonMeta({ ...data.meta.dateRange, count: data.events.length });
+        } else {
+          setHorizonMeta({ count: data.events.length });
+        }
         setDisplayedEvents(prevDisplay => {
-          if (isInitializing || prevDisplay.length === 0) {
+          if (isInitializing || horizonChanged || prevDisplay.length === 0) {
             setIsInitializing(false);
-            // On initial load, display all events instantly (no trickle queue)
-            return [...data.events].reverse().map((e, idx) => ({ ...e, _displayKey: `${e.id}-init-${idx}` }));
+            return [...data.events].reverse().map((e, idx) => ({ ...e, _displayKey: `${e.id}-${apiTimespan}-${idx}` }));
           } else {
-            // Map over prevDisplay and replace/update any existing events with their latest data from fetch
             const updatedDisplay = prevDisplay.map(p => {
               const latest = data.events.find(e => e.id === p.id);
               if (latest) {
@@ -1247,7 +1283,6 @@ export default function LiveMap({
               }
               return p;
             });
-            // Prepend only the brand new streamed events
             const newEvents = data.events.filter(e => !prevDisplay.some(p => p.id === e.id));
             if (newEvents.length > 0) {
               setIsPulsing(true);
@@ -1258,7 +1293,7 @@ export default function LiveMap({
           }
         });
         setMarkers(data.markers || []);
-        if (apiTimespan === 'today' && typeof window !== 'undefined' && window.sessionStorage) {
+        if (apiTimespan === '21d' && typeof window !== 'undefined' && window.sessionStorage) {
           try {
             window.sessionStorage.setItem(
               'sovdash_fast_boot_v1',
@@ -1654,7 +1689,7 @@ export default function LiveMap({
       }
     });
 
-    // Filter combined list by categories, minSeverity, active timeWindowDays & playback scrubber
+    // Filter combined list by categories, minSeverity, active timeWindowDays, playback scrubber & active region/bloc
     const windowMinMs = timeWindowDays < 365 ? Date.now() - timeWindowDays * 86400000 : 0;
     let filtered = deduplicated.filter(m => {
       if (!categories[m.category] || m.severity < minSeverity) return false;
@@ -1662,6 +1697,7 @@ export default function LiveMap({
       const tMs = parseDateSafe(m.original_post_time || m.timestamp).getTime();
       if (windowMinMs > 0 && !isPinned && tMs > 0 && tMs < windowMinMs) return false;
       if (timelineCutoffMs !== null && tMs > 0 && tMs > timelineCutoffMs) return false;
+      if (activeRegionId && activeRegionId !== 'global' && !matchesRegionOrBloc(m, activeRegionId)) return false;
       return true;
     });
 
@@ -1735,7 +1771,7 @@ export default function LiveMap({
     }
 
     return dispersed;
-  }, [markers, rssItems, categories, minSeverity, debouncedSearchQuery, selectedRssSources, timeWindowDays, timelineCutoffMs, selectedEvent]);
+  }, [markers, rssItems, categories, minSeverity, debouncedSearchQuery, selectedRssSources, timeWindowDays, timelineCutoffMs, selectedEvent, activeRegionId]);
 
   const filteredEvents = useMemo(() => {
     let activeCategories = Object.keys(categories).filter(c => categories[c]);
@@ -1780,6 +1816,10 @@ export default function LiveMap({
     
     if (activeCategories.length > 0) {
       filtered = filtered.filter(e => activeCategories.includes(e.category));
+    }
+
+    if (activeRegionId && activeRegionId !== 'global') {
+      filtered = filtered.filter(e => matchesRegionOrBloc(e, activeRegionId));
     }
 
     if (debouncedSearchQuery.trim() !== '') {
@@ -1836,17 +1876,21 @@ export default function LiveMap({
     }
 
     return deduplicated.sort((a, b) => parseDateSafe(b.original_post_time || b.timestamp) - parseDateSafe(a.original_post_time || a.timestamp));
-  }, [displayedEvents, vaultPapers, rssItems, selectedRssSources, categories, feedType, debouncedSearchQuery, timeRange]);
+  }, [displayedEvents, vaultPapers, rssItems, selectedRssSources, categories, feedType, debouncedSearchQuery, timeRange, activeRegionId]);
 
   const filteredRssItems = useMemo(() => {
     let items = rssItems.filter(item => selectedRssSources.includes(item.sid));
+
+    if (activeRegionId && activeRegionId !== 'global') {
+      items = items.filter(item => matchesRegionOrBloc(item, activeRegionId));
+    }
     
     if (debouncedSearchQuery.trim() !== '') {
       items = items.filter(item => matchAdvancedQuery(item, debouncedSearchQuery));
     }
     
     return items;
-  }, [rssItems, selectedRssSources, debouncedSearchQuery]);
+  }, [rssItems, selectedRssSources, debouncedSearchQuery, activeRegionId]);
 
   const filteredSatellites = useMemo(() => {
     if (!showSatellites || !satellites) return [];
@@ -2417,72 +2461,113 @@ export default function LiveMap({
             )}
           </div>
 
-          {/* Global Theater Quick-Jump Strip */}
-          <div style={{
-            display: 'flex',
-            gap: '4px',
-            overflowX: 'auto',
-            paddingTop: '2px',
-            scrollbarWidth: 'none'
-          }}>
-            {REGION_VIEWPORTS.map(region => {
+          {/* Upgraded Region & Multilateral Bloc Filter Rail */}
+          <div
+            className="sov-hide-scroll"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+              overflowX: 'auto',
+              paddingTop: '4px',
+              paddingBottom: '2px'
+            }}
+          >
+            {REGION_AND_BLOC_FILTERS.map((region, idx) => {
               const isActive = activeRegionId === region.id;
+              const prevGroup = idx > 0 ? REGION_AND_BLOC_FILTERS[idx - 1].group : region.group;
               return (
-                <button
-                  key={region.id}
-                  className={`region-jump-btn${isActive ? ' active' : ''}`}
-                  onClick={() => {
-                    setActiveRegionId(region.id);
-                    if (region.reset) {
-                      setResetKey(prev => prev + 1);
-                      setSelectedCountry(null);
-                    } else {
-                      setFocusCoordinate({ lat: region.lat, lon: region.lon, timestamp: Date.now() });
-                    }
-                  }}
-                  style={{
-                    flex: '1 1 auto',
-                    background: isActive ? 'var(--sov-accent-soft)' : 'var(--sov-card-bg)',
-                    border: isActive ? '1px solid var(--sov-accent)' : '1px solid var(--sov-border)',
-                    color: isActive ? 'var(--sov-accent)' : 'var(--sov-muted)',
-                    borderRadius: '4px',
-                    padding: '3px 5px',
-                    fontSize: '8.5px',
-                    fontFamily: 'monospace',
-                    fontWeight: 'bold',
-                    cursor: 'pointer',
-                    whiteSpace: 'nowrap',
-                    transition: 'all 0.15s ease'
-                  }}
-                  title={`Focus globe viewport on ${region.label}`}
-                >
-                  {region.label}
-                </button>
+                <div key={region.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
+                  {prevGroup !== region.group && (
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: '1px',
+                        height: '14px',
+                        background: 'var(--sov-border)',
+                        margin: '0 2px',
+                        flexShrink: 0
+                      }}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    className={`region-jump-btn${isActive ? ' active' : ''}`}
+                    onClick={() => {
+                      const nextId = isActive && region.id !== 'global' ? 'global' : region.id;
+                      setActiveRegionId(nextId);
+                      const nextSpec = REGION_AND_BLOC_FILTERS.find((r) => r.id === nextId) || REGION_AND_BLOC_FILTERS[0];
+                      if (nextSpec.reset || nextSpec.wideGlobalView) {
+                        setResetKey(prev => prev + 1);
+                        setSelectedCountry(null);
+                      } else if (nextSpec.lat != null && nextSpec.lon != null) {
+                        setFocusCoordinate({ lat: nextSpec.lat, lon: nextSpec.lon, timestamp: Date.now() });
+                      }
+                    }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      background: isActive ? `${region.accent}1e` : 'var(--sov-card-bg)',
+                      border: isActive ? `1px solid ${region.accent}` : '1px solid var(--sov-border)',
+                      color: isActive ? region.accent : 'var(--sov-text)',
+                      borderRadius: '999px',
+                      padding: '4px 8px',
+                      fontSize: '10px',
+                      fontFamily: 'var(--font-jetbrains-fallback)',
+                      fontWeight: isActive ? 800 : 600,
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      transition: 'all 0.15s ease'
+                    }}
+                    title={region.desc}
+                  >
+                    <span style={{ display: 'inline-flex', color: isActive ? region.accent : 'var(--sov-muted)' }}>
+                      {renderRegionBlocIcon(region.iconKey, 11)}
+                    </span>
+                    <span>{region.label}</span>
+                  </button>
+                </div>
               );
             })}
           </div>
-          {searchQuery && (
+          {(searchQuery || activeRegionId !== 'global') && (
             <div style={{
-              fontSize: '9px',
-              fontFamily: 'Courier New, monospace',
-              color: '#00f0ff',
-              letterSpacing: '0.05em',
+              fontSize: '9.5px',
+              fontFamily: 'var(--font-jetbrains-fallback)',
+              color: 'var(--sov-accent)',
+              letterSpacing: '0.04em',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginTop: '2px'
+              gap: '8px',
+              marginTop: '3px',
+              padding: '3px 7px',
+              borderRadius: '6px',
+              background: 'var(--sov-accent-soft)'
             }}>
-              <span>FILTERED: {feedType === 'rss' ? filteredRssItems.length : feedType === 'satellites' ? filteredSatellites.length : filteredEvents.length} MATCHES</span>
-              <button 
-                onClick={() => setSearchQuery('')}
-                style={{ 
-                  background: 'transparent', 
-                  border: 'none', 
-                  color: 'rgba(56, 189, 248, 0.6)', 
-                  cursor: 'pointer', 
-                  fontSize: '9px',
+              <span>
+                {activeRegionId !== 'global'
+                  ? `${REGION_AND_BLOC_FILTERS.find((r) => r.id === activeRegionId)?.label.toUpperCase()} · `
+                  : ''}
+                {feedType === 'rss' ? filteredRssItems.length : feedType === 'satellites' ? filteredSatellites.length : filteredEvents.length} SIGNALS · {displayedMarkers.length} MAP PINS
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setDebouncedSearchQuery('');
+                  setActiveRegionId('global');
+                }}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--sov-accent)',
+                  cursor: 'pointer',
+                  fontSize: '9.5px',
+                  fontWeight: 800,
                   textDecoration: 'underline',
-                  fontFamily: 'monospace',
+                  fontFamily: 'var(--font-jetbrains-fallback)',
                   padding: 0
                 }}
               >
@@ -2641,10 +2726,7 @@ export default function LiveMap({
                 return (
                   <div 
                     key={sat.code || idx}
-                    onClick={() => {
-                      setSelectedSatellite(sat);
-                      setAutoRotate(false);
-                    }}
+                    onClick={() => handleSelectSatellite(sat)}
                     className={`feed-item ${isSelected ? 'active' : ''}`}
                     style={{
                       borderBottom: '1px solid rgba(255,255,255,0.04)',
@@ -2782,143 +2864,205 @@ export default function LiveMap({
       {/* 3D Google Tiles Globe Area */}
       <div ref={mapAreaRef} className="sigint-map-area" style={{ position: 'relative' }}>
         {selectedCountry && (
-          <div className="sov-popover-shell" style={{
-            position: 'absolute',
-            top: '14px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 1000,
-            background: uiTheme === 'light' ? 'rgba(255, 255, 255, 0.94)' : 'rgba(8, 14, 28, 0.90)',
-            backdropFilter: 'blur(16px)',
-            border: '1px solid var(--sov-border)',
-            borderRadius: '999px',
-            padding: '5px 8px 5px 12px',
-            fontFamily: 'var(--font-jetbrains-fallback)',
-            fontSize: '11px',
-            color: 'var(--sov-text)',
-            boxShadow: '0 8px 28px rgba(0, 0, 0, 0.22)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: '8px',
-            maxWidth: 'calc(100% - 28px)',
-            pointerEvents: 'auto'
-          }}>
-            <span style={{
-              width: '7px',
-              height: '7px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--sov-accent)',
-              boxShadow: '0 0 8px var(--sov-accent)',
-              display: 'inline-block',
-              animation: 'pulse 1.5s infinite',
-              flexShrink: 0
-            }} />
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <span style={{ fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--sov-muted)' }}>SECTOR</span>
-              <strong style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.02em' }}>{selectedCountry.toUpperCase()}</strong>
-            </span>
-            <span style={{ width: '1px', height: '14px', background: 'var(--sov-border)', flexShrink: 0 }} />
-            {(() => {
-              const jur = getJurisdictionBySlug(selectedCountry) || resolveJurisdictionForLocation(selectedCountry);
-              if (!jur) return null;
-              return (
-                <Link
-                  href={`/jurisdiction/${jur.slug}`}
-                  style={{
-                    background: 'rgba(168, 85, 247, 0.12)',
-                    border: '1px solid rgba(168, 85, 247, 0.38)',
-                    color: uiTheme === 'light' ? '#7e22ce' : '#c084fc',
-                    fontSize: '10px',
-                    fontWeight: 700,
-                    padding: '3px 9px',
-                    borderRadius: '999px',
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap'
+          <div
+            className="sov-popover-shell"
+            style={{
+              position: 'absolute',
+              top: isMobile ? '10px' : '14px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              zIndex: 1000,
+              background: uiTheme === 'light' ? 'rgba(255, 255, 255, 0.96)' : 'rgba(8, 14, 28, 0.94)',
+              backdropFilter: 'blur(16px)',
+              border: '1px solid var(--sov-border)',
+              borderRadius: isMobile ? '14px' : '999px',
+              padding: isMobile ? '9px 11px' : '5px 8px 5px 12px',
+              fontFamily: 'var(--font-jetbrains-fallback)',
+              fontSize: '11px',
+              color: 'var(--sov-text)',
+              boxShadow: '0 10px 28px rgba(0, 0, 0, 0.22)',
+              display: 'flex',
+              flexDirection: isMobile ? 'column' : 'row',
+              flexWrap: isMobile ? 'nowrap' : 'nowrap',
+              alignItems: isMobile ? 'stretch' : 'center',
+              gap: isMobile ? '7px' : '8px',
+              width: isMobile ? 'min(360px, calc(100% - 20px))' : 'auto',
+              maxWidth: 'calc(100% - 20px)',
+              pointerEvents: 'auto'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
+                <span style={{
+                  width: '7px',
+                  height: '7px',
+                  borderRadius: '50%',
+                  backgroundColor: 'var(--sov-accent)',
+                  boxShadow: '0 0 8px var(--sov-accent)',
+                  display: 'inline-block',
+                  animation: 'pulse 1.5s infinite',
+                  flexShrink: 0
+                }} />
+                <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--sov-muted)', flexShrink: 0 }}>
+                  SECTOR
+                </span>
+                <strong style={{
+                  fontSize: '11.5px',
+                  fontWeight: 800,
+                  color: 'var(--sov-text)',
+                  letterSpacing: '0.02em',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis'
+                }}>
+                  {selectedCountry.toUpperCase()}
+                </strong>
+              </div>
+
+              {isMobile && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()) {
+                      setSearchQuery('');
+                      setDebouncedSearchQuery('');
+                    }
+                    setSelectedCountry(null);
                   }}
-                  title={`Open full AI Policy & Safety Dossier for ${jur.name}`}
+                  aria-label="Dismiss sector monitor"
+                  title="Clear selected country"
+                  style={{
+                    width: '22px',
+                    height: '22px',
+                    borderRadius: '50%',
+                    border: '1px solid var(--sov-border)',
+                    background: 'var(--sov-card-bg)',
+                    color: 'var(--sov-muted)',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: 0,
+                    flexShrink: 0
+                  }}
                 >
-                  Dossier ↗
-                </Link>
-              );
-            })()}
-            <button
-              type="button"
-              onClick={() => {
-                const targetQuery = `loc:"${selectedCountry}"`;
-                const isClearing = searchQuery.trim().toLowerCase() === targetQuery.toLowerCase();
-                const nextQuery = isClearing ? '' : targetQuery;
-                setSearchQuery(nextQuery);
-                setDebouncedSearchQuery(nextQuery);
-                if (!isClearing) {
-                  setIsFeedCollapsed(false);
-                  if (feedType === 'satellites') setFeedType('live');
-                  setTimeWindowDays(prev => {
-                    if (prev >= 365) return prev;
-                    const cutoff = Date.now() - prev * 86400000;
-                    const hasRecentMatch = [...allFetchedEvents, ...(rssItems || [])].some(ev => {
-                      if (!matchAdvancedQuery(ev, targetQuery)) return false;
-                      const ts = parseDateSafe(ev.original_post_time || ev.timestamp || ev.published_at).getTime();
-                      return !ts || ts >= cutoff || ev.details?.isPinned;
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+
+            {!isMobile && <span style={{ width: '1px', height: '14px', background: 'var(--sov-border)', flexShrink: 0 }} />}
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              {(() => {
+                const jur = getJurisdictionBySlug(selectedCountry) || resolveJurisdictionForLocation(selectedCountry);
+                if (!jur) return null;
+                return (
+                  <Link
+                    href={`/jurisdiction/${jur.slug}`}
+                    style={{
+                      flex: isMobile ? 1 : '0 0 auto',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: 'rgba(168, 85, 247, 0.12)',
+                      border: '1px solid rgba(168, 85, 247, 0.38)',
+                      color: uiTheme === 'light' ? '#7e22ce' : '#c084fc',
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      padding: isMobile ? '5px 10px' : '3px 9px',
+                      borderRadius: isMobile ? '8px' : '999px',
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap'
+                    }}
+                    title={`Open full AI Policy & Safety Dossier for ${jur.name}`}
+                  >
+                    Dossier ↗
+                  </Link>
+                );
+              })()}
+              <button
+                type="button"
+                onClick={() => {
+                  const targetQuery = `loc:"${selectedCountry}"`;
+                  const isClearing = searchQuery.trim().toLowerCase() === targetQuery.toLowerCase();
+                  const nextQuery = isClearing ? '' : targetQuery;
+                  setSearchQuery(nextQuery);
+                  setDebouncedSearchQuery(nextQuery);
+                  if (!isClearing) {
+                    setIsFeedCollapsed(false);
+                    if (feedType === 'satellites') setFeedType('live');
+                    setTimeWindowDays(prev => {
+                      if (prev >= 365) return prev;
+                      const cutoff = Date.now() - prev * 86400000;
+                      const hasRecentMatch = [...allFetchedEvents, ...(rssItems || [])].some(ev => {
+                        if (!matchAdvancedQuery(ev, targetQuery)) return false;
+                        const ts = parseDateSafe(ev.original_post_time || ev.timestamp || ev.published_at).getTime();
+                        return !ts || ts >= cutoff || ev.details?.isPinned;
+                      });
+                      return hasRecentMatch ? prev : 365;
                     });
-                    return hasRecentMatch ? prev : 365;
-                  });
-                }
-              }}
-              style={{
-                background: searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase() ? 'var(--sov-accent)' : 'var(--sov-accent-soft)',
-                border: '1px solid var(--sov-accent)',
-                color: searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase() ? (uiTheme === 'light' ? '#ffffff' : '#020617') : 'var(--sov-accent)',
-                cursor: 'pointer',
-                fontSize: '10px',
-                fontWeight: 700,
-                outline: 'none',
-                padding: '3px 9px',
-                borderRadius: '999px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                whiteSpace: 'nowrap',
-                transition: 'all 0.15s ease'
-              }}
-              title="Filter intelligence feed to this jurisdiction"
-            >
-              <Filter size={10} />
-              <span>
-                {searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()
-                  ? `Filtered (${filteredEvents.length})`
-                  : 'Filter Feed'}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()) {
-                  setSearchQuery('');
-                  setDebouncedSearchQuery('');
-                }
-                setSelectedCountry(null);
-              }}
-              aria-label="Dismiss sector monitor"
-              title="Clear selected country"
-              style={{
-                width: '22px',
-                height: '22px',
-                borderRadius: '50%',
-                border: '1px solid var(--sov-border)',
-                background: 'var(--sov-card-bg)',
-                color: 'var(--sov-muted)',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: 0,
-                flexShrink: 0,
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <X size={12} />
-            </button>
+                  }
+                }}
+                style={{
+                  flex: isMobile ? 1 : '0 0 auto',
+                  background: searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase() ? 'var(--sov-accent)' : 'var(--sov-accent-soft)',
+                  border: '1px solid var(--sov-accent)',
+                  color: searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase() ? (uiTheme === 'light' ? '#ffffff' : '#020617') : 'var(--sov-accent)',
+                  cursor: 'pointer',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  outline: 'none',
+                  padding: isMobile ? '5px 10px' : '3px 9px',
+                  borderRadius: isMobile ? '8px' : '999px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '4px',
+                  whiteSpace: 'nowrap',
+                  transition: 'all 0.15s ease'
+                }}
+                title="Filter intelligence feed to this jurisdiction"
+              >
+                <Filter size={10} />
+                <span>
+                  {searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()
+                    ? `Filtered (${filteredEvents.length})`
+                    : 'Filter Feed'}
+                </span>
+              </button>
+              {!isMobile && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (searchQuery.trim().toLowerCase() === `loc:"${selectedCountry}"`.toLowerCase()) {
+                      setSearchQuery('');
+                      setDebouncedSearchQuery('');
+                    }
+                    setSelectedCountry(null);
+                  }}
+                  aria-label="Dismiss sector monitor"
+                  title="Clear selected country"
+                  style={{
+                    width: '22px',
+                    height: '22px',
+                    borderRadius: '50%',
+                    border: '1px solid var(--sov-border)',
+                    background: 'var(--sov-card-bg)',
+                    color: 'var(--sov-muted)',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: 0,
+                    flexShrink: 0,
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  <X size={12} />
+                </button>
+              )}
+            </div>
           </div>
         )}
         <CesiumGlobe
@@ -2997,11 +3141,7 @@ export default function LiveMap({
           temporalReplayActive={temporalReplayActive}
           temporalMilestones={temporalReplayActive ? temporalSnapshot.milestones : EMPTY_MILESTONES}
           uiTheme={uiTheme}
-          onSatelliteClick={(sat) => {
-            setSelectedSatellite(sat);
-            setIsTracked(false); // Reset tracking when selecting a new satellite
-            setAutoRotate(false);
-          }}
+          onSatelliteClick={handleSelectSatellite}
           resetKey={resetKey}
         />
       </div>
@@ -3033,11 +3173,12 @@ export default function LiveMap({
           style={{
             transform: isMobile ? 'none' : `translate(${panelPos.x}px, ${panelPos.y}px)`,
             transition: isDragging ? 'none' : 'transform 0.1s ease',
-            zIndex: 20,
+            zIndex: isMobile ? 1200 : 20,
             position: isMobile ? 'fixed' : 'absolute',
-            right: isMobile ? '16px' : '20px',
-            bottom: isMobile ? '80px' : '48px',
-            left: isMobile ? '16px' : 'auto',
+            top: isMobile ? 'calc(env(safe-area-inset-top, 0px) + 56px)' : 'auto',
+            right: isMobile ? '12px' : '20px',
+            bottom: isMobile ? 'calc(env(safe-area-inset-bottom, 0px) + 92px)' : '48px',
+            left: isMobile ? '12px' : 'auto',
             width: isMobile ? 'auto' : '268px',
             maxWidth: isMobile ? 'none' : '268px'
           }}
@@ -3137,11 +3278,17 @@ export default function LiveMap({
                   ))}
                 </div>
 
-                <div className="overlay-title" style={{ marginTop: '14px', marginBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="overlay-title" style={{ marginTop: '14px', marginBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
                   <span>TIME HORIZON</span>
-                  {timelineCutoffMs && (
-                    <span style={{ fontSize: '9px', color: '#facc15' }}>{new Date(timelineCutoffMs).toISOString().slice(0, 10)}</span>
-                  )}
+                  {timelineCutoffMs ? (
+                    <span style={{ fontSize: '9px', color: 'var(--sov-amber)', fontWeight: 800 }}>
+                      {new Date(timelineCutoffMs).toISOString().slice(0, 10)}
+                    </span>
+                  ) : horizonMeta?.earliest ? (
+                    <span style={{ fontSize: '9px', color: 'var(--sov-accent)', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700 }}>
+                      {horizonMeta.earliest} → {horizonMeta.latest?.slice(5, 10)}
+                    </span>
+                  ) : null}
                 </div>
                 <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
                   {[

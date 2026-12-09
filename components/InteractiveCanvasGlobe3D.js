@@ -830,8 +830,22 @@ export default function InteractiveCanvasGlobe3D({
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
 
     const now = Date.now();
+    const isSatFocus = Boolean(focusCoordinate.isSatellite);
+    const mobileView = typeof window !== 'undefined' && window.innerWidth < 768;
+    const targetZoom = isSatFocus
+      ? Math.max(mobileView ? 1.55 : 1.75, Math.min(viewRef.current.zoom, 2.4))
+      : Math.max(viewRef.current.zoom, 2.6);
+    // Offset camera southward on mobile so clicked satellite sits cleanly ABOVE the bottom detail popup;
+    // offset slightly eastward on desktop so satellite sits clear of the right-side inspector card.
+    const targetLat = isSatFocus
+      ? Math.max(-72, Math.min(72, lat - (mobileView ? 14 / targetZoom : 0)))
+      : Math.max(-74, Math.min(74, lat));
+    const targetLon = isSatFocus && !mobileView
+      ? (((lon + 10 / targetZoom) + 540) % 360) - 180
+      : lon;
+
     focusRingRef.current = { lat, lon, startedAt: now, expiresAt: now + 6000 };
-    animateTo(lon, Math.max(-74, Math.min(74, lat)), Math.max(viewRef.current.zoom, 2.6), 620);
+    animateTo(targetLon, targetLat, targetZoom, 620);
 
     if (focusPulseRef.current) cancelAnimationFrame(focusPulseRef.current);
     const pulseStep = () => {
@@ -864,7 +878,11 @@ export default function InteractiveCanvasGlobe3D({
     if (code && code !== lastSelectedSatCodeRef.current) {
       lastSelectedSatCodeRef.current = code;
       const live = getLiveSatelliteCoords(selectedSatellite, Date.now());
-      animateTo(live.lon, Math.max(-72, Math.min(72, live.lat)), Math.max(viewRef.current.zoom, 1.55), 560);
+      const mobileView = typeof window !== 'undefined' && window.innerWidth < 768;
+      const targetZoom = Math.max(viewRef.current.zoom, mobileView ? 1.55 : 1.75);
+      const tgtLat = Math.max(-72, Math.min(72, live.lat - (mobileView ? 14 / targetZoom : 0)));
+      const tgtLon = mobileView ? live.lon : (((live.lon + 10 / targetZoom) + 540) % 360) - 180;
+      animateTo(tgtLon, tgtLat, targetZoom, 560);
     }
   }, [active, showSatellites, selectedSatellite, animateTo]);
 
@@ -884,9 +902,12 @@ export default function InteractiveCanvasGlobe3D({
         lastDraw = now;
         if (isTracked && selectedSatellite && !isDraggingRef.current && !animFrameRef.current) {
           const live = getLiveSatelliteCoords(selectedSatellite, Date.now());
-          let dLon = ((live.lon - viewRef.current.lon + 540) % 360) - 180;
+          const mobileView = typeof window !== 'undefined' && window.innerWidth < 768;
+          const zoomNow = Math.max(1.0, viewRef.current.zoom || 1.55);
+          const aimLon = mobileView ? live.lon : (((live.lon + 10 / zoomNow) + 540) % 360) - 180;
+          let dLon = ((aimLon - viewRef.current.lon + 540) % 360) - 180;
           viewRef.current.lon = ((viewRef.current.lon + dLon * 0.18 + 540) % 360) - 180;
-          const tgtLat = Math.max(-74, Math.min(74, live.lat));
+          const tgtLat = Math.max(-74, Math.min(74, live.lat - (mobileView ? 14 / zoomNow : 0)));
           viewRef.current.lat += (tgtLat - viewRef.current.lat) * 0.18;
         }
         if (typeof renderCanvasRef.current === 'function') renderCanvasRef.current();
@@ -1603,13 +1624,6 @@ export default function InteractiveCanvasGlobe3D({
           scale: zoom >= 2.2 ? 1.15 : 1.0,
           lightBackground: palette.isLight
         });
-        if (zoom >= 1.85) {
-          ctx.save();
-          ctx.font = 'bold 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillStyle = palette.isLight ? '#0f172a' : '#e2e8f0';
-          ctx.fillText(c.shortName || c.shortTitle || (c.caseName || c.name || '').slice(0, 24) || 'Case', sx + 10, sy + 3);
-          ctx.restore();
-        }
         hitPoints.push({
           x: sx, y: sy, r: 16, priority: 6, tooltipType: 'caselaw',
           title: `⚖️ ${c.caseName || c.name || 'AI Case Law'}`,

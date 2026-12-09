@@ -176,13 +176,14 @@ export default function SupplyChainStageBar({
 }) {
   return (
     <div
+      className="sov-hide-scroll"
       style={{
         position: 'absolute',
-        bottom: isCompact ? '68px' : '58px',
+        bottom: isCompact ? 'calc(96px + env(safe-area-inset-bottom, 0px))' : '58px',
         left: '50%',
         transform: 'translateX(-50%)',
-        zIndex: 24,
-        maxWidth: 'calc(100vw - 24px)',
+        zIndex: 1001,
+        maxWidth: 'calc(100% - 20px)',
         background: 'var(--sov-panel-bg)',
         border: '1px solid var(--sov-border)',
         borderRadius: '10px',

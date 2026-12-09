@@ -52,3 +52,10 @@ next-env.d.ts
 scratch/
 public/mock-email.html
 exports/
+
+# Android app build artifacts
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/*.apk
+

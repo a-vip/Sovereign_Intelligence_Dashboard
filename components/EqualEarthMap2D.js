@@ -678,11 +678,19 @@ export default function EqualEarthMap2D({
     if (!el) return;
     const w = el.clientWidth || 960;
     const h = el.clientHeight || 600;
+    const isSatFocus = Boolean(focusCoordinate.isSatellite);
+    const mobileView = w < 768;
     const baseScale = Math.min((w * 0.92) / (2 * EE_MAX_X), (h * 0.88) / (2 * EE_MAX_Y));
-    const targetZoom = Math.max(viewRef.current.zoom, 4.6);
+    const targetZoom = isSatFocus
+      ? Math.max(mobileView ? 2.1 : 2.3, Math.min(viewRef.current.zoom, 3.2))
+      : Math.max(viewRef.current.zoom, 4.6);
     const [px, py] = projectEqualEarth(lon, lat);
-    const targetPanX = -px * baseScale * targetZoom;
-    const targetPanY = py * baseScale * targetZoom;
+    // Offset vertically on mobile so satellite stays cleanly in upper ~28% above SatelliteDetailWindow;
+    // offset horizontally left on desktop to stay clear of the right-side inspector card.
+    const panOffsetX = isSatFocus && !mobileView ? -Math.round(w * 0.10) : 0;
+    const panOffsetY = isSatFocus && mobileView ? -Math.round(h * 0.22) : 0;
+    const targetPanX = -px * baseScale * targetZoom + panOffsetX;
+    const targetPanY = py * baseScale * targetZoom + panOffsetY;
 
     focusRingRef.current = { lat, lon, expiresAt: Date.now() + 6000 };
     animateToView(targetZoom, targetPanX, targetPanY, 560);
@@ -1301,13 +1309,6 @@ export default function EqualEarthMap2D({
           scale: zoom >= 2.0 ? 1.1 : 0.95,
           lightBackground: palette.isLight
         });
-        if (zoom >= 1.55) {
-          ctx.save();
-          ctx.font = 'bold 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillStyle = palette.isLight ? '#0f172a' : '#e2e8f0';
-          ctx.fillText(c.shortName || c.shortTitle || (c.caseName || c.name || '').slice(0, 24) || 'Case', sx + 10, sy + 3);
-          ctx.restore();
-        }
 
         hitPoints.push({
           x: sx,

@@ -730,7 +730,7 @@ export default async function WhitepaperPage() {
                   PRINCIPAL INVESTIGATOR &amp; INSTITUTIONAL BACKGROUND
                 </div>
                 <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--sov-text)', lineHeight: 1.6 }}>
-                  <strong>Avi Perera</strong> — Applied Machine Learning &amp; AI Governance researcher (University of Cambridge Machine Learning diploma coursework; selected participant across multiple UN Institute for Disarmament Research [UNIDIR] autonomous-weapons and AI governance engagements). Portfolio &amp; contact:{' '}
+                  <strong>Avi Perera</strong> — AI Policy researcher (University of Cambridge International Relations, University of Buckingham Law, University of Essex and Open University Mathematics; selected participant across multiple UN Institute for Disarmament Research [UNIDIR] autonomous-weapons and AI governance engagements). Portfolio &amp; contact:{' '}
                   <a href="https://aviperera.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sov-accent)', fontWeight: 700 }}>aviperera.com ↗</a>.
                 </p>
               </div>

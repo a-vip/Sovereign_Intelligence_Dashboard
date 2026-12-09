@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Scale, BookOpen, ChevronDown, ChevronUp, Minimize2, Maximize2, X, HelpCircle } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Scale, BookOpen, ChevronDown, ChevronUp, Minimize2, Maximize2, X, HelpCircle, GripHorizontal, RotateCcw } from 'lucide-react';
 
 export const CASE_LAW_DOMAIN_COLORS = {
   'AI Copyright & Training Data': '#f59e0b',
@@ -223,6 +223,43 @@ export function AiCaseLawLegendBar({
   const [minimized, setMinimized] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [showKey, setShowKey] = useState(false);
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const [isDraggingBar, setIsDraggingBar] = useState(false);
+  const dragStartRef = useRef({ px: 0, py: 0, ox: 0, oy: 0 });
+
+  useEffect(() => {
+    if (!isDraggingBar) return;
+    const onMove = (e) => {
+      const dx = e.clientX - dragStartRef.current.px;
+      const dy = e.clientY - dragStartRef.current.py;
+      const maxX = typeof window !== 'undefined' ? Math.max(80, Math.round(window.innerWidth * 0.44)) : 420;
+      const maxY = typeof window !== 'undefined' ? Math.max(180, window.innerHeight - 160) : 500;
+      setDragOffset({
+        x: Math.max(-maxX, Math.min(maxX, dragStartRef.current.ox + dx)),
+        y: Math.max(-36, Math.min(maxY, dragStartRef.current.oy + dy))
+      });
+    };
+    const onUp = () => setIsDraggingBar(false);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, [isDraggingBar]);
+
+  const startBarDrag = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    setIsDraggingBar(true);
+    dragStartRef.current = {
+      px: e.clientX,
+      py: e.clientY,
+      ox: dragOffset.x,
+      oy: dragOffset.y
+    };
+  };
 
   const shellBg = isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(9, 15, 30, 0.92)';
   const shellBorder = isLight ? '1px solid #cbd5e1' : '1px solid rgba(245, 158, 11, 0.42)';
@@ -383,8 +420,8 @@ export function AiCaseLawLegendBar({
         position: 'absolute',
         top: `${topOffsetPx}px`,
         left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 24,
+        transform: `translate(calc(-50% + ${dragOffset.x}px), ${dragOffset.y}px)`,
+        zIndex: 1001,
         maxWidth: 'calc(100% - 20px)',
         pointerEvents: 'auto'
       }}
@@ -415,7 +452,7 @@ export function AiCaseLawLegendBar({
             flexWrap: 'wrap'
           }}
         >
-          {/* Compact Title Badge */}
+          {/* Draggable Grip & Compact Title Badge */}
           <div
             style={{
               display: 'flex',
@@ -426,6 +463,21 @@ export function AiCaseLawLegendBar({
               flexShrink: 0
             }}
           >
+            <span
+              onPointerDown={startBarDrag}
+              title="Drag AI Case Law bar anywhere on screen"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '2px',
+                cursor: isDraggingBar ? 'grabbing' : 'grab',
+                touchAction: 'none',
+                color: muted,
+                userSelect: 'none'
+              }}
+            >
+              <GripHorizontal size={13} />
+            </span>
             <Scale size={13} color={isLight ? '#b45309' : '#f59e0b'} />
             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>
               CASES
@@ -540,6 +592,27 @@ export function AiCaseLawLegendBar({
               >
                 <BookOpen size={11} />
                 <span>Dossiers</span>
+              </button>
+            )}
+
+            {(dragOffset.x !== 0 || dragOffset.y !== 0) && (
+              <button
+                type="button"
+                onClick={() => setDragOffset({ x: 0, y: 0 })}
+                aria-label="Reset Case Law bar position"
+                title="Reset bar position"
+                style={{
+                  padding: '3px 5px',
+                  borderRadius: '6px',
+                  background: pillBg,
+                  border: pillBorder,
+                  color: muted,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center'
+                }}
+              >
+                <RotateCcw size={11} />
               </button>
             )}
 

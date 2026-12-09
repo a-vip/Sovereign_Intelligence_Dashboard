@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShieldAlert, ChevronDown, ChevronUp, Minimize2, Maximize2, X } from 'lucide-react';
 
 /**
@@ -208,8 +208,12 @@ export default function EthicsLayersLegendBar({
   isCompact = false,
   bottomOffsetPx = 58
 }) {
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(!isCompact);
   const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    setExpanded(!isCompact);
+  }, [isCompact]);
 
   const flags = {
     censorshipEnabled,
@@ -235,9 +239,9 @@ export default function EthicsLayersLegendBar({
       <div
         style={{
           position: 'absolute',
-          left: '12px',
-          bottom: `${bottomOffsetPx}px`,
-          zIndex: 23,
+          left: isCompact ? '10px' : '12px',
+          bottom: `calc(${bottomOffsetPx}px + env(safe-area-inset-bottom, 0px))`,
+          zIndex: 1001,
           pointerEvents: 'auto'
         }}
       >
@@ -274,10 +278,11 @@ export default function EthicsLayersLegendBar({
     <div
       style={{
         position: 'absolute',
-        left: '12px',
-        bottom: `${bottomOffsetPx}px`,
-        zIndex: 23,
-        maxWidth: isCompact ? 'calc(100% - 24px)' : '350px',
+        left: isCompact ? '10px' : '12px',
+        right: isCompact ? '10px' : 'auto',
+        bottom: `calc(${bottomOffsetPx}px + env(safe-area-inset-bottom, 0px))`,
+        zIndex: 1001,
+        maxWidth: isCompact ? 'none' : '350px',
         pointerEvents: 'auto'
       }}
     >
@@ -357,7 +362,7 @@ export default function EthicsLayersLegendBar({
 
         {/* Expanded Color + Shape Legend per active layer */}
         {expanded && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', maxHeight: isCompact ? '170px' : '240px', overflowY: 'auto' }}>
+          <div className="sov-hide-scroll" style={{ display: 'flex', flexDirection: 'column', gap: '7px', maxHeight: isCompact ? '155px' : '240px', overflowY: 'auto' }}>
             {activeLayers.map((layer) => (
               <div
                 key={layer.key}

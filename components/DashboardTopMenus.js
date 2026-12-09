@@ -16,7 +16,9 @@ import {
   Shield,
   Sun,
   Moon,
-  Sparkles
+  Sparkles,
+  Bookmark,
+  Smartphone
 } from 'lucide-react';
 
 const UI_THEMES = [
@@ -736,9 +738,21 @@ export default function DashboardTopMenus({
             <button
               type="button"
               onClick={() => { setOpenMenu(null); onAvatarClick('bookmarks'); }}
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 9px', borderRadius: '6px', border: `1px solid ${menuBorder}`, background: subSurface, color: isLightUi ? '#0f172a' : '#e2e8f0', fontSize: '11px', fontWeight: 600, cursor: 'pointer' }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '7px 9px',
+                borderRadius: '6px',
+                border: isLightUi ? '1px solid rgba(2, 132, 199, 0.34)' : '1px solid rgba(56, 189, 248, 0.38)',
+                background: isLightUi ? 'rgba(2, 132, 199, 0.10)' : 'rgba(56, 189, 248, 0.14)',
+                color: isLightUi ? '#0369a1' : '#38bdf8',
+                fontSize: '11px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
             >
-              Saved Bookmarks
+              <Bookmark size={13} /> Saved Bookmarks
             </button>
             <button
               type="button"
@@ -747,6 +761,29 @@ export default function DashboardTopMenus({
             >
               <MessageSquare size={13} /> Feedback
             </button>
+            <a
+              href="https://github.com/a-vip/Sovereign_Intelligence_Dashboard/releases/download/android-latest/Sovereign-Observatory.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpenMenu(null)}
+              style={{
+                gridColumn: '1 / -1',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                padding: '7px 9px',
+                borderRadius: '6px',
+                border: `1px solid ${menuBorder}`,
+                background: subSurface,
+                color: isLightUi ? '#0f172a' : '#e2e8f0',
+                fontSize: '11px',
+                fontWeight: 700,
+                textDecoration: 'none'
+              }}
+            >
+              <Smartphone size={13} style={{ color: 'var(--sov-accent)' }} /> Download Android App (.apk)
+            </a>
             {currentUser?.role === 'admin' && !currentUser?.impersonatingTier && (
               <button
                 type="button"

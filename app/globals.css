@@ -515,7 +515,8 @@ body {
   .sigint-container {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    height: calc(100vh - 70px) !important; /* Mobile: 46px header + 24px ticker = 70px */
+    height: calc(100vh - 70px) !important;
+    height: calc(100dvh - 70px) !important; /* Mobile: dynamic viewport accounts for browser/in-app chrome */
     border: none !important;
     border-radius: 0 !important;
     gap: 0 !important;
@@ -534,13 +535,19 @@ body {
     border-radius: 0 !important;
   }
   .overlay-panel {
-    z-index: 1001 !important;
+    z-index: 1200 !important;
     position: fixed !important;
-    bottom: 80px !important;
-    left: 16px !important;
-    right: 16px !important;
+    top: calc(env(safe-area-inset-top, 0px) + 56px) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 92px) !important;
+    left: 12px !important;
+    right: 12px !important;
     width: auto !important;
     max-width: none !important;
+    max-height: calc(100dvh - 148px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
   }
 }
 

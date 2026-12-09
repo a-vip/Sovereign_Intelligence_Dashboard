@@ -177,11 +177,14 @@ export async function GET(request) {
         : 'private, no-store, max-age=0';
 
     const effectiveTier = entitlements.id || 'explorer';
-    const maxDays = entitlements.maxSignalDays || 21;
-    let ts = requestedTs;
-    if (effectiveTier === 'explorer' && (requestedTs === '90d' || requestedTs === 'all')) ts = '21d';
-    else if (effectiveTier === 'pro' && requestedTs === 'all') ts = '90d';
-    const markerCap = effectiveTier === 'team' || effectiveTier === 'enterprise' ? 240 : effectiveTier === 'pro' ? 200 : 160;
+    // Public interactive map timeline supports 7d, 21d, 90d, and all horizons;
+    // higher-volume commercial API/bulk exports remain tier-gated.
+    const normalizedReq = requestedTs === 'today' || requestedTs === '24h' ? '21d' : requestedTs;
+    const ts = ['7d', '21d', '30d', '90d', 'all'].includes(normalizedReq) ? normalizedReq : '21d';
+    const maxDays =
+      ts === '7d' ? 7 : ts === '21d' ? 21 : ts === '30d' ? 30 : ts === '90d' ? 90 : 36500;
+    const markerCap =
+      ts === '7d' ? 140 : ts === '21d' ? 220 : ts === '30d' ? 260 : ts === '90d' ? 360 : 500;
     const cacheKey = `${ts}:${effectiveTier}`;
 
     const buildFreshPayload = async () => {
@@ -273,7 +276,8 @@ export async function GET(request) {
         const cleanTitle = decodeHtmlEntities(e.title || e.name || '');
         const cleanSummary = decodeHtmlEntities(e.details?.summary || e.summary || e.description || '');
         const isPinned = e.details?.isPinned === true || e.details?.laws_disarmament === true;
-        const isManualEvt = String(e.id || '').startsWith('evt-') || isPinned;
+        const isBackfilled = e.details?.backfilled === true;
+        const isManualEvt = String(e.id || '').startsWith('evt-') || isPinned || isBackfilled;
         const isEdited = e.edited === true || e.edited === 'true';
 
         const cls = classifyTechPolicySignal(cleanTitle, cleanSummary, e.details?.sid || '');
@@ -285,7 +289,7 @@ export async function GET(request) {
         let lon = e.lon !== null && e.lon !== undefined ? parseFloat(e.lon) : null;
         let location = e.location || '';
 
-        if (!isEdited && !isPinned) {
+        if (!isEdited && !isPinned && !(isBackfilled && Number.isFinite(lat) && Number.isFinite(lon))) {
           const geo = geocodeText(cleanTitle, cleanSummary, e.details?.sid || '');
           if (!geo.hasExplicitLocation || geo.lat === null || geo.lon === null) {
             return null;
@@ -347,14 +351,14 @@ export async function GET(request) {
       return tb - ta;
     });
 
-    // Deduplicate by URL, normalized title, and 60% Jaccard fuzzy similarity + tier-gated recency window
+    // Deduplicate by URL, normalized title, and 60% Jaccard fuzzy similarity + horizon window filter
     const deduplicated = [];
-    const maxAgeMs = maxDays * 24 * 60 * 60 * 1000;
+    const maxAgeMs = ts === 'all' ? Infinity : maxDays * 24 * 60 * 60 * 1000;
 
     for (const e of validatedCandidates) {
       const isPinned = e.details?.isPinned === true || e.details?.laws_disarmament === true || e.edited === true;
       const eventTime = parseEventDate(e.original_post_time || e.timestamp || e.created_at);
-      if (!isPinned && eventTime > 0 && now - eventTime > maxAgeMs) {
+      if (maxAgeMs !== Infinity && !isPinned && eventTime > 0 && now - eventTime > maxAgeMs) {
         continue;
       }
 
@@ -390,8 +394,62 @@ export async function GET(request) {
       deduplicated.push(e);
     }
 
-    // Apply deterministic, land-safe golden-angle dispersion & cap automated hub density (max 3 per city)
-    const normalizedDispersed = disperseCoLocatedEvents(deduplicated, 3).slice(0, markerCap).map((e) => {
+    // Age-band balanced selection so 90d & all horizons showcase true longitudinal depth rather than flooding all slots with the last 7-14d
+    const maxPerHub = ts === 'all' ? 5 : ts === '90d' ? 4 : 3;
+    const allDispersed = disperseCoLocatedEvents(deduplicated, maxPerHub);
+    let balancedSlice = allDispersed;
+    if (ts === '90d' && allDispersed.length > markerCap) {
+      const band21 = [];
+      const band90 = [];
+      for (const e of allDispersed) {
+        const ageDays = (now - parseEventDate(e.original_post_time || e.timestamp || e.created_at)) / 86400000;
+        if (ageDays <= 21) band21.push(e);
+        else band90.push(e);
+      }
+      const target90 = Math.min(band90.length, Math.round(markerCap * 0.55));
+      const target21 = Math.min(band21.length, markerCap - target90);
+      balancedSlice = [...band21.slice(0, target21), ...band90.slice(0, target90)];
+      if (balancedSlice.length < markerCap) {
+        const used = new Set(balancedSlice.map(x => x.id));
+        for (const e of allDispersed) {
+          if (balancedSlice.length >= markerCap) break;
+          if (!used.has(e.id)) balancedSlice.push(e);
+        }
+      }
+    } else if (ts === 'all' && allDispersed.length > markerCap) {
+      const band21 = [];
+      const band90 = [];
+      const band365 = [];
+      const bandOlder = [];
+      for (const e of allDispersed) {
+        const ageDays = (now - parseEventDate(e.original_post_time || e.timestamp || e.created_at)) / 86400000;
+        if (ageDays <= 21) band21.push(e);
+        else if (ageDays <= 90) band90.push(e);
+        else if (ageDays <= 365) band365.push(e);
+        else bandOlder.push(e);
+      }
+      const qOlder = Math.min(bandOlder.length, Math.round(markerCap * 0.25));
+      const q365 = Math.min(band365.length, Math.round(markerCap * 0.25));
+      const q90 = Math.min(band90.length, Math.round(markerCap * 0.25));
+      const q21 = Math.min(band21.length, markerCap - qOlder - q365 - q90);
+      balancedSlice = [
+        ...band21.slice(0, q21),
+        ...band90.slice(0, q90),
+        ...band365.slice(0, q365),
+        ...bandOlder.slice(0, qOlder)
+      ];
+      if (balancedSlice.length < markerCap) {
+        const used = new Set(balancedSlice.map(x => x.id));
+        for (const e of allDispersed) {
+          if (balancedSlice.length >= markerCap) break;
+          if (!used.has(e.id)) balancedSlice.push(e);
+        }
+      }
+    } else {
+      balancedSlice = allDispersed.slice(0, markerCap);
+    }
+
+    const normalizedDispersed = balancedSlice.map((e) => {
       const safeSource = String(e.source || e.details?.source || 'Sovereign Observatory').trim() || 'Sovereign Observatory';
       const safeUrl = e.url && String(e.url).startsWith('http') ? e.url : 'https://app.sovdash.com/methodology';
       const safeSummary =
@@ -439,15 +497,27 @@ export async function GET(request) {
       finalMarkers.push(m);
     }
 
+    const timestampsMs = normalizedDispersed
+      .map((e) => parseEventDate(e.original_post_time || e.timestamp))
+      .filter((t) => t > 0)
+      .sort((a, b) => a - b);
+
     const responseData = {
       markers: finalMarkers.slice(0, markerCap),
       events: normalizedDispersed,
       meta: {
         tier: effectiveTier,
-        maxSignalWindow: entitlements.maxSignalWindow,
+        horizon: ts,
+        maxSignalWindow: ts,
         maxSignalDays: maxDays,
         manualExports: Boolean(entitlements.manualExports),
-        markerCount: Math.min(finalMarkers.length, markerCap)
+        markerCount: Math.min(finalMarkers.length, markerCap),
+        dateRange: timestampsMs.length
+          ? {
+              earliest: new Date(timestampsMs[0]).toISOString().slice(0, 10),
+              latest: new Date(timestampsMs[timestampsMs.length - 1]).toISOString().slice(0, 10)
+            }
+          : null
       },
       lastUpdated: new Date().toISOString(),
       status: 'success'

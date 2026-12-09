@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import AdminViewAsBanner from '@/components/AdminViewAsBanner';
+import PwaRegistrar from '@/components/PwaRegistrar';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -15,6 +16,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
   variable: '--font-jetbrains',
 });
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
+    { media: '(prefers-color-scheme: dark)', color: '#030712' }
+  ]
+};
 
 export const metadata = {
   metadataBase: new URL('https://app.sovdash.com'),
@@ -54,9 +65,18 @@ export const metadata = {
       'Real-time empirical observatory for global AI governance, frontier safety policy, LAWS treaties, and cyber operations.'
   },
   icons: {
-    icon: '/icon.svg',
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' }
+    ],
     shortcut: '/icon.svg',
-    apple: '/icon.svg',
+    apple: '/icon-192.png',
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Sovereign'
   },
 };
 
@@ -89,6 +109,7 @@ export default function RootLayout({ children }) {
       <head>
         {/* Modern Custom Premium Favicon Link + Fast CDN/Tile Preconnects */}
         <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+        <link rel="apple-touch-icon" href="/icon-192.png" />
         <link rel="preload" href="/data/countries.geo.json" as="fetch" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
         <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossOrigin="" />
@@ -106,6 +127,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <AdminViewAsBanner />
+        <PwaRegistrar />
         <Analytics />
         <SpeedInsights />
       </body>

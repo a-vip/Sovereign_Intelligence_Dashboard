@@ -9,6 +9,7 @@
     "start": "next start",
     "desktop": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && electron .\"",
     "benchmark": "node scripts/run-benchmark.mjs",
+    "backfill:timeline": "node scripts/backfill-timeline-events.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
     "eval:ai": "node scripts/eval-sovdash-ai.mjs",
     "eval:ai:1000": "node scripts/eval-sovdash-ai-1000.mjs",

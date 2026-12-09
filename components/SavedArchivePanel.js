@@ -277,77 +277,91 @@ export default function SavedArchivePanel({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      {/* Header + Storage Quota Meter */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid var(--sov-border)', paddingBottom: '12px' }}>
-        <div>
-          <h3 style={{ fontSize: '14px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 3px 0', letterSpacing: '0.05em' }}>
-            Saved Intelligence Archive ({bookmarks.length})
+      {/* Header + Compact Storage Capacity Bar */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px' }}>
+        <div style={{ minWidth: 0 }}>
+          <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 2px 0', letterSpacing: '0.04em' }}>
+            Saved Archive ({bookmarks.length})
           </h3>
-          <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
-            {currentUser?.email ? `Cloud-synced to ${currentUser.email}` : 'Stored locally — sign in to sync across devices.'}
+          <p style={{ fontSize: '10.5px', color: 'var(--sov-muted)', margin: 0 }}>
+            {currentUser?.email ? `Cloud-synced · ${currentUser.email}` : 'Stored locally — sign in to sync'}
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          {/* Quiet Storage Capacity Meter */}
-          <div style={{ minWidth: '165px', padding: '6px 10px', borderRadius: '8px', background: 'var(--sov-card-bg)', border: `1px solid ${nearCap ? 'rgba(245,158,11,0.45)' : 'var(--sov-border)'}` }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', marginBottom: '4px' }}>
-              <span style={{ color: 'var(--sov-muted)' }}>ARCHIVE STORAGE</span>
-              <span style={{ color: nearCap ? '#fbbf24' : 'var(--sov-accent)', fontWeight: 700 }}>
-                {bookmarks.length} / {maxBookmarks >= 50000 ? '∞' : maxBookmarks}
-              </span>
-            </div>
-            <div style={{ height: '4px', borderRadius: '999px', background: 'rgba(148,163,184,0.2)', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 9px', borderRadius: '999px', background: 'var(--sov-card-bg)', border: `1px solid ${nearCap ? 'rgba(245,158,11,0.45)' : 'var(--sov-border)'}` }}>
+            <span style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', fontWeight: 700 }}>
+              CAPACITY
+            </span>
+            <div style={{ width: '48px', height: '4px', borderRadius: '999px', background: 'rgba(148,163,184,0.22)', overflow: 'hidden' }}>
               <div style={{ width: `${usagePct}%`, height: '100%', background: nearCap ? '#f59e0b' : 'var(--sov-accent)' }} />
             </div>
+            <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: nearCap ? 'var(--sov-amber)' : 'var(--sov-accent)', fontWeight: 800 }}>
+              {bookmarks.length}/{maxBookmarks >= 50000 ? '∞' : maxBookmarks}
+            </span>
           </div>
 
           {!currentUser && onOpenAuth && (
             <button
               type="button"
               onClick={onOpenAuth}
-              style={{ padding: '7px 11px', borderRadius: '6px', border: '1px solid var(--sov-accent)', background: 'var(--sov-accent-soft)', color: 'var(--sov-accent)', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}
+              style={{ padding: '6px 10px', borderRadius: '999px', border: '1px solid var(--sov-accent)', background: 'var(--sov-accent-soft)', color: 'var(--sov-accent)', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}
             >
-              Sign In to Sync
+              Sign In
             </button>
           )}
         </div>
       </div>
 
-      {/* Search + Sort + Display Style + Export Controls */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-        <div style={{ position: 'relative', flex: '1 1 210px', minWidth: '180px' }}>
-          <Search size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)' }} />
+      {/* Clean Search + View Switcher Row */}
+      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
+          <Search size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)', pointerEvents: 'none' }} />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search titles, regions, tags, or notes..."
-            style={{ width: '100%', padding: '7px 10px 7px 30px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '12px', outline: 'none' }}
+            placeholder="Search saved titles, locations, tags, notes..."
+            style={{
+              width: '100%',
+              padding: '8px 28px 8px 30px',
+              borderRadius: '9px',
+              border: '1px solid var(--sov-border)',
+              background: 'var(--sov-card-bg)',
+              color: 'var(--sov-text)',
+              fontSize: '12px',
+              outline: 'none'
+            }}
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear archive search"
+              style={{
+                position: 'absolute',
+                right: '7px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                background: 'transparent',
+                border: 'none',
+                color: 'var(--sov-muted)',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                padding: '2px'
+              }}
+            >
+              <X size={13} />
+            </button>
+          )}
         </div>
 
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-          <ArrowUpDown size={12} style={{ color: 'var(--sov-muted)' }} />
-          <select
-            value={sortBy}
-            onChange={(e) => changeSortBy(e.target.value)}
-            style={{ padding: '7px 8px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '11.5px', cursor: 'pointer' }}
-          >
-            <option value="saved_desc">Newest Saved</option>
-            <option value="date_desc">Signal Date (Newest)</option>
-            <option value="date_asc">Signal Date (Oldest)</option>
-            <option value="sev_desc">Severity (S5 → S1)</option>
-            <option value="region_asc">Region (A → Z)</option>
-          </select>
-        </div>
-
-        {/* Display Style Switcher */}
-        <div style={{ display: 'inline-flex', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', padding: '2px', gap: '2px' }}>
+        {/* Display Style Segmented Switcher */}
+        <div style={{ display: 'inline-flex', borderRadius: '9px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', padding: '3px', gap: '2px', flexShrink: 0 }}>
           {[
             { id: 'cards', icon: LayoutGrid, title: 'Intelligence Cards' },
-            { id: 'compact', icon: List, title: 'Compact Scanner List' },
-            { id: 'table', icon: Table2, title: 'Structured Table View' }
+            { id: 'compact', icon: List, title: 'Compact List' },
+            { id: 'table', icon: Table2, title: 'Table View' }
           ].map((m) => {
             const Icon = m.icon;
             const active = viewMode === m.id;
@@ -357,9 +371,10 @@ export default function SavedArchivePanel({
                 type="button"
                 title={m.title}
                 onClick={() => changeViewMode(m.id)}
+                className="archive-view-btn"
                 style={{
                   padding: '5px 8px',
-                  borderRadius: '5px',
+                  borderRadius: '6px',
                   border: 'none',
                   background: active ? 'var(--sov-accent-soft)' : 'transparent',
                   color: active ? 'var(--sov-accent)' : 'var(--sov-muted)',
@@ -371,15 +386,74 @@ export default function SavedArchivePanel({
                   fontWeight: 700
                 }}
               >
-                <Icon size={12} />
-                <span style={{ textTransform: 'capitalize' }}>{m.id}</span>
+                <Icon size={13} />
+                <span className="archive-view-label" style={{ textTransform: 'capitalize' }}>{m.id}</span>
               </button>
             );
           })}
         </div>
+      </div>
 
-        {/* Export Dropdown Buttons */}
-        <div style={{ display: 'inline-flex', gap: '4px' }}>
+      {/* Organized Filter & Export Dock Below Search */}
+      <div
+        className="archive-filter-dock"
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px',
+          padding: '8px 10px',
+          borderRadius: '10px',
+          background: 'var(--sov-card-bg)',
+          border: '1px solid var(--sov-border)'
+        }}
+      >
+        <div className="archive-select-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', flex: '1 1 320px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', padding: '0 8px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', minWidth: 0 }}>
+            <ArrowUpDown size={11} style={{ color: 'var(--sov-muted)', flexShrink: 0 }} />
+            <select
+              value={sortBy}
+              onChange={(e) => changeSortBy(e.target.value)}
+              aria-label="Sort saved bookmarks"
+              style={{ width: '100%', padding: '6px 0', border: 'none', background: 'transparent', color: 'var(--sov-text)', fontSize: '11px', fontWeight: 600, cursor: 'pointer', outline: 'none' }}
+            >
+              <option value="saved_desc">Newest Saved</option>
+              <option value="date_desc">Signal Date (New)</option>
+              <option value="date_asc">Signal Date (Old)</option>
+              <option value="sev_desc">Severity (S5–S1)</option>
+              <option value="region_asc">Region (A–Z)</option>
+            </select>
+          </div>
+
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            aria-label="Filter by category"
+            style={{ width: '100%', padding: '6px 8px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '11px', fontWeight: 600, cursor: 'pointer', outline: 'none' }}
+          >
+            {categories.map((c) => (
+              <option key={c} value={c}>{c === 'ALL' ? 'All Pillars' : c}</option>
+            ))}
+          </select>
+
+          <select
+            value={minSev}
+            onChange={(e) => setMinSev(Number(e.target.value))}
+            aria-label="Filter by severity"
+            style={{ width: '100%', padding: '6px 8px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '11px', fontWeight: 600, cursor: 'pointer', outline: 'none' }}
+          >
+            <option value={1}>All Severity</option>
+            <option value={3}>S3+ High</option>
+            <option value={4}>S4+ Critical</option>
+          </select>
+        </div>
+
+        {/* Clean Export Pill Cluster */}
+        <div className="archive-export-row" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
+          <span style={{ fontSize: '9.5px', fontWeight: 700, color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)', marginRight: '2px' }}>
+            EXPORT:
+          </span>
           {['csv', 'json', 'md'].map((fmt) => (
             <button
               key={fmt}
@@ -390,41 +464,43 @@ export default function SavedArchivePanel({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
-                padding: '6px 8px',
+                padding: '5px 8px',
                 borderRadius: '6px',
                 border: `1px solid ${exportsUnlocked ? 'rgba(16,185,129,0.4)' : 'var(--sov-border)'}`,
-                background: exportsUnlocked ? 'rgba(16,185,129,0.1)' : 'transparent',
-                color: exportsUnlocked ? '#34d399' : 'var(--sov-muted)',
+                background: exportsUnlocked ? 'rgba(16,185,129,0.1)' : 'var(--sov-panel-bg)',
+                color: exportsUnlocked ? 'var(--sov-emerald)' : 'var(--sov-muted)',
                 fontSize: '10px',
                 fontFamily: 'var(--font-jetbrains-fallback)',
                 fontWeight: 700,
                 cursor: 'pointer'
               }}
             >
-              {exportsUnlocked ? <Download size={11} /> : <Lock size={10} />}
+              {exportsUnlocked ? <Download size={10} /> : <Lock size={9} />}
               <span>{fmt.toUpperCase()}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Folder + Category + Severity Filter Pills */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+      {/* Single-Row Horizontal Scrollable Folder Rail */}
+      <div className="sov-hide-scroll" style={{ display: 'flex', flexWrap: 'nowrap', gap: '6px', alignItems: 'center', overflowX: 'auto', paddingBottom: '2px' }}>
         <button
           type="button"
           onClick={() => setSelectedFolder('ALL')}
           style={{
-            padding: '4px 9px',
+            padding: '5px 10px',
             borderRadius: '999px',
             border: `1px solid ${selectedFolder === 'ALL' ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
-            background: selectedFolder === 'ALL' ? 'var(--sov-accent-soft)' : 'transparent',
+            background: selectedFolder === 'ALL' ? 'var(--sov-accent-soft)' : 'var(--sov-card-bg)',
             color: selectedFolder === 'ALL' ? 'var(--sov-accent)' : 'var(--sov-muted)',
             fontSize: '10.5px',
             fontWeight: 700,
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
             cursor: 'pointer'
           }}
         >
-          All Folders ({bookmarks.length})
+          All ({bookmarks.length})
         </button>
         {folders.map((f) => {
           const count = bookmarks.filter((b) => (b.folder || 'Unsorted') === f).length;
@@ -438,14 +514,16 @@ export default function SavedArchivePanel({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '4px',
-                padding: '4px 9px',
+                gap: '5px',
+                padding: '5px 10px',
                 borderRadius: '999px',
-                border: `1px solid ${active ? '#34d399' : 'var(--sov-border)'}`,
-                background: active ? 'rgba(16,185,129,0.14)' : 'transparent',
-                color: active ? '#34d399' : 'var(--sov-muted)',
+                border: `1px solid ${active ? 'var(--sov-emerald)' : 'var(--sov-border)'}`,
+                background: active ? 'rgba(16,185,129,0.14)' : 'var(--sov-card-bg)',
+                color: active ? 'var(--sov-emerald)' : 'var(--sov-muted)',
                 fontSize: '10.5px',
                 fontWeight: 600,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 cursor: 'pointer'
               }}
             >
@@ -454,26 +532,6 @@ export default function SavedArchivePanel({
             </button>
           );
         })}
-
-        <select
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          style={{ marginLeft: 'auto', padding: '4px 8px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '10.5px' }}
-        >
-          {categories.map((c) => (
-            <option key={c} value={c}>{c === 'ALL' ? 'All Categories' : c}</option>
-          ))}
-        </select>
-
-        <select
-          value={minSev}
-          onChange={(e) => setMinSev(Number(e.target.value))}
-          style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '10.5px' }}
-        >
-          <option value={1}>All Sev</option>
-          <option value={3}>S3+ High</option>
-          <option value={4}>S4+ Critical</option>
-        </select>
       </div>
 
       {/* Feedback / Contextual PLG Upgrade Prompt */}
@@ -587,7 +645,7 @@ export default function SavedArchivePanel({
                     </td>
                     <td style={{ padding: '8px', fontWeight: 600, color: 'var(--sov-text)', maxWidth: '280px' }}>
                       <div>{bm.title}</div>
-                      {bm.notes && <div style={{ fontSize: '10.5px', color: '#fbbf24', marginTop: '2px' }}>Note: {bm.notes}</div>}
+                      {bm.notes && <div style={{ fontSize: '10.5px', color: 'var(--sov-amber)', marginTop: '2px', fontWeight: 600 }}>Note: {bm.notes}</div>}
                     </td>
                     <td style={{ padding: '8px', color: '#34d399', fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
                       {bm.folder || 'Unsorted'}
@@ -744,7 +802,7 @@ export default function SavedArchivePanel({
                         ))}
                       </div>
                     )}
-                    {bm.notes && <div style={{ fontSize: '11.5px', color: '#fde68a', lineHeight: 1.45 }}>{bm.notes}</div>}
+                    {bm.notes && <div style={{ fontSize: '11.5px', color: 'var(--sov-amber)', lineHeight: 1.45, fontWeight: 500 }}>{bm.notes}</div>}
                   </div>
                 )}
 
@@ -814,6 +872,14 @@ export default function SavedArchivePanel({
           })}
         </div>
       )}
+
+      <style jsx>{`
+        @media (max-width: 540px) {
+          .archive-view-label { display: none !important; }
+          .archive-select-grid { flex: 1 1 100% !important; }
+          .archive-export-row { width: 100%; justify-content: flex-end; }
+        }
+      `}</style>
     </div>
   );
 }

@@ -570,6 +570,27 @@ export default function EventDetailsWindow({
             {readableType}
           </span>
 
+          {isAiCaseLaw && (event.docket || event.citation) && (
+            <span
+              style={{
+                fontSize: '9.5px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '4px',
+                background: 'rgba(245, 158, 11, 0.16)',
+                color: 'var(--sov-amber)',
+                border: '1px solid rgba(245, 158, 11, 0.35)',
+                fontFamily: 'var(--font-jetbrains-fallback)',
+                maxWidth: '140px',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              {event.docket || event.citation}
+            </span>
+          )}
+
           {isRegulation && event.status && (
             <span style={{ fontSize: '9.5px', fontWeight: 800, padding: '1px 6px', borderRadius: '4px', background: 'rgba(168, 85, 247, 0.16)', color: 'var(--sov-purple)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
               {event.status}
@@ -672,32 +693,78 @@ export default function EventDetailsWindow({
       <div style={{ flex: 1, overflowY: 'auto', padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {!editMode ? (
           <>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: '16px',
-                fontWeight: 700,
-                lineHeight: 1.4,
-                color: 'var(--sov-text)',
-                fontFamily: 'var(--font-inter-fallback)'
-              }}
-            >
-              {event.title || event.name}
-            </h2>
-
-            {/* Clean Contextual Subtitle */}
-            {isDataCenter ? (
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
-                <Building2 size={12} style={{ color: catColor }} />
-                <strong style={{ color: 'var(--sov-text)' }}>{dcOperator}</strong>
-                <span>· {[dcCity, dcCountry].filter(Boolean).join(', ')}</span>
+            {isAiCaseLaw ? (
+              <div
+                style={{
+                  background: 'var(--sov-card-bg)',
+                  border: '1px solid var(--sov-border)',
+                  borderLeft: `3.5px solid ${catColor}`,
+                  borderRadius: '9px',
+                  padding: '10px 12px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '5px'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
+                  <span style={{ fontSize: '9.5px', fontWeight: 800, letterSpacing: '0.08em', color: catColor, fontFamily: 'var(--font-jetbrains-fallback)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <Scale size={11} />
+                    <span>CASE FILE</span>
+                  </span>
+                  {(event.citation || event.docket) && (
+                    <span style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, color: 'var(--sov-sky)' }}>
+                      {event.citation || event.docket}
+                    </span>
+                  )}
+                </div>
+                <h2
+                  style={{
+                    margin: 0,
+                    fontSize: '16.5px',
+                    fontWeight: 800,
+                    lineHeight: 1.35,
+                    color: 'var(--sov-text)',
+                    fontFamily: 'var(--font-inter-fallback)'
+                  }}
+                >
+                  {event.caseName || event.title || event.name}
+                </h2>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '11.5px', color: 'var(--sov-muted)' }}>
+                  <strong style={{ color: 'var(--sov-text)' }}>{event.court || displaySource}</strong>
+                  <span>· {event.jurisdiction || event.location || 'Global'}</span>
+                  {displayDate && <span>· {event.decisionDate || displayDate}</span>}
+                </div>
               </div>
             ) : (
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
-                <span>{isRegulation ? event.jurisdiction : event.location || event.country || 'Global'}</span>
-                {displayDate && <span>· {displayDate}</span>}
-                {!isRegulation && <span>· {displaySource}</span>}
-              </div>
+              <>
+                <h2
+                  style={{
+                    margin: 0,
+                    fontSize: '16px',
+                    fontWeight: 700,
+                    lineHeight: 1.4,
+                    color: 'var(--sov-text)',
+                    fontFamily: 'var(--font-inter-fallback)'
+                  }}
+                >
+                  {event.title || event.name}
+                </h2>
+
+                {/* Clean Contextual Subtitle */}
+                {isDataCenter ? (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
+                    <Building2 size={12} style={{ color: catColor }} />
+                    <strong style={{ color: 'var(--sov-text)' }}>{dcOperator}</strong>
+                    <span>· {[dcCity, dcCountry].filter(Boolean).join(', ')}</span>
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
+                    <span>{isRegulation ? event.jurisdiction : event.location || event.country || 'Global'}</span>
+                    {displayDate && <span>· {displayDate}</span>}
+                    {!isRegulation && <span>· {displaySource}</span>}
+                  </div>
+                )}
+              </>
             )}
 
             {/* DATA CENTER STRUCTURED CARD */}
@@ -958,12 +1025,12 @@ export default function EventDetailsWindow({
                   {(isApexCourt || event.globalSouth || event.authorityScore) && (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '2px' }}>
                       {isApexCourt && (
-                        <span style={{ padding: '3px 8px', borderRadius: '999px', fontSize: '10px', fontWeight: 800, background: 'rgba(250, 204, 21, 0.16)', color: '#fde047', border: '1px solid rgba(250, 204, 21, 0.45)' }}>
+                        <span style={{ padding: '3px 8px', borderRadius: '999px', fontSize: '10px', fontWeight: 800, background: 'rgba(245, 158, 11, 0.16)', color: 'var(--sov-amber)', border: '1px solid rgba(245, 158, 11, 0.45)' }}>
                           ⚖️ APEX / CONSTITUTIONAL
                         </span>
                       )}
                       {event.globalSouth && (
-                        <span style={{ padding: '3px 8px', borderRadius: '999px', fontSize: '10px', fontWeight: 800, background: 'rgba(16, 185, 129, 0.18)', color: '#34d399', border: '1px solid rgba(52, 211, 153, 0.45)' }}>
+                        <span style={{ padding: '3px 8px', borderRadius: '999px', fontSize: '10px', fontWeight: 800, background: 'rgba(16, 185, 129, 0.16)', color: 'var(--sov-emerald)', border: '1px solid rgba(16, 185, 129, 0.45)' }}>
                           🌍 GLOBAL SOUTH
                         </span>
                       )}
@@ -977,11 +1044,11 @@ export default function EventDetailsWindow({
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '7px' }}>
                     <InfoCell label="COURT &amp; FORUM" value={event.court || event.jurisdiction} color="var(--sov-text)" />
-                    <InfoCell label="COURT TIER" value={event.courtTier || 'Precedent Court'} color={isApexCourt ? '#fde047' : 'var(--sov-text)'} />
+                    <InfoCell label="COURT TIER" value={event.courtTier || 'Precedent Court'} color={isApexCourt ? 'var(--sov-amber)' : 'var(--sov-text)'} />
                     <InfoCell label="DOCKET / CITATION" value={event.citation || event.docket} color="var(--sov-sky)" />
                     <InfoCell label="JURISDICTION" value={event.jurisdiction || event.region || 'Global'} color="var(--sov-text)" />
                     <InfoCell label="LEGAL DOMAIN" value={event.domain || 'AI Jurisprudence'} color="var(--sov-purple)" />
-                    <InfoCell label="JUDICIAL STATUS" value={event.status || 'Active'} color="#10b981" />
+                    <InfoCell label="JUDICIAL STATUS" value={event.status || 'Active'} color="var(--sov-emerald)" />
                   </div>
 
                   {event.holding && (
@@ -1014,7 +1081,7 @@ export default function EventDetailsWindow({
                         </span>
                       ))}
                       {statutes.map((s) => (
-                        <span key={s} style={{ fontSize: '10px', padding: '3px 7px', borderRadius: '999px', background: 'rgba(99, 102, 241, 0.14)', border: '1px solid rgba(99, 102, 241, 0.35)', color: '#a5b4fc', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                        <span key={s} style={{ fontSize: '10px', padding: '3px 7px', borderRadius: '999px', background: 'rgba(99, 102, 241, 0.12)', border: '1px solid rgba(99, 102, 241, 0.35)', color: 'var(--sov-sky)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
                           § {s}
                         </span>
                       ))}

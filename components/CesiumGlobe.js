@@ -717,8 +717,17 @@ export default function CesiumGlobe({
   const [supplyChainStageFilter, setSupplyChainStageFilter] = useState('all');
   const [caseLawQuickFilter, setCaseLawQuickFilter] = useState('all');
   const [caseLawCounts, setCaseLawCounts] = useState({ total: 90, visible: 90, apex: 34, globalSouth: 25 });
+  const [isMobileView, setIsMobileView] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 900 : false));
   const contextLostRetriesRef = useRef(0);
   const prevMapModeRef = useRef(mapMode);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncMob = () => setIsMobileView(window.innerWidth < 900);
+    syncMob();
+    window.addEventListener('resize', syncMob);
+    return () => window.removeEventListener('resize', syncMob);
+  }, []);
 
   // Classify client GPU once on mount so older / software-WebGL computers launch instant 60fps 3D instead of freezing or dropping to 2D
   useEffect(() => {
@@ -1688,8 +1697,19 @@ export default function CesiumGlobe({
 
     if (viewer && !viewer.isDestroyed?.() && Cesium) {
       viewer.trackedEntity = undefined;
+      const isSatFocus = Boolean(focusCoordinate.isSatellite);
+      const mobileView = typeof window !== 'undefined' && window.innerWidth < 680;
+      const targetLat = isSatFocus
+        ? Math.max(-75, Math.min(75, latNum - (mobileView ? 11.5 : 0)))
+        : latNum;
+      const targetLon = isSatFocus && !mobileView
+        ? (((lonNum + 10.0) + 540) % 360) - 180
+        : lonNum;
+      const targetAlt = isSatFocus
+        ? Math.max(5200000.0, ((Number(focusCoordinate.altitudeKm) || 550) * 1000) + 4200000.0)
+        : 2400000.0;
       viewer.camera.flyTo({
-        destination: Cesium.Cartesian3.fromDegrees(lonNum, latNum, 2400000.0),
+        destination: Cesium.Cartesian3.fromDegrees(targetLon, targetLat, targetAlt),
         orientation: {
           heading: 0.0,
           pitch: Cesium.Math.toRadians(-90.0),
@@ -4807,7 +4827,7 @@ export default function CesiumGlobe({
         <SupplyChainStageBar
           activeStage={supplyChainStageFilter}
           onSelectStage={setSupplyChainStageFilter}
-          isCompact={typeof window !== 'undefined' && window.innerWidth < 768}
+          isCompact={isMobileView}
         />
       )}
 
@@ -4818,8 +4838,8 @@ export default function CesiumGlobe({
           envJusticeEnabled={envJusticeEnabled}
           biometricWelfareEnabled={biometricWelfareEnabled}
           aiLaborEnabled={aiLaborEnabled}
-          isCompact={typeof window !== 'undefined' && window.innerWidth < 768}
-          bottomOffsetPx={supplyChainEnabled ? 114 : 62}
+          isCompact={isMobileView}
+          bottomOffsetPx={supplyChainEnabled ? (isMobileView ? 148 : 114) : (isMobileView ? 96 : 62)}
           isLight={
             uiTheme === 'light' ||
             uiTheme === 'paper' ||
