@@ -307,16 +307,36 @@ export default function AuthModal({ onClose, onAuthSuccess }) {
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                  <label style={labelStyle}>Role</label>
+                  <label style={labelStyle}>Role / Practice Area</label>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     style={{ ...inputStyle, paddingLeft: '12px', cursor: 'pointer' }}
                   >
-                    <option value="researcher">Researcher / Academic</option>
-                    <option value="ethicist">AI Policy &amp; Ethics Specialist</option>
-                    <option value="analyst">Policy Analyst</option>
-                    <option value="observer">Human Rights / Civil Society Observer</option>
+                    <optgroup label="Research & Policy">
+                      <option value="researcher">Academic / University Researcher</option>
+                      <option value="ethicist">AI Policy, Safety &amp; Ethics Specialist</option>
+                      <option value="analyst">Policy / Think Tank Analyst</option>
+                      <option value="government">Government / Regulator / Legislator</option>
+                      <option value="diplomat">Diplomat / Multilateral / UN Official</option>
+                    </optgroup>
+                    <optgroup label="Legal, Risk & Enterprise">
+                      <option value="legal_counsel">Legal Counsel / AI Attorney</option>
+                      <option value="compliance">Compliance, Risk &amp; Governance Officer</option>
+                      <option value="executive">Executive / Strategy Lead</option>
+                      <option value="investor">Investor / Venture Capital / Financial Analyst</option>
+                    </optgroup>
+                    <optgroup label="Security, Engineering & OSINT">
+                      <option value="defense_osint">Defense, Geopolitics &amp; OSINT Analyst</option>
+                      <option value="cybersecurity">Cybersecurity / Threat Intelligence Lead</option>
+                      <option value="ai_engineer">ML / AI Safety Engineer / Developer</option>
+                    </optgroup>
+                    <optgroup label="Media, Civil Society & General">
+                      <option value="journalist">Journalist / Investigative Newsroom</option>
+                      <option value="observer">Human Rights / Civil Society Advocate</option>
+                      <option value="educator_student">Educator / University Student</option>
+                      <option value="explorer">Independent Analyst / Explorer</option>
+                    </optgroup>
                   </select>
                 </div>
               </>

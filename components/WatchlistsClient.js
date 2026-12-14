@@ -315,9 +315,21 @@ export default function WatchlistsClient({ jurisdictions = [] }) {
       </div>
 
       {statusMsg && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 14px', borderRadius: '8px', background: statusMsg.type === 'error' ? 'rgba(244, 63, 94, 0.12)' : 'rgba(16, 185, 129, 0.12)', border: `1px solid ${statusMsg.type === 'error' ? 'rgba(244, 63, 94, 0.4)' : 'rgba(16, 185, 129, 0.4)'}`, color: statusMsg.type === 'error' ? '#fda4af' : '#6ee7b7', fontSize: '13px' }}>
-          {statusMsg.type === 'error' ? <AlertTriangle size={16} /> : <CheckCircle2 size={16} />}
-          <span>{statusMsg.text}</span>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', padding: '12px 14px', borderRadius: '8px', background: statusMsg.type === 'error' ? 'rgba(244, 63, 94, 0.12)' : 'rgba(16, 185, 129, 0.12)', border: `1px solid ${statusMsg.type === 'error' ? 'rgba(244, 63, 94, 0.4)' : 'rgba(16, 185, 129, 0.4)'}`, color: statusMsg.type === 'error' ? '#fda4af' : '#6ee7b7', fontSize: '13px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {statusMsg.type === 'error' ? <AlertTriangle size={16} /> : <CheckCircle2 size={16} />}
+            <span>{statusMsg.text}</span>
+          </div>
+          {statusMsg.type === 'error' && /upgrade|limit|quota|pro|team/i.test(statusMsg.text) && (
+            <a
+              href={tier === 'pro' ? 'https://sovdash.com/pricing.html#team' : 'https://sovdash.com/pricing.html#pro'}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ padding: '6px 12px', borderRadius: '6px', background: 'var(--sov-accent)', color: '#020617', fontSize: '11.5px', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
+            >
+              Upgrade Plan ↗
+            </a>
+          )}
         </div>
       )}
 

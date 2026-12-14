@@ -5,6 +5,7 @@ import { fetchWeatherRadarMosaic, renderSphericalRadarOverlay } from '@/lib/weat
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
+import { drawCanvasBetaLayers } from './BetaLayersHelper';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -576,6 +577,7 @@ export default function InteractiveCanvasGlobe3D({
   aiLaborEnabled = false,
   temporalReplayActive = false,
   temporalMilestones = [],
+  betaLayers = null,
   regulationsUpdateTrigger = 0,
   statusBadgeLabel = null,
   onTryHdWebgl = null,
@@ -2072,6 +2074,20 @@ export default function InteractiveCanvasGlobe3D({
       });
     }
 
+    // 11B. Beta Overlays (VIPs, Military/VIP Aircraft, Naval Ships, Fires, Outages, Places, Wingbits GPS)
+    if (betaLayers) {
+      drawCanvasBetaLayers({
+        ctx,
+        betaLayers,
+        zoom,
+        hitPoints,
+        projectPoint: (lon, lat) => {
+          const [px, py, z] = projLonLat(lon, lat);
+          return [px, py, z >= 0.02 && onScreen(px, py, 20)];
+        }
+      });
+    }
+
     interactivePointsRef.current = hitPoints;
     ctx.restore();
   }
@@ -2114,6 +2130,7 @@ export default function InteractiveCanvasGlobe3D({
     aiLaborEnabled,
     temporalReplayActive,
     temporalMilestones,
+    betaLayers,
     requestDraw
   ]);
 

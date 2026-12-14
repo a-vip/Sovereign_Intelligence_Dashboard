@@ -1029,7 +1029,7 @@ export default function AccountModal({
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                         <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
-                          MONTHLY QUOTAS &amp; STORAGE TELEMETRY
+                          MONTHLY QUOTAS &amp; STORAGE
                         </span>
                         {quotas.resetDate && (
                           <span style={{ fontSize: '10px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
@@ -1094,12 +1094,9 @@ export default function AccountModal({
                 {activeTab === 'profile' && currentUser && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div style={{ borderBottom: '1px solid var(--sov-border)', paddingBottom: '10px' }}>
-                      <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: '0 0 3px 0' }}>
-                        Profile, Security &amp; Cross-Domain Sync
+                      <h3 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--sov-text)', textTransform: 'uppercase', margin: 0 }}>
+                        Profile &amp; Security
                       </h3>
-                      <p style={{ fontSize: '11px', color: 'var(--sov-muted)', margin: 0 }}>
-                        Your session is synced across both <strong>sovdash.com</strong> and <strong>app.sovdash.com</strong>.
-                      </p>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1131,11 +1128,6 @@ export default function AccountModal({
                         <button type="button" onClick={() => startWizard('password')} style={{ background: 'var(--sov-accent)', color: '#020617', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '10.5px', fontWeight: 800, cursor: 'pointer' }}>
                           Change Password
                         </button>
-                      </div>
-
-                      <div style={{ padding: '12px 15px', background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.28)', borderRadius: '9px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px', color: emeraldBannerInk }}>
-                        <CheckCircle2 size={15} />
-                        <span>Unified Cross-Subdomain SSO active (sovdash.com ↔ app.sovdash.com)</span>
                       </div>
                     </div>
                   </div>

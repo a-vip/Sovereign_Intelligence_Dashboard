@@ -1,13 +1,20 @@
 import { NextResponse } from 'next/server';
-import { getEvents, getFrontierClusters } from '@/lib/db';
+import { getEvents, getFrontierClusters, getUserById } from '@/lib/db';
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { JURISDICTIONS, getJurisdictionBySlug, eventMatchesJurisdiction } from '@/lib/jurisdictions';
 import { REGULATORY_DIFF_PROFILES } from '@/lib/governanceIndex';
 import { FRONTIER_LABS } from '@/lib/frontierLabs';
 import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
 import { askAI } from '@/lib/aiClient';
+import { stripHtmlToCleanText } from '@/lib/textClean';
+import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
+import { getMonthlyUsage, incrementMonthlyUsage, resolveEffectiveAccountContext } from '@/lib/teamWorkspaceDb';
+import { getTierSpec } from '@/lib/tierEntitlements';
 
 export const dynamic = 'force-dynamic';
+
+// Lightweight guest limiter for unauthenticated /brief Copilot requests
+const guestCopilotUsage = new Map();
 
 const STOPWORDS = new Set([
   'the', 'and', 'for', 'with', 'that', 'this', 'from', 'what', 'which', 'how',
@@ -90,12 +97,12 @@ function buildEvidencePool({ events = [], clusters = [] }) {
     pool.push({
       id: cid,
       kind: 'signal',
-      title: ev.title || 'Tracked AI Policy Signal',
+      title: stripHtmlToCleanText(ev.title || 'Tracked AI Policy Signal'),
       location: ev.location || 'Global',
       admiraltyGrade: adm.grade,
       permalink: `https://app.sovdash.com/signal/${encodeURIComponent(cid)}`,
       url: ev.url || `https://app.sovdash.com/signal/${encodeURIComponent(cid)}`,
-      snippet: `${ev.details?.summary || ev.title || ''} [Pillar: ${ev.details?.domainPillar || ev.category || 'Policy'} | SEV-${sev} | Source: ${ev.details?.source || ev.source || 'OSINT'}]`,
+      snippet: `${stripHtmlToCleanText(ev.details?.summary || ev.title || '')} [Pillar: ${ev.details?.domainPillar || ev.category || 'Policy'} | SEV-${sev} | Source: ${ev.details?.source || ev.source || 'OSINT'}]`,
       pillar: ev.details?.domainPillar || ev.category || '',
       rawEvent: ev,
       baseScore: 1.5 + sev * 0.25 + (adm.grade.startsWith('A') ? 0.8 : 0.2)
@@ -117,6 +124,62 @@ export async function POST(request) {
         { success: false, error: 'Question must be between 4 and 500 characters.' },
         { status: 400 }
       );
+    }
+
+    // Strict AI Query Quota Enforcement (mirrors /api/sovdash-ai)
+    const session = extractSessionPayload(request);
+    let quotaOwnerKey = null;
+    let activeAccount = null;
+
+    if (session?.email) {
+      const dbUser = session.uid ? await getUserById(session.uid).catch(() => null) : null;
+      const userObj = dbUser || {
+        id: session.uid || session.email,
+        email: session.email,
+        role: session.role || 'analyst',
+        tier: session.tier || 'explorer'
+      };
+      activeAccount = await resolveEffectiveAccountContext(userObj, {
+        impersonatedTier: extractImpersonatedTier(request, session)
+      });
+      quotaOwnerKey = activeAccount.quotaOwnerKey;
+      const usage = await getMonthlyUsage(quotaOwnerKey);
+      const aiLimit = activeAccount.entitlements.aiQueriesPerMonth;
+      const isUnlimited = activeAccount.tier === 'enterprise';
+      if (!isUnlimited && (usage.aiQueries || 0) >= aiLimit) {
+        return NextResponse.json(
+          {
+            success: false,
+            code: 'AI_QUOTA_EXCEEDED',
+            used: usage.aiQueries || 0,
+            limit: aiLimit,
+            tier: activeAccount.tier,
+            upgradeUrl: activeAccount.tier === 'pro' ? 'https://sovdash.com/pricing.html#team' : 'https://sovdash.com/pricing.html#pro',
+            error: `Monthly AI query quota reached (${usage.aiQueries}/${aiLimit} on ${activeAccount.entitlements.label}). Upgrade to ${activeAccount.tier === 'pro' ? 'Team & API ($129/mo) for 2,000 pooled queries/mo' : 'Pro Analyst ($29/mo) for 250 queries/mo'}.`
+          },
+          { status: 429 }
+        );
+      }
+    } else {
+      const forwarded = request.headers.get('x-forwarded-for') || 'guest';
+      const ipKey = `${forwarded.split(',')[0].trim()}:${new Date().toISOString().slice(0, 10)}`;
+      const count = guestCopilotUsage.get(ipKey) || 0;
+      const explorerCap = getTierSpec('explorer').aiQueriesPerMonth;
+      if (count >= explorerCap) {
+        return NextResponse.json(
+          {
+            success: false,
+            code: 'AI_QUOTA_EXCEEDED',
+            used: count,
+            limit: explorerCap,
+            tier: 'explorer',
+            upgradeUrl: 'https://sovdash.com/pricing.html#pro',
+            error: `Explorer query allowance reached (${count}/${explorerCap}). Sign in or upgrade to Pro Analyst ($29/mo) for 250 queries/mo.`
+          },
+          { status: 429 }
+        );
+      }
+      guestCopilotUsage.set(ipKey, count + 1);
     }
 
     const [dbEvents, curatedEvents, clusters] = await Promise.all([
@@ -207,6 +270,10 @@ export async function POST(request) {
         .map((c) => `- **[${c.index}] ${c.title}** _(${c.location} · Admiralty ${c.admiraltyGrade})_: ${c.snippet.slice(0, 210)}${c.snippet.length > 210 ? '…' : ''}`)
         .join('\n');
       answer = `**Grounded Observatory Synthesis** _(retrieved ${citations.length} verified records across Sovereign statutory registries, Epoch AI clusters, Frontier Lab matrices, and live signals)_:\n\n${groupedSummary}`;
+    }
+
+    if (quotaOwnerKey) {
+      await incrementMonthlyUsage(quotaOwnerKey, 'aiQueries', 1).catch(() => {});
     }
 
     return NextResponse.json({

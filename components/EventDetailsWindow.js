@@ -26,6 +26,7 @@ import {
 import CitationProvenanceCard from './CitationProvenanceCard';
 import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
 import { classifyMitRiskDomain } from '@/lib/mitRiskTaxonomy';
+import { stripHtmlToCleanText } from '@/lib/textClean';
 
 const CAT_COLORS = {
   Conflict: '#ff2d55',
@@ -475,7 +476,7 @@ export default function EventDetailsWindow({
 
   const regInfo = isRegulation ? cleanRegulationDisplay(event) : null;
   const summaryText = editDraft.summary
-    ? String(editDraft.summary).replace(/\n{3,}/g, '\n\n').trim()
+    ? stripHtmlToCleanText(String(editDraft.summary))
     : 'Primary signal captured from verified observatory wire.';
 
   // Data center resolved display fields

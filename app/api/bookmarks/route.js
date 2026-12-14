@@ -63,7 +63,9 @@ export async function POST(request) {
       getUserBookmarks(session.email),
       resolveBookmarkAccount(request, session)
     ]);
-    const cap = account.entitlements.maxBookmarks || 25;
+    const cap = account.tier === 'enterprise'
+      ? (account.entitlements.maxBookmarks || 100000)
+      : (account.entitlements.maxBookmarks ?? 25);
     const isAlreadySaved = existing.some(
       (b) => String(b.eventId || b.id).replace(/^event-/, '') === String(body.eventId || body.id).replace(/^event-/, '')
     );
@@ -72,6 +74,9 @@ export async function POST(request) {
         {
           success: false,
           code: 'BOOKMARK_LIMIT_REACHED',
+          used: existing.length,
+          limit: cap,
+          tier: account.tier,
           error: `Saved archive capacity reached (${existing.length}/${cap} on ${account.entitlements.label}). Upgrade to Pro Analyst (\$29/mo) for 500 saved signals, folders & analyst notes.`,
           upgradeUrl: account.entitlements.upgradeUrl
         },

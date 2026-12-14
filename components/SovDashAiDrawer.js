@@ -1579,8 +1579,31 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
             )}
 
             {errorMsg && (
-              <div style={{ flexShrink: 0, padding: '8px 11px', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.45)', background: 'rgba(239,68,68,0.12)', color: '#f87171', fontSize: '12px' }}>
-                {errorMsg}
+              <div style={{ flexShrink: 0, padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.45)', background: 'rgba(239,68,68,0.12)', color: '#f87171', fontSize: '12px', display: 'flex', flexDirection: 'column', gap: '7px' }}>
+                <div>{errorMsg}</div>
+                {(/quota|limit|upgrade/i.test(errorMsg)) && (
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <a
+                      href={quotaInfo?.tier === 'pro' ? 'https://sovdash.com/pricing.html#team' : 'https://sovdash.com/pricing.html#pro'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: '5px 11px',
+                        borderRadius: '6px',
+                        background: 'var(--sov-accent)',
+                        color: '#020617',
+                        fontSize: '11px',
+                        fontWeight: 800,
+                        textDecoration: 'none'
+                      }}
+                    >
+                      Upgrade Plan ↗
+                    </a>
+                  </div>
+                )}
               </div>
             )}
             <div aria-hidden="true" style={{ height: '4px', flexShrink: 0 }} />

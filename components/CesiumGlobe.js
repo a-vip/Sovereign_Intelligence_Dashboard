@@ -5,6 +5,7 @@ import InteractiveCanvasGlobe3D from './InteractiveCanvasGlobe3D';
 import SupplyChainStageBar, { drawSupplyChainStageShape } from './SupplyChainStageBar';
 import { AiCaseLawLegendBar, disperseCaseLawCoords, createCaseLawBillboardCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import EthicsLayersLegendBar, { createEthicsBillboardCanvas } from './EthicsLayersLegendBar';
+import { createBetaBillboardCanvas, buildBetaEventPayload } from './BetaLayersHelper';
 
 const SEV_COLORS = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
 const GOOGLE_API_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '').replace(/['"]/g, '');
@@ -654,6 +655,7 @@ export default function CesiumGlobe({
   aiLaborEnabled = false,
   temporalReplayActive = false,
   temporalMilestones = [],
+  betaLayers = null,
   uiTheme = 'obsidian',
   selectedCountry = null,
   onCountrySelect = null,
@@ -668,6 +670,8 @@ export default function CesiumGlobe({
   const oilGasEntitiesRef = useRef([]);
   const ethicsEntitiesRef = useRef([]);
   const temporalEntitiesRef = useRef([]);
+  const betaEntitiesRef = useRef([]);
+  const nasaGibsLayerRef = useRef(null);
   const gpsJammingEntitiesRef = useRef([]);
   const dataCenterEntitiesRef = useRef([]);
   const aiRegulationsEntitiesRef = useRef([]);
@@ -2514,11 +2518,12 @@ export default function CesiumGlobe({
           const isAiCaseLaw = props && getPropValue(props, 'isAiCaseLaw', false);
           const isEthicsOverlay = props && getPropValue(props, 'isEthicsOverlay', false);
           const isTemporalMilestone = props && getPropValue(props, 'isTemporalMilestone', false);
+          const isBetaOverlay = props && getPropValue(props, 'isBetaOverlay', false);
           const isSat = getIsSatellite(entity);
           const isThreat = entity.id && entity.id.startsWith('threat-');
           const isLandmark = props && getPropValue(props, 'isLandmark', false);
 
-          if (isThreat || isSat || isCable || isLandingStation || isOilGas || isGpsJamming || isDataCenter || isAiRegulation || isAiCaseLaw || isEthicsOverlay || isTemporalMilestone) {
+          if (isThreat || isSat || isCable || isLandingStation || isOilGas || isGpsJamming || isDataCenter || isAiRegulation || isAiCaseLaw || isEthicsOverlay || isTemporalMilestone || isBetaOverlay) {
             if (lastPickedFeatureRef.current && !lastPickedFeatureRef.current.isDestroyed?.()) {
               try { lastPickedFeatureRef.current.color = Cesium.Color.WHITE; } catch (e) {}
             }
@@ -4598,6 +4603,132 @@ export default function CesiumGlobe({
     return () => clearTemporal();
   }, [temporalReplayActive, temporalMilestones, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle, scheduleSceneRenders]);
 
+  // J. Beta Overlays on Cesium 3D (VIPs, Aircraft, Ships, Fires, Outages, Wingbits GPS, GeoNames Places)
+  useEffect(() => {
+    if (!viewerRef.current || !scriptsLoaded || mapError || !viewerReady) return;
+    const viewer = viewerRef.current;
+    const Cesium = window.Cesium;
+    if (!Cesium) return;
+
+    const clearBeta = () => {
+      if (betaEntitiesRef.current.length > 0 && !viewer.isDestroyed()) {
+        try { viewer.entities.suspendEvents(); } catch {}
+        try {
+          betaEntitiesRef.current.forEach((e) => {
+            try { if (!viewer.isDestroyed()) viewer.entities.remove(e); } catch {}
+          });
+          betaEntitiesRef.current = [];
+        } finally {
+          try { if (!viewer.isDestroyed()) viewer.entities.resumeEvents(); } catch {}
+          try { if (!viewer.isDestroyed()) viewer.scene.requestRender(); } catch {}
+        }
+      } else {
+        betaEntitiesRef.current = [];
+      }
+    };
+
+    clearBeta();
+    if (!betaLayers) return () => clearBeta();
+    const en = betaLayers.enabled || {};
+    const added = [];
+    const addPin = (idPrefix, kind, color, item, heading = 0, altM = 18000) => {
+      const lat = Number(item?.lat);
+      const lon = Number(item?.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      const payload = buildBetaEventPayload(kind, item);
+      if (!payload) return;
+      try {
+        const ent = viewer.entities.add({
+          id: `${idPrefix}-${item.id || added.length}`,
+          name: payload.title,
+          position: Cesium.Cartesian3.fromDegrees(lon, lat, altM),
+          billboard: {
+            image: createBetaBillboardCanvas(kind, color, heading),
+            scaleByDistance: new Cesium.NearFarScalar(1.0e6, 1.05, 1.8e7, 0.72),
+            horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+            verticalOrigin: Cesium.VerticalOrigin.CENTER,
+            eyeOffset: new Cesium.Cartesian3(0.0, 0.0, -3000.0),
+            disableDepthTestDistance: 1200000.0
+          },
+          properties: payload
+        });
+        added.push(ent);
+      } catch {}
+    };
+
+    try { viewer.entities.suspendEvents(); } catch {}
+    try {
+      if (en.wingbitsGps && Array.isArray(betaLayers.wingbitsGps)) {
+        betaLayers.wingbitsGps.slice(0, 120).forEach((c, idx) => addPin(`beta-wb-${idx}`, 'wingbits_gps', '#ef4444', c, 0, 12000));
+      }
+      if (en.places && Array.isArray(betaLayers.places)) {
+        betaLayers.places.forEach((p, idx) => addPin(`beta-pl-${idx}`, 'place', '#22d3ee', p, 0, 14000));
+      }
+      if (en.fires && Array.isArray(betaLayers.fires)) {
+        betaLayers.fires.forEach((f, idx) => addPin(`beta-fi-${idx}`, 'fire', '#f97316', f, 0, 16000));
+      }
+      if (en.outages && Array.isArray(betaLayers.outages)) {
+        betaLayers.outages.forEach((o, idx) => addPin(`beta-ou-${idx}`, 'outage', '#f43f5e', o, 0, 17000));
+      }
+      if (en.ships && Array.isArray(betaLayers.ships)) {
+        betaLayers.ships.forEach((s, idx) => addPin(`beta-sh-${idx}`, 'ship', '#38bdf8', s, 0, 18000));
+      }
+      if (en.aircraft && Array.isArray(betaLayers.aircraft)) {
+        betaLayers.aircraft.forEach((a, idx) => addPin(`beta-ac-${idx}`, 'aircraft', a.color || '#22d3ee', a, a.heading || 0, 32000));
+      }
+      if (en.vips && Array.isArray(betaLayers.vips)) {
+        betaLayers.vips.forEach((v, idx) => addPin(`beta-vp-${idx}`, 'vip', '#f59e0b', v, 0, 22000));
+      }
+      betaEntitiesRef.current = added;
+    } finally {
+      try { if (!viewer.isDestroyed()) viewer.entities.resumeEvents(); } catch {}
+      scheduleSceneRenders(viewer);
+    }
+
+    return () => clearBeta();
+  }, [betaLayers, scriptsLoaded, mapError, viewerReady, scheduleSceneRenders]);
+
+  // K. NASA GIBS MODIS True Color Imagery Overlay (Cesium 3D HD)
+  useEffect(() => {
+    if (!viewerRef.current || !scriptsLoaded || mapError || !viewerReady || !globeSurfaceReady) return;
+    const viewer = viewerRef.current;
+    const Cesium = window.Cesium;
+    if (!Cesium) return;
+
+    const removeGibs = () => {
+      if (nasaGibsLayerRef.current && !viewer.isDestroyed()) {
+        try { viewer.imageryLayers.remove(nasaGibsLayerRef.current); } catch {}
+        nasaGibsLayerRef.current = null;
+        try { viewer.scene.requestRender(); } catch {}
+      }
+    };
+
+    if (!betaLayers?.gibsEnabled || !betaLayers?.gibs?.trueColorTemplate) {
+      removeGibs();
+      return;
+    }
+
+    removeGibs();
+    try {
+      const gibsProvider = new Cesium.UrlTemplateImageryProvider({
+        url: betaLayers.gibs.trueColorTemplate,
+        tilingScheme: new Cesium.WebMercatorTilingScheme(),
+        tileWidth: 256,
+        tileHeight: 256,
+        maximumLevel: 9,
+        credit: 'NASA GIBS MODIS Terra True Color'
+      });
+      const gibsLayer = viewer.imageryLayers.addImageryProvider(gibsProvider);
+      gibsLayer.alpha = 0.72;
+      nasaGibsLayerRef.current = gibsLayer;
+      viewer.scene.requestRender();
+    } catch (err) {
+      console.warn('NASA GIBS overlay failed:', err);
+    }
+
+    return () => removeGibs();
+  }, [betaLayers?.gibsEnabled, betaLayers?.gibs?.trueColorTemplate, scriptsLoaded, mapError, viewerReady, globeSurfaceReady]);
+
   // Safe utility to parse any tooltip string content (e.g. collapsed cached single-line formats)
   // into a beautifully structured, premium tactical key-value dossier layout.
   const getStructuredTooltip = () => {
@@ -4747,6 +4878,7 @@ export default function CesiumGlobe({
         aiLaborEnabled={aiLaborEnabled}
         temporalReplayActive={temporalReplayActive}
         temporalMilestones={temporalMilestones}
+        betaLayers={betaLayers}
         regulationsUpdateTrigger={regulationsUpdateTrigger}
       />
 
@@ -4791,6 +4923,7 @@ export default function CesiumGlobe({
         aiLaborEnabled={aiLaborEnabled}
         temporalReplayActive={temporalReplayActive}
         temporalMilestones={temporalMilestones}
+        betaLayers={betaLayers}
         regulationsUpdateTrigger={regulationsUpdateTrigger}
         isWarmingHd={!isVectorGlobeStyle && shouldUseCesiumHd && !is3DReadyToDisplay}
         statusBadgeLabel={
@@ -4912,6 +5045,54 @@ export default function CesiumGlobe({
           >
             SWITCH TO 3D GLOBE
           </button>
+        </div>
+      )}
+
+      {/* NASA GIBS MODIS True Color Imagery Indicator */}
+      {betaLayers?.gibsEnabled && (
+        <div
+          style={{
+            position: 'absolute',
+            top: is2DActive ? '52px' : '12px',
+            left: '12px',
+            zIndex: 10,
+            background: 'var(--sov-panel-bg)',
+            border: '1px solid rgba(16, 185, 129, 0.45)',
+            borderRadius: '7px',
+            padding: '6px 10px',
+            fontSize: '9.5px',
+            fontFamily: 'var(--font-jetbrains-fallback)',
+            color: 'var(--sov-text)',
+            boxShadow: 'var(--sov-shadow)',
+            backdropFilter: 'blur(10px)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            flexWrap: 'wrap',
+            maxWidth: 'calc(100vw - 24px)'
+          }}
+        >
+          <span style={{ fontWeight: 800, color: 'var(--sov-emerald)' }}>
+            🛰️ NASA GIBS MODIS TRUE COLOR ({betaLayers?.gibs?.date || 'Latest'})
+          </span>
+          {(isVectorGlobeStyle || is2DActive) && onMapModeChange && (
+            <button
+              type="button"
+              onClick={() => onMapModeChange('3d')}
+              style={{
+                background: 'var(--sov-accent-soft)',
+                border: '1px solid var(--sov-accent)',
+                borderRadius: '4px',
+                color: 'var(--sov-accent)',
+                padding: '2px 7px',
+                fontSize: '9px',
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
+            >
+              View Tiles in 3D HD →
+            </button>
+          )}
         </div>
       )}
 

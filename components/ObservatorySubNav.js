@@ -49,7 +49,12 @@ export default function ObservatorySubNav({ active = '' }) {
         display: 'flex',
         flexDirection: 'column',
         gap: '10px',
-        padding: '12px 14px',
+        width: '100%',
+        maxWidth: '100%',
+        minWidth: 0,
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+        padding: '10px 12px',
         borderRadius: '14px',
         border: '1px solid var(--sov-border)',
         background: 'var(--sov-panel-bg)',
@@ -62,7 +67,10 @@ export default function ObservatorySubNav({ active = '' }) {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
+          flexWrap: 'wrap',
           gap: '8px',
+          width: '100%',
+          maxWidth: '100%',
           minWidth: 0
         }}
       >
@@ -119,7 +127,18 @@ export default function ObservatorySubNav({ active = '' }) {
       </div>
 
       {/* Horizontal Scrollable Observatory Pill Rail */}
-      <div className="sov-subnav-scroll" aria-label="Observatory modules" style={{ borderTop: '1px solid var(--sov-border)', paddingTop: '9px' }}>
+      <div
+        className="sov-subnav-scroll"
+        aria-label="Observatory modules"
+        style={{
+          borderTop: '1px solid var(--sov-border)',
+          paddingTop: '9px',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: 0,
+          boxSizing: 'border-box'
+        }}
+      >
         {NAV_ITEMS.map((item) => {
           const isActive = item.key === active;
           return (

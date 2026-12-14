@@ -3,6 +3,7 @@ import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArc
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { getRouteCache, setRouteCache, clearRouteCache } from '@/lib/cache';
 import { geocodeText, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
+import { stripHtmlToCleanText } from '@/lib/textClean';
 import { classifyTechPolicySignal } from '@/lib/policyClassifier';
 import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
 import { resolveEffectiveAccountContext } from '@/lib/teamWorkspaceDb';
@@ -450,14 +451,17 @@ export async function GET(request) {
     }
 
     const normalizedDispersed = balancedSlice.map((e) => {
+      const safeTitle = stripHtmlToCleanText(e.title || '') || 'Tracked Intelligence Signal';
       const safeSource = String(e.source || e.details?.source || 'Sovereign Observatory').trim() || 'Sovereign Observatory';
       const safeUrl = e.url && String(e.url).startsWith('http') ? e.url : 'https://app.sovdash.com/methodology';
-      const safeSummary =
+      const rawSummary =
         (e.details?.summary && String(e.details.summary).trim()) ||
         (e.summary && String(e.summary).trim()) ||
         `${safeSource} documented this ${e.details?.domainPillar || e.category || 'AI policy'} signal in ${e.location || 'Global'}.`;
+      const safeSummary = stripHtmlToCleanText(rawSummary) || `${safeSource} documented this signal in ${e.location || 'Global'}.`;
       return {
         ...e,
+        title: safeTitle,
         isPinned: Boolean(e.isPinned || e.details?.isPinned || e.details?.laws_disarmament),
         source: safeSource,
         url: safeUrl,

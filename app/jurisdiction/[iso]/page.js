@@ -113,12 +113,16 @@ export default async function JurisdictionDossierPage({ params }) {
       className="editorial-page"
       style={{
         minHeight: '100vh',
+        width: '100%',
+        maxWidth: '100%',
+        boxSizing: 'border-box',
+        overflowX: 'hidden',
         background: 'var(--sov-bg)',
         color: 'var(--sov-text)',
         padding: 'clamp(12px, 3vw, 28px) clamp(12px, 3vw, 20px) 56px'
       }}
     >
-      <div style={{ width: '100%', maxWidth: '1060px', minWidth: 0, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      <div style={{ width: '100%', maxWidth: '1060px', minWidth: 0, boxSizing: 'border-box', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <ObservatorySubNav active="jurisdictions" />
 
         {/* Streamlined Interactive Dossier Breadcrumb & Quick Actions */}

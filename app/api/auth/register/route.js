@@ -28,9 +28,26 @@ export async function POST(req) {
 
     const cleanEmail = email.toLowerCase().trim();
     const cleanName = fullName.trim().slice(0, 120);
-    const ALLOWED_ROLES = ['ethicist', 'researcher', 'analyst', 'observer'];
-    const requestedRole = role ? String(role).trim().toLowerCase() : 'analyst';
-    const cleanRole = ALLOWED_ROLES.includes(requestedRole) ? requestedRole : 'analyst';
+    const ALLOWED_ROLES = [
+      'researcher',
+      'ethicist',
+      'analyst',
+      'government',
+      'diplomat',
+      'legal_counsel',
+      'compliance',
+      'executive',
+      'investor',
+      'defense_osint',
+      'cybersecurity',
+      'ai_engineer',
+      'journalist',
+      'observer',
+      'educator_student',
+      'explorer'
+    ];
+    const requestedRole = role ? String(role).trim().toLowerCase() : 'researcher';
+    const cleanRole = ALLOWED_ROLES.includes(requestedRole) ? requestedRole : 'explorer';
 
     // Simple Email Regex check
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

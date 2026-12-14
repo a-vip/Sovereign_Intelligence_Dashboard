@@ -4,6 +4,7 @@ import { scrapeAllRss, fetchFederalRegisterAiSignals, RSS_FALLBACK, RSS_SOURCES 
 import { clearRouteCache } from '@/lib/cache';
 import { decodeHtmlEntities, geocodeText } from '@/lib/geocoder';
 import { classifyTechPolicySignal } from '@/lib/policyClassifier';
+import { stripHtmlToCleanText } from '@/lib/textClean';
 
 export const dynamic = 'force-dynamic';
 
@@ -140,8 +141,8 @@ export async function GET(request) {
         return cls.isRelevant;
       })
       .map(item => {
-        const cleanTitle = decodeHtmlEntities(item.title || '');
-        const cleanSummary = decodeHtmlEntities(item.summary || '');
+        const cleanTitle = stripHtmlToCleanText(item.title || '');
+        const cleanSummary = stripHtmlToCleanText(item.summary || '', 420);
         const cls = classifyTechPolicySignal(cleanTitle, cleanSummary, item.sid || '');
 
         let location = item.location;

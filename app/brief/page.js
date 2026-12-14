@@ -5,6 +5,7 @@ import { JURISDICTIONS } from '@/lib/jurisdictions';
 import { computeSagriScores, buildLiveMetricsBySlug, DEFAULT_SAGRI_WEIGHTS } from '@/lib/governanceIndex';
 import { computeAdmiraltyGrade, computeContentHash, normalizeSignalId } from '@/lib/provenance';
 import { classifyMitRiskDomain } from '@/lib/mitRiskTaxonomy';
+import { stripHtmlToCleanText } from '@/lib/textClean';
 import BriefGeneratorClient from '@/components/BriefGeneratorClient';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
 
@@ -38,17 +39,20 @@ export default async function BriefPage({ searchParams }) {
     const mit = classifyMitRiskDomain(ev.title || '', ev.details?.summary || '', ev.details?.domainPillar || '');
     const tsRaw = ev.original_post_time || ev.timestamp;
     const tsIso = tsRaw ? new Date(tsRaw).toISOString() : null;
+    const cleanTitle = stripHtmlToCleanText(ev.title || 'AI Policy Signal');
+    const cleanSummary = stripHtmlToCleanText(ev.details?.summary || ev.summary || '', 500);
     serialSignals.push({
       id: cid,
-      title: ev.title || 'AI Policy Signal',
+      title: cleanTitle || 'AI Policy Signal',
       category: ev.category || 'Political',
       pillar: ev.details?.domainPillar || ev.category || 'AI Governance & Policy',
       severity: Number(ev.severity) || 2,
       location: ev.location || 'Global / Multilateral',
+      region: ev.details?.region || '',
       source: ev.details?.source || ev.source || 'OSINT',
       url: ev.url || null,
       timestamp: tsIso,
-      summary: ev.details?.summary || '',
+      summary: cleanSummary,
       admiraltyGrade: adm.grade,
       mitCode: mit.code,
       sha256: computeContentHash(ev)

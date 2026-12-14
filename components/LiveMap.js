@@ -9,6 +9,7 @@ import { MONTHS_2020_2026, computeTemporalSnapshot } from '@/lib/temporalMilesto
 import { getJurisdictionBySlug, resolveJurisdictionForLocation } from '@/lib/jurisdictions';
 import { normalizeSignalId } from '@/lib/provenance';
 import { REGION_AND_BLOC_FILTERS, matchesRegionOrBloc } from '@/lib/regionBlocs';
+import { stripHtmlToCleanText } from '@/lib/textClean';
 
 const CesiumGlobe = dynamic(() => import('./CesiumGlobe'), { ssr: false });
 const MarketQuotesBox = dynamic(() => import('./MarketQuotesBox'), { ssr: false });
@@ -23,6 +24,7 @@ const AiCaseLawWidget = dynamic(() => import('./AiCaseLawWidget'), { ssr: false 
 const CensorshipPulseWidget = dynamic(() => import('./CensorshipPulseWidget'), { ssr: false });
 const ComputeSafetyWidget = dynamic(() => import('./ComputeSafetyWidget'), { ssr: false });
 const SovDashAiDrawer = dynamic(() => import('./SovDashAiDrawer'), { ssr: false });
+const QuotaLimitModal = dynamic(() => import('./QuotaLimitModal'), { ssr: false });
 
 const EMPTY_MILESTONES = [];
 
@@ -363,112 +365,120 @@ function AsciiLoader({ text }) {
 
 const tourSteps = [
   {
-    title: "Welcome, Analyst",
-    text: "This dashboard tracks real-time global security incidents, autonomous weapons (LAWS) developments, and geopolitical conflict data. Let's take a quick walk-through of the interface.",
+    title: "Welcome to Sovereign Observatory",
+    text: "Track live global AI governance developments, autonomous weapons treaties, cybersecurity incidents, frontier compute clusters, and sovereign AI readiness in one interactive workspace.",
     selector: null
   },
   {
-    title: "Tactical Map Viewport",
-    text: "The main interactive visualization. Threat markers on the globe are color-coded by severity: blue represents low severity (S1), green moderate (S2), yellow alert (S3), orange high (S4), and red critical (S5). Click and drag to pan, use the scroll wheel to zoom.",
-    selector: '.sigint-map-area'
+    title: "Interactive Global Map",
+    text: "Explore threats color-coded by severity (S1 blue to S5 critical red). Switch anytime between 60fps Vector 3D, Cesium 3D HD, and 2D Equal Earth projections. Click any country or marker to inspect dossiers.",
+    selector: '[data-tour="map"]'
   },
   {
-    title: "Intelligence Feed",
-    text: "This side feed logs all incoming signal telemetry chronologically. You can switch between LIVE SIGNALS, RSS FEEDS, or SPACE RADAR at the top of the feed panel.",
-    selector: '.tour-sidebar-feed'
+    title: "Intelligence Feed & Regional Blocs",
+    text: "The live sidebar aggregates SIGNALS, academic PAPERS, RSS FEEDS, and ORBIT telemetry chronologically. Use the regional & multilateral bloc pills (EU, G7, BRICS+, ASEAN, UN) to filter both the feed and globe together.",
+    selector: '[data-tour="feed"]'
   },
   {
-    title: "Search Feed",
-    text: "Search filters events by title, summary, and location. You can type keywords or use advanced syntax queries to quickly isolate signals of interest.",
-    selector: '.tour-search-input'
+    title: "Search & Filter Signals",
+    text: "Type any keyword, country, law, or actor here to instantly filter live signals and map pins.",
+    selector: '[data-tour="feed-search"]'
   },
   {
-    title: "Shape the Dashboard",
-    text: "Your feedback directly shapes Sovereign Dashboard! Click here to easily submit feature ideas, report issues, or suggest new OSINT feeds. We highly value your suggestions.",
-    selector: '.tour-feedback-button'
+    title: "Ask SovDash AI Copilot",
+    text: "Open citation-locked Ask SovDash AI to synthesize questions across verified statutory registries, epoch compute hubs, and live intelligence signals.",
+    selector: '[data-tour="ai-copilot"]'
   },
   {
-    title: "Manual Refresh Control",
-    text: "Need the latest intelligence or want to reset your view? Click the Refresh button to instantly update all feeds, stop active satellite tracking, and reset the globe projection back to its default viewport position.",
-    selector: '.tour-refresh-button'
+    title: "Observatory Modules & Exports",
+    text: "Jump directly to the 60-Jurisdiction Atlas, Legal Diff Matrix, SAGRI Readiness Index, Frontier Lab Watch, Compute Observatory, Executive Briefs, and API & MCP documentation.",
+    selector: '[data-tour="observatory"]'
   },
   {
-    title: "Operator Access",
-    text: "Sign in with your credentials to sync your custom data overlays, map styles, Watch Zone settings, and layout presets. Register an account to unlock full analyst privileges across all your devices!",
-    selector: '.tour-login-button'
+    title: "Data Overlays, Time Horizon & Beta Feeds",
+    text: "Toggle Weather, Satellites, Data Centers, AI Regulations, AI Case Law, Ethics & Society layers, historical Time Horizons (7D–ALL), or test live Beta Overlays (VIPs, Military Aircraft, Ships, Fires & Outages).",
+    selector: '[data-tour="overlays"]'
   },
   {
-    title: "Data Layers & Overlays",
-    text: "Enrich your map with real-time global overlays: toggle active weather tracking, orbital satellites, internet cable networks, pipelines, and global data centers.",
-    selector: '.overlay-panel'
+    title: "Map Projections & Layer Options",
+    text: "Switch projection engines (3D HD, Vector 3D, 2D Map), customize palettes, and toggle core thematic layers right here.",
+    selector: '[data-tour="map-options"]'
   },
   {
-    title: "Advanced Map Options",
-    text: "Customize the visualization mode (3D Globe vs 2D Map) and viewport style. Toggle specialized data options, track specific satellites, or inspect AI regulations in countries around the world.",
-    selector: '.tour-map-options'
+    title: "Shape the Dashboard (Feedback)",
+    text: "Feedback lives inside Theme & Settings! Click here anytime to request new OSINT feeds, report bugs, suggest data overlays, or attach screenshots.",
+    selector: '[data-tour="feedback-button"]'
   },
   {
-    title: "Support Sovereign Dashboard",
-    text: "Sovereign Dashboard (SovDash) is free and community-funded. Supporting this platform helps cover database hosting, map services, and real-time intelligence feeds.",
-    selector: '.tour-support-button'
+    title: "Account, Saved Archive & Plans",
+    text: "Sign in to sync your saved bookmarks, preferences, custom watchlists, and license plan across sovdash.com and app.sovdash.com.",
+    selector: '[data-tour="account"]'
   },
   {
-    title: "Ready for Launch",
-    text: "Welcome to the team! You're fully briefed and ready to explore Sovereign Dashboard. Customize your interface, track threat updates, and start analyzing the map.",
+    title: "Ready to Explore",
+    text: "You're fully briefed! Replay this walkthrough anytime from the bottom of the Overlays panel.",
     selector: null
   }
 ];
 
-const getCardPosition = (rect, width = 320, height = 200) => {
+const getCardPosition = (rect, width = 340, height = 195) => {
+  if (typeof window === 'undefined') {
+    return { top: '50%', left: '50%', transform: 'translate(-50%, -50%)', position: 'fixed' };
+  }
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
   if (!rect) {
     return {
       top: '50%',
       left: '50%',
       transform: 'translate(-50%, -50%)',
-      position: 'fixed'
+      position: 'fixed',
+      width: vw < 640 ? 'calc(100vw - 24px)' : `${width}px`
+    };
+  }
+
+  // Mobile layout: dock cleanly at bottom (or top if target is in bottom half) so card never overflows
+  if (vw < 768) {
+    const targetMidY = rect.top + rect.height / 2;
+    const placeTop = targetMidY > vh * 0.56;
+    return {
+      position: 'fixed',
+      left: '12px',
+      right: '12px',
+      width: 'auto',
+      top: placeTop ? 'calc(env(safe-area-inset-top, 0px) + 56px)' : 'auto',
+      bottom: placeTop ? 'auto' : 'calc(env(safe-area-inset-bottom, 0px) + 14px)',
+      transform: 'none'
     };
   }
 
   const spaceAbove = rect.top;
-  const spaceBelow = window.innerHeight - rect.bottom;
+  const spaceBelow = vh - rect.bottom;
   const spaceLeft = rect.left;
-  const spaceRight = window.innerWidth - rect.right;
+  const spaceRight = vw - rect.right;
 
   let top = 'auto';
   let bottom = 'auto';
   let left = 'auto';
 
-  // Determine horizontal alignment
-  // If target is on the right side of the screen and we have space on the left
-  if (rect.left > window.innerWidth / 2 && spaceLeft > width + 20) {
-    left = `${rect.left - width - 16}px`;
-    top = `${Math.max(16, Math.min(window.innerHeight - height - 16, rect.top))}px`;
-  } 
-  // If target is on the left side of the screen and we have space on the right
-  else if (rect.right < window.innerWidth / 2 && spaceRight > width + 20) {
-    left = `${rect.right + 16}px`;
-    top = `${Math.max(16, Math.min(window.innerHeight - height - 16, rect.top))}px`;
-  } 
-  // Fallback: center horizontally relative to target (constrained to viewport)
-  else {
+  if (rect.left > vw / 2 && spaceLeft > width + 24) {
+    left = `${Math.max(16, rect.left - width - 16)}px`;
+    top = `${Math.max(58, Math.min(vh - height - 18, rect.top))}px`;
+  } else if (rect.right < vw / 2 && spaceRight > width + 24) {
+    left = `${Math.min(vw - width - 16, rect.right + 16)}px`;
+    top = `${Math.max(58, Math.min(vh - height - 18, rect.top))}px`;
+  } else {
     const targetCenter = rect.left + rect.width / 2;
     const computedLeft = targetCenter - width / 2;
-    left = `${Math.max(16, Math.min(window.innerWidth - width - 16, computedLeft))}px`;
-    
-    // Vertical placement fallback: place above or below
-    // If there is not enough vertical space both above and below, place inside viewport
-    if (spaceAbove < height + 20 && spaceBelow < height + 20) {
-      if (window.innerWidth < 900) {
-        // Mobile: place near the top below the header
-        top = '75px';
-      } else {
-        // Desktop: place at a safe vertical position
-        top = '120px';
-      }
-    } else if (spaceAbove > spaceBelow) {
-      bottom = `${window.innerHeight - rect.top + 16}px`;
+    left = `${Math.max(16, Math.min(vw - width - 16, computedLeft))}px`;
+
+    if (spaceBelow >= height + 24) {
+      top = `${Math.min(vh - height - 18, rect.bottom + 14)}px`;
+    } else if (spaceAbove >= height + 24) {
+      bottom = `${Math.max(18, vh - rect.top + 14)}px`;
     } else {
-      top = `${rect.bottom + 16}px`;
+      top = '64px';
     }
   }
 
@@ -476,6 +486,7 @@ const getCardPosition = (rect, width = 320, height = 200) => {
     top,
     bottom,
     left,
+    width: `${width}px`,
     transform: 'none',
     position: 'fixed'
   };
@@ -520,6 +531,7 @@ export default function LiveMap({
   const endTour = () => {
     setTourActive(false);
     setHighlightRect(null);
+    window.dispatchEvent(new CustomEvent('sovdash_tour_menu', { detail: { menu: null } }));
     localStorage.setItem('sovereign_tour_seen', 'true');
     localStorage.setItem('operator_pref_autoRotate', 'true');
     setAutoRotate(true);
@@ -544,7 +556,16 @@ export default function LiveMap({
     if (!selector) return null;
     const el = document.querySelector(selector);
     if (!el) return null;
-    return el.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (!r || r.width < 4 || r.height < 4) return null;
+    const left = Math.max(2, r.left);
+    const top = Math.max(2, r.top);
+    const right = Math.min(window.innerWidth - 2, r.right);
+    const bottom = Math.min(window.innerHeight - 2, r.bottom);
+    const width = Math.max(0, right - left);
+    const height = Math.max(0, bottom - top);
+    if (width < 4 || height < 4) return null;
+    return { left, top, right, bottom, width, height };
   };
 
   const updateHighlightRect = useCallback(() => {
@@ -557,43 +578,75 @@ export default function LiveMap({
       setHighlightRect(null);
       return;
     }
+    const el = document.querySelector(stepConfig.selector);
+    if (el && typeof el.scrollIntoView === 'function') {
+      try {
+        el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      } catch {}
+    }
     const rect = getElementRect(stepConfig.selector);
     setHighlightRect(rect);
   }, [tourActive, tourStep]);
 
-  // Handle tour step side-effects (auto expanding sidebars, option panels, etc.)
+  // Handle tour step side-effects (auto expanding sidebars, option panels, dropdowns, etc.)
   useEffect(() => {
     if (!tourActive) return;
     const stepConfig = tourSteps[tourStep];
     if (!stepConfig) return;
 
-    if (stepConfig.selector === '.tour-sidebar-feed' || stepConfig.selector === '.tour-search-input') {
+    const sel = stepConfig.selector || '';
+    const isFeedStep = sel === '[data-tour="feed"]' || sel === '[data-tour="feed-search"]';
+    const isOverlayStep = sel === '[data-tour="overlays"]' || sel === '[data-tour="map-options"]';
+
+    if (isFeedStep) {
       setIsFeedCollapsed(false);
-    }
-    if (stepConfig.selector === '.overlay-panel') {
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        setIsMinimized(true);
+      }
+    } else if (isOverlayStep) {
       setIsMinimized(false);
-    }
-    if (stepConfig.selector === '.tour-map-options') {
-      setIsMinimized(false);
-      setIsMapOptionsExpanded(true);
+      if (sel === '[data-tour="map-options"]') {
+        setIsMapOptionsExpanded(true);
+      }
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        setIsFeedCollapsed(true);
+      }
+    } else if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setIsFeedCollapsed(true);
+      setIsMinimized(true);
     }
 
-    const timer = setTimeout(() => {
-      updateHighlightRect();
-    }, 120);
-    return () => clearTimeout(timer);
+    if (sel === '[data-tour="feedback-button"]') {
+      window.dispatchEvent(new CustomEvent('sovdash_tour_menu', { detail: { menu: 'settings' } }));
+    } else {
+      window.dispatchEvent(new CustomEvent('sovdash_tour_menu', { detail: { menu: null } }));
+    }
+
+    const t1 = setTimeout(updateHighlightRect, 120);
+    const t2 = setTimeout(updateHighlightRect, 340);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, [tourStep, tourActive, updateHighlightRect]);
 
-  // Recalculate highlight box position on window resize or scroll
+  // Recalculate highlight box position on window resize, scroll, or keyboard navigation
   useEffect(() => {
     if (!tourActive) return;
+    const onTourKey = (e) => {
+      if (e.key === 'Escape') endTour();
+      else if (e.key === 'ArrowRight') nextTourStep();
+      else if (e.key === 'ArrowLeft') prevTourStep();
+    };
     window.addEventListener('resize', updateHighlightRect);
     window.addEventListener('scroll', updateHighlightRect);
+    window.addEventListener('keydown', onTourKey);
     return () => {
       window.removeEventListener('resize', updateHighlightRect);
       window.removeEventListener('scroll', updateHighlightRect);
+      window.removeEventListener('keydown', onTourKey);
     };
-  }, [tourActive, updateHighlightRect]);
+  }, [tourActive, updateHighlightRect, tourStep]);
   const [minSeverity, setMinSeverity] = useState(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('operator_pref_minSeverity');
@@ -769,6 +822,42 @@ export default function LiveMap({
     }
   }, [mapMode, mapStyle, vectorTheme]);
   const [bookmarks, setBookmarks] = useState([]);
+  const [userEntitlements, setUserEntitlements] = useState({ maxBookmarks: 25, label: 'Explorer', tier: 'explorer' });
+  const [quotaModalState, setQuotaModalState] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    const syncEntitlements = async () => {
+      if (!currentUser?.email) {
+        if (alive) setUserEntitlements({ maxBookmarks: 25, label: 'Explorer', tier: 'explorer' });
+        return;
+      }
+      try {
+        const res = await fetch('/api/auth/session', { cache: 'no-store', credentials: 'include' });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!alive) return;
+        const effectiveTier = json?.impersonatingTier || json?.tier || currentUser?.tier || 'explorer';
+        const fallbackCap =
+          effectiveTier === 'enterprise' ? 100000
+            : effectiveTier === 'team' ? 5000
+              : effectiveTier === 'pro' ? 500
+                : 25;
+        setUserEntitlements({
+          ...(json?.entitlements || {}),
+          tier: effectiveTier,
+          label: json?.entitlements?.label || (effectiveTier === 'pro' ? 'Pro Analyst' : effectiveTier === 'team' ? 'Team & API' : effectiveTier === 'enterprise' ? 'Enterprise Custom' : 'Explorer'),
+          maxBookmarks: json?.entitlements?.maxBookmarks ?? fallbackCap
+        });
+      } catch {}
+    };
+    syncEntitlements();
+    window.addEventListener('sovereign_session_refresh', syncEntitlements);
+    return () => {
+      alive = false;
+      window.removeEventListener('sovereign_session_refresh', syncEntitlements);
+    };
+  }, [currentUser?.email, currentUser?.tier, currentUser?.impersonatingTier]);
 
   const getBookmarkKey = useCallback((ev) => {
     if (!ev) return '';
@@ -810,15 +899,20 @@ export default function LiveMap({
         const data = await res.json();
         let serverList = Array.isArray(data?.bookmarks) ? data.bookmarks : [];
         const serverIds = new Set(serverList.map((b) => String(b.eventId || b.id || '')));
-        // Upload any guest bookmarks queued prior to login
+        // Upload any guest bookmarks queued prior to login (respecting active tier limit)
+        let stopUploads = false;
         for (const g of guestList) {
+          if (stopUploads) break;
           const gId = String(g.eventId || g.id || '');
           if (gId && !serverIds.has(gId)) {
-            await fetch('/api/bookmarks', {
+            const postRes = await fetch('/api/bookmarks', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(g)
-            }).catch(() => {});
+            }).catch(() => null);
+            if (postRes && postRes.status === 403) {
+              stopUploads = true;
+            }
           }
         }
         if (guestList.some((g) => !serverIds.has(String(g.eventId || g.id || '')))) {
@@ -873,6 +967,28 @@ export default function LiveMap({
     const key = getBookmarkKey(ev);
     if (!key) return;
     const currentlySaved = isBookmarked(ev);
+
+    const activeTier = currentUser?.impersonatingTier || userEntitlements?.tier || currentUser?.tier || 'explorer';
+    const isAdminFullAccess = currentUser?.role === 'admin' && !currentUser?.impersonatingTier;
+    const cap = isAdminFullAccess || activeTier === 'enterprise'
+      ? null
+      : (userEntitlements?.maxBookmarks ?? (activeTier === 'team' ? 5000 : activeTier === 'pro' ? 500 : 25));
+
+    if (!currentlySaved && cap !== null && bookmarks.length >= cap) {
+      setQuotaModalState({
+        resourceLabel: 'Saved Archive Signals',
+        used: bookmarks.length,
+        limit: cap,
+        currentTier: activeTier,
+        recommendedTier: activeTier === 'pro' ? 'Team & API ($129/mo)' : 'Pro Analyst ($29/mo)',
+        upgradeNote: activeTier === 'pro'
+          ? `Your Pro Analyst archive is full (${bookmarks.length}/${cap} signals). Upgrade to Team & API for 5,000 signals, 5 team seats, webhooks, and 25-PDF Team RAG.`
+          : `You have reached the Explorer plan limit of ${cap} saved signals (${bookmarks.length}/${cap}). Remove an existing bookmark or upgrade to Pro Analyst for 500 saved signals, custom folders, notes, and exports.`,
+        isGuest: !currentUser?.email
+      });
+      return;
+    }
+
     const payload = {
       eventId: key,
       id: ev.id || key,
@@ -889,6 +1005,7 @@ export default function LiveMap({
       createdAt: new Date().toISOString()
     };
 
+    const prevList = bookmarks;
     const nextList = currentlySaved
       ? bookmarks.filter((b) => String(b.eventId || b.id || '') !== key)
       : [payload, ...bookmarks.filter((b) => String(b.eventId || b.id || '') !== key)];
@@ -902,15 +1019,32 @@ export default function LiveMap({
         if (currentlySaved) {
           await fetch(`/api/bookmarks?eventId=${encodeURIComponent(key)}`, { method: 'DELETE' });
         } else {
-          await fetch('/api/bookmarks', {
+          const res = await fetch('/api/bookmarks', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            if (res.status === 403 || errJson?.code === 'BOOKMARK_LIMIT_REACHED') {
+              setBookmarks(prevList);
+              try { localStorage.setItem('sovdash_bookmarks', JSON.stringify(prevList)); } catch {}
+              window.dispatchEvent(new Event('sovereign_bookmarks_changed'));
+              setQuotaModalState({
+                resourceLabel: 'Saved Archive Signals',
+                used: errJson?.used ?? prevList.length,
+                limit: errJson?.limit ?? cap ?? 25,
+                currentTier: errJson?.tier || activeTier,
+                recommendedTier: activeTier === 'pro' ? 'Team & API ($129/mo)' : 'Pro Analyst ($29/mo)',
+                upgradeNote: errJson?.error || `You have reached your saved bookmark cap (${prevList.length}/${cap ?? 25}). Upgrade your plan to continue archiving signals.`,
+                isGuest: false
+              });
+            }
+          }
         }
       } catch {}
     }
-  }, [bookmarks, currentUser?.email, getBookmarkKey, isBookmarked]);
+  }, [bookmarks, currentUser?.email, currentUser?.impersonatingTier, currentUser?.role, currentUser?.tier, getBookmarkKey, isBookmarked, userEntitlements]);
 
   const [satellites, setSatellites] = useState([]);
   const [selectedSatellite, setSelectedSatellite] = useState(null);
@@ -932,6 +1066,106 @@ export default function LiveMap({
   const [biometricWelfareEnabled, setBiometricWelfareEnabled] = useState(false);
   const [aiLaborEnabled, setAiLaborEnabled] = useState(false);
   const [isEthicsLayersExpanded, setIsEthicsLayersExpanded] = useState(true);
+
+  // Beta Overlays (lazy-fetched ONLY when toggled ON)
+  const [isBetaOverlaysExpanded, setIsBetaOverlaysExpanded] = useState(false);
+  const [betaVipsEnabled, setBetaVipsEnabled] = useState(false);
+  const [betaAircraftEnabled, setBetaAircraftEnabled] = useState(false);
+  const [betaShipsEnabled, setBetaShipsEnabled] = useState(false);
+  const [betaFiresEnabled, setBetaFiresEnabled] = useState(false);
+  const [betaGibsEnabled, setBetaGibsEnabled] = useState(false);
+  const [betaOutagesEnabled, setBetaOutagesEnabled] = useState(false);
+  const [betaWingbitsGpsEnabled, setBetaWingbitsGpsEnabled] = useState(false);
+  const [betaPlacesEnabled, setBetaPlacesEnabled] = useState(false);
+  const [betaData, setBetaData] = useState({
+    vips: [],
+    aircraft: [],
+    ships: [],
+    fires: [],
+    outages: [],
+    wingbitsGps: [],
+    places: [],
+    gibs: null
+  });
+
+  useEffect(() => {
+    if (!betaVipsEnabled || betaData.vips.length > 0) return;
+    fetch('/api/beta/vips', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.vips)) setBetaData((p) => ({ ...p, vips: d.vips }));
+      })
+      .catch(() => {});
+  }, [betaVipsEnabled, betaData.vips.length]);
+
+  useEffect(() => {
+    if (!(betaAircraftEnabled || betaShipsEnabled)) return;
+    if (betaData.aircraft.length > 0 && betaData.ships.length > 0) return;
+    fetch('/api/beta/air-sea', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) {
+          setBetaData((p) => ({
+            ...p,
+            aircraft: Array.isArray(d.aircraft) ? d.aircraft : p.aircraft,
+            ships: Array.isArray(d.ships) ? d.ships : p.ships
+          }));
+        }
+      })
+      .catch(() => {});
+  }, [betaAircraftEnabled, betaShipsEnabled, betaData.aircraft.length, betaData.ships.length]);
+
+  useEffect(() => {
+    if (!(betaFiresEnabled || betaOutagesEnabled || betaGibsEnabled)) return;
+    if (betaData.gibs && betaData.fires.length > 0 && betaData.outages.length > 0) return;
+    fetch('/api/beta/earth-infra', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) {
+          setBetaData((p) => ({
+            ...p,
+            fires: Array.isArray(d.fires) ? d.fires : p.fires,
+            outages: Array.isArray(d.outages) ? d.outages : p.outages,
+            gibs: d.gibs || p.gibs
+          }));
+        }
+      })
+      .catch(() => {});
+  }, [betaFiresEnabled, betaOutagesEnabled, betaGibsEnabled, betaData.gibs, betaData.fires.length, betaData.outages.length]);
+
+  useEffect(() => {
+    if (!betaWingbitsGpsEnabled || betaData.wingbitsGps.length > 0) return;
+    fetch('/api/gps-jamming', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.cells)) setBetaData((p) => ({ ...p, wingbitsGps: d.cells }));
+      })
+      .catch(() => {});
+  }, [betaWingbitsGpsEnabled, betaData.wingbitsGps.length]);
+
+  useEffect(() => {
+    if (!betaPlacesEnabled || betaData.places.length > 0) return;
+    fetch('/api/beta/places', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.places)) setBetaData((p) => ({ ...p, places: d.places }));
+      })
+      .catch(() => {});
+  }, [betaPlacesEnabled, betaData.places.length]);
+
+  const betaLayersProp = useMemo(() => ({
+    ...betaData,
+    gibsEnabled: betaGibsEnabled,
+    enabled: {
+      vips: betaVipsEnabled,
+      aircraft: betaAircraftEnabled,
+      ships: betaShipsEnabled,
+      fires: betaFiresEnabled,
+      outages: betaOutagesEnabled,
+      wingbitsGps: betaWingbitsGpsEnabled,
+      places: betaPlacesEnabled
+    }
+  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled, betaPlacesEnabled]);
 
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
@@ -2126,6 +2360,7 @@ export default function LiveMap({
         }}
       >
         <div 
+          data-tour="feed"
           className="sigint-feed tour-sidebar-feed"
           style={{
             position: isMobile ? 'absolute' : 'relative',
@@ -2398,6 +2633,7 @@ export default function LiveMap({
             <input
               ref={searchInputRef}
               type="text"
+              data-tour="feed-search"
               className="tour-search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -2675,7 +2911,7 @@ export default function LiveMap({
                         color: 'var(--sov-text)',
                         fontFamily: 'var(--font-inter-fallback)'
                       }}>
-                        {item.title}
+                        {stripHtmlToCleanText(item.title)}
                       </div>
                       <div style={{ 
                         display: 'flex', 
@@ -2827,7 +3063,7 @@ export default function LiveMap({
                           <Bookmark size={12} fill={isBookmarked(ev) ? '#f59e0b' : 'none'} />
                         </button>
                       </div>
-                      <div className="feed-title">{ev.title}</div>
+                      <div className="feed-title">{stripHtmlToCleanText(ev.title)}</div>
                       {ev.location && <div className="feed-location">📍 {ev.location}</div>}
                     </div>
                   );
@@ -2862,7 +3098,7 @@ export default function LiveMap({
       </div>
 
       {/* 3D Google Tiles Globe Area */}
-      <div ref={mapAreaRef} className="sigint-map-area" style={{ position: 'relative' }}>
+      <div ref={mapAreaRef} data-tour="map" className="sigint-map-area" style={{ position: 'relative' }}>
         {selectedCountry && (
           <div
             className="sov-popover-shell"
@@ -3140,6 +3376,7 @@ export default function LiveMap({
           aiLaborEnabled={aiLaborEnabled}
           temporalReplayActive={temporalReplayActive}
           temporalMilestones={temporalReplayActive ? temporalSnapshot.milestones : EMPTY_MILESTONES}
+          betaLayers={betaLayersProp}
           uiTheme={uiTheme}
           onSatelliteClick={handleSelectSatellite}
           resetKey={resetKey}
@@ -3164,11 +3401,20 @@ export default function LiveMap({
           envJusticeEnabled,
           supplyChainEnabled,
           biometricWelfareEnabled,
-          aiLaborEnabled
+          aiLaborEnabled,
+          betaVipsEnabled,
+          betaAircraftEnabled,
+          betaShipsEnabled,
+          betaFiresEnabled,
+          betaGibsEnabled,
+          betaOutagesEnabled,
+          betaWingbitsGpsEnabled,
+          betaPlacesEnabled
         ].filter(Boolean).length;
 
         return (
         <div
+          data-tour="overlays"
           className="overlay-panel"
           style={{
             transform: isMobile ? 'none' : `translate(${panelPos.x}px, ${panelPos.y}px)`,
@@ -3381,6 +3627,7 @@ export default function LiveMap({
           {/* Map Options Expandable Section */}
           <div className="overlay-section" style={{ paddingTop: '12px', marginTop: '12px', borderTop: '1px solid rgba(56, 189, 248, 0.15)' }}>
             <div 
+              data-tour="map-options"
               className="overlay-title tour-map-options" 
               onClick={() => setIsMapOptionsExpanded(!isMapOptionsExpanded)} 
               style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
@@ -3897,6 +4144,69 @@ export default function LiveMap({
                           }} />
                         </div>
                       ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Beta Test Overlays */}
+                <div style={{ marginTop: '4px', paddingTop: '6px', borderTop: '1px solid var(--sov-border)' }}>
+                  <div
+                    onClick={() => setIsBetaOverlaysExpanded(!isBetaOverlaysExpanded)}
+                    style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '9px', fontWeight: 'bold', color: 'var(--sov-muted)', marginBottom: '4px', letterSpacing: '0.05em' }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <span>EXPERIMENTAL LAYERS</span>
+                      <span style={{ fontSize: '7.5px', padding: '1px 5px', borderRadius: '999px', background: 'rgba(168,85,247,0.18)', color: 'var(--sov-purple)', border: '1px solid rgba(168,85,247,0.4)' }}>BETA</span>
+                    </span>
+                    <span style={{ color: 'var(--sov-accent)' }}>{isBetaOverlaysExpanded ? '▼' : '▶'}</span>
+                  </div>
+
+                  {isBetaOverlaysExpanded && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                      {[
+                        { label: 'VIPs / World Leaders', icon: '👑', on: betaVipsEnabled, toggle: () => setBetaVipsEnabled(!betaVipsEnabled), color: '#f59e0b', count: betaData.vips.length },
+                        { label: 'Mil / VIP Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
+                        { label: 'Naval & Ships (USNI/AIS)', icon: '⚓', on: betaShipsEnabled, toggle: () => setBetaShipsEnabled(!betaShipsEnabled), color: '#38bdf8', count: betaData.ships.length },
+                        { label: 'Active Fires (FIRMS)', icon: '🔥', on: betaFiresEnabled, toggle: () => setBetaFiresEnabled(!betaFiresEnabled), color: '#f97316', count: betaData.fires.length },
+                        { label: 'NASA GIBS Imagery', icon: '🛰️', on: betaGibsEnabled, toggle: () => setBetaGibsEnabled(!betaGibsEnabled), color: '#10b981', count: 0 },
+                        { label: 'Radar Outages (CF/IODA)', icon: '⚡', on: betaOutagesEnabled, toggle: () => setBetaOutagesEnabled(!betaOutagesEnabled), color: '#f43f5e', count: betaData.outages.length },
+                        { label: 'Wingbits GNSS Interf.', icon: '📡', on: betaWingbitsGpsEnabled, toggle: () => setBetaWingbitsGpsEnabled(!betaWingbitsGpsEnabled), color: '#ef4444', count: betaData.wingbitsGps.length },
+                        { label: 'Places (GeoNames)', icon: '📍', on: betaPlacesEnabled, toggle: () => setBetaPlacesEnabled(!betaPlacesEnabled), color: '#22d3ee', count: betaData.places.length }
+                      ].map((row) => (
+                        <div
+                          key={row.label}
+                          onClick={row.toggle}
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            padding: '3px 4px',
+                            cursor: 'pointer',
+                            borderRadius: '4px',
+                            userSelect: 'none'
+                          }}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '10.5px', color: row.on ? 'var(--sov-text)' : 'var(--sov-muted)' }}>
+                            <span style={{ width: '14px', textAlign: 'center', fontSize: '11px', opacity: row.on ? 1 : 0.45 }}>{row.icon}</span>
+                            <span style={{ fontWeight: '500', fontFamily: 'var(--font-main)' }}>{row.label}</span>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                            {row.on && row.count > 0 && (
+                              <span style={{ fontSize: '8.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: row.color, fontWeight: 700 }}>{row.count}</span>
+                            )}
+                            <div style={{
+                              width: '6px',
+                              height: '6px',
+                              borderRadius: '50%',
+                              background: row.on ? row.color : '#334155',
+                              boxShadow: row.on ? `0 0 6px ${row.color}` : 'none'
+                            }} />
+                          </div>
+                        </div>
+                      ))}
+                      <div style={{ fontSize: '9px', color: 'var(--sov-muted)', lineHeight: 1.35, padding: '4px 4px 1px', opacity: 0.85 }}>
+                        Live open feeds (adsb.lol, NASA EONET/GIBS, IODA) + AI media/USNI estimates. Click any pin for provenance.
+                      </div>
                     </div>
                   )}
                 </div>
@@ -4574,6 +4884,23 @@ export default function LiveMap({
         />
       )}
 
+      {/* Strict Tier Quota Limit & Upgrade Modal */}
+      {quotaModalState && (
+        <QuotaLimitModal
+          isOpen={Boolean(quotaModalState)}
+          onClose={() => setQuotaModalState(null)}
+          resourceLabel={quotaModalState.resourceLabel}
+          used={quotaModalState.used}
+          limit={quotaModalState.limit}
+          currentTier={quotaModalState.currentTier}
+          recommendedTier={quotaModalState.recommendedTier}
+          upgradeNote={quotaModalState.upgradeNote}
+          isGuest={quotaModalState.isGuest}
+          onOpenBilling={currentUser?.email ? () => onAvatarClick('billing') : null}
+          onOpenAuth={() => setShowAuthModal(true)}
+        />
+      )}
+
       {/* Intelligence Source Manager & Auto-Pin Ingestion Modal */}
       {showSourceModal && (
         <SourceManagerModal
@@ -4753,7 +5080,7 @@ export default function LiveMap({
         </div>
       )}
 
-      {/* Full-Screen Dark Overlay with SVG cutout mask */}
+      {/* Full-Screen Dark Overlay with SVG cutout mask + glowing highlight ring */}
       {tourActive && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 99998, pointerEvents: 'none' }}>
           <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'auto' }}>
@@ -4762,12 +5089,12 @@ export default function LiveMap({
                 <rect x="0" y="0" width="100%" height="100%" fill="white" />
                 {highlightRect && (
                   <rect 
-                    x={highlightRect.left - 6} 
-                    y={highlightRect.top - 6} 
-                    width={highlightRect.width + 12} 
-                    height={highlightRect.height + 12} 
-                    rx="6" 
-                    ry="6" 
+                    x={highlightRect.left - 5} 
+                    y={highlightRect.top - 5} 
+                    width={highlightRect.width + 10} 
+                    height={highlightRect.height + 10} 
+                    rx="8" 
+                    ry="8" 
                     fill="black" 
                   />
                 )}
@@ -4778,9 +5105,22 @@ export default function LiveMap({
               y="0" 
               width="100%" 
               height="100%" 
-              fill="rgba(0, 0, 0, 0.72)" 
+              fill="rgba(2, 6, 23, 0.72)" 
               mask="url(#tour-cutout-mask)" 
             />
+            {highlightRect && (
+              <rect
+                x={highlightRect.left - 5}
+                y={highlightRect.top - 5}
+                width={highlightRect.width + 10}
+                height={highlightRect.height + 10}
+                rx="8"
+                ry="8"
+                fill="none"
+                stroke="#00f0ff"
+                strokeWidth="2.5"
+              />
+            )}
           </svg>
         </div>
       )}
@@ -4789,25 +5129,28 @@ export default function LiveMap({
       {tourActive && tourSteps[tourStep] && (
         <div 
           style={{
-            ...getCardPosition(highlightRect, 320, 180),
+            ...getCardPosition(highlightRect, 340, 195),
             zIndex: 99999,
             pointerEvents: 'auto',
-            width: '320px',
+            maxWidth: 'calc(100vw - 24px)',
             background: 'rgba(8, 12, 24, 0.98)',
-            border: '1px solid rgba(56, 189, 248, 0.35)',
-            borderRadius: '8px',
-            padding: '16px',
-            boxShadow: '0 12px 36px rgba(0,0,0,0.9), 0 0 15px rgba(0,240,255,0.15)',
+            border: '1px solid rgba(56, 189, 248, 0.45)',
+            borderRadius: '10px',
+            padding: '15px 16px',
+            boxShadow: '0 16px 40px rgba(0,0,0,0.85), 0 0 18px rgba(0,240,255,0.2)',
             color: '#f8fafc',
-            fontFamily: 'monospace',
+            fontFamily: 'var(--font-inter-fallback)',
             transition: 'all 0.2s ease-out',
             boxSizing: 'border-box'
           }}
         >
-          <h3 style={{ margin: '0 0 8px 0', fontSize: '13px', fontWeight: '800', color: '#00f0ff', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ width: '100%', height: '3px', background: 'rgba(148,163,184,0.2)', borderRadius: '999px', marginBottom: '10px', overflow: 'hidden' }}>
+            <div style={{ width: `${Math.round(((tourStep + 1) / tourSteps.length) * 100)}%`, height: '100%', background: 'linear-gradient(90deg, #06b6d4, #38bdf8)', transition: 'width 0.2s ease' }} />
+          </div>
+          <h3 style={{ margin: '0 0 7px 0', fontSize: '13.5px', fontWeight: 800, color: '#00f0ff', letterSpacing: '0.02em' }}>
             {tourSteps[tourStep].title}
           </h3>
-          <p style={{ margin: '0 0 16px 0', fontSize: '10.5px', lineHeight: '1.5', color: '#cbd5e1' }}>
+          <p style={{ margin: '0 0 14px 0', fontSize: '12px', lineHeight: 1.55, color: '#cbd5e1' }}>
             {tourSteps[tourStep].text}
           </p>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

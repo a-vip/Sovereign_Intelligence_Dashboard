@@ -108,11 +108,17 @@ export default function DashboardTopMenus({
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setOpenMenu(null);
     };
+    const onTourMenu = (e) => {
+      const next = e?.detail?.menu ?? null;
+      setOpenMenu(next);
+    };
     document.addEventListener('mousedown', onDocClick);
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('sovdash_tour_menu', onTourMenu);
     return () => {
       document.removeEventListener('mousedown', onDocClick);
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('sovdash_tour_menu', onTourMenu);
     };
   }, []);
 
@@ -160,6 +166,7 @@ export default function DashboardTopMenus({
       {onOpenAiCopilot && (
         <button
           type="button"
+          data-tour="ai-copilot"
           onClick={() => {
             setOpenMenu(null);
             onOpenAiCopilot();
@@ -180,6 +187,7 @@ export default function DashboardTopMenus({
       {/* 2. Command Search */}
       <button
         type="button"
+        data-tour="command-search"
         onClick={() => {
           setOpenMenu(null);
           setShowCommandPalette(true);
@@ -207,6 +215,7 @@ export default function DashboardTopMenus({
       {/* 2. Standalone Refresh Button */}
       <button
         type="button"
+        data-tour="refresh"
         className="tour-refresh-button"
         onClick={() => {
           setOpenMenu(null);
@@ -222,6 +231,7 @@ export default function DashboardTopMenus({
       {/* 3. Observatory Modules Dropdown (Icon-only on mobile!) */}
       <button
         type="button"
+        data-tour="observatory"
         onClick={() => setOpenMenu((prev) => (prev === 'observatory' ? null : 'observatory'))}
         style={pillBtnStyle(openMenu === 'observatory', isMobile)}
         aria-expanded={openMenu === 'observatory'}
@@ -235,6 +245,7 @@ export default function DashboardTopMenus({
       {/* 4. Theme & Settings Dropdown */}
       <button
         type="button"
+        data-tour="settings-trigger"
         onClick={() => setOpenMenu((prev) => (prev === 'settings' ? null : 'settings'))}
         style={pillBtnStyle(openMenu === 'settings', isMobile)}
         aria-expanded={openMenu === 'settings'}
@@ -249,6 +260,7 @@ export default function DashboardTopMenus({
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
           <button
             type="button"
+            data-tour="account"
             className="tour-login-button"
             onClick={() => {
               setOpenMenu(null);
@@ -321,6 +333,7 @@ export default function DashboardTopMenus({
       ) : (
         <button
           type="button"
+          data-tour="account"
           className="tour-login-button"
           onClick={() => {
             setOpenMenu(null);
@@ -756,6 +769,8 @@ export default function DashboardTopMenus({
             </button>
             <button
               type="button"
+              data-tour="feedback-button"
+              className="tour-feedback-button"
               onClick={() => { setOpenMenu(null); onAvatarClick('suggestions'); }}
               style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 9px', borderRadius: '6px', border: '1px solid rgba(245,158,11,0.35)', background: 'rgba(245,158,11,0.1)', color: '#f59e0b', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
             >

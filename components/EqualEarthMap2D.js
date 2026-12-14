@@ -5,6 +5,7 @@ import { fetchWeatherRadarMosaic, buildEqualEarthRadarCanvas } from '@/lib/weath
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
+import { drawCanvasBetaLayers } from './BetaLayersHelper';
 
 /**
  * Exact Equal Earth pseudocylindrical equal-area projection
@@ -471,6 +472,7 @@ export default function EqualEarthMap2D({
   aiLaborEnabled = false,
   temporalReplayActive = false,
   temporalMilestones = [],
+  betaLayers = null,
   regulationsUpdateTrigger = 0
 }) {
   const wrapperRef = useRef(null);
@@ -1599,6 +1601,20 @@ export default function EqualEarthMap2D({
       });
     }
 
+    // 8B. Beta Overlays (VIPs, Military/VIP Aircraft, Naval Ships, Fires, Outages, Places, Wingbits GPS)
+    if (betaLayers) {
+      drawCanvasBetaLayers({
+        ctx,
+        betaLayers,
+        zoom,
+        hitPoints,
+        projectPoint: (lon, lat) => {
+          const [px, py] = lonLatToScreen(lon, lat);
+          return [px, py, Number.isFinite(px) && Number.isFinite(py)];
+        }
+      });
+    }
+
     // 9. Focus Coordinate Target Reticle
     if (focusRingRef.current && focusRingRef.current.expiresAt > Date.now()) {
       const [fx, fy] = lonLatToScreen(focusRingRef.current.lon, focusRingRef.current.lat);
@@ -1679,7 +1695,8 @@ export default function EqualEarthMap2D({
     biometricWelfareEnabled,
     aiLaborEnabled,
     temporalReplayActive,
-    temporalMilestones
+    temporalMilestones,
+    betaLayers
   ]);
 
   // ResizeObserver for crisp layout transitions (e.g. feed or AI drawer opening)
