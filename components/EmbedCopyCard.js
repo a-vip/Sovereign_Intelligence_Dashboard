@@ -49,7 +49,7 @@ export default function EmbedCopyCard({
         </div>
       </div>
 
-      <pre style={{ margin: 0, padding: '10px 12px', borderRadius: '6px', background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', overflowX: 'auto', maxWidth: '100%', boxSizing: 'border-box' }}>
+      <pre style={{ margin: 0, padding: '10px 12px', borderRadius: '6px', background: 'var(--sov-backdrop)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)', overflowX: 'auto', whiteSpace: 'pre-wrap', wordBreak: 'break-all', overflowWrap: 'anywhere', width: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
         {snippet}
       </pre>
 

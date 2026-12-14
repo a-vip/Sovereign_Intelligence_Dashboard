@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArchived, getUserById } from '@/lib/db';
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
+import { RSS_FALLBACK } from '@/lib/rssParser';
 import { getRouteCache, setRouteCache, clearRouteCache } from '@/lib/cache';
 import { geocodeText, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
 import { stripHtmlToCleanText } from '@/lib/textClean';
@@ -152,8 +153,12 @@ export async function GET(request) {
     const now = Date.now();
 
     if (!isDbInitialized) {
-      await initDb();
-      isDbInitialized = true;
+      try {
+        await initDb();
+        isDbInitialized = true;
+      } catch (dbErr) {
+        console.warn('[/api/events] initDb fallback (DB unavailable/quota):', dbErr.message);
+      }
     }
 
     // Resolve requester tier & allowed historical signal depth (21d Explorer, 90d Pro, all Team/Enterprise)
@@ -188,15 +193,16 @@ export async function GET(request) {
       ts === '7d' ? 140 : ts === '21d' ? 220 : ts === '30d' ? 260 : ts === '90d' ? 360 : 500;
     const cacheKey = `${ts}:${effectiveTier}`;
 
+    const emptyArchive = { ids: new Set(), urls: new Set(), titles: new Set() };
     const buildFreshPayload = async () => {
       const [gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
         Promise.race([
           fetchGdeltTechPolicy(),
-          new Promise(resolve => setTimeout(() => resolve([]), 1100))
-        ]),
-        getEvents(ts),
+          new Promise(resolve => setTimeout(() => resolve([]), 1500))
+        ]).catch(() => []),
+        getEvents(ts).catch(() => []),
         Promise.resolve(loadStaticEvents()),
-        getArchivedInfo(),
+        getArchivedInfo().catch(() => emptyArchive),
         getRssItems(220).catch(() => [])
       ]);
       const payloadArgs = { gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss };
@@ -208,6 +214,20 @@ export async function GET(request) {
       const { gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss } = await buildFreshPayload();
 
     const dbEventsList = (rawDbEvents || []).map(e => ({ ...e, fromDb: true }));
+
+    // Fallback to curated RSS pins whenever Neon PostgreSQL returns empty (e.g. HTTP 402 quota)
+    const fallbackRssPins = (dbEventsList.length === 0 && (dbRss || []).length === 0)
+      ? (RSS_FALLBACK || [])
+          .filter((r) => r.latitude != null && r.longitude != null)
+          .map((r) => ({
+            ...r,
+            lat: r.latitude,
+            lon: r.longitude,
+            original_post_time: r.published_at || new Date().toISOString(),
+            timestamp: r.published_at || new Date().toISOString(),
+            details: { summary: r.summary || '', source: r.source, sid: r.sid }
+          }))
+      : [];
 
     // Curated international AI governance, cyber & LAWS dossiers
     const pinnedDossiers = (getStopKillerRobotsSignals() || [])
@@ -222,8 +242,8 @@ export async function GET(request) {
     const rssPromotedEvents = (dbRss || [])
       .filter(r => !isEventArchived(r, archivedInfo))
       .map(r => {
-        const cleanTitle = decodeHtmlEntities(r.title || '');
-        const cleanSummary = decodeHtmlEntities(r.summary || '');
+        const cleanTitle = stripHtmlToCleanText(r.title || '');
+        const cleanSummary = stripHtmlToCleanText(r.summary || '');
         const isEdited = r.edited === true || r.edited === 'true';
         const cls = classifyTechPolicySignal(cleanTitle, cleanSummary, r.sid || '');
         if (!isEdited && !cls.isRelevant) return null;
@@ -271,11 +291,11 @@ export async function GET(request) {
       .filter(Boolean);
 
     // Validate & re-geocode all DB / static events so stale non-policy or mis-geocoded rows are eliminated
-    const validatedCandidates = [...pinnedDossiers, ...dbEventsList, ...rssPromotedEvents, ...staticEvents, ...gdeltEvents]
+    const validatedCandidates = [...pinnedDossiers, ...dbEventsList, ...rssPromotedEvents, ...fallbackRssPins, ...staticEvents, ...gdeltEvents]
       .filter(e => e && !isEventArchived(e, archivedInfo))
       .map(e => {
-        const cleanTitle = decodeHtmlEntities(e.title || e.name || '');
-        const cleanSummary = decodeHtmlEntities(e.details?.summary || e.summary || e.description || '');
+        const cleanTitle = stripHtmlToCleanText(e.title || e.name || '');
+        const cleanSummary = stripHtmlToCleanText(e.details?.summary || e.summary || e.description || '');
         const isPinned = e.details?.isPinned === true || e.details?.laws_disarmament === true;
         const isBackfilled = e.details?.backfilled === true;
         const isManualEvt = String(e.id || '').startsWith('evt-') || isPinned || isBackfilled;
@@ -536,7 +556,7 @@ export async function GET(request) {
         const p = buildAndStore().catch(() => null).finally(() => inFlightRefresh.delete(cacheKey));
         inFlightRefresh.set(cacheKey, p);
       }
-      const archivedInfo = await getArchivedInfo();
+      const archivedInfo = await getArchivedInfo().catch(() => emptyArchive);
       const filteredData = {
         ...cached.data,
         markers: (cached.data.markers || []).filter(m => !isEventArchived(m, archivedInfo)),
@@ -568,8 +588,12 @@ export async function POST(request) {
     if (incoming.length === 0) return NextResponse.json({ message: 'No events' });
 
     if (!isDbInitialized) {
-      await initDb();
-      isDbInitialized = true;
+      try {
+        await initDb();
+        isDbInitialized = true;
+      } catch (dbErr) {
+        console.warn('[/api/events] initDb fallback (DB unavailable/quota):', dbErr.message);
+      }
     }
 
     const formatted = incoming

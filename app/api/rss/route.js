@@ -74,14 +74,14 @@ async function runLiveIngestPass() {
 
 export async function GET(request) {
   try {
-    await initDb();
+    await initDb().catch((err) => console.warn('[/api/rss] initDb fallback:', err.message));
 
     const url = new URL(request.url);
     const forceRefresh = url.searchParams.get('refresh') === 'true';
 
     // 1. Query database for existing items (increased window for richer breaking news + academic papers)
-    let dbItems = await getRssItems(240);
-    let status = 'database';
+    let dbItems = await getRssItems(240).catch(() => []);
+    let status = dbItems.length > 0 ? 'database' : 'curated';
 
     // Determine whether database feed is stale (>45 min since newest ingest/publish)
     const now = Date.now();
@@ -132,7 +132,7 @@ export async function GET(request) {
       status = 'curated';
     }
 
-    const archivedInfo = await getArchivedInfo();
+    const archivedInfo = await getArchivedInfo().catch(() => ({ ids: new Set(), urls: new Set(), titles: new Set() }));
     const filteredItems = dbItems
       .filter(item => {
         if (isEventArchived(item, archivedInfo)) return false;

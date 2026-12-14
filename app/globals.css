@@ -1270,7 +1270,18 @@ html[data-ui-theme="emerald"] .editorial-page {
 
 @media (max-width: 767px) {
   .editorial-page {
-    padding: 18px 14px 48px !important;
+    padding: 16px 12px 48px !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .editorial-page > div,
+  .editorial-page section,
+  .editorial-page article,
+  .editorial-page header {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
   .sov-desktop-table {
     display: none !important;
@@ -1279,6 +1290,12 @@ html[data-ui-theme="emerald"] .editorial-page {
     display: flex !important;
     flex-direction: column;
     gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .editorial-toggle-label {
+    display: none !important;
   }
 }
 

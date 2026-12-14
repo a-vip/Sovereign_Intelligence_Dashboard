@@ -475,7 +475,12 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         borderRadius: '12px',
         border: '1px solid var(--sov-border)',
         background: 'var(--sov-card-bg)',
-        color: 'var(--sov-text)'
+        color: 'var(--sov-text)',
+        width: '100%',
+        maxWidth: '100%',
+        minWidth: 0,
+        boxSizing: 'border-box',
+        overflow: 'hidden'
       }}
     >
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' }}>
@@ -499,7 +504,7 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         }}
         style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}
       >
-        <div style={{ position: 'relative', flex: '1 1 240px', minWidth: '200px' }}>
+        <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0, maxWidth: '100%' }}>
           <Search size={13} style={{ position: 'absolute', left: '9px', top: '50%', transform: 'translateY(-50%)', color: 'var(--sov-muted)', pointerEvents: 'none' }} />
           <input
             type="text"
@@ -515,8 +520,8 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         </button>
       </form>
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-        <select value={instrument} onChange={(e) => setInstrument(e.target.value)} style={{ ...inputStyle, minWidth: '220px' }} aria-label="Instrument">
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', minWidth: 0, maxWidth: '100%' }}>
+        <select value={instrument} onChange={(e) => setInstrument(e.target.value)} style={{ ...inputStyle, flex: '1 1 180px', minWidth: 0, maxWidth: '100%', width: '100%' }} aria-label="Instrument">
           {filteredInstrumentPaths.map((p) => (
             <option key={p} value={p}>
               {catalog[p]?.short_title || p}
