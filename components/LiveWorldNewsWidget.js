@@ -32,7 +32,7 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UCvdwhh_fDyWccR42-rReZLw', name: 'CNN Brasil', country: 'Brazil', flag: '🇧🇷', region: 'Americas', color: '#e11d48' },
   // Middle East
   { id: 'UC7fWeaHhqgM4Ry-RMpM2YYw', name: 'TRT World', country: 'Türkiye', flag: '🇹🇷', region: 'Middle East', color: '#14b8a6' },
-  { id: 'UCahpxixMCwoANAftn6IxkTg', name: 'Al Arabiya English', country: 'Saudi Arabia / UAE', flag: '🇸🇦', region: 'Middle East', color: '#10b981' },
+  { id: 'UCahpxixMCwoANAftn6IxkTg', name: 'Al Arabiya', country: 'Saudi Arabia / UAE', flag: '🇸🇦', region: 'Middle East', color: '#10b981' },
   // Asia-Pacific & Global South
   { id: 'UC83jt4dlz1Gjl58fzQrrKZg', name: 'CNA (Channel NewsAsia)', country: 'Singapore', flag: '🇸🇬', region: 'Asia-Pacific', color: '#ef4444' },
   { id: 'UCSPEjw8F2nQDtmUKPFNF7_A', name: 'NHK World-Japan', country: 'Japan', flag: '🇯🇵', region: 'Asia-Pacific', color: '#38bdf8' },

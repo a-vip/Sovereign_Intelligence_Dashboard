@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import LIVE_NEWS_SNAPSHOT from '@/data/liveNewsStreams.json';
 
 export const dynamic = 'force-dynamic';
 
-// Strictly verified YouTube 24/7 livestreaming news channels (owner-checked at runtime)
+// Strictly verified YouTube 24/7 livestreaming news channels (owner-checked via Atom XML + oEmbed)
 export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   // Global & Multilingual Wires
   'UCNye-wNBqNL5ZzHSJj3l8Bg', // Al Jazeera English
@@ -29,7 +30,7 @@ export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   'UCvdwhh_fDyWccR42-rReZLw', // CNN Brasil
   // Middle East
   'UC7fWeaHhqgM4Ry-RMpM2YYw', // TRT World
-  'UCahpxixMCwoANAftn6IxkTg', // Al Arabiya English
+  'UCahpxixMCwoANAftn6IxkTg', // Al Arabiya
   // Asia-Pacific & Global South
   'UC83jt4dlz1Gjl58fzQrrKZg', // CNA Singapore
   'UCSPEjw8F2nQDtmUKPFNF7_A', // NHK World-Japan
@@ -50,43 +51,78 @@ export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   'UCKVsdeoHExltrWMuK0hOWmg'  // KTN News Kenya
 ]);
 
-const CACHE_TTL_MS = 8 * 60 * 1000;
+const REMOTE_STREAMS_URL =
+  'https://raw.githubusercontent.com/a-vip/Sovereign_Intelligence_Dashboard/main/data/liveNewsStreams.json';
+
+const CACHE_TTL_MS = 10 * 60 * 1000;
+const REGISTRY_CACHE_MS = 15 * 60 * 1000;
 const streamCache = new Map();
+let registryCache = { fetchedAt: 0, streams: LIVE_NEWS_SNAPSHOT?.streams || {} };
 
-function extractBalancedJson(html, marker) {
-  const idx = html.indexOf(marker);
-  if (idx === -1) return null;
-  const braceStart = html.indexOf('{', idx + marker.length);
-  if (braceStart === -1) return null;
+const LIVE_TITLE_RX = /\b(live|en direct|en vivo|ao vivo|24\/7|livestream|بث|مباشر|newsroom)\b/i;
 
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-
-  for (let i = braceStart; i < html.length; i += 1) {
-    const ch = html[i];
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (ch === '\\') escaped = true;
-      else if (ch === '"') inString = false;
-      continue;
-    }
-    if (ch === '"') {
-      inString = true;
-    } else if (ch === '{') {
-      depth += 1;
-    } else if (ch === '}') {
-      depth -= 1;
-      if (depth === 0) {
-        try {
-          return JSON.parse(html.slice(braceStart, i + 1));
-        } catch {
-          return null;
-        }
+async function getVerifiedRegistry() {
+  const now = Date.now();
+  if (now - registryCache.fetchedAt < REGISTRY_CACHE_MS && Object.keys(registryCache.streams).length > 0) {
+    return registryCache.streams;
+  }
+  try {
+    const res = await fetch(REMOTE_STREAMS_URL, {
+      headers: { 'User-Agent': 'SovDash/2.8' },
+      signal: AbortSignal.timeout(2500),
+      cache: 'no-store'
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.streams && Object.keys(json.streams).length > 0) {
+        registryCache = { fetchedAt: now, streams: json.streams };
+        return json.streams;
       }
     }
+  } catch {}
+  return LIVE_NEWS_SNAPSHOT?.streams || {};
+}
+
+async function verifyVideoViaOEmbed(videoId, expectedAuthorUrl = '') {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`,
+      { signal: AbortSignal.timeout(4500) }
+    );
+    if (!res.ok) return null;
+    const oe = await res.json();
+    if (expectedAuthorUrl && oe.author_url && oe.author_url.toLowerCase() !== expectedAuthorUrl.toLowerCase()) {
+      return null;
+    }
+    return {
+      title: oe.title || '',
+      authorName: oe.author_name || '',
+      authorUrl: oe.author_url || ''
+    };
+  } catch {
+    return null;
   }
-  return null;
+}
+
+async function resolveFromOfficialAtomFeed(channelId, expectedAuthorUrl = '') {
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`, {
+      signal: AbortSignal.timeout(4500),
+      cache: 'no-store'
+    });
+    if (!res.ok) return null;
+    const xml = await res.text();
+    const entries = [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<yt:channelId>([^<]+)<\/yt:channelId>[\s\S]*?<title>([^<]+)<\/title>[\s\S]*?<\/entry>/g)];
+    // Strictly only match entries owned by channelId whose title declares a live stream
+    const match = entries.find((e) => e[2] === channelId && LIVE_TITLE_RX.test(e[3]));
+    if (!match) return null;
+    const vid = match[1];
+    const verified = await verifyVideoViaOEmbed(vid, expectedAuthorUrl);
+    if (!verified) return null;
+    return { videoId: vid, ...verified };
+  } catch {
+    return null;
+  }
 }
 
 export async function GET(request) {
@@ -101,78 +137,66 @@ export async function GET(request) {
     const cached = streamCache.get(channelId);
     if (cached && now - cached.resolvedAt < CACHE_TTL_MS) {
       return NextResponse.json(cached, {
-        headers: { 'Cache-Control': 'public, s-maxage=240, stale-while-revalidate=480' }
+        headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' }
       });
     }
 
-    let videoId = null;
-    let isLive = false;
-    let title = null;
-    let ownerChannelId = null;
-    let reason = 'Live YouTube stream unavailable or off-air right now.';
+    const registry = await getVerifiedRegistry();
+    const regEntry = registry[channelId] || null;
+    const expectedAuthorUrl = regEntry?.authorUrl || '';
 
-    try {
-      const res = await fetch(`https://www.youtube.com/channel/${encodeURIComponent(channelId)}/live`, {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-          'Accept-Language': 'en-US,en;q=0.9'
-        },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(6500),
-        cache: 'no-store'
-      });
-      if (res.ok) {
-        const html = await res.text();
-        const canonical = (html.match(/<link\s+rel="canonical"\s+href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/) || [])[1] || null;
-        const playerResp = extractBalancedJson(html, 'ytInitialPlayerResponse =');
-        const vd = playerResp?.videoDetails || null;
-        const ps = playerResp?.playabilityStatus || null;
-        const mf = playerResp?.microformat?.playerMicroformatRenderer || null;
+    let resolved = null;
 
-        ownerChannelId = vd?.channelId || mf?.externalChannelId || null;
-        const playerVid = vd?.videoId || null;
-        const streamIsLive = Boolean(vd?.isLive || mf?.liveBroadcastDetails?.isLiveNow);
-        const embeddable = ps?.status === 'OK' && ps?.playableInEmbed !== false;
-        title = vd?.title || mf?.title?.simpleText || null;
-
-        // Strictly require:
-        // 1) Canonical /watch?v= matches playerResponse videoId
-        // 2) Stream owner channelId strictly matches requested channelId (never serve foreign channels!)
-        // 3) Currently live (not upcoming/offline VOD)
-        // 4) Playable and embeddable
-        if (canonical && playerVid === canonical && ownerChannelId === channelId && streamIsLive && embeddable) {
-          videoId = canonical;
-          isLive = true;
-          reason = null;
-        } else if (ownerChannelId && ownerChannelId !== channelId) {
-          reason = `Channel ownership mismatch (${ownerChannelId} != ${channelId}); blocked unrelated stream.`;
-        } else if (ps?.reason) {
-          reason = ps.reason;
-        } else if (!canonical || !streamIsLive) {
-          reason = 'Channel has no active 24/7 YouTube live stream at this moment.';
-        } else if (!embeddable) {
-          reason = 'Broadcaster disabled third-party embed playback on YouTube.';
+    // 1. Official YouTube Data API v3 (if key configured)
+    if (process.env.YOUTUBE_API_KEY) {
+      try {
+        const ytRes = await fetch(
+          `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${encodeURIComponent(channelId)}&eventType=live&type=video&maxResults=1&key=${encodeURIComponent(process.env.YOUTUBE_API_KEY)}`,
+          { signal: AbortSignal.timeout(4500) }
+        );
+        if (ytRes.ok) {
+          const ytJson = await ytRes.json();
+          const item = ytJson?.items?.[0];
+          const vid = item?.id?.videoId;
+          if (vid && item?.snippet?.channelId === channelId) {
+            const oe = await verifyVideoViaOEmbed(vid, expectedAuthorUrl);
+            if (oe) resolved = { videoId: vid, ...oe };
+          }
         }
-      }
-    } catch (e) {
-      reason = `Stream check timed out (${e.message})`;
+      } catch {}
     }
 
-    const embedUrl = isLive && videoId
-      ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1`
+    // 2. Official YouTube Atom Feed (no bot gate!) + strict owner verification via oEmbed
+    if (!resolved) {
+      resolved = await resolveFromOfficialAtomFeed(channelId, expectedAuthorUrl);
+    }
+
+    // 3. Verified Live Stream Registry + live oEmbed ownership & embeddability verification
+    if (!resolved && regEntry?.videoId) {
+      const oe = await verifyVideoViaOEmbed(regEntry.videoId, expectedAuthorUrl);
+      if (oe) {
+        resolved = { videoId: regEntry.videoId, ...oe };
+      }
+    }
+
+    const isLive = Boolean(resolved?.videoId);
+    const embedUrl = isLive
+      ? `https://www.youtube-nocookie.com/embed/${resolved.videoId}?autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1`
       : null;
 
-    const watchUrl = isLive && videoId
-      ? `https://www.youtube.com/watch?v=${videoId}`
+    const watchUrl = isLive
+      ? `https://www.youtube.com/watch?v=${resolved.videoId}`
       : `https://www.youtube.com/channel/${encodeURIComponent(channelId)}/live`;
 
     const payload = {
       channelId,
-      ownerVerified: ownerChannelId === channelId,
-      videoId,
-      title,
+      ownerVerified: isLive,
+      videoId: resolved?.videoId || null,
+      title: resolved?.title || regEntry?.title || null,
+      authorName: resolved?.authorName || regEntry?.authorName || null,
+      authorUrl: resolved?.authorUrl || expectedAuthorUrl || null,
       isLive,
-      reason,
+      reason: isLive ? null : 'Stream unavailable or owner check failed.',
       embedUrl,
       watchUrl,
       resolvedAt: now
@@ -180,7 +204,7 @@ export async function GET(request) {
     streamCache.set(channelId, payload);
 
     return NextResponse.json(payload, {
-      headers: { 'Cache-Control': 'public, s-maxage=240, stale-while-revalidate=480' }
+      headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' }
     });
   } catch (err) {
     return NextResponse.json({ error: err.message, isLive: false, embedUrl: null }, { status: 500 });

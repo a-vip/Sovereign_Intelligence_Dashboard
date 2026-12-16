@@ -15,27 +15,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install dependencies cleanly
         run: npm ci --ignore-scripts
 
-      - name: Run multi-source rolling OSINT ingestion
+      - name: Run multi-source rolling OSINT ingestion & live news check
         env:
           POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-        run: node scripts/ingest-live-signals.mjs
+        run: |
+          node scripts/ingest-live-signals.mjs
+          node scripts/sync-live-news.mjs
 
       - name: Commit updated live signals snapshot
         run: |
           git config user.name "sovdash-osint-bot"
           git config user.email "bot@sovdash.com"
-          git add data/liveSignalsSnapshot.json
+          git add data/liveSignalsSnapshot.json data/liveNewsStreams.json
           if git diff --cached --quiet; then
             echo "Live signals snapshot unchanged."
           else
-            git commit -m "chore(osint): 3h rolling live signals & RSS ingestion snapshot"
+            git commit -m "chore(osint): 3h rolling live signals, X/OSINT & live news snapshot"
+            git pull --rebase origin main || true
             git push
           fi
