@@ -14,12 +14,19 @@ export default function DashboardPage() {
   const [accountModalTab, setAccountModalTab] = useState('overview');
   const [prefilledSuggestion, setPrefilledSuggestion] = useState(null);
   const [showCmsPanel, setShowCmsPanel] = useState(false);
+  const [cmsInitialTab, setCmsInitialTab] = useState('dashboard');
 
   const openAccountModal = (tab = 'overview', prefill = null) => {
     setPrefilledSuggestion(prefill);
     setAccountModalTab(tab === 'profile' ? 'overview' : tab);
     setShowAccountModal(true);
   };
+
+  const openAdminCms = useCallback((tab = 'dashboard') => {
+    setShowAccountModal(false);
+    setCmsInitialTab(tab || 'dashboard');
+    setShowCmsPanel(true);
+  }, []);
 
   const hydrateSession = useCallback(async () => {
     try {
@@ -83,9 +90,16 @@ export default function DashboardPage() {
       }
     }
     const onRefresh = () => hydrateSession();
+    const onOpenAdmin = (e) => {
+      openAdminCms(e?.detail?.tab || 'dashboard');
+    };
     window.addEventListener('sovereign_session_refresh', onRefresh);
-    return () => window.removeEventListener('sovereign_session_refresh', onRefresh);
-  }, [hydrateSession]);
+    window.addEventListener('sovereign_open_admin_cms', onOpenAdmin);
+    return () => {
+      window.removeEventListener('sovereign_session_refresh', onRefresh);
+      window.removeEventListener('sovereign_open_admin_cms', onOpenAdmin);
+    };
+  }, [hydrateSession, openAdminCms]);
 
   const handleAuthSuccess = (user) => {
     const userObj = { ...user };
@@ -115,7 +129,7 @@ export default function DashboardPage() {
         setShowAuthModal={setShowAuthModal}
         handleAuthSuccess={handleAuthSuccess}
         onAvatarClick={openAccountModal}
-        onOpenCms={() => setShowCmsPanel(true)}
+        onOpenCms={() => openAdminCms('dashboard')}
       />
 
       {showAuthModal && (
@@ -134,12 +148,14 @@ export default function DashboardPage() {
           initialTab={accountModalTab}
           prefilledSuggestion={prefilledSuggestion}
           onOpenAuth={() => { setShowAccountModal(false); setShowAuthModal(true); }}
+          onOpenAdminCms={openAdminCms}
         />
       )}
 
-      {showCmsPanel && currentUser?.role === 'admin' && !currentUser?.impersonatingTier && (
+      {showCmsPanel && (currentUser?.isRealAdmin || currentUser?.role === 'admin' || currentUser?.email === 'workwithavip@gmail.com') && (
         <AdminCMS
           currentUser={currentUser}
+          initialTab={cmsInitialTab}
           onClose={() => setShowCmsPanel(false)}
         />
       )}

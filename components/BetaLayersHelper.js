@@ -437,7 +437,6 @@ export function buildBetaEventPayload(kind, item) {
           item.charges ? { label: 'Alleged Charges', value: item.charges } : null,
           { label: 'Last Known Location', value: item.locationName || item.country || 'International' },
           { label: 'Last Verified', value: verifiedLine },
-          { label: 'Primary Source', value: primarySource },
           item.headline ? { label: 'Evidence Headline', value: item.headline } : null
         ].filter(Boolean)
       : [
@@ -445,7 +444,6 @@ export function buildBetaEventPayload(kind, item) {
           { label: 'Tracked Location', value: item.locationName || item.country || 'Global' },
           item.status ? { label: 'Posture / Status', value: item.status, accent: '#f59e0b' } : null,
           { label: 'Last Verified', value: verifiedLine },
-          { label: 'Primary Source', value: primarySource },
           item.provenance ? { label: 'Provenance', value: item.provenance } : null,
           item.headline ? { label: 'Evidence Headline', value: item.headline } : null
         ].filter(Boolean);
@@ -481,25 +479,13 @@ export function buildBetaEventPayload(kind, item) {
   }
   if (kind === 'aircraft') {
     const acName = item.specificAircraftName || item.aircraftType || 'ADS-B Aircraft';
-    const nationStr = [item.countryFlag, item.countryName].filter(Boolean).join(' ') || item.originCountry || 'Unknown';
-    const telemetryLine = [
-      item.altFt != null ? `Alt ${item.altFt.toLocaleString()} ft` : null,
-      item.speedKt != null ? `Speed ${item.speedKt} kt` : null,
-      `Heading ${item.heading ?? 0}°`
-    ].filter(Boolean).join(' · ');
-    const acSourceUrl =
-      item.sourceUrl ||
-      (item.hex ? `https://globe.adsb.lol/?icao=${encodeURIComponent(String(item.hex).toLowerCase())}` : 'https://globe.adsb.lol/');
-
     const structuredRows = [
       { label: 'Aircraft', value: `${acName}${item.aircraftType ? ` (${item.aircraftType})` : ''}` },
-      { label: 'Nation / Flag', value: nationStr },
       item.operatorUnit ? { label: 'Operator / Wing', value: item.operatorUnit } : null,
       item.vipNote ? { label: 'Mission Profile', value: item.vipNote, accent: '#fbbf24' } : null,
       { label: 'ICAO Hex / Tail', value: `${item.hex || 'N/A'}${item.registration ? ` · ${item.registration}` : ''}` },
       item.route ? { label: 'Flight Route', value: item.route } : null,
-      { label: 'Flight Telemetry', value: telemetryLine },
-      { label: 'Source', value: item.source || 'ADS-B Live Telemetry' }
+      { label: 'Flight Telemetry', value: telemetryLine }
     ].filter(Boolean);
 
     return {
@@ -527,23 +513,23 @@ export function buildBetaEventPayload(kind, item) {
   }
   if (kind === 'ship') {
     const isWarship = item.vesselCategory === 'warship';
-    const nationStr = [item.countryFlag, item.countryName].filter(Boolean).join(' ') || 'International';
     const shipSourceUrl =
       item.sourceUrl ||
       item.url ||
       (item.mmsi ? `https://www.vesselfinder.com/vessels/details/${encodeURIComponent(item.mmsi)}` : 'https://news.usni.org/category/fleet-tracker');
+    const cleanShipSummary = item.summary
+      ? String(item.summary).replace(/[\u{1F1E6}-\u{1F1FF}]{2}\s*/gu, '').trim()
+      : '';
 
     const structuredRows = [
       { label: 'Vessel / Unit', value: item.name || 'Maritime Vessel' },
       { label: 'Class / Category', value: item.vesselClass || item.categoryLabel || (isWarship ? 'Naval Warship' : 'Merchant Vessel') },
-      { label: 'Flag / Nation', value: nationStr },
       item.theater ? { label: 'Fleet / Theater', value: item.theater } : null,
       item.mmsi ? { label: 'MMSI / IMO', value: `${item.mmsi}${item.imo ? ` · IMO ${item.imo}` : ''}` } : null,
       { label: 'Position · Speed · Heading', value: `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°${item.speedKt != null ? ` · ${item.speedKt} kt` : ''} · ${item.heading ?? 0}°` },
       item.destination ? { label: 'AIS Destination', value: item.destination } : null,
       item.provenance ? { label: 'Verification', value: item.provenance } : null,
-      item.summary ? { label: 'Operational Context', value: item.summary } : null,
-      { label: 'Source', value: item.source || 'Naval & AIS Tracker' }
+      cleanShipSummary ? { label: 'Operational Context', value: cleanShipSummary } : null
     ].filter(Boolean);
 
     return {
@@ -579,8 +565,7 @@ export function buildBetaEventPayload(kind, item) {
       item.confidence != null ? { label: 'Detection Confidence', value: `${item.confidence}%` } : null,
       { label: 'Sensor / Satellite', value: item.satellite || 'VIIRS / MODIS' },
       { label: 'Detection Date', value: String(item.date || new Date().toISOString()).slice(0, 10) },
-      { label: 'Coordinates', value: `${Number(item.lat).toFixed(3)}°, ${Number(item.lon).toFixed(3)}°` },
-      { label: 'Source', value: item.source || 'NASA FIRMS MODIS C6.1' }
+      { label: 'Coordinates', value: `${Number(item.lat).toFixed(3)}°, ${Number(item.lon).toFixed(3)}°` }
     ].filter(Boolean);
 
     return {
@@ -608,8 +593,7 @@ export function buildBetaEventPayload(kind, item) {
       { label: 'Network Event', value: item.title || 'Internet Routing Disruption' },
       { label: 'Region / Country', value: item.country || 'Network Corridor' },
       item.score ? { label: 'Disruption Score', value: `${Math.round(item.score)}`, accent: '#f43f5e' } : null,
-      { label: 'Coordinates', value: `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°` },
-      { label: 'Source', value: item.source || 'Cloudflare Radar / IODA' }
+      { label: 'Coordinates', value: `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°` }
     ].filter(Boolean);
 
     return {
@@ -642,8 +626,7 @@ export function buildBetaEventPayload(kind, item) {
       { label: 'Host Nation', value: item.country || 'International' },
       { label: 'Operating Force', value: item.operatorCountry || item.country || 'National Forces' },
       { label: 'Coordinates', value: `${Number(item.lat).toFixed(4)}°, ${Number(item.lon).toFixed(4)}°` },
-      item.notes ? { label: 'Strategic Notes', value: item.notes } : null,
-      { label: 'Authoritative Source', value: item.source || 'DoD / MoD / NATO / CSIS / IISS' }
+      item.notes ? { label: 'Strategic Notes', value: item.notes } : null
     ].filter(Boolean);
 
     return {

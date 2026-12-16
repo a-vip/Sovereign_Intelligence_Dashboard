@@ -26,6 +26,7 @@ import {
   Film
 } from 'lucide-react';
 import CitationProvenanceCard from './CitationProvenanceCard';
+import MediaVideoPlayer from './MediaVideoPlayer';
 import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
 import { classifyMitRiskDomain } from '@/lib/mitRiskTaxonomy';
 import { openCourtReadyDossierPdf } from '@/lib/evidenceDossierBuilder';
@@ -807,20 +808,18 @@ export default function EventDetailsWindow({
                         fontWeight: 700,
                         lineHeight: 1.38,
                         color: 'var(--sov-text)',
-                        fontFamily: 'var(--font-inter-fallback)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '7px',
-                        flexWrap: 'wrap'
+                        fontFamily: 'var(--font-inter-fallback)'
                       }}
                     >
                       {(event.countryCode || flagEmojiToIso2(event.title) || event.countryFlag) && (
-                        <CountryFlag
-                          code={event.countryCode || flagEmojiToIso2(event.title)}
-                          emoji={event.countryFlag}
-                          country={event.countryName || event.location}
-                          size={18}
-                        />
+                        <span style={{ display: 'inline-flex', alignItems: 'center', verticalAlign: 'middle', marginRight: '7px', marginTop: '-2px' }}>
+                          <CountryFlag
+                            code={event.countryCode || flagEmojiToIso2(event.title)}
+                            emoji={event.countryFlag}
+                            country={event.countryName || event.location}
+                            size={18}
+                          />
+                        </span>
                       )}
                       <span>{stripFlagEmojis(event.title || event.name)}</span>
                     </h2>
@@ -833,20 +832,18 @@ export default function EventDetailsWindow({
                       fontWeight: 700,
                       lineHeight: 1.4,
                       color: 'var(--sov-text)',
-                      fontFamily: 'var(--font-inter-fallback)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '7px',
-                      flexWrap: 'wrap'
+                      fontFamily: 'var(--font-inter-fallback)'
                     }}
                   >
                     {(event.countryCode || flagEmojiToIso2(event.title) || event.countryFlag) && (
-                      <CountryFlag
-                        code={event.countryCode || flagEmojiToIso2(event.title)}
-                        emoji={event.countryFlag}
-                        country={event.countryName || event.location}
-                        size={18}
-                      />
+                      <span style={{ display: 'inline-flex', alignItems: 'center', verticalAlign: 'middle', marginRight: '7px', marginTop: '-2px' }}>
+                        <CountryFlag
+                          code={event.countryCode || flagEmojiToIso2(event.title)}
+                          emoji={event.countryFlag}
+                          country={event.countryName || event.location}
+                          size={18}
+                        />
+                      </span>
                     )}
                     <span>{stripFlagEmojis(event.title || event.name)}</span>
                   </h2>
@@ -1535,7 +1532,7 @@ export default function EventDetailsWindow({
                             wordBreak: 'break-word'
                           }}
                         >
-                          {row.value}
+                          {stripFlagEmojis(String(row.value || ''))}
                         </span>
                       </div>
                     ))}
@@ -1591,17 +1588,16 @@ export default function EventDetailsWindow({
                           const mType = String(mItem?.type || 'image').toLowerCase();
                           const mUrl = String(mItem?.url || '').trim();
                           if (!mUrl) return null;
+                          const isVideoOrAnim = mType === 'video' || mType === 'gif' || /\.(m3u8|mp4|webm|mov)(\?|$)/i.test(mUrl);
                           return (
                             <div key={`${mUrl}-${idx}`} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                              {mType === 'video' ? (
-                                <video
-                                  controls
-                                  playsInline
-                                  muted
-                                  preload="metadata"
-                                  poster={mItem.thumbnailUrl || undefined}
-                                  src={mUrl}
-                                  style={{ width: '100%', maxHeight: '230px', borderRadius: '6px', background: '#020617' }}
+                              {isVideoOrAnim ? (
+                                <MediaVideoPlayer
+                                  url={mUrl}
+                                  type={mType}
+                                  poster={mItem.thumbnailUrl}
+                                  caption={mItem.caption || event.title}
+                                  fallbackUrl={event.url || event.ooniExplorerUrl || mUrl}
                                 />
                               ) : (
                                 <a href={mUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'block', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--sov-border)' }}>
@@ -1793,7 +1789,7 @@ export default function EventDetailsWindow({
                             wordBreak: 'break-word'
                           }}
                         >
-                          {row.value}
+                          {stripFlagEmojis(String(row.value || ''))}
                         </span>
                       </div>
                     ))}
@@ -1849,17 +1845,16 @@ export default function EventDetailsWindow({
                           const mType = String(mItem?.type || 'image').toLowerCase();
                           const mUrl = String(mItem?.url || '').trim();
                           if (!mUrl) return null;
+                          const isVideoOrAnim = mType === 'video' || mType === 'gif' || /\.(m3u8|mp4|webm|mov)(\?|$)/i.test(mUrl);
                           return (
                             <div key={`${mUrl}-${idx}`} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                              {mType === 'video' ? (
-                                <video
-                                  controls
-                                  playsInline
-                                  muted
-                                  preload="metadata"
-                                  poster={mItem.thumbnailUrl || undefined}
-                                  src={mUrl}
-                                  style={{ width: '100%', maxHeight: '230px', borderRadius: '6px', background: '#020617' }}
+                              {isVideoOrAnim ? (
+                                <MediaVideoPlayer
+                                  url={mUrl}
+                                  type={mType}
+                                  poster={mItem.thumbnailUrl}
+                                  caption={mItem.caption || event.title}
+                                  fallbackUrl={editDraft.url || event.url || mUrl}
                                 />
                               ) : (
                                 <a href={mUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'block', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--sov-border)' }}>
@@ -1933,34 +1928,6 @@ export default function EventDetailsWindow({
                     </Link>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openCourtReadyDossierPdf([event], {
-                        tier: activeUser?.effectiveTier || activeUser?.tier || currentUser?.effectiveTier || currentUser?.tier || (isAdmin ? 'enterprise' : 'explorer'),
-                        title: event.title || 'Sovereign Evidentiary Record',
-                        analystEmail: activeUser?.email || currentUser?.email || ''
-                      })
-                    }
-                    title="Open printable court-ready SHA-256 evidence dossier PDF"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '5px',
-                      padding: '8px 11px',
-                      borderRadius: '7px',
-                      border: '1px solid var(--sov-border)',
-                      background: 'var(--sov-card-bg)',
-                      color: 'var(--sov-text)',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      cursor: 'pointer'
-                    }}
-                  >
-                    📄 Evidence PDF
-                  </button>
-
                   {onFocusLocation && hasLocateCoords && (
                     <button
                       type="button"
@@ -2013,6 +1980,35 @@ export default function EventDetailsWindow({
                   {showProvenance && (
                     <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                       <CitationProvenanceCard event={event} />
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openCourtReadyDossierPdf([event], {
+                            tier: activeUser?.effectiveTier || activeUser?.tier || currentUser?.effectiveTier || currentUser?.tier || (isAdmin ? 'enterprise' : 'explorer'),
+                            title: event.title || 'Sovereign Evidentiary Record',
+                            analystEmail: activeUser?.email || currentUser?.email || ''
+                          })
+                        }
+                        title="Open printable court-ready SHA-256 evidence dossier PDF"
+                        style={{
+                          width: '100%',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '6px',
+                          padding: '8px 11px',
+                          borderRadius: '7px',
+                          border: '1px solid var(--sov-border)',
+                          background: 'var(--sov-card-bg)',
+                          color: 'var(--sov-text)',
+                          fontSize: '11.5px',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        📄 Export Court-Ready Evidence PDF (SHA-256)
+                      </button>
 
                       {editDraft.references?.length > 0 && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>

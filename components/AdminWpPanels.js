@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Activity, BarChart3, Users, Bookmark, MessageSquare, Globe2, Radio,
   Send, Plus, Trash2, RefreshCw, CheckCircle2, ExternalLink, Image as ImageIcon,
@@ -190,6 +190,19 @@ export function WpAnalyticsSiteKitView({ analytics, siteSettings, onSaveSettings
   });
   const [saving, setSaving] = useState(false);
 
+  useEffect(() => {
+    if (!siteSettings) return;
+    setForm({
+      ga4MeasurementId: siteSettings.ga4MeasurementId || '',
+      gtmContainerId: siteSettings.gtmContainerId || '',
+      gscVerificationToken: siteSettings.gscVerificationToken || '',
+      cloudflareBeaconToken: siteSettings.cloudflareBeaconToken || '',
+      plausibleDomain: siteSettings.plausibleDomain || '',
+      telegramChannelUrl: siteSettings.telegramChannelUrl || '',
+      telegramAutoBroadcast: siteSettings.telegramAutoBroadcast !== false
+    });
+  }, [siteSettings]);
+
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -298,6 +311,44 @@ export function WpAnalyticsSiteKitView({ analytics, siteSettings, onSaveSettings
           </button>
         </div>
       </form>
+
+      {/* Connected Analytics & Quick Setup */}
+      <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <div style={{ fontSize: '12.5px', fontWeight: 800, color: 'var(--sov-text)' }}>
+            Connected Telemetry &amp; External Consoles
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+            <a
+              href="https://analytics.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '5px 9px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-accent)', fontSize: '11px', fontWeight: 700, textDecoration: 'none' }}
+            >
+              Google Analytics 4 <ExternalLink size={11} />
+            </a>
+            <a
+              href="https://search.google.com/search-console"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '5px 9px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-sky)', fontSize: '11px', fontWeight: 700, textDecoration: 'none' }}
+            >
+              Search Console <ExternalLink size={11} />
+            </a>
+            <a
+              href="https://vercel.com/dashboard"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '5px 9px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-emerald)', fontSize: '11px', fontWeight: 700, textDecoration: 'none' }}
+            >
+              Vercel Analytics <ExternalLink size={11} />
+            </a>
+          </div>
+        </div>
+        <div style={{ fontSize: '11px', color: 'var(--sov-muted)', lineHeight: 1.55 }}>
+          <strong style={{ color: 'var(--sov-text)' }}>Setup guide:</strong> Paste your GA4 Measurement ID (<code style={{ color: 'var(--sov-accent)' }}>G-XXXXXXXXXX</code>) and/or Search Console meta token above. If Postgres is temporarily paused on quota, set <code style={{ color: 'var(--sov-accent)' }}>NEXT_PUBLIC_GA4_MEASUREMENT_ID</code> or <code style={{ color: 'var(--sov-accent)' }}>NEXT_PUBLIC_GSC_VERIFICATION_TOKEN</code> in Vercel Environment Variables and redeploy — Sovereign reads them automatically.
+        </div>
+      </div>
 
       {/* Top Publishing Sources */}
       <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '14px' }}>

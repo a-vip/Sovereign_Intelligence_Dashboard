@@ -17,6 +17,7 @@ import {
   Bookmark,
   CreditCard,
   LayoutDashboard,
+  BarChart3,
   Eye,
   RotateCcw,
   Sparkles,
@@ -86,7 +87,8 @@ export default function AccountModal({
   handleLogout,
   initialTab = 'overview',
   prefilledSuggestion = null,
-  onOpenAuth = null
+  onOpenAuth = null,
+  onOpenAdminCms = null
 }) {
   const normalizeInitialTab = (tab) => {
     if (tab === 'profile' || tab === 'overview') return currentUser ? 'overview' : 'system';
@@ -785,8 +787,42 @@ export default function AccountModal({
               {isRealAdmin && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                   <div className="sidebar-group-label" style={{ fontSize: '9px', fontWeight: 800, color: amberInk, letterSpacing: '0.12em', padding: '0 8px 4px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
-                    ADMIN SANDBOX
+                    ADMIN
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onOpenAdminCms) {
+                        onOpenAdminCms('dashboard');
+                      } else if (typeof window !== 'undefined') {
+                        window.dispatchEvent(new CustomEvent('sovereign_open_admin_cms', { detail: { tab: 'dashboard' } }));
+                        onClose();
+                      }
+                    }}
+                    style={{
+                      ...navBtnStyle('__admin_dash'),
+                      color: amberInk
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><LayoutDashboard size={13} /> Admin Dashboard</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onOpenAdminCms) {
+                        onOpenAdminCms('sitekit');
+                      } else if (typeof window !== 'undefined') {
+                        window.dispatchEvent(new CustomEvent('sovereign_open_admin_cms', { detail: { tab: 'sitekit' } }));
+                        onClose();
+                      }
+                    }}
+                    style={{
+                      ...navBtnStyle('__admin_sitekit'),
+                      color: amberInk
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><BarChart3 size={13} /> Site Kit &amp; Analytics</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => { setActiveTab('simulate'); setWizardType(''); }}

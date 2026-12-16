@@ -55,8 +55,11 @@ const TABS = [
   { id: 'ai', label: 'SovDash AI', section: 'REGISTRY', icon: Bot }
 ];
 
-export default function AdminCMS({ currentUser, onClose }) {
-  const [activeTab, setActiveTab] = useState('dashboard');
+export default function AdminCMS({ currentUser, initialTab = 'dashboard', onClose }) {
+  const [activeTab, setActiveTab] = useState(initialTab || 'dashboard');
+  useEffect(() => {
+    if (initialTab) setActiveTab(initialTab);
+  }, [initialTab]);
   const [data, setData] = useState([]);
   const [analyticsData, setAnalyticsData] = useState(null);
   const [siteSettings, setSiteSettings] = useState(null);
