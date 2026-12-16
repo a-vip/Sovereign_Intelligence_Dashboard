@@ -1,0 +1,767 @@
+'use client';
+
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import {
+  Tv, Play, Pause, Volume2, VolumeX, Subtitles, Maximize2, Minimize2,
+  X, ExternalLink, RefreshCw, Search, Grid, Layers, Headphones, Minus
+} from 'lucide-react';
+
+export const LIVE_NEWS_CHANNELS = [
+  { id: 'UCNye-wNBqNL5ZzHSJj3l8Bg', name: 'Al Jazeera English', country: 'Qatar / Global', flag: '🇶🇦', region: 'Global', color: '#f59e0b' },
+  { id: 'UCIALMKvObZNtJ6AmdCLP7Lg', name: 'Bloomberg Television', country: 'United States / Global', flag: '🇺🇸', region: 'Global', color: '#38bdf8' },
+  { id: 'UC5O114-PQNYkurlTg6hekZw', name: 'UN Web TV', country: 'United Nations HQ', flag: '🇺🇳', region: 'Global', color: '#0ea5e9' },
+  { id: 'UCoMdktPbSTixAyNGwb-UYkQ', name: 'Sky News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#ef4444' },
+  { id: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', name: 'France 24 English', country: 'France', flag: '🇫🇷', region: 'Europe & UK', color: '#3b82f6' },
+  { id: 'UCknLrEdhRCp1aegoMqRaCZg', name: 'DW News', country: 'Germany', flag: '🇩🇪', region: 'Europe & UK', color: '#22d3ee' },
+  { id: 'UCSrZ3UV4jOidv8ppoVuvW9Q', name: 'Euronews', country: 'Pan-European', flag: '🇪🇺', region: 'Europe & UK', color: '#60a5fa' },
+  { id: 'UCBi2mrWuNuyYy4gbM6fU18Q', name: 'ABC News Live', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#38bdf8' },
+  { id: 'UCeY0bbntWzzVIaj2z3QigXg', name: 'NBC News NOW', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#a855f7' },
+  { id: 'UC8p1vwvWtl6T73JiExfWs1g', name: 'CBS News 24/7', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#6366f1' },
+  { id: 'UCuFFtHWoLl5fauMMD5Ww2jA', name: 'CBC News', country: 'Canada', flag: '🇨🇦', region: 'Americas', color: '#ef4444' },
+  { id: 'UC7fWeaHhqgM4Ry-RMpM2YYw', name: 'TRT World', country: 'Türkiye', flag: '🇹🇷', region: 'Middle East', color: '#14b8a6' },
+  { id: 'UCahpxixMCwoANAftn6IxkTg', name: 'Al Arabiya English', country: 'Saudi Arabia / UAE', flag: '🇸🇦', region: 'Middle East', color: '#10b981' },
+  { id: 'UC83jt4dlz1Gjl58fzQrrKZg', name: 'CNA (Channel NewsAsia)', country: 'Singapore', flag: '🇸🇬', region: 'Asia-Pacific', color: '#ef4444' },
+  { id: 'UCSPEjw8F2nQDtmUKPFNF7_A', name: 'NHK World-Japan', country: 'Japan', flag: '🇯🇵', region: 'Asia-Pacific', color: '#38bdf8' },
+  { id: 'UC_gUM8rL-Lrg6O3adPW9K1g', name: 'WION', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#f97316' },
+  { id: 'UCZFMm1mMw0F81Z37aaEzTUA', name: 'NDTV 24x7', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#e11d48' },
+  { id: 'UC1_E8NeF5QHY2dtdLRBCCLA', name: 'Africanews', country: 'Republic of Congo / Pan-Africa', flag: '🌍', region: 'Africa', color: '#10b981' },
+  { id: 'UCEXGDNclvmg6RW0vipJYsTQ', name: 'Channels Television', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#22c55e' }
+];
+
+const REGION_TABS = ['All', 'Global', 'Europe & UK', 'Americas', 'Middle East', 'Asia-Pacific', 'Africa'];
+
+function sendYtCommand(iframeEl, func, args = []) {
+  try {
+    iframeEl?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args }),
+      '*'
+    );
+  } catch {}
+}
+
+function LiveStreamWindow({
+  win,
+  otherWindows,
+  isMobile,
+  onFocus,
+  onUpdate,
+  onClose,
+  onSoloAudio
+}) {
+  const iframeRef = useRef(null);
+  const interactionRef = useRef(null);
+  const [embedUrl, setEmbedUrl] = useState(null);
+  const [watchUrl, setWatchUrl] = useState(`https://www.youtube.com/channel/${win.channel.id}/live`);
+  const [resolving, setResolving] = useState(true);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    setResolving(true);
+    fetch(`/api/live-news/resolve?channelId=${encodeURIComponent(win.channel.id)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!alive) return;
+        const baseEmbed =
+          d?.embedUrl ||
+          `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(win.channel.id)}&autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1`;
+        setEmbedUrl(baseEmbed);
+        if (d?.watchUrl) setWatchUrl(d.watchUrl);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setEmbedUrl(
+          `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(win.channel.id)}&autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1`
+        );
+      })
+      .finally(() => {
+        if (alive) setResolving(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [win.channel.id, reloadTick]);
+
+  // Apply mute/unmute & play/pause via YouTube IFrame postMessage API
+  useEffect(() => {
+    if (!iframeRef.current) return;
+    sendYtCommand(iframeRef.current, win.muted ? 'mute' : 'unMute');
+    if (!win.muted) {
+      sendYtCommand(iframeRef.current, 'setVolume', [win.volume ?? 75]);
+    }
+  }, [win.muted, win.volume]);
+
+  useEffect(() => {
+    if (!iframeRef.current) return;
+    sendYtCommand(iframeRef.current, win.paused ? 'pauseVideo' : 'playVideo');
+  }, [win.paused]);
+
+  const startDrag = (e) => {
+    if (e.target.closest('button') || e.target.closest('input') || e.target.closest('a')) return;
+    e.preventDefault();
+    onFocus(win.channel.id);
+    const point = e.touches?.[0] || e;
+    interactionRef.current = {
+      mode: 'drag',
+      startX: point.clientX,
+      startY: point.clientY,
+      origX: win.x,
+      origY: win.y
+    };
+  };
+
+  const startResize = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onFocus(win.channel.id);
+    const point = e.touches?.[0] || e;
+    interactionRef.current = {
+      mode: 'resize',
+      startX: point.clientX,
+      startY: point.clientY,
+      origW: win.width,
+      origH: win.height
+    };
+  };
+
+  useEffect(() => {
+    const handleMove = (e) => {
+      const act = interactionRef.current;
+      if (!act) return;
+      const point = e.touches?.[0] || e;
+      const dx = point.clientX - act.startX;
+      const dy = point.clientY - act.startY;
+      const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+      if (act.mode === 'drag') {
+        let nx = Math.max(4, Math.min(vw - 140, act.origX + dx));
+        let ny = Math.max(44, Math.min(vh - 64, act.origY + dy));
+
+        // Magnetic edge snapping (16px threshold) so separate live news windows dock neatly side-by-side
+        const SNAP = 16;
+        for (const ow of otherWindows) {
+          if (ow.minimized) continue;
+          // Snap left edge to neighbor's right edge, or right edge to neighbor's left edge
+          if (Math.abs(nx - (ow.x + ow.width + 6)) < SNAP) nx = ow.x + ow.width + 6;
+          else if (Math.abs((nx + win.width + 6) - ow.x) < SNAP) nx = ow.x - win.width - 6;
+          else if (Math.abs(nx - ow.x) < SNAP) nx = ow.x;
+
+          // Snap top edge to neighbor's bottom edge or align tops
+          if (Math.abs(ny - (ow.y + ow.height + 6)) < SNAP) ny = ow.y + ow.height + 6;
+          else if (Math.abs((ny + win.height + 6) - ow.y) < SNAP) ny = ow.y - win.height - 6;
+          else if (Math.abs(ny - ow.y) < SNAP) ny = ow.y;
+        }
+        onUpdate(win.channel.id, { x: Math.round(nx), y: Math.round(ny) });
+      } else if (act.mode === 'resize') {
+        const nw = Math.max(260, Math.min(vw - win.x - 8, act.origW + dx));
+        const nh = Math.max(195, Math.min(vh - win.y - 8, act.origH + dy));
+        onUpdate(win.channel.id, { width: Math.round(nw), height: Math.round(nh) });
+      }
+    };
+
+    const handleEnd = () => {
+      interactionRef.current = null;
+    };
+
+    window.addEventListener('mousemove', handleMove);
+    window.addEventListener('mouseup', handleEnd);
+    window.addEventListener('touchmove', handleMove, { passive: false });
+    window.addEventListener('touchend', handleEnd);
+    return () => {
+      window.removeEventListener('mousemove', handleMove);
+      window.removeEventListener('mouseup', handleEnd);
+      window.removeEventListener('touchmove', handleMove);
+      window.removeEventListener('touchend', handleEnd);
+    };
+  }, [win.channel.id, win.x, win.y, win.width, win.height, otherWindows, onUpdate]);
+
+  const effectiveEmbedSrc = useMemo(() => {
+    if (!embedUrl) return null;
+    const url = new URL(embedUrl);
+    if (win.captions) {
+      url.searchParams.set('cc_load_policy', '1');
+      url.searchParams.set('cc_lang_pref', 'en');
+    } else {
+      url.searchParams.delete('cc_load_policy');
+    }
+    url.searchParams.set('mute', win.muted ? '1' : '0');
+    return url.toString();
+  }, [embedUrl, win.captions, win.muted]);
+
+  const headerHeight = 32;
+  const controlsHeight = win.minimized ? 0 : 34;
+
+  return (
+    <div
+      onMouseDown={() => onFocus(win.channel.id)}
+      style={{
+        position: 'fixed',
+        left: `${win.x}px`,
+        top: `${win.y}px`,
+        width: `${win.minimized ? 250 : win.width}px`,
+        height: `${win.minimized ? headerHeight : win.height}px`,
+        zIndex: win.zIndex,
+        background: 'var(--sov-panel-bg)',
+        border: `1px solid ${win.channel.color || 'var(--sov-border)'}`,
+        borderRadius: '10px',
+        boxShadow: '0 18px 44px rgba(2, 6, 23, 0.45)',
+        backdropFilter: 'blur(12px)',
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
+        userSelect: 'none'
+      }}
+    >
+      {/* Draggable Title Bar */}
+      <div
+        onMouseDown={startDrag}
+        onTouchStart={startDrag}
+        style={{
+          height: `${headerHeight}px`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '6px',
+          padding: '0 8px',
+          cursor: 'grab',
+          borderBottom: win.minimized ? 'none' : '1px solid var(--sov-border)',
+          background: 'rgba(15, 23, 42, 0.14)',
+          flexShrink: 0
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 6px #ef4444', flexShrink: 0 }} />
+          <span style={{ fontSize: '12px' }}>{win.channel.flag}</span>
+          <span
+            style={{
+              fontSize: '10.5px',
+              fontWeight: 800,
+              color: 'var(--sov-text)',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
+            }}
+          >
+            {win.channel.name}
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '3px', flexShrink: 0 }}>
+          <a
+            href={watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Watch directly on YouTube"
+            style={{
+              color: 'var(--sov-muted)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '3px',
+              borderRadius: '4px'
+            }}
+          >
+            <ExternalLink size={12} />
+          </a>
+          <button
+            type="button"
+            onClick={() => onUpdate(win.channel.id, { minimized: !win.minimized })}
+            title={win.minimized ? 'Restore stream' : 'Minimize window'}
+            style={{ background: 'transparent', border: 'none', color: 'var(--sov-muted)', cursor: 'pointer', padding: '3px', display: 'inline-flex' }}
+          >
+            <Minus size={12} />
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              onUpdate(win.channel.id, {
+                width: win.width > 460 ? (isMobile ? 310 : 380) : (isMobile ? Math.min(360, window.innerWidth - 16) : 560),
+                height: win.height > 310 ? 255 : 365,
+                minimized: false
+              })
+            }
+            title="Toggle player size"
+            style={{ background: 'transparent', border: 'none', color: 'var(--sov-muted)', cursor: 'pointer', padding: '3px', display: 'inline-flex' }}
+          >
+            {win.width > 460 ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => onClose(win.channel.id)}
+            title="Close stream"
+            style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '3px', display: 'inline-flex' }}
+          >
+            <X size={13} />
+          </button>
+        </div>
+      </div>
+
+      {/* Embedded Live Video Viewport */}
+      {!win.minimized && (
+        <div style={{ position: 'relative', flex: 1, background: '#020617', minHeight: 0 }}>
+          {resolving || !effectiveEmbedSrc ? (
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+              TUNING LIVE FEED ({win.channel.name})...
+            </div>
+          ) : (
+            <iframe
+              key={`${win.channel.id}-${win.captions ? 'cc1' : 'cc0'}-${reloadTick}`}
+              ref={iframeRef}
+              src={effectiveEmbedSrc}
+              title={`${win.channel.name} Live Stream`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+            />
+          )}
+        </div>
+      )}
+
+      {/* Embedded Video Controls & Resize Handle */}
+      {!win.minimized && (
+        <div
+          style={{
+            height: `${controlsHeight}px`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '6px',
+            padding: '0 20px 0 8px',
+            borderTop: '1px solid var(--sov-border)',
+            background: 'var(--sov-card-bg)',
+            flexShrink: 0,
+            position: 'relative'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+            <button
+              type="button"
+              onClick={() => onUpdate(win.channel.id, { paused: !win.paused })}
+              title={win.paused ? 'Play' : 'Pause'}
+              style={{
+                background: 'var(--sov-accent-soft)',
+                border: '1px solid var(--sov-accent)',
+                color: 'var(--sov-accent)',
+                borderRadius: '4px',
+                padding: '3px 6px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '3px',
+                fontSize: '9.5px',
+                fontWeight: 700
+              }}
+            >
+              {win.paused ? <Play size={11} /> : <Pause size={11} />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onUpdate(win.channel.id, { muted: !win.muted })}
+              title={win.muted ? 'Unmute audio' : 'Mute audio'}
+              style={{
+                background: win.muted ? 'transparent' : 'rgba(16, 185, 129, 0.16)',
+                border: `1px solid ${win.muted ? 'var(--sov-border)' : '#10b981'}`,
+                color: win.muted ? 'var(--sov-muted)' : '#10b981',
+                borderRadius: '4px',
+                padding: '3px 6px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center'
+              }}
+            >
+              {win.muted ? <VolumeX size={11} /> : <Volume2 size={11} />}
+            </button>
+
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={win.muted ? 0 : (win.volume ?? 75)}
+              onChange={(e) => {
+                const vol = Number(e.target.value);
+                onUpdate(win.channel.id, { volume: vol, muted: vol === 0 });
+              }}
+              title="Audio volume"
+              style={{ width: '48px', accentColor: 'var(--sov-accent)', cursor: 'pointer' }}
+            />
+
+            <button
+              type="button"
+              onClick={() => onSoloAudio(win.channel.id)}
+              title="Solo this channel audio (mutes all other news windows)"
+              style={{
+                background: !win.muted && otherWindows.every((o) => o.muted) && otherWindows.length > 0 ? 'rgba(245, 158, 11, 0.2)' : 'transparent',
+                border: '1px solid var(--sov-border)',
+                color: 'var(--sov-text)',
+                borderRadius: '4px',
+                padding: '2px 5px',
+                fontSize: '9px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '3px'
+              }}
+            >
+              <Headphones size={10} /> SOLO
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onUpdate(win.channel.id, { captions: !win.captions })}
+              title="Toggle Closed Captions (CC)"
+              style={{
+                background: win.captions ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
+                border: `1px solid ${win.captions ? '#38bdf8' : 'var(--sov-border)'}`,
+                color: win.captions ? '#38bdf8' : 'var(--sov-muted)',
+                borderRadius: '4px',
+                padding: '2px 5px',
+                fontSize: '9px',
+                fontWeight: 800,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '2px'
+              }}
+            >
+              <Subtitles size={10} /> CC
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setReloadTick((n) => n + 1)}
+              title="Refresh live broadcast"
+              style={{
+                background: 'transparent',
+                border: '1px solid var(--sov-border)',
+                color: 'var(--sov-muted)',
+                borderRadius: '4px',
+                padding: '3px',
+                cursor: 'pointer',
+                display: 'inline-flex'
+              }}
+            >
+              <RefreshCw size={10} />
+            </button>
+          </div>
+
+          <span style={{ fontSize: '8.5px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {win.channel.country}
+          </span>
+
+          {/* Resize Handle (bottom-right corner) */}
+          <div
+            onMouseDown={startResize}
+            onTouchStart={startResize}
+            title="Drag to resize window"
+            style={{
+              position: 'absolute',
+              right: 0,
+              bottom: 0,
+              width: '18px',
+              height: '18px',
+              cursor: 'nwse-resize',
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'flex-end',
+              padding: '3px',
+              color: 'var(--sov-accent)',
+              fontSize: '10px',
+              fontWeight: 900
+            }}
+          >
+            ◢
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory, isMobile = false }) {
+  const [windows, setWindows] = useState([]);
+  const [regionFilter, setRegionFilter] = useState('All');
+  const [query, setQuery] = useState('');
+  const topZRef = useRef(9600);
+
+  const bringToFront = useCallback((channelId) => {
+    topZRef.current += 1;
+    const nextZ = topZRef.current;
+    setWindows((prev) => prev.map((w) => (w.channel.id === channelId ? { ...w, zIndex: nextZ } : w)));
+  }, []);
+
+  const toggleChannelWindow = useCallback((channel) => {
+    setWindows((prev) => {
+      const exists = prev.find((w) => w.channel.id === channel.id);
+      if (exists) {
+        return prev.filter((w) => w.channel.id !== channel.id);
+      }
+      topZRef.current += 1;
+      const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+      const winW = isMobile ? Math.min(340, vw - 16) : 390;
+      const winH = isMobile ? 235 : 265;
+      const idx = prev.length;
+      const col = idx % 2;
+      const row = Math.floor(idx / 2) % 3;
+      const baseX = isMobile ? 8 : Math.min(vw - winW - 16, 48 + col * (winW + 10));
+      const baseY = Math.min(vh - winH - 16, 78 + row * (winH + 10));
+      return [
+        ...prev,
+        {
+          channel,
+          x: Math.max(8, baseX),
+          y: Math.max(54, baseY),
+          width: winW,
+          height: winH,
+          zIndex: topZRef.current,
+          muted: prev.length > 0, // First stream can easily unmute, additional streams start muted to prevent cacophony
+          volume: 75,
+          paused: false,
+          captions: false,
+          minimized: false
+        }
+      ];
+    });
+  }, [isMobile]);
+
+  const updateWindow = useCallback((channelId, patch) => {
+    setWindows((prev) => prev.map((w) => (w.channel.id === channelId ? { ...w, ...patch } : w)));
+  }, []);
+
+  const closeWindow = useCallback((channelId) => {
+    setWindows((prev) => prev.filter((w) => w.channel.id !== channelId));
+  }, []);
+
+  const soloAudio = useCallback((channelId) => {
+    setWindows((prev) =>
+      prev.map((w) => ({
+        ...w,
+        muted: w.channel.id !== channelId
+      }))
+    );
+  }, []);
+
+  const snapGridAll = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    setWindows((prev) => {
+      if (prev.length === 0) return prev;
+      const cols = isMobile ? 1 : prev.length <= 2 ? prev.length : prev.length <= 4 ? 2 : 3;
+      const rows = Math.ceil(prev.length / cols);
+      const pad = 10;
+      const startY = 74;
+      const availW = vw - pad * (cols + 1);
+      const availH = vh - startY - pad * (rows + 1);
+      const wW = Math.max(260, Math.floor(availW / cols));
+      const wH = Math.max(195, Math.min(340, Math.floor(availH / rows)));
+      return prev.map((w, i) => ({
+        ...w,
+        minimized: false,
+        x: pad + (i % cols) * (wW + pad),
+        y: startY + Math.floor(i / cols) * (wH + pad),
+        width: wW,
+        height: wH
+      }));
+    });
+  }, [isMobile]);
+
+  const filteredChannels = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return LIVE_NEWS_CHANNELS.filter((c) => {
+      if (regionFilter !== 'All' && c.region !== regionFilter) return false;
+      if (!q) return true;
+      return `${c.name} ${c.country} ${c.region}`.toLowerCase().includes(q);
+    });
+  }, [regionFilter, query]);
+
+  return (
+    <>
+      {/* Broadcast Directory Panel */}
+      {isDirectoryOpen && (
+        <div
+          className="sov-panel-shell"
+          style={{
+            position: 'fixed',
+            top: isMobile ? '54px' : '74px',
+            right: isMobile ? '8px' : '22px',
+            width: isMobile ? 'calc(100vw - 16px)' : '440px',
+            maxHeight: '78vh',
+            zIndex: 9850,
+            background: 'var(--sov-panel-bg)',
+            border: '1px solid var(--sov-border)',
+            borderRadius: '12px',
+            boxShadow: 'var(--sov-shadow)',
+            backdropFilter: 'blur(14px)',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden'
+          }}
+        >
+          {/* Directory Header */}
+          <div style={{ padding: '12px 14px', borderBottom: '1px solid var(--sov-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Tv size={16} color="#ef4444" />
+              <div>
+                <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.03em' }}>
+                  LIVE WORLD NEWS CHANNELS ({LIVE_NEWS_CHANNELS.length})
+                </div>
+                <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)' }}>
+                  Click multiple channels to open simultaneous draggable &amp; snap-dockable players
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onCloseDirectory}
+              title="Close channel list (open players stay visible)"
+              style={{ background: 'transparent', border: 'none', color: 'var(--sov-muted)', cursor: 'pointer', padding: '4px' }}
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          {/* Multi-Window Control Toolbar */}
+          {windows.length > 0 && (
+            <div style={{ padding: '7px 12px', borderBottom: '1px solid var(--sov-border)', background: 'rgba(239, 68, 68, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '10px', fontWeight: 800, color: '#ef4444', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                ● {windows.length} ACTIVE STREAM{windows.length > 1 ? 'S' : ''}
+              </span>
+              <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  onClick={snapGridAll}
+                  style={{ background: 'var(--sov-accent-soft)', border: '1px solid var(--sov-accent)', color: 'var(--sov-accent)', borderRadius: '5px', padding: '3px 7px', fontSize: '9.5px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                >
+                  <Grid size={11} /> Snap Dock Wall
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWindows((p) => p.map((w) => ({ ...w, muted: true })))}
+                  style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-text)', borderRadius: '5px', padding: '3px 7px', fontSize: '9.5px', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  Mute All
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWindows([])}
+                  style={{ background: 'rgba(239, 68, 68, 0.14)', border: '1px solid rgba(239, 68, 68, 0.45)', color: '#ef4444', borderRadius: '5px', padding: '3px 7px', fontSize: '9.5px', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  Close All
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Search & Region Filter Bar */}
+          <div style={{ padding: '9px 12px', borderBottom: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '7px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '5px 9px' }}>
+              <Search size={13} color="var(--sov-muted)" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search country or broadcaster (e.g. France, NHK, WION)..."
+                style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', color: 'var(--sov-text)', fontSize: '11px' }}
+              />
+            </div>
+            <div style={{ display: 'flex', gap: '4px', overflowX: 'auto', paddingBottom: '2px' }}>
+              {REGION_TABS.map((reg) => {
+                const active = regionFilter === reg;
+                return (
+                  <button
+                    key={reg}
+                    type="button"
+                    onClick={() => setRegionFilter(reg)}
+                    style={{
+                      background: active ? 'var(--sov-accent-soft)' : 'transparent',
+                      border: `1px solid ${active ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
+                      color: active ? 'var(--sov-accent)' : 'var(--sov-muted)',
+                      borderRadius: '999px',
+                      padding: '2px 8px',
+                      fontSize: '9.5px',
+                      fontWeight: 700,
+                      whiteSpace: 'nowrap',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {reg}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Broadcaster List */}
+          <div style={{ padding: '10px 12px', overflowY: 'auto', display: 'grid', gridTemplateColumns: '1fr', gap: '6px' }}>
+            {filteredChannels.map((ch) => {
+              const isOpen = windows.some((w) => w.channel.id === ch.id);
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => toggleChannelWindow(ch)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: '8px 10px',
+                    borderRadius: '8px',
+                    background: isOpen ? `${ch.color}1e` : 'var(--sov-card-bg)',
+                    border: `1px solid ${isOpen ? ch.color : 'var(--sov-border)'}`,
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
+                    <span style={{ fontSize: '16px', flexShrink: 0 }}>{ch.flag}</span>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--sov-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {ch.name}
+                      </div>
+                      <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)' }}>
+                        {ch.country} · {ch.region}
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: '9px',
+                      fontWeight: 800,
+                      fontFamily: 'var(--font-jetbrains-fallback)',
+                      padding: '3px 8px',
+                      borderRadius: '999px',
+                      background: isOpen ? '#ef4444' : 'var(--sov-accent-soft)',
+                      color: isOpen ? '#ffffff' : 'var(--sov-accent)',
+                      flexShrink: 0
+                    }}
+                  >
+                    {isOpen ? 'OPEN ✓' : '+ WATCH'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Simultaneous Floating Multi-Window Broadcast Players */}
+      {windows.map((win) => (
+        <LiveStreamWindow
+          key={win.channel.id}
+          win={win}
+          otherWindows={windows.filter((o) => o.channel.id !== win.channel.id)}
+          isMobile={isMobile}
+          onFocus={bringToFront}
+          onUpdate={updateWindow}
+          onClose={closeWindow}
+          onSoloAudio={soloAudio}
+        />
+      ))}
+    </>
+  );
+}

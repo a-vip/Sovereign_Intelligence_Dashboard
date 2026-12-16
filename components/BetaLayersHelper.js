@@ -100,46 +100,196 @@ function renderVipCanvas(img, initials = 'VP', borderColor = '#f59e0b') {
   return canvas;
 }
 
-export function drawShipSilhouette(ctx, color = '#38bdf8', vesselCategory = 'cargo', scale = 1.0) {
+export function drawShipSilhouette(ctx, color = '#38bdf8', vesselCategory = 'cargo', scale = 1.0, isCarrier = false) {
   ctx.save();
   ctx.scale(scale, scale);
 
+  // Subtle hydro-wake V behind moving/deployed hulls
+  ctx.beginPath();
+  ctx.moveTo(-2.4, 9.8);
+  ctx.lineTo(0, 5.2);
+  ctx.lineTo(2.4, 9.8);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+  ctx.lineWidth = 0.85;
+  ctx.stroke();
+
+  if (isCarrier) {
+    // Angled aircraft carrier flight deck silhouette pointing North (0 deg)
+    ctx.beginPath();
+    ctx.moveTo(0, -11.5);
+    ctx.lineTo(4.2, -7.8);
+    ctx.lineTo(5.6, 2.5);
+    ctx.lineTo(4.0, 9.8);
+    ctx.lineTo(-4.4, 9.8);
+    ctx.lineTo(-5.4, 1.5);
+    ctx.lineTo(-3.6, -7.8);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+
+    // Angled landing strip centerline + starboard island
+    ctx.beginPath();
+    ctx.moveTo(-1.8, 7.5);
+    ctx.lineTo(1.1, -9.2);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(2.1, -2.5, 2.2, 4.6);
+    ctx.restore();
+    return;
+  }
+
   // Top-down ship hull silhouette pointing North (0 deg)
   ctx.beginPath();
-  ctx.moveTo(0, -10.5);           // Bow tip
-  ctx.lineTo(3.4, -4.6);          // Forward flare
-  ctx.lineTo(4.0, 5.8);           // Parallel midbody
+  ctx.moveTo(0, -11.0);           // Bow tip
+  ctx.lineTo(3.5, -4.8);          // Forward flare
+  ctx.lineTo(4.1, 5.8);           // Parallel midbody
   ctx.lineTo(2.7, 9.5);           // Stern quarter
   ctx.lineTo(-2.7, 9.5);          // Transom stern
-  ctx.lineTo(-4.0, 5.8);
-  ctx.lineTo(-3.4, -4.6);
+  ctx.lineTo(-4.1, 5.8);
+  ctx.lineTo(-3.5, -4.8);
   ctx.closePath();
 
   ctx.fillStyle = color;
   ctx.fill();
-  ctx.lineWidth = 1.1;
-  ctx.strokeStyle = '#020617';
+  ctx.lineWidth = vesselCategory === 'warship' ? 1.25 : 1.05;
+  ctx.strokeStyle = vesselCategory === 'warship' ? '#ffffff' : '#020617';
   ctx.stroke();
 
-  // Superstructure / deck detail differentiating Warships vs Tankers vs Cargo/Research
-  ctx.fillStyle = '#020617';
   if (vesselCategory === 'warship') {
-    // Bridge + forward gun / VLS deck signature
-    ctx.fillRect(-2.1, -1.2, 4.2, 4.2);
+    // Stealth superstructure + forward VLS/turret + aft helipad circle
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(-2.1, -1.8, 4.2, 4.4);
     ctx.beginPath();
-    ctx.arc(0, -5.6, 1.35, 0, Math.PI * 2);
+    ctx.arc(0, -5.8, 1.4, 0, Math.PI * 2);
     ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 5.8, 1.9, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = 0.85;
+    ctx.stroke();
   } else if (vesselCategory === 'tanker') {
-    // Center cargo manifold spine + aft bridge
-    ctx.fillRect(-0.85, -5.0, 1.7, 8.2);
+    // Deck domes / manifold spine + aft bridge
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(-0.9, -5.2, 1.8, 8.2);
     ctx.fillRect(-2.2, 4.6, 4.4, 2.8);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    for (const dy of [-4.0, -1.4, 1.2]) {
+      ctx.beginPath();
+      ctx.arc(0, dy, 1.35, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (vesselCategory === 'research') {
+    // Aft A-frame gantry / cable drum + bridge
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(-2.1, -4.0, 4.2, 3.2);
+    ctx.beginPath();
+    ctx.arc(0, 3.0, 2.1, 0, Math.PI * 2);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
   } else {
-    // Container hatches / bridge deck
+    // Cargo hatches + bridge
+    ctx.fillStyle = '#020617';
     ctx.fillRect(-2.0, 3.8, 4.0, 2.8);
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
     ctx.fillRect(-1.7, -3.5, 3.4, 5.6);
   }
   ctx.restore();
+}
+
+/**
+ * Dead-reckons live aircraft position along heading from speedKt so planes
+ * move smoothly on canvas/Cesium between 45s live ADS-B polls.
+ */
+export function propagateAircraftPosition(ac, nowMs = Date.now()) {
+  const lat = Number(ac?.lat);
+  const lon = Number(ac?.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return { lat: 0, lon: 0 };
+  const refMs = Number(ac?.updatedAtMs || (ac?.updatedAt ? Date.parse(ac.updatedAt) : 0));
+  const speedKt = Number(ac?.speedKt);
+  const heading = Number(ac?.heading);
+  if (!refMs || !Number.isFinite(speedKt) || speedKt < 40 || !Number.isFinite(heading)) {
+    return { lat, lon };
+  }
+  const dtSec = Math.max(0, Math.min(180, (nowMs - refMs) / 1000));
+  if (dtSec < 0.4) return { lat, lon };
+  const distM = speedKt * 0.514444 * dtSec;
+  const rad = (heading * Math.PI) / 180;
+  const dLat = (Math.cos(rad) * distM) / 111111;
+  const cosLat = Math.max(0.15, Math.cos((lat * Math.PI) / 180));
+  const dLon = (Math.sin(rad) * distM) / (111111 * cosLat);
+  return {
+    lat: Math.max(-85, Math.min(85, lat + dLat)),
+    lon: ((lon + dLon + 540) % 360) - 180
+  };
+}
+
+function resolvePortraitCollisions(nodes, minDistPx = 28) {
+  const n = nodes.length;
+  if (n === 0) return [];
+  const visited = new Array(n).fill(false);
+  const resolved = new Array(n);
+
+  for (let i = 0; i < n; i++) {
+    if (visited[i]) continue;
+    const comp = [];
+    const queue = [i];
+    visited[i] = true;
+    while (queue.length > 0) {
+      const cur = queue.shift();
+      comp.push(nodes[cur]);
+      for (let j = 0; j < n; j++) {
+        if (visited[j]) continue;
+        const dx = nodes[cur].trueX - nodes[j].trueX;
+        const dy = nodes[cur].trueY - nodes[j].trueY;
+        if (dx * dx + dy * dy < minDistPx * minDistPx) {
+          visited[j] = true;
+          queue.push(j);
+        }
+      }
+    }
+
+    if (comp.length === 1) {
+      const item = comp[0];
+      resolved[nodes.indexOf(item)] = { ...item, drawX: item.trueX, drawY: item.trueY, displaced: false };
+      continue;
+    }
+
+    comp.sort((a, b) => String(a.item.id || a.item.name).localeCompare(String(b.item.id || b.item.name)));
+    let cx = 0;
+    let cy = 0;
+    for (const c of comp) {
+      cx += c.trueX;
+      cy += c.trueY;
+    }
+    cx /= comp.length;
+    cy /= comp.length;
+
+    const innerCap = comp.length > 9 ? 7 : comp.length;
+    const innerRingR = Math.max(22, (innerCap * 26) / (2 * Math.PI));
+    const outerRingR = innerRingR + 28;
+
+    comp.forEach((node, idx) => {
+      const isOuter = idx >= innerCap;
+      const ringCount = isOuter ? comp.length - innerCap : innerCap;
+      const ringIdx = isOuter ? idx - innerCap : idx;
+      const r = isOuter ? outerRingR : innerRingR;
+      const angle = (ringIdx / Math.max(1, ringCount)) * Math.PI * 2 - Math.PI / 2;
+      const origIdx = nodes.indexOf(node);
+      resolved[origIdx] = {
+        ...node,
+        drawX: cx + Math.cos(angle) * r,
+        drawY: cy + Math.sin(angle) * r,
+        displaced: true
+      };
+    });
+  }
+  return resolved.filter(Boolean);
 }
 
 export function drawPlaneSilhouette(ctx, color = '#22d3ee', scale = 1.0) {
@@ -183,10 +333,11 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   const roundedHeading = (kind === 'aircraft' || isShip) ? Math.round((Number(headingDeg) || 0) / 15) * 15 : 0;
   const isVipAc = Boolean(extra?.isVipAircraft);
   const vesselCategory = extra?.vesselCategory || (kind === 'ship' ? 'warship' : 'cargo');
-  const cacheKey = `${kind}-${color}-${roundedHeading}-${isVipAc ? 'vip' : 'std'}-${isShip ? vesselCategory : ''}`;
+  const isCarrier = Boolean(extra?.isCarrier);
+  const cacheKey = `${kind}-${color}-${roundedHeading}-${isVipAc ? 'vip' : 'std'}-${isShip ? `${vesselCategory}-${isCarrier ? 'cv' : 'st'}` : ''}`;
   if (betaSpriteCache[cacheKey]) return betaSpriteCache[cacheKey];
 
-  const size = kind === 'wingbits_gps' ? 38 : isVipAc ? 38 : 30;
+  const size = kind === 'wingbits_gps' ? 38 : (isVipAc || isCarrier) ? 38 : 32;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -195,8 +346,8 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   const cy = size / 2;
 
   ctx.save();
-  if (kind === 'vip' || kind === 'oligarch') {
-    drawCircularPortrait(ctx, cx, cy, 12.5, null, kind === 'oligarch' ? 'TO' : 'VP', color || '#f59e0b');
+  if (kind === 'vip' || kind === 'oligarch' || kind === 'icc_warrant') {
+    drawCircularPortrait(ctx, cx, cy, 12.5, null, kind === 'oligarch' ? 'TO' : kind === 'icc_warrant' ? 'IC' : 'VP', color || '#f59e0b');
   } else if (kind === 'aircraft') {
     if (isVipAc) {
       ctx.beginPath();
@@ -213,7 +364,7 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   } else if (isShip) {
     ctx.translate(cx, cy);
     ctx.rotate(((roundedHeading || 0) * Math.PI) / 180);
-    drawShipSilhouette(ctx, color || '#38bdf8', vesselCategory, vesselCategory === 'warship' ? 1.15 : 1.0);
+    drawShipSilhouette(ctx, color || '#38bdf8', vesselCategory, isCarrier ? 1.25 : vesselCategory === 'warship' ? 1.15 : 1.0, isCarrier);
   } else if (kind === 'fire') {
     ctx.beginPath();
     ctx.arc(cx, cy, 8.5, 0, Math.PI * 2);
@@ -261,41 +412,55 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
 
 export function buildBetaEventPayload(kind, item) {
   if (!item) return null;
-  if (kind === 'vip' || kind === 'oligarch') {
+  if (kind === 'vip' || kind === 'oligarch' || kind === 'icc_warrant') {
     const isOligarch = kind === 'oligarch';
+    const isIcc = kind === 'icc_warrant';
     const timingLine = item.updatedAgo
       ? `Last verified ${item.updatedAgo}${item.reportedAt ? ` (report dated ${String(item.reportedAt).slice(0, 10)})` : ''}.`
       : '';
     const refLine = item.sourceName || item.source
       ? `Primary Verification Source: ${item.sourceName || item.source}.`
       : '';
+    const iccSummary = isIcc
+      ? [
+          `${item.warrantStatus || 'ICC Arrest Warrant'} · Case ${item.caseNumber || 'ICC'} (${item.warrantDate || ''}).`,
+          item.situation ? `${item.situation}.` : '',
+          item.charges ? `Charges: ${item.charges}` : '',
+          timingLine,
+          refLine,
+          item.headline ? `Latest Verification: "${item.headline}"` : ''
+        ].filter(Boolean).join(' ')
+      : [
+          timingLine,
+          refLine,
+          item.provenance || '',
+          item.status ? `Status: ${item.status}.` : '',
+          item.headline ? `Evidence Headline: "${item.headline}"` : ''
+        ].filter(Boolean).join(' ');
+
     return {
       id: item.id,
-      title: `${item.name} — ${item.role}`,
-      category: isOligarch ? 'Economic' : 'Political',
-      severity: isOligarch ? 3 : item.locationMode === 'verified_travel' ? 3 : 2,
+      title: isIcc ? `⚖️ ${item.name} — ${item.warrantStatus || 'ICC Warrant'}` : `${item.name} — ${item.role}`,
+      category: isIcc ? 'Conflict' : isOligarch ? 'Economic' : 'Political',
+      severity: isIcc ? 5 : isOligarch ? 3 : item.locationMode === 'verified_travel' ? 3 : 2,
       location: item.locationName || item.country || 'Global',
       lat: item.lat,
       lon: item.lon,
       avatarUrl: item.avatarUrl || null,
       vipName: item.name,
       vipRole: item.role,
-      source: item.sourceName || item.source || 'Verified News & Official Wire Monitor',
-      url: item.sourceUrl || 'https://www.un.org/en/about-us/member-states',
+      source: isIcc ? (item.sourceName || 'International Criminal Court (icc-cpi.int)') : (item.sourceName || item.source || 'Verified News & Official Wire Monitor'),
+      url: (isIcc ? (item.sourceUrl || item.iccUrl) : item.sourceUrl) || 'https://www.icc-cpi.int/',
       timestamp: item.verifiedAt || item.updatedAt || new Date().toISOString(),
       isBetaOverlay: true,
       details: {
-        domainPillar: isOligarch ? 'Beta: Tech & AI Power Brokers' : 'Beta: World Leaders / VIPs',
-        source: item.sourceName || item.source || 'Verified Tier-1 News Monitor',
-        summary: [
-          timingLine,
-          refLine,
-          item.provenance || '',
-          item.status ? `Status: ${item.status}.` : '',
-          item.headline ? `Evidence Headline: "${item.headline}"` : ''
-        ]
-          .filter(Boolean)
-          .join(' ')
+        domainPillar: isIcc
+          ? `Beta: ICC Arrest Warrants (${item.caseNumber || 'Rome Statute'})`
+          : isOligarch
+            ? 'Beta: Tech & AI Power Brokers'
+            : 'Beta: World Leaders / VIPs',
+        source: isIcc ? 'International Criminal Court (icc-cpi.int) + Tier-1 OSINT' : (item.sourceName || item.source || 'Verified Tier-1 News Monitor'),
+        summary: iccSummary
       }
     };
   }
@@ -515,25 +680,26 @@ export function drawCanvasBetaLayers({
     }
   }
 
-  // 4. Individual Naval Warships + Color-Coded Oil Tankers, Cargo, Research & Patrol Ships
+  // 4. Individual Naval Warships & Carriers + Color-Coded Oil Tankers, Cargo, Research & Patrol Ships
   if (en.ships && Array.isArray(betaLayers.ships)) {
     for (const sh of betaLayers.ships) {
       const [sx, sy, vis] = projectPoint(Number(sh.lon), Number(sh.lat));
       if (!vis) continue;
       const vesselCategory = sh.vesselCategory || (sh.subtype === 'ais_vessel' ? 'cargo' : 'warship');
+      const isCarrier = Boolean(sh.isCarrier);
       const shipColor = sh.color || (vesselCategory === 'warship' ? '#ef4444' : vesselCategory === 'tanker' ? '#f59e0b' : '#22d3ee');
       const rad = ((Number(sh.heading) || 0) * Math.PI) / 180;
       ctx.save();
       ctx.translate(sx, sy);
       ctx.rotate(rad);
-      drawShipSilhouette(ctx, shipColor, vesselCategory, vesselCategory === 'warship' ? 0.96 : 0.84);
+      drawShipSilhouette(ctx, shipColor, vesselCategory, isCarrier ? 1.15 : vesselCategory === 'warship' ? 0.98 : 0.86, isCarrier);
       ctx.restore();
 
       hitPoints.push({
         x: sx,
         y: sy,
-        r: vesselCategory === 'warship' ? 11.5 : 9.5,
-        priority: vesselCategory === 'warship' ? 15 : 13,
+        r: isCarrier ? 13 : vesselCategory === 'warship' ? 11.5 : 9.5,
+        priority: isCarrier ? 16 : vesselCategory === 'warship' ? 15 : 13,
         tooltipType: 'generic',
         title: `${vesselCategory === 'warship' ? '⚓' : '🚢'} ${sh.name}`,
         details: {
@@ -547,10 +713,12 @@ export function drawCanvasBetaLayers({
     }
   }
 
-  // 5. Global Military, VIP & Civil Aircraft (Color-Coded Silhouettes + Larger Golden VIP)
+  // 5. Global Military, VIP & Civil Aircraft (Live Dead-Reckoned Positions + Silhouettes)
   if (en.aircraft && Array.isArray(betaLayers.aircraft)) {
+    const nowMs = Date.now();
     for (const ac of betaLayers.aircraft) {
-      const [sx, sy, vis] = projectPoint(Number(ac.lon), Number(ac.lat));
+      const livePos = propagateAircraftPosition(ac, nowMs);
+      const [sx, sy, vis] = projectPoint(livePos.lon, livePos.lat);
       if (!vis) continue;
       const rad = ((Number(ac.heading) || 0) * Math.PI) / 180;
       const isVip = ac.subtype === 'vip_gov';
@@ -580,63 +748,123 @@ export function drawCanvasBetaLayers({
         title: `✈️ ${ac.callsign} (${ac.aircraftType || 'ADS-B'})`,
         details: {
           Role: ac.roleLabel || 'ADS-B Track',
+          ...(ac.route ? { Route: ac.route } : {}),
           ...(ac.originCountry ? { Country: ac.originCountry } : {}),
           Altitude: ac.altFt != null ? `${ac.altFt.toLocaleString()} ft` : 'N/A',
           Speed: ac.speedKt != null ? `${ac.speedKt} kt` : 'N/A'
         },
-        payload: buildBetaEventPayload('aircraft', ac)
+        payload: buildBetaEventPayload('aircraft', { ...ac, lat: livePos.lat, lon: livePos.lon })
       });
     }
   }
 
-  // 6. World Leaders / VIPs (Verified Circular Portraits, Gold Ring)
+  // 6. World Leaders, Tech Oligarchs & ICC Warrants (Screen-Space Collision Solver + Hairline Tethers!)
+  const portraitNodes = [];
   if (en.vips && Array.isArray(betaLayers.vips)) {
     for (const vip of betaLayers.vips) {
       const [sx, sy, vis] = projectPoint(Number(vip.lon), Number(vip.lat));
       if (!vis) continue;
-      const img = vip.avatarUrl ? getVipAvatarImage(vip.avatarUrl, onAssetLoad) : null;
-      drawCircularPortrait(ctx, sx, sy, zoom >= 1.8 ? 14 : 11.5, img, vip.initials || 'VP', '#f59e0b');
-
-      hitPoints.push({
-        x: sx,
-        y: sy,
-        r: 13,
-        priority: 18,
-        tooltipType: 'generic',
-        title: `${vip.name}`,
-        details: {
-          Role: vip.role,
-          Location: vip.locationName,
-          Verified: vip.updatedAgo || 'Recent',
-          Source: vip.sourceName || vip.source
-        },
-        payload: buildBetaEventPayload('vip', vip)
+      portraitNodes.push({
+        kind: 'vip',
+        item: vip,
+        trueX: sx,
+        trueY: sy,
+        radius: zoom >= 1.8 ? 14 : 11.5,
+        borderColor: '#f59e0b',
+        priority: 18
       });
     }
   }
-
-  // 7. Global Tech & AI Oligarchs / Power Brokers (Circular Portraits, Purple Ring)
   if (en.oligarchs && Array.isArray(betaLayers.oligarchs)) {
     for (const ol of betaLayers.oligarchs) {
       const [sx, sy, vis] = projectPoint(Number(ol.lon), Number(ol.lat));
       if (!vis) continue;
-      const img = ol.avatarUrl ? getVipAvatarImage(ol.avatarUrl, onAssetLoad) : null;
-      drawCircularPortrait(ctx, sx, sy, zoom >= 1.8 ? 13.5 : 11, img, ol.initials || 'TO', '#a855f7');
+      portraitNodes.push({
+        kind: 'oligarch',
+        item: ol,
+        trueX: sx,
+        trueY: sy,
+        radius: zoom >= 1.8 ? 13.5 : 11,
+        borderColor: '#a855f7',
+        priority: 18
+      });
+    }
+  }
+  if (en.iccWarrants && Array.isArray(betaLayers.iccWarrants)) {
+    for (const w of betaLayers.iccWarrants) {
+      const [sx, sy, vis] = projectPoint(Number(w.lon), Number(w.lat));
+      if (!vis) continue;
+      portraitNodes.push({
+        kind: 'icc_warrant',
+        item: w,
+        trueX: sx,
+        trueY: sy,
+        radius: zoom >= 1.8 ? 14 : 11.5,
+        borderColor: '#dc2626',
+        priority: 19
+      });
+    }
+  }
+
+  if (portraitNodes.length > 0) {
+    const settledPortraits = resolvePortraitCollisions(portraitNodes, zoom >= 1.8 ? 30 : 25);
+
+    // Draw hairline tethers + exact true coordinate anchor dots first
+    ctx.save();
+    for (const node of settledPortraits) {
+      if (!node.displaced) continue;
+      ctx.beginPath();
+      ctx.moveTo(node.trueX, node.trueY);
+      ctx.lineTo(node.drawX, node.drawY);
+      ctx.strokeStyle = node.borderColor;
+      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(node.trueX, node.trueY, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = node.borderColor;
+      ctx.globalAlpha = 0.95;
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Draw each separated circular portrait and push exact clickable hit-point
+    for (const node of settledPortraits) {
+      const { kind, item, drawX, drawY, radius, borderColor, priority } = node;
+      const img = item.avatarUrl ? getVipAvatarImage(item.avatarUrl, onAssetLoad) : null;
+      drawCircularPortrait(
+        ctx,
+        drawX,
+        drawY,
+        radius,
+        img,
+        item.initials || (kind === 'oligarch' ? 'TO' : kind === 'icc_warrant' ? 'IC' : 'VP'),
+        borderColor
+      );
 
       hitPoints.push({
-        x: sx,
-        y: sy,
-        r: 13,
-        priority: 17,
+        x: drawX,
+        y: drawY,
+        r: radius + 2,
+        priority,
         tooltipType: 'generic',
-        title: `${ol.name}`,
-        details: {
-          Organization: ol.role,
-          Location: ol.locationName,
-          Verified: ol.updatedAgo || 'Recent',
-          Source: ol.sourceName || ol.source
-        },
-        payload: buildBetaEventPayload('oligarch', ol)
+        title: kind === 'icc_warrant' ? `⚖️ ${item.name} (${item.caseNumber})` : `${item.name}`,
+        details:
+          kind === 'icc_warrant'
+            ? {
+                Warrant: item.warrantStatus,
+                Case: `${item.caseNumber} (${item.warrantDate})`,
+                Location: item.locationName,
+                Verified: item.updatedAgo || 'Recent'
+              }
+            : {
+                [kind === 'oligarch' ? 'Organization' : 'Role']: item.role,
+                Location: item.locationName,
+                Verified: item.updatedAgo || 'Recent',
+                Source: item.sourceName || item.source
+              },
+        payload: buildBetaEventPayload(kind, item)
       });
     }
   }

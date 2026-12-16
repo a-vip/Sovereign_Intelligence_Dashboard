@@ -3,6 +3,33 @@ import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArc
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { RSS_FALLBACK, scrapeAllRss, fetchFederalRegisterAiSignals } from '@/lib/rssParser';
 import HISTORICAL_ARCHIVE from '@/data/historicalSignalsArchive.json';
+import LIVE_SIGNALS_SNAPSHOT from '@/data/liveSignalsSnapshot.json';
+
+const REMOTE_LIVE_SNAPSHOT_URL =
+  'https://raw.githubusercontent.com/a-vip/Sovereign_Intelligence_Dashboard/main/data/liveSignalsSnapshot.json';
+let remoteSnapshotCache = { fetchedAt: 0, events: [] };
+
+async function getRollingLiveSnapshotEvents() {
+  const now = Date.now();
+  if (remoteSnapshotCache.events.length > 0 && now - remoteSnapshotCache.fetchedAt < 5 * 60 * 1000) {
+    return remoteSnapshotCache.events;
+  }
+  try {
+    const res = await fetch(REMOTE_LIVE_SNAPSHOT_URL, {
+      headers: { 'User-Agent': 'SovereignObservatory/2.7' },
+      signal: AbortSignal.timeout(2200),
+      cache: 'no-store'
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (Array.isArray(json?.events) && json.events.length > 0) {
+        remoteSnapshotCache = { fetchedAt: now, events: json.events };
+        return json.events;
+      }
+    }
+  } catch {}
+  return Array.isArray(LIVE_SIGNALS_SNAPSHOT?.events) ? LIVE_SIGNALS_SNAPSHOT.events : [];
+}
 import { getRouteCache, setRouteCache, clearRouteCache } from '@/lib/cache';
 import { geocodeText, geocodeTextWithGeoNames, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
 import { stripHtmlToCleanText } from '@/lib/textClean';
@@ -200,7 +227,7 @@ export async function GET(request) {
 
     const emptyArchive = { ids: new Set(), urls: new Set(), titles: new Set() };
     const buildFreshPayload = async () => {
-      const [gdeltEvents, fedRegEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
+      const [gdeltEvents, fedRegEvents, rollingSnapshotEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
         Promise.race([
           fetchGdeltTechPolicy(),
           new Promise(resolve => setTimeout(() => resolve([]), 3000))
@@ -209,6 +236,7 @@ export async function GET(request) {
           fetchFederalRegisterAiSignals(20),
           new Promise(resolve => setTimeout(() => resolve([]), 2800))
         ]).catch(() => []),
+        getRollingLiveSnapshotEvents().catch(() => []),
         getEvents(ts).catch(() => []),
         Promise.resolve(loadStaticEvents()),
         getArchivedInfo().catch(() => emptyArchive),
@@ -224,7 +252,13 @@ export async function GET(request) {
           effectiveRss = [...(effectiveRss || []), ...liveRss];
         }
       }
-      const payloadArgs = { gdeltEvents: [...gdeltEvents, ...fedRegEvents], rawDbEvents, staticEvents, archivedInfo, dbRss: effectiveRss };
+      const payloadArgs = {
+        gdeltEvents: [...gdeltEvents, ...fedRegEvents],
+        rawDbEvents,
+        staticEvents: [...rollingSnapshotEvents, ...staticEvents],
+        archivedInfo,
+        dbRss: effectiveRss
+      };
       return payloadArgs;
     };
 
@@ -453,7 +487,7 @@ export async function GET(request) {
     }
 
     // Age-band balanced selection so 90d & all horizons showcase true longitudinal depth rather than flooding all slots with the last 7-14d
-    const maxPerHub = ts === 'all' ? 5 : ts === '90d' ? 4 : 3;
+    const maxPerHub = ts === 'all' ? 6 : ts === '90d' ? 5 : 4;
     const allDispersed = disperseCoLocatedEvents(deduplicated, maxPerHub);
     let balancedSlice = allDispersed;
     if (ts === '90d' && allDispersed.length > markerCap) {

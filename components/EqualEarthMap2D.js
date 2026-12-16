@@ -646,6 +646,15 @@ export default function EqualEarthMap2D({
     layerCache
   ]);
 
+  // Smooth live aircraft dead-reckoning animation tick on 2D Equal Earth map
+  useEffect(() => {
+    if (!active || !betaLayers?.enabled?.aircraft) return;
+    const id = setInterval(() => {
+      requestDraw();
+    }, 1200);
+    return () => clearInterval(id);
+  }, [active, betaLayers?.enabled?.aircraft, requestDraw]);
+
   const animateToView = useCallback(
     (targetZoom, targetPanX, targetPanY, durationMs = 480) => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);

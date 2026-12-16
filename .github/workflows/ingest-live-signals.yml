@@ -1,0 +1,41 @@
+name: Rolling Live OSINT Signals Ingestion
+
+on:
+  schedule:
+    - cron: '15 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingest-signals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies cleanly
+        run: npm ci --ignore-scripts
+
+      - name: Run multi-source rolling OSINT ingestion
+        env:
+          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+        run: node scripts/ingest-live-signals.mjs
+
+      - name: Commit updated live signals snapshot
+        run: |
+          git config user.name "sovdash-osint-bot"
+          git config user.email "bot@sovdash.com"
+          git add data/liveSignalsSnapshot.json
+          if git diff --cached --quiet; then
+            echo "Live signals snapshot unchanged."
+          else
+            git commit -m "chore(osint): 3h rolling live signals & RSS ingestion snapshot"
+            git push
+          fi

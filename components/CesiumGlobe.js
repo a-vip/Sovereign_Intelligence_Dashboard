@@ -5,7 +5,7 @@ import InteractiveCanvasGlobe3D from './InteractiveCanvasGlobe3D';
 import SupplyChainStageBar, { drawSupplyChainStageShape } from './SupplyChainStageBar';
 import { AiCaseLawLegendBar, disperseCaseLawCoords, createCaseLawBillboardCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import EthicsLayersLegendBar, { createEthicsBillboardCanvas } from './EthicsLayersLegendBar';
-import { createBetaBillboardCanvas, createVipAvatarBillboardCanvas, buildBetaEventPayload } from './BetaLayersHelper';
+import { createBetaBillboardCanvas, createVipAvatarBillboardCanvas, buildBetaEventPayload, propagateAircraftPosition } from './BetaLayersHelper';
 
 const SEV_COLORS = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
 const GOOGLE_API_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '').replace(/['"]/g, '');
@@ -4639,7 +4639,8 @@ export default function CesiumGlobe({
       if (!payload) return;
       try {
         let ent = null;
-        const initialImage = (kind === 'vip' || kind === 'oligarch')
+        const ringColor = kind === 'icc_warrant' ? '#dc2626' : kind === 'oligarch' ? '#a855f7' : '#f59e0b';
+        const initialImage = (kind === 'vip' || kind === 'oligarch' || kind === 'icc_warrant')
           ? createVipAvatarBillboardCanvas(item, (loadedCanvas) => {
               try {
                 if (!viewer.isDestroyed() && ent?.billboard) {
@@ -4647,14 +4648,28 @@ export default function CesiumGlobe({
                   viewer.scene.requestRender();
                 }
               } catch {}
-            }, kind === 'oligarch' ? '#a855f7' : '#f59e0b')
+            }, ringColor)
           : createBetaBillboardCanvas(kind, color, heading, extra);
+
+        const positionProp = kind === 'aircraft'
+          ? new Cesium.CallbackProperty(() => {
+              const live = propagateAircraftPosition(item, Date.now());
+              return Cesium.Cartesian3.fromDegrees(live.lon, live.lat, altM);
+            }, false)
+          : Cesium.Cartesian3.fromDegrees(lon, lat, altM);
+
+        const pixelOffset =
+          extra?.offsetPx && (extra.offsetPx.x || extra.offsetPx.y)
+            ? new Cesium.Cartesian2(extra.offsetPx.x, extra.offsetPx.y)
+            : Cesium.Cartesian2.ZERO;
+
         ent = viewer.entities.add({
           id: `${idPrefix}-${item.id || added.length}`,
           name: payload.title,
-          position: Cesium.Cartesian3.fromDegrees(lon, lat, altM),
+          position: positionProp,
           billboard: {
             image: initialImage,
+            pixelOffset,
             scaleByDistance: new Cesium.NearFarScalar(1.0e6, 1.05, 1.8e7, 0.72),
             horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
             verticalOrigin: Cesium.VerticalOrigin.CENTER,
@@ -4682,7 +4697,10 @@ export default function CesiumGlobe({
         betaLayers.ships.forEach((s, idx) => {
           const vesselCategory = s.vesselCategory || (s.subtype === 'ais_vessel' ? 'cargo' : 'warship');
           const shipColor = s.color || (vesselCategory === 'warship' ? '#ef4444' : vesselCategory === 'tanker' ? '#f59e0b' : '#22d3ee');
-          addPin(`beta-sh-${idx}`, 'ship', shipColor, s, s.heading || 0, 18000, { vesselCategory });
+          addPin(`beta-sh-${idx}`, 'ship', shipColor, s, s.heading || 0, 18000, {
+            vesselCategory,
+            isCarrier: Boolean(s.isCarrier)
+          });
         });
       }
       if (en.aircraft && Array.isArray(betaLayers.aircraft)) {
@@ -4692,19 +4710,53 @@ export default function CesiumGlobe({
           })
         );
       }
+
+      // Unified pixelOffset dispersion across VIPs, Tech Oligarchs & ICC Warrants so co-located faces remain separated
+      const portraitBatch = [];
       if (en.vips && Array.isArray(betaLayers.vips)) {
-        betaLayers.vips.forEach((v, idx) => addPin(`beta-vp-${idx}`, 'vip', '#f59e0b', v, 0, 22000));
+        betaLayers.vips.forEach((v, idx) => portraitBatch.push({ idPrefix: `beta-vp-${idx}`, kind: 'vip', color: '#f59e0b', item: v, altM: 22000 }));
       }
       if (en.oligarchs && Array.isArray(betaLayers.oligarchs)) {
-        betaLayers.oligarchs.forEach((o, idx) => addPin(`beta-ol-${idx}`, 'oligarch', '#a855f7', o, 0, 23000));
+        betaLayers.oligarchs.forEach((o, idx) => portraitBatch.push({ idPrefix: `beta-ol-${idx}`, kind: 'oligarch', color: '#a855f7', item: o, altM: 23000 }));
       }
+      if (en.iccWarrants && Array.isArray(betaLayers.iccWarrants)) {
+        betaLayers.iccWarrants.forEach((w, idx) => portraitBatch.push({ idPrefix: `beta-icc-${idx}`, kind: 'icc_warrant', color: '#dc2626', item: w, altM: 24500 }));
+      }
+      const geoBuckets = new Map();
+      for (const p of portraitBatch) {
+        const bKey = `${Math.round(Number(p.item.lat || 0) * 2)}_${Math.round(Number(p.item.lon || 0) * 2)}`;
+        if (!geoBuckets.has(bKey)) geoBuckets.set(bKey, []);
+        geoBuckets.get(bKey).push(p);
+      }
+      for (const group of geoBuckets.values()) {
+        group.forEach((p, idx) => {
+          let offsetPx = null;
+          if (group.length > 1) {
+            const angle = (idx / group.length) * Math.PI * 2 - Math.PI / 2;
+            const radius = group.length > 6 ? 34 : 26;
+            offsetPx = { x: Math.round(Math.cos(angle) * radius), y: Math.round(Math.sin(angle) * radius) };
+          }
+          addPin(p.idPrefix, p.kind, p.color, p.item, 0, p.altM, { offsetPx });
+        });
+      }
+
       betaEntitiesRef.current = added;
     } finally {
       try { if (!viewer.isDestroyed()) viewer.entities.resumeEvents(); } catch {}
       scheduleSceneRenders(viewer);
     }
 
-    return () => clearBeta();
+    let acTimer = null;
+    if (en.aircraft) {
+      acTimer = setInterval(() => {
+        try { if (!viewer.isDestroyed()) viewer.scene.requestRender(); } catch {}
+      }, 1500);
+    }
+
+    return () => {
+      if (acTimer) clearInterval(acTimer);
+      clearBeta();
+    };
   }, [betaLayers, scriptsLoaded, mapError, viewerReady, scheduleSceneRenders]);
 
   // K. NASA GIBS MODIS True Color Imagery Overlay (Cesium 3D HD)

@@ -882,6 +882,15 @@ export default function InteractiveCanvasGlobe3D({
     };
   }, [focusCoordinate, active, animateTo, requestDraw]);
 
+  // Smooth live aircraft dead-reckoning animation tick (matching live satellite tracking motion)
+  useEffect(() => {
+    if (!active || !betaLayers?.enabled?.aircraft) return;
+    const id = setInterval(() => {
+      requestDraw();
+    }, 1200);
+    return () => clearInterval(id);
+  }, [active, betaLayers?.enabled?.aircraft, requestDraw]);
+
   // Smoothly fly camera toward newly selected satellite (e.g. from ORBIT sidebar or clicking globe spacecraft)
   useEffect(() => {
     if (!active || !showSatellites || !selectedSatellite) {

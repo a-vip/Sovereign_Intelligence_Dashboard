@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { initDb, saveRssItems, saveEvents, getRssItems, getArchivedInfo, isEventArchived } from '@/lib/db';
 import { scrapeAllRss, fetchFederalRegisterAiSignals, RSS_FALLBACK, RSS_SOURCES } from '@/lib/rssParser';
+import LIVE_SIGNALS_SNAPSHOT from '@/data/liveSignalsSnapshot.json';
 import { clearRouteCache } from '@/lib/cache';
 import { decodeHtmlEntities, geocodeText } from '@/lib/geocoder';
 import { classifyTechPolicySignal } from '@/lib/policyClassifier';
@@ -9,8 +10,34 @@ import { stripHtmlToCleanText } from '@/lib/textClean';
 export const dynamic = 'force-dynamic';
 
 const STALE_REFRESH_MS = 45 * 60 * 1000; // Auto-refresh live feeds whenever DB is >45 min stale
+const REMOTE_LIVE_SNAPSHOT_URL =
+  'https://raw.githubusercontent.com/a-vip/Sovereign_Intelligence_Dashboard/main/data/liveSignalsSnapshot.json';
 let lastLiveScrapeAt = 0;
+let lastScrapedRssCache = [];
+let remoteRssCache = { fetchedAt: 0, items: [] };
 let inFlightScrape = null;
+
+async function getSnapshotRssItems() {
+  const now = Date.now();
+  if (remoteRssCache.items.length > 0 && now - remoteRssCache.fetchedAt < 5 * 60 * 1000) {
+    return remoteRssCache.items;
+  }
+  try {
+    const res = await fetch(REMOTE_LIVE_SNAPSHOT_URL, {
+      headers: { 'User-Agent': 'SovereignObservatory/2.7' },
+      signal: AbortSignal.timeout(2200),
+      cache: 'no-store'
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (Array.isArray(json?.rssItems) && json.rssItems.length > 0) {
+        remoteRssCache = { fetchedAt: now, items: json.rssItems };
+        return json.rssItems;
+      }
+    }
+  } catch {}
+  return Array.isArray(LIVE_SIGNALS_SNAPSHOT?.rssItems) ? LIVE_SIGNALS_SNAPSHOT.rssItems : [];
+}
 
 const ACADEMIC_SIDS = new Set(
   RSS_SOURCES.filter((s) => s.isAcademic).map((s) => s.id)
@@ -33,7 +60,8 @@ async function runLiveIngestPass() {
   ]);
 
   if (liveItems.length > 0) {
-    await saveRssItems(liveItems);
+    lastScrapedRssCache = liveItems;
+    await saveRssItems(liveItems).catch(() => {});
     const geoEvents = liveItems
       .filter((item) => item.hasExplicitLocation && item.latitude !== null && item.longitude !== null)
       .map((item) => ({
@@ -126,7 +154,21 @@ export async function GET(request) {
       status = 'database_swr';
     }
 
-    // 3. Robust self-healing fallback
+    // 3. Merge live-scraped memory cache & 3h GitHub rolling snapshot so RSS never drops to 8 fallback items
+    if (dbItems.length < 30) {
+      const snapshotRss = await getSnapshotRssItems().catch(() => []);
+      const seenUrl = new Set(dbItems.map((x) => String(x.url || '').toLowerCase()));
+      const extra = [...lastScrapedRssCache, ...snapshotRss].filter((x) => {
+        const u = String(x.url || '').toLowerCase();
+        if (!u || seenUrl.has(u)) return false;
+        seenUrl.add(u);
+        return true;
+      });
+      if (extra.length > 0) {
+        dbItems = [...dbItems, ...extra].slice(0, 240);
+        status = dbItems.length > 15 ? 'live_rolling_feed' : status;
+      }
+    }
     if (dbItems.length === 0) {
       dbItems = RSS_FALLBACK;
       status = 'curated';

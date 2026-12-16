@@ -25,6 +25,7 @@ const CensorshipPulseWidget = dynamic(() => import('./CensorshipPulseWidget'), {
 const ComputeSafetyWidget = dynamic(() => import('./ComputeSafetyWidget'), { ssr: false });
 const SovDashAiDrawer = dynamic(() => import('./SovDashAiDrawer'), { ssr: false });
 const QuotaLimitModal = dynamic(() => import('./QuotaLimitModal'), { ssr: false });
+const LiveWorldNewsManager = dynamic(() => import('./LiveWorldNewsWidget'), { ssr: false });
 
 const EMPTY_MILESTONES = [];
 
@@ -670,6 +671,7 @@ export default function LiveMap({
   const [showAiCaseLaw, setShowAiCaseLaw] = useState(false);
   const [showCensorshipPulse, setShowCensorshipPulse] = useState(false);
   const [showComputeSafety, setShowComputeSafety] = useState(false);
+  const [showLiveNews, setShowLiveNews] = useState(false);
   const hasSyncedBuiltInRef = useRef(false);
   const [isMapOptionsExpanded, setIsMapOptionsExpanded] = useState(false);
   const [isFeedCollapsed, setIsFeedCollapsed] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 900 : false));
@@ -1090,6 +1092,7 @@ export default function LiveMap({
   const [isBetaOverlaysExpanded, setIsBetaOverlaysExpanded] = useState(false);
   const [betaVipsEnabled, setBetaVipsEnabled] = useState(false);
   const [betaOligarchsEnabled, setBetaOligarchsEnabled] = useState(false);
+  const [betaIccWarrantsEnabled, setBetaIccWarrantsEnabled] = useState(false);
   const [betaAircraftEnabled, setBetaAircraftEnabled] = useState(false);
   const [betaShipsEnabled, setBetaShipsEnabled] = useState(false);
   const [betaFiresEnabled, setBetaFiresEnabled] = useState(false);
@@ -1099,6 +1102,7 @@ export default function LiveMap({
   const [betaData, setBetaData] = useState({
     vips: [],
     oligarchs: [],
+    iccWarrants: [],
     aircraft: [],
     ships: [],
     fires: [],
@@ -1126,6 +1130,33 @@ export default function LiveMap({
       })
       .catch(() => {});
   }, [betaOligarchsEnabled, betaData.oligarchs.length]);
+
+  useEffect(() => {
+    if (!betaIccWarrantsEnabled || betaData.iccWarrants.length > 0) return;
+    fetch('/api/beta/icc-warrants', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.warrants)) setBetaData((p) => ({ ...p, iccWarrants: d.warrants }));
+      })
+      .catch(() => {});
+  }, [betaIccWarrantsEnabled, betaData.iccWarrants.length]);
+
+  // Continuous 45s ADS-B polling when Global Aircraft overlay is active
+  useEffect(() => {
+    if (!betaAircraftEnabled) return;
+    const id = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      fetch('/api/beta/air-sea?mode=aircraft', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (Array.isArray(d?.aircraft) && d.aircraft.length > 0) {
+            setBetaData((p) => ({ ...p, aircraft: d.aircraft }));
+          }
+        })
+        .catch(() => {});
+    }, 45000);
+    return () => clearInterval(id);
+  }, [betaAircraftEnabled]);
 
   useEffect(() => {
     if (!(betaAircraftEnabled || betaShipsEnabled)) return;
@@ -1178,13 +1209,14 @@ export default function LiveMap({
     enabled: {
       vips: betaVipsEnabled,
       oligarchs: betaOligarchsEnabled,
+      iccWarrants: betaIccWarrantsEnabled,
       aircraft: betaAircraftEnabled,
       ships: betaShipsEnabled,
       fires: betaFiresEnabled,
       outages: betaOutagesEnabled,
       wingbitsGps: betaWingbitsGpsEnabled
     }
-  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaOligarchsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
+  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaOligarchsEnabled, betaIccWarrantsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
 
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
@@ -3417,6 +3449,7 @@ export default function LiveMap({
           aiLaborEnabled,
           betaVipsEnabled,
           betaOligarchsEnabled,
+          betaIccWarrantsEnabled,
           betaAircraftEnabled,
           betaShipsEnabled,
           betaFiresEnabled,
@@ -4203,6 +4236,7 @@ export default function LiveMap({
                       {[
                         { label: 'VIPs / World Leaders', icon: '👤', on: betaVipsEnabled, toggle: () => setBetaVipsEnabled(!betaVipsEnabled), color: '#f59e0b', count: betaData.vips.length },
                         { label: 'Tech & AI Oligarchs', icon: '💼', on: betaOligarchsEnabled, toggle: () => setBetaOligarchsEnabled(!betaOligarchsEnabled), color: '#a855f7', count: betaData.oligarchs.length },
+                        { label: 'ICC Arrest Warrants', icon: '⚖️', on: betaIccWarrantsEnabled, toggle: () => setBetaIccWarrantsEnabled(!betaIccWarrantsEnabled), color: '#dc2626', count: betaData.iccWarrants.length },
                         { label: 'Global Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
                         { label: 'Naval & Ships (USNI/AIS)', icon: '⚓', on: betaShipsEnabled, toggle: () => setBetaShipsEnabled(!betaShipsEnabled), color: '#38bdf8', count: betaData.ships.length },
                         { label: 'Active Fires (FIRMS)', icon: '🔥', on: betaFiresEnabled, toggle: () => setBetaFiresEnabled(!betaFiresEnabled), color: '#f97316', count: betaData.fires.length },
@@ -4251,6 +4285,7 @@ export default function LiveMap({
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     {[
                       { label: showMarkets ? 'DISABLE MARKETS' : 'MONITOR MARKETS', icon: '📊', on: showMarkets, toggle: () => setShowMarkets(!showMarkets), color: '#10b981' },
+                      { label: 'LIVE WORLD NEWS', icon: '📺', on: showLiveNews, toggle: () => setShowLiveNews(!showLiveNews), color: '#ef4444' },
                       { label: 'ENFORCEMENT TRACKER', icon: '⚖️', on: showLegislativeTracker, toggle: () => setShowLegislativeTracker(!showLegislativeTracker), color: '#a855f7' },
                       { label: 'AI CASE LAW', icon: '🏛️', on: showAiCaseLaw, toggle: () => setShowAiCaseLaw(!showAiCaseLaw), color: '#10b981' },
                       { label: 'SHUTDOWN & OONI PULSE', icon: '🔒', on: showCensorshipPulse, toggle: () => setShowCensorshipPulse(!showCensorshipPulse), color: '#f43f5e' },
@@ -4917,6 +4952,13 @@ export default function LiveMap({
           }}
         />
       )}
+
+      {/* Simultaneous Multi-Window Live World News Broadcast Wall */}
+      <LiveWorldNewsManager
+        isDirectoryOpen={showLiveNews}
+        onCloseDirectory={() => setShowLiveNews(false)}
+        isMobile={isMobile}
+      />
 
       {/* Strict Tier Quota Limit & Upgrade Modal */}
       {quotaModalState && (
