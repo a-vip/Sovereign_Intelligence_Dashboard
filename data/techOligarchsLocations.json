@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:00:12.416Z",
+  "updatedAt": "2026-12-16T21:04:56.200Z",
   "count": 25,
   "verifiedTravelCount": 0,
   "items": [
@@ -18,8 +18,8 @@
       "sourceName": "openai.com",
       "sourceUrl": "https://openai.com/news/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -37,8 +37,8 @@
       "sourceName": "anthropic.com",
       "sourceUrl": "https://www.anthropic.com/news",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -56,8 +56,8 @@
       "sourceName": "nvidianews.nvidia.com",
       "sourceUrl": "https://nvidianews.nvidia.com/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -75,8 +75,8 @@
       "sourceName": "x.ai",
       "sourceUrl": "https://x.ai/news",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -94,8 +94,8 @@
       "sourceName": "deepmind.google",
       "sourceUrl": "https://deepmind.google/discover/blog/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -113,8 +113,8 @@
       "sourceName": "blog.google",
       "sourceUrl": "https://blog.google/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -132,8 +132,8 @@
       "sourceName": "news.microsoft.com",
       "sourceUrl": "https://news.microsoft.com/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -151,8 +151,8 @@
       "sourceName": "about.fb.com",
       "sourceUrl": "https://about.fb.com/news/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -170,8 +170,8 @@
       "sourceName": "apple.com",
       "sourceUrl": "https://www.apple.com/newsroom/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -189,8 +189,8 @@
       "sourceName": "aboutamazon.com",
       "sourceUrl": "https://www.aboutamazon.com/news",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -208,8 +208,8 @@
       "sourceName": "oracle.com",
       "sourceUrl": "https://www.oracle.com/news/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -227,8 +227,8 @@
       "sourceName": "palantir.com",
       "sourceUrl": "https://www.palantir.com/newsroom/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -246,8 +246,8 @@
       "sourceName": "foundersfund.com",
       "sourceUrl": "https://foundersfund.com/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -265,8 +265,8 @@
       "sourceName": "anduril.com",
       "sourceUrl": "https://www.anduril.com/newsroom",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -284,8 +284,8 @@
       "sourceName": "mistral.ai",
       "sourceUrl": "https://mistral.ai/news/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -303,8 +303,8 @@
       "sourceName": "deepseek.com",
       "sourceUrl": "https://www.deepseek.com/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -322,8 +322,8 @@
       "sourceName": "tencent.com",
       "sourceUrl": "https://www.tencent.com/en-us/media.html",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -341,8 +341,8 @@
       "sourceName": "ir.baidu.com",
       "sourceUrl": "https://ir.baidu.com/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -360,8 +360,8 @@
       "sourceName": "huawei.com",
       "sourceUrl": "https://www.huawei.com/en/news",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -379,8 +379,8 @@
       "sourceName": "pr.tsmc.com",
       "sourceUrl": "https://pr.tsmc.com/english/latest-news",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -398,8 +398,8 @@
       "sourceName": "asml.com",
       "sourceUrl": "https://www.asml.com/en/news",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -417,8 +417,8 @@
       "sourceName": "group.softbank",
       "sourceUrl": "https://group.softbank/en/news/press",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -436,8 +436,8 @@
       "sourceName": "ril.com",
       "sourceUrl": "https://www.ril.com/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -455,8 +455,8 @@
       "sourceName": "news.samsung.com",
       "sourceUrl": "https://news.samsung.com/global/",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     },
     {
@@ -474,8 +474,8 @@
       "sourceName": "telegram.org",
       "sourceUrl": "https://telegram.org/blog",
       "headline": null,
-      "reportedAt": "2026-12-16T09:00:12.416Z",
-      "verifiedAt": "2026-12-16T09:00:12.416Z",
+      "reportedAt": "2026-12-16T21:04:56.199Z",
+      "verifiedAt": "2026-12-16T21:04:56.199Z",
       "provenance": "No foreign travel headline in Tier-1 outlets in the past 72h; positioned at primary executive hq seat."
     }
   ]
