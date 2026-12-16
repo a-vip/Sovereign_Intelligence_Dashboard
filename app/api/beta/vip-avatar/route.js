@@ -1,5 +1,27 @@
 import { NextResponse } from 'next/server';
-import { ALL_VIP_SLUGS } from '@/lib/vipRosters';
+import { ALL_VIP_SLUGS, ICC_WARRANT_SLUGS } from '@/lib/vipRosters';
+
+const ICC_SLUG_SET = new Set(ICC_WARRANT_SLUGS);
+
+function buildIccWarrantBadgeSvg(slug) {
+  const parts = String(slug || 'IC').replace(/[().]/g, '').split('_').filter(Boolean);
+  const initials = parts.length >= 2
+    ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+    : String(parts[0] || 'IC').slice(0, 2).toUpperCase();
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="iccBg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#3b0a14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#iccBg)"/>
+  <circle cx="120" cy="120" r="108" fill="none" stroke="#dc2626" stroke-width="5" opacity="0.85"/>
+  <path d="M120 42 V92 M94 56 H146 M94 56 L82 82 H106 Z M146 56 L134 82 H158 Z" stroke="#fca5a5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <text x="120" y="154" text-anchor="middle" fill="#ffffff" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="2">${initials}</text>
+  <text x="120" y="190" text-anchor="middle" fill="#f87171" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">ICC WARRANT</text>
+</svg>`;
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -188,6 +210,16 @@ export async function GET(request) {
 
     const result = await pending;
     if (result.status !== 200) {
+      if (ICC_SLUG_SET.has(slug)) {
+        const svg = buildIccWarrantBadgeSvg(slug);
+        return new NextResponse(svg, {
+          status: 200,
+          headers: {
+            'Content-Type': 'image/svg+xml; charset=utf-8',
+            'Cache-Control': 'public, s-maxage=3600, max-age=3600'
+          }
+        });
+      }
       return NextResponse.json({ error: result.error }, { status: result.status });
     }
 

@@ -21,7 +21,9 @@ import {
   Database,
   Building2,
   ShieldAlert,
-  Copy
+  Copy,
+  Image as ImageIcon,
+  Film
 } from 'lucide-react';
 import CitationProvenanceCard from './CitationProvenanceCard';
 import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
@@ -234,6 +236,7 @@ export default function EventDetailsWindow({
   }, [isDataCenter, event?.isFrontierCluster, event?.title, event?.name, event?.lat, event?.lon, event?.operator, event?.country]);
 
   const [showProvenance, setShowProvenance] = useState(false);
+  const [showMedia, setShowMedia] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [addressQuery, setAddressQuery] = useState('');
@@ -254,6 +257,7 @@ export default function EventDetailsWindow({
     lon: event.lon ?? '',
     source: event.details?.source || event.source || '',
     url: event.url || '',
+    mediaUrl: event.media?.[0]?.url || event.details?.media?.[0]?.url || event.imageUrl || event.details?.imageUrl || '',
     summary: event.details?.summary || event.summary || event.description || '',
     references: event.details?.references || []
   });
@@ -268,12 +272,22 @@ export default function EventDetailsWindow({
       lon: event.lon ?? '',
       source: event.details?.source || event.source || '',
       url: event.url || '',
+      mediaUrl: event.media?.[0]?.url || event.details?.media?.[0]?.url || event.imageUrl || event.details?.imageUrl || '',
       summary: event.details?.summary || event.summary || event.description || '',
       references: event.details?.references || []
     });
     setEditMode(false);
     setShowProvenance(false);
+    setShowMedia(false);
   }, [event]);
+
+  const eventMediaList = Array.isArray(event?.media) && event.media.length > 0
+    ? event.media
+    : Array.isArray(event?.details?.media) && event.details.media.length > 0
+      ? event.details.media
+      : (event?.imageUrl || event?.details?.imageUrl)
+        ? [{ type: 'image', url: event.imageUrl || event.details.imageUrl, caption: event.title }]
+        : [];
 
   const ethicsMeta = ETHICS_HEADER[event?.ethicsKind] || { label: 'Ethics & Society Node', color: '#a855f7' };
   const temporalTrackLabel = event?.track === 'law' ? 'Binding Law' : event?.track === 'institute' ? 'Safety Institute' : 'GW Compute';
@@ -361,6 +375,7 @@ export default function EventDetailsWindow({
             lat: parseFloat(editDraft.lat),
             lon: parseFloat(editDraft.lon),
             url: editDraft.url,
+            mediaUrl: editDraft.mediaUrl,
             summary: editDraft.summary
           };
 
@@ -384,8 +399,13 @@ export default function EventDetailsWindow({
         lon: parseFloat(editDraft.lon),
         source: editDraft.source,
         url: editDraft.url,
+        media: editDraft.mediaUrl ? [{ type: /\.mp4/i.test(editDraft.mediaUrl) ? 'video' : /\.gif/i.test(editDraft.mediaUrl) ? 'gif' : 'image', url: editDraft.mediaUrl, caption: editDraft.title }] : (event.media || []),
         preventFocus: true,
-        details: { ...(event.details || {}), summary: editDraft.summary }
+        details: {
+          ...(event.details || {}),
+          summary: editDraft.summary,
+          media: editDraft.mediaUrl ? [{ type: /\.mp4/i.test(editDraft.mediaUrl) ? 'video' : /\.gif/i.test(editDraft.mediaUrl) ? 'gif' : 'image', url: editDraft.mediaUrl, caption: editDraft.title }] : (event.details?.media || [])
+        }
       };
       if (onEventUpdate) onEventUpdate(saved);
       window.dispatchEvent(new CustomEvent('event_updated', { detail: saved }));
@@ -1424,6 +1444,80 @@ export default function EventDetailsWindow({
                   </div>
                 )}
 
+                {/* Collapsible Media & Visual Evidence Dropdown (before Sources) */}
+                {eventMediaList.length > 0 && (
+                  <div style={{ border: '1px solid var(--sov-border)', borderRadius: '8px', background: 'var(--sov-card-bg)', overflow: 'hidden' }}>
+                    <button
+                      type="button"
+                      onClick={() => setShowMedia((m) => !m)}
+                      style={{
+                        width: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        padding: '7px 10px',
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'var(--sov-text)',
+                        fontSize: '11.5px',
+                        fontWeight: 700,
+                        fontFamily: 'var(--font-jetbrains-fallback)',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        {eventMediaList.some((x) => x.type === 'video' || x.type === 'gif') ? (
+                          <Film size={13} color="var(--sov-accent)" />
+                        ) : (
+                          <ImageIcon size={13} color="var(--sov-accent)" />
+                        )}
+                        <span>MEDIA &amp; VISUAL EVIDENCE ({eventMediaList.length})</span>
+                      </span>
+                      {showMedia ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    </button>
+
+                    {showMedia && (
+                      <div style={{ padding: '8px 10px', borderTop: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                        {eventMediaList.map((mItem, idx) => {
+                          const mType = String(mItem?.type || 'image').toLowerCase();
+                          const mUrl = String(mItem?.url || '').trim();
+                          if (!mUrl) return null;
+                          return (
+                            <div key={`${mUrl}-${idx}`} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                              {mType === 'video' ? (
+                                <video
+                                  controls
+                                  playsInline
+                                  muted
+                                  preload="metadata"
+                                  poster={mItem.thumbnailUrl || undefined}
+                                  src={mUrl}
+                                  style={{ width: '100%', maxHeight: '230px', borderRadius: '6px', background: '#020617' }}
+                                />
+                              ) : (
+                                <a href={mUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'block', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--sov-border)' }}>
+                                  <img
+                                    src={mUrl}
+                                    alt={mItem.caption || event.title || 'Signal media'}
+                                    loading="lazy"
+                                    style={{ width: '100%', maxHeight: '230px', objectFit: 'cover', display: 'block' }}
+                                  />
+                                </a>
+                              )}
+                              {mItem.caption && (
+                                <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)', lineHeight: 1.4 }}>
+                                  {mItem.caption}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
                   {(event.url || event.ooniExplorerUrl) && (
                     <a
@@ -1555,6 +1649,80 @@ export default function EventDetailsWindow({
                 {event.paperRef && (
                   <div style={{ fontSize: '11px', color: 'var(--sov-muted)', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 9px' }}>
                     <strong>Reference:</strong> {event.paperRef}
+                  </div>
+                )}
+
+                {/* Collapsible Media & Visual Evidence Dropdown (before Sources) */}
+                {eventMediaList.length > 0 && (
+                  <div style={{ border: '1px solid var(--sov-border)', borderRadius: '8px', background: 'var(--sov-card-bg)', overflow: 'hidden' }}>
+                    <button
+                      type="button"
+                      onClick={() => setShowMedia((m) => !m)}
+                      style={{
+                        width: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        padding: '7px 10px',
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'var(--sov-text)',
+                        fontSize: '11.5px',
+                        fontWeight: 700,
+                        fontFamily: 'var(--font-jetbrains-fallback)',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        {eventMediaList.some((x) => x.type === 'video' || x.type === 'gif') ? (
+                          <Film size={13} color="var(--sov-accent)" />
+                        ) : (
+                          <ImageIcon size={13} color="var(--sov-accent)" />
+                        )}
+                        <span>MEDIA &amp; VISUAL EVIDENCE ({eventMediaList.length})</span>
+                      </span>
+                      {showMedia ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                    </button>
+
+                    {showMedia && (
+                      <div style={{ padding: '8px 10px', borderTop: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                        {eventMediaList.map((mItem, idx) => {
+                          const mType = String(mItem?.type || 'image').toLowerCase();
+                          const mUrl = String(mItem?.url || '').trim();
+                          if (!mUrl) return null;
+                          return (
+                            <div key={`${mUrl}-${idx}`} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                              {mType === 'video' ? (
+                                <video
+                                  controls
+                                  playsInline
+                                  muted
+                                  preload="metadata"
+                                  poster={mItem.thumbnailUrl || undefined}
+                                  src={mUrl}
+                                  style={{ width: '100%', maxHeight: '230px', borderRadius: '6px', background: '#020617' }}
+                                />
+                              ) : (
+                                <a href={mUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'block', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--sov-border)' }}>
+                                  <img
+                                    src={mUrl}
+                                    alt={mItem.caption || event.title || 'Signal media'}
+                                    loading="lazy"
+                                    style={{ width: '100%', maxHeight: '230px', objectFit: 'cover', display: 'block' }}
+                                  />
+                                </a>
+                              )}
+                              {mItem.caption && (
+                                <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)', lineHeight: 1.4 }}>
+                                  {mItem.caption}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -1805,6 +1973,13 @@ export default function EventDetailsWindow({
                 style={{ padding: '6px 8px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '12px' }}
               />
             </div>
+            <input
+              type="url"
+              value={editDraft.mediaUrl || ''}
+              onChange={(e) => setEditDraft((p) => ({ ...p, mediaUrl: e.target.value }))}
+              placeholder="Media image/GIF/MP4 URL (optional)..."
+              style={{ padding: '6px 8px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', color: 'var(--sov-text)', fontSize: '12px' }}
+            />
             <textarea
               rows={4}
               value={editDraft.summary}

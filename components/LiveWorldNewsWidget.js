@@ -13,27 +13,22 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UCIALMKvObZNtJ6AmdCLP7Lg', name: 'Bloomberg Television', country: 'United States / Global', flag: '🇺🇸', region: 'Global', color: '#38bdf8' },
   { id: 'UC5O114-PQNYkurlTg6hekZw', name: 'UN Web TV', country: 'United Nations HQ', flag: '🇺🇳', region: 'Global', color: '#0ea5e9' },
   // Europe & UK
-  { id: 'UC16niRr50-MSBwiO3YDb3RA', name: 'BBC News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#b91c1c' },
   { id: 'UCoMdktPbSTixAyNGwb-UYkQ', name: 'Sky News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#ef4444' },
-  { id: 'UC0vn8ISa4LKMunLbzaXLnOQ', name: 'GB News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#2563eb' },
+  { id: 'UC0vn8ISa4LKMunLbzaXLnOQ', name: 'GB News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#2563eb', officialLiveUrl: 'https://www.gbnews.com/watch-live' },
   { id: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', name: 'France 24 English', country: 'France', flag: '🇫🇷', region: 'Europe & UK', color: '#3b82f6' },
   { id: 'UCCCPCZNChQdGa9EkATeye4g', name: 'France 24 Français', country: 'France', flag: '🇫🇷', region: 'Europe & UK', color: '#1d4ed8' },
   { id: 'UCUdOoVWuWmgo1wByzcsyKDQ', name: 'France 24 Español', country: 'France / LatAm', flag: '🇫🇷', region: 'Europe & UK', color: '#0284c7' },
   { id: 'UCknLrEdhRCp1aegoMqRaCZg', name: 'DW News', country: 'Germany', flag: '🇩🇪', region: 'Europe & UK', color: '#22d3ee' },
   { id: 'UCT4Jg8h03dD0iN3Pb5L0PMA', name: 'DW Español', country: 'Germany / LatAm', flag: '🇩🇪', region: 'Europe & UK', color: '#06b6d4' },
   { id: 'UCSrZ3UV4jOidv8ppoVuvW9Q', name: 'Euronews', country: 'Pan-European', flag: '🇪🇺', region: 'Europe & UK', color: '#60a5fa' },
-  // Americas (US, Canada & Latin America)
-  { id: 'UCXIJgqnII2ZOINSWNOGFThA', name: 'Fox News', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#dc2626' },
+  // Americas (US & Latin America)
   { id: 'UCJg9wBPyKMNA5sRDnvzmkdg', name: 'LiveNOW from FOX', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#2563eb' },
   { id: 'UCBi2mrWuNuyYy4gbM6fU18Q', name: 'ABC News Live', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#38bdf8' },
   { id: 'UCeY0bbntWzzVIaj2z3QigXg', name: 'NBC News NOW', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#a855f7' },
   { id: 'UC8p1vwvWtl6T73JiExfWs1g', name: 'CBS News 24/7', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#6366f1' },
-  { id: 'UC6ZFN9Tx6xh-skXCuRHCDpQ', name: 'PBS NewsHour', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#0ea5e9' },
   { id: 'UCTln5ss6h6L_xNfMeujfPbg', name: 'Scripps News', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#14b8a6' },
-  { id: 'UCuFFtHWoLl5fauMMD5Ww2jA', name: 'CBC News', country: 'Canada', flag: '🇨🇦', region: 'Americas', color: '#ef4444' },
   { id: 'UCj6PcyLvpnIRT_2W_mwa9Aw', name: 'TN Todo Noticias', country: 'Argentina', flag: '🇦🇷', region: 'Americas', color: '#38bdf8' },
   { id: 'UCFxHplbcoJK9m70c4VyTIxg', name: 'MILENIO', country: 'Mexico', flag: '🇲🇽', region: 'Americas', color: '#10b981' },
-  { id: 'UCoa-D_VfMkFrCYodrOC9-mA', name: 'Band Jornalismo', country: 'Brazil', flag: '🇧🇷', region: 'Americas', color: '#22c55e' },
   { id: 'UCvdwhh_fDyWccR42-rReZLw', name: 'CNN Brasil', country: 'Brazil', flag: '🇧🇷', region: 'Americas', color: '#e11d48' },
   // Middle East
   { id: 'UC7fWeaHhqgM4Ry-RMpM2YYw', name: 'TRT World', country: 'Türkiye', flag: '🇹🇷', region: 'Middle East', color: '#14b8a6' },
@@ -44,17 +39,24 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UC_gUM8rL-Lrg6O3adPW9K1g', name: 'WION', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#f97316' },
   { id: 'UCZFMm1mMw0F81Z37aaEzTUA', name: 'NDTV 24x7', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#e11d48' },
   { id: 'UCYPvAwZP8pZhSMW8qs7cVCw', name: 'India Today', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#ea580c' },
+  { id: 'UCwqusr8YDwM-3mEYTDeJHzw', name: 'Republic World', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#dc2626' },
+  { id: 'UC6RJ7-PaXg6TIH2BzZfTV7w', name: 'Times Now', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#b91c1c' },
   { id: 'UC_vt34wimdCzdkrzVejwX9g', name: 'Geo News', country: 'Pakistan', flag: '🇵🇰', region: 'Asia-Pacific', color: '#16a34a' },
   { id: 'UCVgO39Bk5sMo66-6o6Spn6Q', name: 'ABC News Australia', country: 'Australia', flag: '🇦🇺', region: 'Asia-Pacific', color: '#0284c7' },
-  { id: 'UCCJBSLNtozkO-NqjpPZujiQ', name: 'TaiwanPlus News', country: 'Taiwan', flag: '🇹🇼', region: 'Asia-Pacific', color: '#6366f1' },
+  { id: 'UCgrNz-aDmcr2uuto8_DL2jg', name: 'CGTN', country: 'China / Global', flag: '🇨🇳', region: 'Asia-Pacific', color: '#ef4444' },
   // Africa & Global South
   { id: 'UC1_E8NeF5QHY2dtdLRBCCLA', name: 'Africanews', country: 'Republic of Congo / Pan-Africa', flag: '🌍', region: 'Africa', color: '#10b981' },
   { id: 'UCEXGDNclvmg6RW0vipJYsTQ', name: 'Channels Television', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#22c55e' },
   { id: 'UCyEJX-kSj0kOOCS7Qlq2G7g', name: 'ARISE News', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#f59e0b' },
+  { id: 'UCgp4A6I8LCWrhUzn-5SbKvA', name: 'TVC News', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#3b82f6' },
   { id: 'UC8yH-uI81UUtEMDsowQyx1g', name: 'SABC News', country: 'South Africa', flag: '🇿🇦', region: 'Africa', color: '#14b8a6' },
-  { id: 'UCI3RT5PGmdi1KVp9FG_CneA', name: 'eNCA', country: 'South Africa', flag: '🇿🇦', region: 'Africa', color: '#3b82f6' },
-  { id: 'UCKVsdeoHExltrWMuK0hOWmg', name: 'KTN News', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#dc2626' },
-  { id: 'UClLuu9p9zMmE4TDg8s2E2cQ', name: 'Citizen TV Kenya', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#16a34a' }
+  { id: 'UCKVsdeoHExltrWMuK0hOWmg', name: 'KTN News', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#dc2626' }
+];
+
+const OFFICIAL_EXTERNAL_BROADCASTS = [
+  { name: 'BBC News Live', flag: '🇬🇧', url: 'https://www.bbc.com/news/live' },
+  { name: 'CBC News Live', flag: '🇨🇦', url: 'https://www.cbc.ca/news/live' },
+  { name: 'Reuters Video', flag: '🌐', url: 'https://www.reuters.com/video/' }
 ];
 
 const REGION_TABS = ['All', 'Global', 'Europe & UK', 'Americas', 'Middle East', 'Asia-Pacific', 'Africa'];
@@ -83,6 +85,7 @@ function LiveStreamWindow({
   const interactionRef = useRef(null);
   const [embedUrl, setEmbedUrl] = useState(null);
   const [watchUrl, setWatchUrl] = useState(`https://www.youtube.com/channel/${win.channel.id}/live`);
+  const [streamStatusMsg, setStreamStatusMsg] = useState(null);
   const [resolving, setResolving] = useState(true);
   const [reloadTick, setReloadTick] = useState(0);
   const [isInteracting, setIsInteracting] = useState(false);
@@ -90,21 +93,24 @@ function LiveStreamWindow({
   useEffect(() => {
     let alive = true;
     setResolving(true);
+    setStreamStatusMsg(null);
     fetch(`/api/live-news/resolve?channelId=${encodeURIComponent(win.channel.id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!alive) return;
-        const baseEmbed =
-          d?.embedUrl ||
-          `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(win.channel.id)}&autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1`;
-        setEmbedUrl(baseEmbed);
+        if (d?.isLive && d?.embedUrl && d?.ownerVerified !== false) {
+          setEmbedUrl(d.embedUrl);
+          setStreamStatusMsg(null);
+        } else {
+          setEmbedUrl(null);
+          setStreamStatusMsg(d?.reason || `${win.channel.name} is currently off-air or embed-restricted on YouTube.`);
+        }
         if (d?.watchUrl) setWatchUrl(d.watchUrl);
       })
       .catch(() => {
         if (!alive) return;
-        setEmbedUrl(
-          `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(win.channel.id)}&autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1`
-        );
+        setEmbedUrl(null);
+        setStreamStatusMsg('Unable to verify live YouTube broadcast right now.');
       })
       .finally(() => {
         if (alive) setResolving(false);
@@ -112,7 +118,7 @@ function LiveStreamWindow({
     return () => {
       alive = false;
     };
-  }, [win.channel.id, reloadTick]);
+  }, [win.channel.id, reloadTick, win.channel.name]);
 
   const applyAudioState = useCallback(() => {
     if (!iframeRef.current) return;
@@ -351,9 +357,35 @@ function LiveStreamWindow({
       {/* Embedded Live Video Viewport */}
       {!win.minimized && (
         <div style={{ position: 'relative', flex: 1, background: '#020617', minHeight: 0 }}>
-          {resolving || !effectiveEmbedSrc ? (
+          {resolving ? (
             <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
-              TUNING LIVE FEED ({win.channel.name})...
+              VERIFYING {win.channel.name.toUpperCase()} STREAM...
+            </div>
+          ) : !effectiveEmbedSrc ? (
+            <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', textAlign: 'center', color: '#cbd5e1' }}>
+              <div style={{ fontSize: '11px', fontWeight: 800, color: '#f87171', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                STREAM OFF-AIR OR EMBED-BLOCKED
+              </div>
+              <div style={{ fontSize: '10.5px', color: '#94a3b8', maxWidth: '280px', lineHeight: 1.4 }}>
+                {streamStatusMsg || 'Owner-verification blocked playback of an unverified or off-air feed.'}
+              </div>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                <button
+                  type="button"
+                  onClick={() => setReloadTick((n) => n + 1)}
+                  style={{ background: 'rgba(56,189,248,0.16)', border: '1px solid #38bdf8', color: '#38bdf8', borderRadius: '5px', padding: '4px 10px', fontSize: '10px', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  Retry Verification
+                </button>
+                <a
+                  href={win.channel.officialLiveUrl || watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ background: 'rgba(239,68,68,0.18)', border: '1px solid #ef4444', color: '#fca5a5', borderRadius: '5px', padding: '4px 10px', fontSize: '10px', fontWeight: 700, textDecoration: 'none' }}
+                >
+                  Official Broadcast ↗
+                </a>
+              </div>
             </div>
           ) : (
             <iframe
@@ -808,6 +840,28 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
                 </button>
               );
             })}
+          </div>
+
+          {/* Official Direct Broadcast Links for Broadcasters Without Embeddable 24/7 YouTube Streams */}
+          <div style={{ padding: '8px 12px', borderTop: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '9px', fontWeight: 800, color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+              DIRECT PORTALS (NO 24/7 YT EMBED):
+            </span>
+            <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+              {OFFICIAL_EXTERNAL_BROADCASTS.map((ext) => (
+                <a
+                  key={ext.name}
+                  href={ext.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 7px', borderRadius: '999px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '9.5px', fontWeight: 700, textDecoration: 'none' }}
+                >
+                  <span>{ext.flag}</span>
+                  <span>{ext.name}</span>
+                  <ExternalLink size={9} />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       )}

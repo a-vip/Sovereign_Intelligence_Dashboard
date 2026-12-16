@@ -1534,6 +1534,48 @@ export default function LiveMap({
 
   const lastHorizonRef = useRef('7d');
   const [horizonMeta, setHorizonMeta] = useState(null);
+  const deepLinkHandledRef = useRef(false);
+
+  useEffect(() => {
+    if (deepLinkHandledRef.current || typeof window === 'undefined' || allFetchedEvents.length === 0) return;
+    const targetParam = new URLSearchParams(window.location.search).get('event');
+    if (!targetParam) {
+      deepLinkHandledRef.current = true;
+      return;
+    }
+    const cleanTarget = targetParam.replace(/^(db-|rss-)/, '');
+    const matchEvent = (list) =>
+      list.find((e) => {
+        const raw = String(e.id || '');
+        const clean = raw.replace(/^(db-|rss-)/, '');
+        return raw === targetParam || clean === cleanTarget;
+      });
+
+    const found = matchEvent(allFetchedEvents);
+    if (found) {
+      deepLinkHandledRef.current = true;
+      setSelectedEvent(found);
+      if (Number.isFinite(Number(found.lat)) && Number.isFinite(Number(found.lon))) {
+        setFocusCoordinate({ lat: Number(found.lat), lon: Number(found.lon), timestamp: Date.now() });
+      }
+      return;
+    }
+
+    // Fallback check against 90d window in case the Telegram link points to an older archived item
+    deepLinkHandledRef.current = true;
+    fetch('/api/events?timespan=90d', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const deeper = Array.isArray(d?.events) ? matchEvent(d.events) : null;
+        if (deeper) {
+          setSelectedEvent(deeper);
+          if (Number.isFinite(Number(deeper.lat)) && Number.isFinite(Number(deeper.lon))) {
+            setFocusCoordinate({ lat: Number(deeper.lat), lon: Number(deeper.lon), timestamp: Date.now() });
+          }
+        }
+      })
+      .catch(() => {});
+  }, [allFetchedEvents]);
 
   const fetchEvents = useCallback(async (refresh = false) => {
     if (!isVisible) return; // Don't fetch if tab is hidden

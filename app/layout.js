@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import AdminViewAsBanner from '@/components/AdminViewAsBanner';
 import PwaRegistrar from '@/components/PwaRegistrar';
+import AnalyticsScripts from '@/components/AnalyticsScripts';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -128,6 +129,7 @@ export default function RootLayout({ children }) {
         {children}
         <AdminViewAsBanner />
         <PwaRegistrar />
+        <AnalyticsScripts />
         <Analytics />
         <SpeedInsights />
       </body>

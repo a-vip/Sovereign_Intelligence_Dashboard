@@ -17,27 +17,51 @@ import {
   RefreshCw,
   Shield,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  LayoutDashboard,
+  BarChart3,
+  Radio,
+  Send,
+  Globe2,
+  Rss,
+  Stethoscope,
+  MessageSquare,
+  Users,
+  Bot
 } from 'lucide-react';
 import AdminAiConsole from './AdminAiConsole';
+import {
+  WpDashboardView,
+  WpAnalyticsSiteKitView,
+  WpSocialSourcesView,
+  WpTelegramView
+} from './AdminWpPanels';
 
 const CATEGORIES = ['Conflict', 'Humanitarian', 'Disaster', 'Economic', 'Surveillance', 'Political'];
 const SEVERITIES = [1, 2, 3, 4, 5];
 const SEV_COLORS = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
 
 const TABS = [
-  { id: 'events', label: 'Map Events' },
-  { id: 'rss', label: 'RSS Wire' },
-  { id: 'diagnostics', label: 'Diagnostics' },
-  { id: 'archive', label: 'Archive' },
-  { id: 'feedback', label: 'Feedback' },
-  { id: 'accounts', label: 'Users' },
-  { id: 'ai', label: 'SovDash AI' }
+  { id: 'dashboard', label: 'Dashboard', section: 'OVERVIEW', icon: LayoutDashboard },
+  { id: 'sitekit', label: 'Analytics & Site Kit', section: 'OVERVIEW', icon: BarChart3 },
+  { id: 'social', label: 'X / OSINT Feeds', section: 'DISPATCH', icon: Radio },
+  { id: 'telegram', label: 'Telegram Broadcast', section: 'DISPATCH', icon: Send },
+  { id: 'events', label: 'Map Events', section: 'REGISTRY', icon: Globe2 },
+  { id: 'rss', label: 'RSS Wire', section: 'REGISTRY', icon: Rss },
+  { id: 'diagnostics', label: 'Diagnostics', section: 'REGISTRY', icon: Stethoscope },
+  { id: 'archive', label: 'Archive', section: 'REGISTRY', icon: Archive },
+  { id: 'feedback', label: 'Feedback', section: 'REGISTRY', icon: MessageSquare },
+  { id: 'accounts', label: 'Users', section: 'REGISTRY', icon: Users },
+  { id: 'ai', label: 'SovDash AI', section: 'REGISTRY', icon: Bot }
 ];
 
 export default function AdminCMS({ currentUser, onClose }) {
-  const [activeTab, setActiveTab] = useState('events');
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [data, setData] = useState([]);
+  const [analyticsData, setAnalyticsData] = useState(null);
+  const [siteSettings, setSiteSettings] = useState(null);
+  const [socialSources, setSocialSources] = useState([]);
+  const [syncingSocial, setSyncingSocial] = useState(false);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState('');
@@ -108,6 +132,48 @@ export default function AdminCMS({ currentUser, onClose }) {
     if (activeTab === 'ai') return;
     setLoading(true);
     try {
+      const authHdr = { 'x-user-id': currentUser?.id || '' };
+      if (activeTab === 'dashboard' || activeTab === 'telegram') {
+        const [aRes, sRes, evRes] = await Promise.all([
+          fetch('/api/admin/analytics', { headers: authHdr }),
+          fetch('/api/admin/site-settings', { headers: authHdr }),
+          fetch('/api/admin/events?page=1&limit=3', { headers: authHdr })
+        ]);
+        if (aRes.ok) setAnalyticsData(await aRes.json());
+        if (sRes.ok) {
+          const sj = await sRes.json();
+          setSiteSettings(sj.settings || null);
+        }
+        if (evRes.ok) {
+          const ej = await evRes.json();
+          setData(ej.events || []);
+          setTotal(ej.total || 0);
+        }
+        return;
+      }
+
+      if (activeTab === 'sitekit') {
+        const [aRes, sRes] = await Promise.all([
+          fetch('/api/admin/analytics', { headers: authHdr }),
+          fetch('/api/admin/site-settings', { headers: authHdr })
+        ]);
+        if (aRes.ok) setAnalyticsData(await aRes.json());
+        if (sRes.ok) {
+          const sj = await sRes.json();
+          setSiteSettings(sj.settings || null);
+        }
+        return;
+      }
+
+      if (activeTab === 'social') {
+        const res = await fetch('/api/admin/social-sources', { headers: authHdr });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        setSocialSources(json.sources || []);
+        setTotal(json.total || 0);
+        return;
+      }
+
       let url;
       if (activeTab === 'events') url = `/api/admin/events?page=${page}&limit=${limit}&search=${encodeURIComponent(debouncedSearch)}`;
       else if (activeTab === 'rss') url = `/api/admin/rss?page=${page}&limit=${limit}&search=${encodeURIComponent(debouncedSearch)}`;
@@ -116,7 +182,7 @@ export default function AdminCMS({ currentUser, onClose }) {
       else if (activeTab === 'accounts') url = `/api/admin/users?page=${page}&limit=${limit}&search=${encodeURIComponent(debouncedSearch)}`;
       else url = `/api/admin/archive?page=${page}&limit=${limit}`;
 
-      const res = await fetch(url, { headers: { 'x-user-id': currentUser?.id || '' } });
+      const res = await fetch(url, { headers: authHdr });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
 
@@ -142,6 +208,76 @@ export default function AdminCMS({ currentUser, onClose }) {
       setLoading(false);
     }
   }, [activeTab, page, debouncedSearch, currentUser?.id]);
+
+  const handleSaveSiteSettings = async (form) => {
+    const res = await fetch('/api/admin/site-settings', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(form)
+    });
+    const j = await res.json();
+    if (!res.ok) {
+      showToast(`Save failed: ${j.error || res.status}`, 'error');
+      return;
+    }
+    setSiteSettings(j.settings);
+    showToast('Site Kit & Analytics settings saved cleanly');
+  };
+
+  const handleSyncSocialSources = async () => {
+    setSyncingSocial(true);
+    try {
+      const res = await fetch('/api/admin/social-sources?action=sync', { method: 'POST', headers });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || `HTTP ${res.status}`);
+      showToast(`Synced ${j.eventsCollected || 0} geocoded social OSINT signals across ${j.totalHandlesChecked || 0} handles`);
+      fetchData();
+    } catch (err) {
+      showToast(`Social sync error: ${err.message}`, 'error');
+    } finally {
+      setSyncingSocial(false);
+    }
+  };
+
+  const handleCreateSocialSource = async (payload) => {
+    const res = await fetch('/api/admin/social-sources', { method: 'POST', headers, body: JSON.stringify(payload) });
+    const j = await res.json();
+    if (!res.ok) {
+      showToast(j.error || 'Failed to add handle', 'error');
+      return;
+    }
+    showToast(`Added @${j.source?.handle}`);
+    fetchData();
+  };
+
+  const handleToggleSocialSource = async (src) => {
+    const res = await fetch('/api/admin/social-sources', {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ id: src.id, enabled: !src.enabled })
+    });
+    if (res.ok) {
+      showToast(`@${src.handle} ${!src.enabled ? 'enabled' : 'disabled'}`);
+      fetchData();
+    }
+  };
+
+  const handleUpdateSocialSource = async (id, patch) => {
+    const res = await fetch('/api/admin/social-sources', { method: 'PATCH', headers, body: JSON.stringify({ id, ...patch }) });
+    if (res.ok) {
+      showToast('Source updated');
+      fetchData();
+    }
+  };
+
+  const handleDeleteSocialSource = async (src) => {
+    if (!confirm(`Remove @${src.handle} from monitored X/OSINT sources?`)) return;
+    const res = await fetch(`/api/admin/social-sources?id=${src.id}`, { method: 'DELETE', headers });
+    if (res.ok) {
+      showToast(`Removed @${src.handle}`);
+      fetchData();
+    }
+  };
 
   useEffect(() => {
     fetchData();
@@ -575,41 +711,97 @@ export default function AdminCMS({ currentUser, onClose }) {
       <div
         style={{
           width: '100%',
-          maxWidth: '1200px',
-          height: 'min(90vh, 860px)',
+          maxWidth: '1280px',
+          height: 'min(92vh, 880px)',
           background: 'var(--sov-panel-bg)',
           border: '1px solid var(--sov-border)',
           borderRadius: '14px',
           boxShadow: 'var(--sov-shadow, 0 24px 60px rgba(0, 0, 0, 0.55))',
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: 'row',
           overflow: 'hidden'
         }}
       >
-        {/* Top Bar */}
-        <header
+        {/* WordPress-Style Left Dark Sidebar (Desktop) */}
+        <aside
+          className="hidden md:flex"
           style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '12px',
-            flexWrap: 'wrap',
-            padding: '14px 18px',
-            borderBottom: '1px solid var(--sov-border)',
-            background: 'var(--sov-card-bg)'
+            width: '216px',
+            flexShrink: 0,
+            background: '#1d2327',
+            borderRight: '1px solid rgba(148,163,184,0.18)',
+            flexDirection: 'column',
+            padding: '14px 8px',
+            gap: '4px',
+            color: '#f0f0f1',
+            overflowY: 'auto'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Shield size={18} style={{ color: 'var(--sov-accent)' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 10px 12px', borderBottom: '1px solid rgba(255,255,255,0.08)', marginBottom: '4px' }}>
+            <Shield size={18} color="#38bdf8" />
             <div>
-              <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.02em' }}>
-                Sovereign Observatory CMS
-              </div>
-              <div style={{ fontSize: '11px', color: 'var(--sov-muted)' }}>
-                Verified Signal Registry, Diagnostics &amp; Moderation Console · {total.toLocaleString()} records
-              </div>
+              <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#ffffff' }}>WP-Admin</div>
+              <div style={{ fontSize: '9.5px', color: '#9ca3af' }}>SovDash Control Plane</div>
             </div>
           </div>
+          {TABS.map((t) => {
+            const Icon = t.icon;
+            const active = activeTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '9px',
+                  width: '100%',
+                  textAlign: 'left',
+                  padding: '8px 11px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  borderLeft: active ? '3px solid #38bdf8' : '3px solid transparent',
+                  background: active ? '#2271b1' : 'transparent',
+                  color: active ? '#ffffff' : '#dcdcde',
+                  fontSize: '12px',
+                  fontWeight: active ? 700 : 500,
+                  cursor: 'pointer'
+                }}
+              >
+                {Icon && <Icon size={14} />}
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
+        </aside>
+
+        {/* Main Workspace Pane */}
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+          {/* Top Bar */}
+          <header
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '12px',
+              flexWrap: 'wrap',
+              padding: '12px 18px',
+              borderBottom: '1px solid var(--sov-border)',
+              background: 'var(--sov-card-bg)'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Shield size={18} style={{ color: 'var(--sov-accent)' }} />
+              <div>
+                <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.02em' }}>
+                  Sovereign Observatory Admin · {TABS.find((x) => x.id === activeTab)?.label || 'Console'}
+                </div>
+                <div style={{ fontSize: '11px', color: 'var(--sov-muted)' }}>
+                  Analytics, X/OSINT Feeds, Telegram Dispatch &amp; Signal Moderation
+                </div>
+              </div>
+            </div>
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
             <button
@@ -677,43 +869,43 @@ export default function AdminCMS({ currentUser, onClose }) {
           </div>
         </header>
 
-        {/* Navigation Tabs + Search Controls */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '10px',
-            padding: '12px 18px',
-            borderBottom: '1px solid var(--sov-border)'
-          }}
-        >
-          <div className="sov-subnav-scroll" style={{ flex: '1 1 420px' }}>
-            {TABS.map((t) => {
-              const active = activeTab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setActiveTab(t.id)}
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: '7px',
-                    border: active ? '1px solid var(--sov-accent)' : '1px solid var(--sov-border)',
-                    background: active ? 'var(--sov-card-bg)' : 'transparent',
-                    color: active ? 'var(--sov-accent)' : 'var(--sov-text)',
-                    fontSize: '11.5px',
-                    fontWeight: active ? 800 : 600,
-                    whiteSpace: 'nowrap',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {t.label}
-                </button>
-              );
-            })}
-          </div>
+          {/* Mobile Compact Tabs + Contextual Search/Diagnostics Controls */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '10px',
+              padding: '9px 18px',
+              borderBottom: '1px solid var(--sov-border)'
+            }}
+          >
+            <div className="sov-subnav-scroll md:hidden" style={{ flex: '1 1 100%' }}>
+              {TABS.map((t) => {
+                const active = activeTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setActiveTab(t.id)}
+                    style={{
+                      padding: '5px 10px',
+                      borderRadius: '7px',
+                      border: active ? '1px solid var(--sov-accent)' : '1px solid var(--sov-border)',
+                      background: active ? 'var(--sov-card-bg)' : 'transparent',
+                      color: active ? 'var(--sov-accent)' : 'var(--sov-text)',
+                      fontSize: '11px',
+                      fontWeight: active ? 800 : 600,
+                      whiteSpace: 'nowrap',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
 
           {['events', 'rss', 'accounts'].includes(activeTab) && (
             <div style={{ position: 'relative', flex: '0 1 280px', minWidth: '200px' }}>
@@ -817,7 +1009,32 @@ export default function AdminCMS({ currentUser, onClose }) {
 
         {/* Scrollable Content List */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {activeTab === 'ai' ? (
+          {activeTab === 'dashboard' ? (
+            <WpDashboardView
+              analytics={analyticsData}
+              onNavigate={setActiveTab}
+              onRunSocialSync={handleSyncSocialSources}
+              syncingSocial={syncingSocial}
+            />
+          ) : activeTab === 'sitekit' ? (
+            <WpAnalyticsSiteKitView
+              analytics={analyticsData}
+              siteSettings={siteSettings}
+              onSaveSettings={handleSaveSiteSettings}
+            />
+          ) : activeTab === 'social' ? (
+            <WpSocialSourcesView
+              sources={socialSources}
+              syncing={syncingSocial}
+              onSyncNow={handleSyncSocialSources}
+              onCreate={handleCreateSocialSource}
+              onToggle={handleToggleSocialSource}
+              onUpdate={handleUpdateSocialSource}
+              onDelete={handleDeleteSocialSource}
+            />
+          ) : activeTab === 'telegram' ? (
+            <WpTelegramView sampleEvent={data?.[0]} siteSettings={siteSettings} />
+          ) : activeTab === 'ai' ? (
             <AdminAiConsole currentUser={currentUser} onToast={showToast} />
           ) : loading ? (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '48px', color: 'var(--sov-muted)', fontSize: '13px' }}>
@@ -1059,6 +1276,7 @@ export default function AdminCMS({ currentUser, onClose }) {
             </button>
           </div>
         </footer>
+        </div>
       </div>
 
       {/* Shared Edit / Create / Coordinate Fix Modal */}

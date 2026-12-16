@@ -275,6 +275,18 @@ async function main() {
     }
   }
 
+  // 3b) Authoritative X / OSINT Handles (Bluesky/Telegram/Google News X-status/FxTwitter media)
+  try {
+    const { ingestEnabledSocialSources } = await import('../lib/socialOsintIngestor.js');
+    const socialRes = await ingestEnabledSocialSources({ persistToDb: false, maxHandles: 24 });
+    for (const ev of socialRes.events || []) {
+      addEvent(ev);
+    }
+    console.log(`[ingest-live] Social OSINT handles checked=${socialRes.totalHandlesChecked}, events=${socialRes.eventsCollected}`);
+  } catch (socErr) {
+    console.warn('[ingest-live] Social OSINT ingest skipped:', socErr.message);
+  }
+
   const uniqueEvents = Array.from(new Set(eventsByKey.values()))
     .sort((a, b) => Date.parse(b.original_post_time) - Date.parse(a.original_post_time))
     .slice(0, 450);
