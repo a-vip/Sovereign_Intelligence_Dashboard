@@ -575,7 +575,7 @@ async function fetchDigitrafficAisVessels() {
           heading: Number.isFinite(Number(props.cog)) ? Math.round(Number(props.cog)) : 0,
           summary: `${flag} ${country} · ${vesselName} (MMSI ${mmsi}${meta.imo ? `, IMO ${meta.imo}` : ''}) — ${cls.categoryLabel}, SOG ${sog.toFixed(1)} kt, COG ${Math.round(Number(props.cog) || 0)}°${dest ? `, Destination: ${dest}` : ''}.`,
           source: 'Digitraffic Live AIS + Vessel Registry',
-          sourceUrl: `https://www.marinetraffic.com/en/ais/details/ships/mmsi:${mmsi}`,
+          sourceUrl: `https://www.vesselfinder.com/vessels/details/${encodeURIComponent(mmsi)}`,
           provenance: 'Live Open AIS Transponder + IMO/MMSI Flag Classification',
           updatedAt: json.dataUpdatedTime || new Date().toISOString()
         }

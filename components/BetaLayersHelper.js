@@ -416,28 +416,41 @@ export function buildBetaEventPayload(kind, item) {
   if (kind === 'vip' || kind === 'oligarch' || kind === 'icc_warrant') {
     const isOligarch = kind === 'oligarch';
     const isIcc = kind === 'icc_warrant';
-    const timingLine = item.updatedAgo
-      ? `Last verified ${item.updatedAgo}${item.reportedAt ? ` (report dated ${String(item.reportedAt).slice(0, 10)})` : ''}.`
-      : '';
-    const refLine = item.sourceName || item.source
-      ? `Primary Verification Source: ${item.sourceName || item.source}.`
-      : '';
-    const iccSummary = isIcc
+    const verifiedLine = item.updatedAgo
+      ? `${item.updatedAgo}${item.reportedAt ? ` (${String(item.reportedAt).slice(0, 10)})` : ''}`
+      : item.reportedAt
+        ? String(item.reportedAt).slice(0, 10)
+        : 'Current Watchlist';
+    const primarySource = isIcc
+      ? (item.sourceName || 'International Criminal Court (icc-cpi.int)')
+      : (item.sourceName || item.source || 'Verified Tier-1 News Monitor');
+    const resolvedUrl = isIcc
+      ? (item.sourceUrl || item.iccUrl || 'https://www.icc-cpi.int/cases')
+      : (item.sourceUrl || `https://news.google.com/search?q=${encodeURIComponent(item.name || '')}`);
+
+    const structuredRows = isIcc
       ? [
-          `${item.warrantStatus || 'ICC Arrest Warrant'} · Case ${item.caseNumber || 'ICC'} (${item.warrantDate || ''}).`,
-          item.situation ? `${item.situation}.` : '',
-          item.charges ? `Charges: ${item.charges}` : '',
-          timingLine,
-          refLine,
-          item.headline ? `Latest Verification: "${item.headline}"` : ''
-        ].filter(Boolean).join(' ')
+          { label: 'Subject / Role', value: `${item.name || 'Subject'}${item.role ? ` · ${item.role}` : ''}` },
+          { label: 'Warrant Status', value: item.warrantStatus || 'ICC Arrest Warrant', accent: '#ef4444' },
+          { label: 'Case / Date', value: `${item.caseNumber || 'ICC'}${item.warrantDate ? ` (${item.warrantDate})` : ''}` },
+          item.situation ? { label: 'ICC Situation', value: item.situation } : null,
+          item.charges ? { label: 'Alleged Charges', value: item.charges } : null,
+          { label: 'Last Known Location', value: item.locationName || item.country || 'International' },
+          { label: 'Last Verified', value: verifiedLine },
+          { label: 'Primary Source', value: primarySource },
+          item.headline ? { label: 'Evidence Headline', value: item.headline } : null
+        ].filter(Boolean)
       : [
-          timingLine,
-          refLine,
-          item.provenance || '',
-          item.status ? `Status: ${item.status}.` : '',
-          item.headline ? `Evidence Headline: "${item.headline}"` : ''
-        ].filter(Boolean).join(' ');
+          { label: isOligarch ? 'Principal / Executive' : 'Leader / Official', value: `${item.name || 'Principal'}${item.role ? ` · ${item.role}` : ''}` },
+          { label: 'Tracked Location', value: item.locationName || item.country || 'Global' },
+          item.status ? { label: 'Posture / Status', value: item.status, accent: '#f59e0b' } : null,
+          { label: 'Last Verified', value: verifiedLine },
+          { label: 'Primary Source', value: primarySource },
+          item.provenance ? { label: 'Provenance', value: item.provenance } : null,
+          item.headline ? { label: 'Evidence Headline', value: item.headline } : null
+        ].filter(Boolean);
+
+    const summaryText = structuredRows.map((r) => `${r.label}: ${r.value}`).join('\n');
 
     return {
       id: item.id,
@@ -450,8 +463,8 @@ export function buildBetaEventPayload(kind, item) {
       avatarUrl: item.avatarUrl || null,
       vipName: item.name,
       vipRole: item.role,
-      source: isIcc ? (item.sourceName || 'International Criminal Court (icc-cpi.int)') : (item.sourceName || item.source || 'Verified News & Official Wire Monitor'),
-      url: (isIcc ? (item.sourceUrl || item.iccUrl) : item.sourceUrl) || 'https://www.icc-cpi.int/',
+      source: primarySource,
+      url: resolvedUrl,
       timestamp: item.verifiedAt || item.updatedAt || new Date().toISOString(),
       isBetaOverlay: true,
       details: {
@@ -460,14 +473,35 @@ export function buildBetaEventPayload(kind, item) {
           : isOligarch
             ? 'Beta: Tech & AI Power Brokers'
             : 'Beta: World Leaders / VIPs',
-        source: isIcc ? 'International Criminal Court (icc-cpi.int) + Tier-1 OSINT' : (item.sourceName || item.source || 'Verified Tier-1 News Monitor'),
-        summary: iccSummary
+        source: primarySource,
+        structuredRows,
+        summary: summaryText
       }
     };
   }
   if (kind === 'aircraft') {
-    const flagStr = item.countryFlag ? `${item.countryFlag} ` : '';
     const acName = item.specificAircraftName || item.aircraftType || 'ADS-B Aircraft';
+    const nationStr = [item.countryFlag, item.countryName].filter(Boolean).join(' ') || item.originCountry || 'Unknown';
+    const telemetryLine = [
+      item.altFt != null ? `Alt ${item.altFt.toLocaleString()} ft` : null,
+      item.speedKt != null ? `Speed ${item.speedKt} kt` : null,
+      `Heading ${item.heading ?? 0}°`
+    ].filter(Boolean).join(' · ');
+    const acSourceUrl =
+      item.sourceUrl ||
+      (item.hex ? `https://globe.adsb.lol/?icao=${encodeURIComponent(String(item.hex).toLowerCase())}` : 'https://globe.adsb.lol/');
+
+    const structuredRows = [
+      { label: 'Aircraft', value: `${acName}${item.aircraftType ? ` (${item.aircraftType})` : ''}` },
+      { label: 'Nation / Flag', value: nationStr },
+      item.operatorUnit ? { label: 'Operator / Wing', value: item.operatorUnit } : null,
+      item.vipNote ? { label: 'Mission Profile', value: item.vipNote, accent: '#fbbf24' } : null,
+      { label: 'ICAO Hex / Tail', value: `${item.hex || 'N/A'}${item.registration ? ` · ${item.registration}` : ''}` },
+      item.route ? { label: 'Flight Route', value: item.route } : null,
+      { label: 'Flight Telemetry', value: telemetryLine },
+      { label: 'Source', value: item.source || 'ADS-B Live Telemetry' }
+    ].filter(Boolean);
+
     return {
       id: item.id,
       title: `✈️ ${item.callsign} · ${acName}`,
@@ -480,24 +514,38 @@ export function buildBetaEventPayload(kind, item) {
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'ADS-B Live Telemetry',
-      url: item.sourceUrl || 'https://globe.adsb.lol/',
+      url: acSourceUrl,
       timestamp: item.updatedAt || new Date().toISOString(),
       isBetaOverlay: true,
       details: {
         domainPillar: item.operatorUnit ? `Beta Aircraft · ${item.operatorUnit}` : 'Beta: Global Aircraft Telemetry',
         source: item.source || 'ADS-B Feed',
-        summary: [
-          `Aircraft: ${acName}${item.aircraftType ? ` (${item.aircraftType})` : ''}.`,
-          item.countryName ? `Nation / Flag: ${item.countryName}.` : '',
-          item.operatorUnit ? `Operator / Wing: ${item.operatorUnit}.` : '',
-          item.vipNote ? `Mission Profile: ${item.vipNote}` : '',
-          `ICAO Hex: ${item.hex || 'N/A'}${item.registration ? ` | Tail: ${item.registration}` : ''}${item.route ? ` | Route: ${item.route}` : ''} | Altitude: ${item.altFt != null ? `${item.altFt.toLocaleString()} ft` : 'N/A'} | Ground Speed: ${item.speedKt != null ? `${item.speedKt} kt` : 'N/A'} | Heading: ${item.heading ?? 0}°`
-        ].filter(Boolean).join(' ')
+        structuredRows,
+        summary: structuredRows.map((r) => `${r.label}: ${r.value}`).join('\n')
       }
     };
   }
   if (kind === 'ship') {
     const isWarship = item.vesselCategory === 'warship';
+    const nationStr = [item.countryFlag, item.countryName].filter(Boolean).join(' ') || 'International';
+    const shipSourceUrl =
+      item.sourceUrl ||
+      item.url ||
+      (item.mmsi ? `https://www.vesselfinder.com/vessels/details/${encodeURIComponent(item.mmsi)}` : 'https://news.usni.org/category/fleet-tracker');
+
+    const structuredRows = [
+      { label: 'Vessel / Unit', value: item.name || 'Maritime Vessel' },
+      { label: 'Class / Category', value: item.vesselClass || item.categoryLabel || (isWarship ? 'Naval Warship' : 'Merchant Vessel') },
+      { label: 'Flag / Nation', value: nationStr },
+      item.theater ? { label: 'Fleet / Theater', value: item.theater } : null,
+      item.mmsi ? { label: 'MMSI / IMO', value: `${item.mmsi}${item.imo ? ` · IMO ${item.imo}` : ''}` } : null,
+      { label: 'Position · Speed · Heading', value: `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°${item.speedKt != null ? ` · ${item.speedKt} kt` : ''} · ${item.heading ?? 0}°` },
+      item.destination ? { label: 'AIS Destination', value: item.destination } : null,
+      item.provenance ? { label: 'Verification', value: item.provenance } : null,
+      item.summary ? { label: 'Operational Context', value: item.summary } : null,
+      { label: 'Source', value: item.source || 'Naval & AIS Tracker' }
+    ].filter(Boolean);
+
     return {
       id: item.id,
       title: `${isWarship ? '⚓' : '🚢'} ${item.name}`,
@@ -510,37 +558,60 @@ export function buildBetaEventPayload(kind, item) {
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'Naval & AIS Tracker',
-      url: item.sourceUrl || 'https://news.usni.org/category/fleet-tracker',
+      url: shipSourceUrl,
       timestamp: item.updatedAt || new Date().toISOString(),
       isBetaOverlay: true,
       details: {
         domainPillar: item.categoryLabel || (isWarship ? 'Beta: Military Warship' : 'Beta: Live Maritime Vessel'),
         source: item.source || 'Naval & AIS Feed',
-        summary: `${item.provenance ? `${item.provenance}. ` : ''}${item.summary || 'Tracked maritime vessel / naval group.'}`
+        structuredRows,
+        summary: structuredRows.map((r) => `${r.label}: ${r.value}`).join('\n')
       }
     };
   }
   if (kind === 'fire') {
+    const fireUrl =
+      item.sourceUrl ||
+      `https://firms.modaps.eosdis.nasa.gov/map/#d:24hrs;@${Number(item.lon).toFixed(2)},${Number(item.lat).toFixed(2)},10z`;
+    const structuredRows = [
+      { label: 'Thermal Event', value: item.title || 'Active Thermal Anomaly' },
+      { label: 'Fire Radiative Power', value: item.frp ? `${item.frp} MW (FRP)` : 'Active Thermal Detection', accent: '#f97316' },
+      item.confidence != null ? { label: 'Detection Confidence', value: `${item.confidence}%` } : null,
+      { label: 'Sensor / Satellite', value: item.satellite || 'VIIRS / MODIS' },
+      { label: 'Detection Date', value: String(item.date || new Date().toISOString()).slice(0, 10) },
+      { label: 'Coordinates', value: `${Number(item.lat).toFixed(3)}°, ${Number(item.lon).toFixed(3)}°` },
+      { label: 'Source', value: item.source || 'NASA FIRMS MODIS C6.1' }
+    ].filter(Boolean);
+
     return {
       id: item.id,
       title: `🔥 ${item.title || 'Active Thermal Anomaly'}`,
       category: 'Disaster',
-      severity: 3,
+      severity: item.frp >= 80 ? 4 : 3,
       location: `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`,
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'NASA FIRMS MODIS C6.1',
-      url: item.sourceUrl || 'https://firms.modaps.eosdis.nasa.gov/map/',
+      url: fireUrl,
       timestamp: item.date || new Date().toISOString(),
       isBetaOverlay: true,
       details: {
         domainPillar: 'Beta: NASA FIRMS Worldwide Fires',
         source: item.source || 'NASA FIRMS',
-        summary: `Satellite-detected active thermal / fire hotspot (${item.frp ? `FRP: ${item.frp} MW` : 'Active'}${item.confidence ? ` | Confidence: ${item.confidence}%` : ''}${item.satellite ? ` | Satellite: ${item.satellite}` : ''}).`
+        structuredRows,
+        summary: structuredRows.map((r) => `${r.label}: ${r.value}`).join('\n')
       }
     };
   }
   if (kind === 'outage') {
+    const structuredRows = [
+      { label: 'Network Event', value: item.title || 'Internet Routing Disruption' },
+      { label: 'Region / Country', value: item.country || 'Network Corridor' },
+      item.score ? { label: 'Disruption Score', value: `${Math.round(item.score)}`, accent: '#f43f5e' } : null,
+      { label: 'Coordinates', value: `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°` },
+      { label: 'Source', value: item.source || 'Cloudflare Radar / IODA' }
+    ].filter(Boolean);
+
     return {
       id: item.id,
       title: `⚡ ${item.title || 'Internet Routing Disruption'}`,
@@ -556,11 +627,25 @@ export function buildBetaEventPayload(kind, item) {
       details: {
         domainPillar: 'Beta: Cloudflare Radar Outages',
         source: item.source || 'Cloudflare Radar / IODA',
-        summary: `BGP / traffic disruption event recorded for ${item.country || 'region'}${item.score ? ` (severity score: ${Math.round(item.score)})` : ''}.`
+        structuredRows,
+        summary: structuredRows.map((r) => `${r.label}: ${r.value}`).join('\n')
       }
     };
   }
   if (kind === 'military_base') {
+    const opStatus = item.status || 'Active';
+    const isShifted = opStatus !== 'Active';
+    const structuredRows = [
+      { label: 'Installation', value: item.name },
+      { label: 'Branch / Type', value: item.branch || 'Military Base' },
+      { label: 'Operational Status', value: opStatus, accent: isShifted ? '#f59e0b' : '#10b981' },
+      { label: 'Host Nation', value: item.country || 'International' },
+      { label: 'Operating Force', value: item.operatorCountry || item.country || 'National Forces' },
+      { label: 'Coordinates', value: `${Number(item.lat).toFixed(4)}°, ${Number(item.lon).toFixed(4)}°` },
+      item.notes ? { label: 'Strategic Notes', value: item.notes } : null,
+      { label: 'Authoritative Source', value: item.source || 'DoD / MoD / NATO / CSIS / IISS' }
+    ].filter(Boolean);
+
     return {
       id: item.id,
       title: `🛡️ ${item.name}`,
@@ -574,19 +659,14 @@ export function buildBetaEventPayload(kind, item) {
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'Authoritative Defense Registry',
-      url: item.sourceUrl || 'https://www.defense.gov/',
+      url: item.sourceUrl || 'https://www.acq.osd.mil/eie/BSI/BEI_Library.html',
       timestamp: new Date().toISOString(),
       isBetaOverlay: true,
       details: {
         domainPillar: `Global Military Bases · ${item.branch || 'Defense Installation'}`,
         source: item.source || 'DoD / MoD / NATO / CSIS / IISS',
-        summary: [
-          `Installation: ${item.name} (${item.branch || 'Military Base'}).`,
-          item.status ? `Operational Status: ${item.status}.` : 'Operational Status: Active.',
-          `Host Nation: ${item.country || 'International'}.`,
-          item.operatorCountry ? `Operating Force: ${item.operatorCountry}.` : '',
-          item.notes || ''
-        ].filter(Boolean).join(' ')
+        structuredRows,
+        summary: structuredRows.map((r) => `${r.label}: ${r.value}`).join('\n')
       }
     };
   }

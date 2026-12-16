@@ -14,7 +14,7 @@ const ENDPOINT_PRESETS = [
   },
   {
     id: 'jurisdictions',
-    label: 'v1 Jurisdictions (38)',
+    label: 'v1 Jurisdictions (60)',
     basePath: '/api/v1/jurisdictions',
     supportsJurisdiction: true,
     jurisdictionParam: 'slug',
@@ -27,6 +27,30 @@ const ENDPOINT_PRESETS = [
     basePath: '/api/v1/compute',
     supportsJurisdiction: false,
     supportsGeoJson: true,
+    supportsLimit: false
+  },
+  {
+    id: 'cases',
+    label: 'v1 AI Case Law',
+    basePath: '/api/v1/cases',
+    supportsJurisdiction: false,
+    supportsGeoJson: true,
+    supportsLimit: true
+  },
+  {
+    id: 'bases',
+    label: 'Beta 242 Bases',
+    basePath: '/api/beta/military-bases',
+    supportsJurisdiction: false,
+    supportsGeoJson: false,
+    supportsLimit: false
+  },
+  {
+    id: 'compound',
+    label: 'Compound Alerts',
+    basePath: '/api/beta/compound-alerts',
+    supportsJurisdiction: false,
+    supportsGeoJson: false,
     supportsLimit: false
   },
   {
@@ -51,6 +75,7 @@ export default function DeveloperApiPlayground() {
   const [result, setResult] = useState(null);
   const [copiedCurl, setCopiedCurl] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
+  const [codeLang, setCodeLang] = useState('curl');
 
   const preset = ENDPOINT_PRESETS.find((p) => p.id === presetId) || ENDPOINT_PRESETS[0];
 
@@ -73,7 +98,11 @@ export default function DeveloperApiPlayground() {
     return qs ? `${preset.basePath}?${qs}` : preset.basePath;
   }, [preset, jurisdiction, format, limit]);
 
-  const curlCmd = `curl -sS "https://app.sovdash.com${requestUrl}" | jq .`;
+  const fullRequestUrl = `https://app.sovdash.com${requestUrl}`;
+  const curlCmd = `curl -sS "${fullRequestUrl}" | jq .`;
+  const jsCmd = `const res = await fetch("${fullRequestUrl}");\nconst data = await res.json();\nconsole.log(data);`;
+  const pyCmd = `import requests\ndata = requests.get("${fullRequestUrl}", timeout=10).json()\nprint(data)`;
+  const activeSnippet = codeLang === 'js' ? jsCmd : codeLang === 'py' ? pyCmd : curlCmd;
 
   const handleRun = async () => {
     setLoading(true);
@@ -236,10 +265,35 @@ export default function DeveloperApiPlayground() {
         <code style={{ fontSize: '12px', color: 'var(--sov-accent)', wordBreak: 'break-all' }}>
           GET {requestUrl}
         </code>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div style={{ display: 'inline-flex', border: '1px solid var(--sov-border)', borderRadius: '6px', overflow: 'hidden' }}>
+            {[
+              { id: 'curl', label: 'cURL' },
+              { id: 'js', label: 'JS' },
+              { id: 'py', label: 'Python' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setCodeLang(tab.id)}
+                style={{
+                  padding: '5px 8px',
+                  border: 'none',
+                  background: codeLang === tab.id ? 'var(--sov-accent)' : 'transparent',
+                  color: codeLang === tab.id ? '#020617' : 'var(--sov-muted)',
+                  fontSize: '10.5px',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
-            onClick={() => handleCopy(curlCmd, 'curl')}
+            onClick={() => handleCopy(activeSnippet, 'curl')}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -255,7 +309,7 @@ export default function DeveloperApiPlayground() {
             }}
           >
             {copiedCurl ? <Check size={12} /> : <Copy size={12} />}
-            <span>{copiedCurl ? 'COPIED CURL' : 'COPY CURL'}</span>
+            <span>{copiedCurl ? 'COPIED SNIPPET' : `COPY ${codeLang.toUpperCase()}`}</span>
           </button>
 
           <button

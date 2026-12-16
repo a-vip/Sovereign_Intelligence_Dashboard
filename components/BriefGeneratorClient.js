@@ -21,6 +21,7 @@ import {
 import { sha256Hex, generateCitations } from '@/lib/provenance';
 import { REGION_AND_BLOC_FILTERS, matchesRegionOrBloc } from '@/lib/regionBlocs';
 import { stripHtmlToCleanText } from '@/lib/textClean';
+import { openCourtReadyDossierPdf, downloadEvidenceJsonPack } from '@/lib/evidenceDossierBuilder';
 
 const BRIEF_PRESETS = [
   { label: 'EU & G7 Compliance', region: 'eu', jurisdiction: 'all', pillar: 'AI Governance & Policy', severity: 2 },
@@ -741,6 +742,71 @@ export default function BriefGeneratorClient({
             >
               <Printer size={13} />
               <span>PRINT / PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                let tier = 'explorer';
+                let email = '';
+                try {
+                  const s = JSON.parse(localStorage.getItem('operator_session') || 'null');
+                  tier = s?.effectiveTier || s?.tier || (s?.role === 'admin' ? 'enterprise' : 'explorer');
+                  email = s?.email || '';
+                } catch {}
+                openCourtReadyDossierPdf(topSignals, {
+                  tier,
+                  title: `Court-Ready Evidence Dossier — ${scopeLabel}`,
+                  analystEmail: email
+                });
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '7px 12px',
+                borderRadius: '7px',
+                border: '1px solid rgba(16, 185, 129, 0.55)',
+                background: 'rgba(16, 185, 129, 0.14)',
+                color: 'var(--sov-emerald)',
+                fontFamily: 'var(--font-jetbrains-fallback)',
+                fontSize: '10.5px',
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
+            >
+              <ShieldCheck size={13} />
+              <span>COURT EVIDENCE PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                let tier = 'explorer';
+                try {
+                  const s = JSON.parse(localStorage.getItem('operator_session') || 'null');
+                  tier = s?.effectiveTier || s?.tier || (s?.role === 'admin' ? 'enterprise' : 'explorer');
+                } catch {}
+                downloadEvidenceJsonPack(topSignals, {
+                  tier,
+                  title: `Sovereign Evidence Bundle — ${scopeLabel}`
+                });
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '7px 12px',
+                borderRadius: '7px',
+                border: '1px solid var(--sov-border)',
+                background: 'var(--sov-card-bg)',
+                color: 'var(--sov-text)',
+                fontFamily: 'var(--font-jetbrains-fallback)',
+                fontSize: '10.5px',
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
+            >
+              <FileText size={13} />
+              <span>EVIDENCE .JSON</span>
             </button>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import EmbedCopyCard from '@/components/EmbedCopyCard';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
 import DeveloperApiPlayground from '@/components/DeveloperApiPlayground';
+import DeveloperEmbedStudio from '@/components/DeveloperEmbedStudio';
 import { JURISDICTIONS } from '@/lib/jurisdictions';
 
 export const dynamic = 'force-dynamic';
@@ -197,14 +198,16 @@ export default function DevelopersPage() {
           ))}
         </section>
 
-        {/* Institutional Embeds Gallery */}
+        {/* Interactive Self-Serve Embed Studio */}
         <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
             <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--sov-text)' }}>Embeddable Institutional Widgets</h2>
             <p style={{ fontSize: '13.5px', color: 'var(--sov-muted)', marginTop: '4px' }}>
-              All <code>/embed/*</code> routes permit cross-origin framing (<code>Content-Security-Policy: frame-ancestors *</code>) and support <code>?theme=light</code> for Substack, academic blogs, and whitepaper companions.
+              All <code>/embed/*</code> routes permit cross-origin framing (<code>Content-Security-Policy: frame-ancestors *</code>) and support <code>?theme=light</code> or <code>?theme=dark</code> for Substack, newsrooms, think-tank briefings, and whitepaper companions.
             </p>
           </div>
+
+          <DeveloperEmbedStudio />
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '18px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

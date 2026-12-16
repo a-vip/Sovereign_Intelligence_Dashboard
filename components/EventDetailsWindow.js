@@ -28,6 +28,7 @@ import {
 import CitationProvenanceCard from './CitationProvenanceCard';
 import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
 import { classifyMitRiskDomain } from '@/lib/mitRiskTaxonomy';
+import { openCourtReadyDossierPdf } from '@/lib/evidenceDossierBuilder';
 import { stripHtmlToCleanText } from '@/lib/textClean';
 import CountryFlag, { flagEmojiToIso2, stripFlagEmojis } from './CountryFlag';
 
@@ -496,8 +497,15 @@ export default function EventDetailsWindow({
   };
 
   const regInfo = isRegulation ? cleanRegulationDisplay(event) : null;
+  const structuredRows = Array.isArray(event?.details?.structuredRows) && event.details.structuredRows.length > 0
+    ? event.details.structuredRows
+    : null;
   const summaryText = editDraft.summary
-    ? stripHtmlToCleanText(String(editDraft.summary))
+    ? String(editDraft.summary)
+        .split('\n')
+        .map((line) => stripHtmlToCleanText(line))
+        .filter(Boolean)
+        .join('\n')
     : 'Primary signal captured from verified observatory wire.';
 
   // Data center resolved display fields
@@ -1484,9 +1492,59 @@ export default function EventDetailsWindow({
                   </div>
                 )}
 
-                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: 'var(--sov-text)', whiteSpace: 'pre-wrap' }}>
-                  {summaryText}
-                </p>
+                {structuredRows ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      border: '1px solid var(--sov-border)',
+                      borderRadius: '8px',
+                      background: 'var(--sov-card-bg)',
+                      overflow: 'hidden'
+                    }}
+                  >
+                    {structuredRows.map((row, rIdx) => (
+                      <div
+                        key={`${row.label}-${rIdx}`}
+                        style={{
+                          padding: '8px 11px',
+                          borderBottom: rIdx < structuredRows.length - 1 ? '1px solid var(--sov-border)' : 'none',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '2px'
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: '9.5px',
+                            fontWeight: 800,
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                            color: 'var(--sov-muted)',
+                            fontFamily: 'var(--font-jetbrains-fallback)'
+                          }}
+                        >
+                          {row.label}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: '12.8px',
+                            lineHeight: 1.5,
+                            fontWeight: row.accent ? 700 : 500,
+                            color: row.accent || 'var(--sov-text)',
+                            wordBreak: 'break-word'
+                          }}
+                        >
+                          {row.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: 'var(--sov-text)', whiteSpace: 'pre-wrap' }}>
+                    {summaryText}
+                  </p>
+                )}
 
                 {event.paperRef && (
                   <div style={{ fontSize: '11px', color: 'var(--sov-muted)', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 9px' }}>
@@ -1692,9 +1750,59 @@ export default function EventDetailsWindow({
                   )}
                 </div>
 
-                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: 'var(--sov-text)', whiteSpace: 'pre-wrap' }}>
-                  {summaryText}
-                </p>
+                {structuredRows ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      border: '1px solid var(--sov-border)',
+                      borderRadius: '8px',
+                      background: 'var(--sov-card-bg)',
+                      overflow: 'hidden'
+                    }}
+                  >
+                    {structuredRows.map((row, rIdx) => (
+                      <div
+                        key={`${row.label}-${rIdx}`}
+                        style={{
+                          padding: '8px 11px',
+                          borderBottom: rIdx < structuredRows.length - 1 ? '1px solid var(--sov-border)' : 'none',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '2px'
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: '9.5px',
+                            fontWeight: 800,
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                            color: 'var(--sov-muted)',
+                            fontFamily: 'var(--font-jetbrains-fallback)'
+                          }}
+                        >
+                          {row.label}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: '12.8px',
+                            lineHeight: 1.5,
+                            fontWeight: row.accent ? 700 : 500,
+                            color: row.accent || 'var(--sov-text)',
+                            wordBreak: 'break-word'
+                          }}
+                        >
+                          {row.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.65, color: 'var(--sov-text)', whiteSpace: 'pre-wrap' }}>
+                    {summaryText}
+                  </p>
+                )}
 
                 {event.paperRef && (
                   <div style={{ fontSize: '11px', color: 'var(--sov-muted)', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 9px' }}>
@@ -1824,6 +1932,34 @@ export default function EventDetailsWindow({
                       Dossier ↗
                     </Link>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openCourtReadyDossierPdf([event], {
+                        tier: activeUser?.effectiveTier || activeUser?.tier || currentUser?.effectiveTier || currentUser?.tier || (isAdmin ? 'enterprise' : 'explorer'),
+                        title: event.title || 'Sovereign Evidentiary Record',
+                        analystEmail: activeUser?.email || currentUser?.email || ''
+                      })
+                    }
+                    title="Open printable court-ready SHA-256 evidence dossier PDF"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '5px',
+                      padding: '8px 11px',
+                      borderRadius: '7px',
+                      border: '1px solid var(--sov-border)',
+                      background: 'var(--sov-card-bg)',
+                      color: 'var(--sov-text)',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    📄 Evidence PDF
+                  </button>
 
                   {onFocusLocation && hasLocateCoords && (
                     <button

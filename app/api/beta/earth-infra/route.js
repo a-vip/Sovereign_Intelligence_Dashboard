@@ -45,7 +45,7 @@ function parseFirmsCsvGlobally(csvText, colIndexLat, colIndexLon, colIndexDate, 
         satellite: p[colIndexSat] === 'A' ? 'Aqua MODIS' : p[colIndexSat] === 'T' ? 'Terra MODIS' : (p[colIndexSat] || 'VIIRS/MODIS'),
         date: p[colIndexDate] || new Date().toISOString().slice(0, 10),
         source: sourceLabel,
-        sourceUrl: `https://firms.modaps.eosdis.nasa.gov/map/#d:24hrs;@${lon.toFixed(2)},${lat.toFixed(2)},7z`
+        sourceUrl: `https://firms.modaps.eosdis.nasa.gov/map/#d:24hrs;@${lon.toFixed(2)},${lat.toFixed(2)},10z`
       });
     }
   }
@@ -113,7 +113,7 @@ async function fetchActiveFires() {
           lon: Number(lon.toFixed(4)),
           date: g.date || new Date().toISOString(),
           source: 'NASA EONET Live Wildfires',
-          sourceUrl: ev.sources?.[0]?.url || 'https://firms.modaps.eosdis.nasa.gov/'
+          sourceUrl: ev.sources?.[0]?.url || `https://firms.modaps.eosdis.nasa.gov/map/#d:24hrs;@${lon.toFixed(2)},${lat.toFixed(2)},10z`
         });
       }
       if (items.length > 0) return { items, provider: 'NASA EONET v3' };

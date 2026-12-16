@@ -26,6 +26,7 @@ const ComputeSafetyWidget = dynamic(() => import('./ComputeSafetyWidget'), { ssr
 const SovDashAiDrawer = dynamic(() => import('./SovDashAiDrawer'), { ssr: false });
 const QuotaLimitModal = dynamic(() => import('./QuotaLimitModal'), { ssr: false });
 const LiveWorldNewsManager = dynamic(() => import('./LiveWorldNewsWidget'), { ssr: false });
+const CompoundAlertsWidget = dynamic(() => import('./CompoundAlertsWidget'), { ssr: false });
 
 const EMPTY_MILESTONES = [];
 
@@ -672,6 +673,7 @@ export default function LiveMap({
   const [showCensorshipPulse, setShowCensorshipPulse] = useState(false);
   const [showComputeSafety, setShowComputeSafety] = useState(false);
   const [showLiveNews, setShowLiveNews] = useState(false);
+  const [showCompoundAlerts, setShowCompoundAlerts] = useState(false);
   const hasSyncedBuiltInRef = useRef(false);
   const [isMapOptionsExpanded, setIsMapOptionsExpanded] = useState(false);
   const [isFeedCollapsed, setIsFeedCollapsed] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 900 : false));
@@ -4446,6 +4448,7 @@ export default function LiveMap({
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     {[
                       { label: showMarkets ? 'DISABLE MARKETS' : 'MONITOR MARKETS', icon: '📊', on: showMarkets, toggle: () => setShowMarkets(!showMarkets), color: '#10b981' },
+                      { label: 'COMPOUND TRIGGERS', icon: '🎯', on: showCompoundAlerts, toggle: () => setShowCompoundAlerts(!showCompoundAlerts), color: '#f97316' },
                       { label: 'LIVE WORLD NEWS', icon: '📺', on: showLiveNews, toggle: () => setShowLiveNews(!showLiveNews), color: '#ef4444' },
                       { label: 'ENFORCEMENT TRACKER', icon: '⚖️', on: showLegislativeTracker, toggle: () => setShowLegislativeTracker(!showLegislativeTracker), color: '#a855f7' },
                       { label: 'AI CASE LAW', icon: '🏛️', on: showAiCaseLaw, toggle: () => setShowAiCaseLaw(!showAiCaseLaw), color: '#10b981' },
@@ -5120,6 +5123,32 @@ export default function LiveMap({
         onCloseDirectory={() => setShowLiveNews(false)}
         isMobile={isMobile}
       />
+
+      {/* Correlated Multi-Layer Compound Signal Triggers */}
+      {showCompoundAlerts && (
+        <CompoundAlertsWidget
+          isOpen={showCompoundAlerts}
+          onClose={() => setShowCompoundAlerts(false)}
+          currentUser={currentUser}
+          onFocusLocation={(lat, lon) => {
+            setAutoRotate(false);
+            setFocusCoordinate({ lat: Number(lat), lon: Number(lon), timestamp: Date.now() });
+          }}
+          onOpenUpgrade={() => {
+            setQuotaModalState({
+              mode: 'feature',
+              currentPlanSummary: 'Free Explorer previews 2 Compound Signal Triggers. Pro Analyst & Team unlock all multi-layer triggers, custom geofences & Slack/Telegram webhooks.',
+              resourceLabel: 'Compound Signal Triggers & Webhooks',
+              used: 2,
+              limit: 24,
+              currentTier: activeTier || 'explorer',
+              recommendedTier: 'Pro Analyst ($29/mo) or Team & API ($129/mo)',
+              upgradeNote: 'Upgrade to unlock unlimited cross-layer convergence triggers (Bases + FIRMS Thermal + Chokepoints + OSINT), geofence alerts & automated webhooks.',
+              isGuest: !currentUser?.email
+            });
+          }}
+        />
+      )}
 
       {/* Strict Tier Quota Limit & Upgrade Modal */}
       {quotaModalState && (
