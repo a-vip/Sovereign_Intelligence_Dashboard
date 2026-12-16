@@ -33,7 +33,7 @@ async function getRollingLiveSnapshotEvents() {
 }
 import { getRouteCache, setRouteCache, clearRouteCache } from '@/lib/cache';
 import { geocodeText, geocodeTextWithGeoNames, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
-import { stripHtmlToCleanText } from '@/lib/textClean';
+import { stripHtmlToCleanText, stripInlineUrls } from '@/lib/textClean';
 import { classifyTechPolicySignal } from '@/lib/policyClassifier';
 import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
 import { resolveEffectiveAccountContext } from '@/lib/teamWorkspaceDb';
@@ -311,8 +311,8 @@ export async function GET(request) {
     const rssPromotedEvents = (dbRss || [])
       .filter(r => !isEventArchived(r, archivedInfo))
       .map(r => {
-        const cleanTitle = stripHtmlToCleanText(r.title || '');
-        const cleanSummary = stripHtmlToCleanText(r.summary || '');
+        const cleanTitle = stripInlineUrls(stripHtmlToCleanText(r.title || ''));
+        const cleanSummary = stripInlineUrls(stripHtmlToCleanText(r.summary || ''));
         const isEdited = r.edited === true || r.edited === 'true';
         const cls = classifyTechPolicySignal(cleanTitle, cleanSummary, r.sid || '');
         if (!isEdited && !cls.isRelevant) return null;
@@ -363,8 +363,8 @@ export async function GET(request) {
     const validatedCandidates = [...pinnedDossiers, ...dbEventsList, ...rssPromotedEvents, ...fallbackRssPins, ...staticEvents, ...gdeltEvents]
       .filter(e => e && !isEventArchived(e, archivedInfo))
       .map(e => {
-        const cleanTitle = stripHtmlToCleanText(e.title || e.name || '');
-        const cleanSummary = stripHtmlToCleanText(e.details?.summary || e.summary || e.description || '');
+        const cleanTitle = stripInlineUrls(stripHtmlToCleanText(e.title || e.name || ''));
+        const cleanSummary = stripInlineUrls(stripHtmlToCleanText(e.details?.summary || e.summary || e.description || ''));
         const isPinned = e.details?.isPinned === true || e.details?.laws_disarmament === true;
         const isBackfilled = e.details?.backfilled === true;
         const isVerifiedDisaster =

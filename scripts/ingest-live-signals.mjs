@@ -23,7 +23,7 @@ import { fileURLToPath } from 'url';
 import { scrapeAllRss, fetchFederalRegisterAiSignals } from '../lib/rssParser.js';
 import { classifyTechPolicySignal } from '../lib/policyClassifier.js';
 import { geocodeText, decodeHtmlEntities } from '../lib/geocoder.js';
-import { stripHtmlToCleanText } from '../lib/textClean.js';
+import { stripHtmlToCleanText, stripInlineUrls } from '../lib/textClean.js';
 import { fetchAllGlobalDisasters } from '../lib/disasterFeeds.js';
 import { enrichEventsWithMedia } from '../lib/mediaExtractor.js';
 
@@ -138,7 +138,7 @@ async function main() {
   const addEvent = (ev) => {
     const lat = Number(ev.lat);
     const lon = Number(ev.lon);
-    const cleanTitle = stripHtmlToCleanText(ev.title || '');
+    const cleanTitle = stripInlineUrls(stripHtmlToCleanText(ev.title || ''));
     if (!cleanTitle || !ev.url || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
     const tsMs = Date.parse(ev.original_post_time || ev.timestamp || '');
     if (!Number.isFinite(tsMs) || tsMs < retentionFloorMs || tsMs > now + 86400000) return;
@@ -151,7 +151,18 @@ async function main() {
       : Array.isArray(ev.media) && ev.media.length > 0
         ? ev.media
         : [];
+    const incomingSummary = stripInlineUrls(stripHtmlToCleanText(ev.details?.summary || ev.summary || ''));
     if (existingRec) {
+      if (cleanTitle && (existingRec.title?.endsWith('...') || (cleanTitle.length > existingRec.title.length && !cleanTitle.endsWith('...')))) {
+        existingRec.title = cleanTitle;
+      }
+      if (
+        incomingSummary &&
+        incomingSummary.toLowerCase() !== existingRec.title.toLowerCase() &&
+        (!existingRec.details?.summary || existingRec.details.summary.toLowerCase() === existingRec.title.toLowerCase() || incomingSummary.length > existingRec.details.summary.length)
+      ) {
+        existingRec.details = { ...(existingRec.details || {}), summary: incomingSummary.slice(0, 480) };
+      }
       if ((!existingRec.details?.media || existingRec.details.media.length === 0) && incomingMedia.length > 0) {
         existingRec.media = incomingMedia;
         existingRec.details = { ...(existingRec.details || {}), media: incomingMedia };
@@ -188,7 +199,7 @@ async function main() {
         ...(ev.details || {}),
         source: nextDetSource,
         ...(incomingMedia.length > 0 ? { media: incomingMedia } : {}),
-        summary: stripHtmlToCleanText(ev.details?.summary || ev.summary || `${nextSource} reported in ${ev.location}.`).slice(0, 480)
+        summary: stripInlineUrls(stripHtmlToCleanText(ev.details?.summary || ev.summary || `${nextSource} reported in ${ev.location}.`)).slice(0, 480)
       }
     };
     if (uKey) eventsByKey.set(`u:${uKey}`, rec);
@@ -196,7 +207,7 @@ async function main() {
   };
 
   const addRss = (item) => {
-    const cleanTitle = stripHtmlToCleanText(item.title || '');
+    const cleanTitle = stripInlineUrls(stripHtmlToCleanText(item.title || ''));
     if (!cleanTitle || !item.url) return;
     const tsMs = Date.parse(item.published_at || item.timestamp || '');
     if (!Number.isFinite(tsMs) || tsMs < retentionFloorMs) return;
@@ -219,7 +230,7 @@ async function main() {
       mitRisk: item.mitRisk || null,
       isAcademic: Boolean(item.isAcademic),
       published_at: new Date(tsMs).toISOString(),
-      summary: stripHtmlToCleanText(item.summary || '').slice(0, 380)
+      summary: stripInlineUrls(stripHtmlToCleanText(item.summary || '')).slice(0, 380)
     };
     if (uKey) rssByKey.set(`u:${uKey}`, rec);
     if (tKey) rssByKey.set(`t:${tKey}`, rec);
