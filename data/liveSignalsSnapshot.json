@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-16T10:08:06.477Z",
-  "eventCount": 161,
+  "updatedAt": "2026-12-16T10:10:34.676Z",
+  "eventCount": 173,
   "rssCount": 220,
-  "d7Count": 86,
-  "d21Count": 115,
+  "d7Count": 95,
+  "d21Count": 127,
   "events": [
     {
       "id": "fedreg-2026-25617",
@@ -59,6 +59,90 @@
           "shortLabel": "System Safety & Eval",
           "color": "#10b981",
           "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-5cae58d71fdc66cfd5508e6a3570768e",
+      "title": "UK accuses Russia of cyberattack on energy: Are they on the rise?",
+      "url": "https://www.aljazeera.com/news/2026/12/16/uk-accuses-russia-of-cyberattack-on-energy-are-they-on-the-rise?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2026-12-16T09:48:44.000Z",
+      "original_post_time": "2026-12-16T09:48:44.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "London, UK",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "details": {
+        "summary": "Prime Minister Andy Burnham has promised a 'robust' response to the cyberattack, allegedly carried out by Russia.",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D4",
+          "id": "malicious-actors",
+          "label": "Malicious Actors & Dual-Use Misuse",
+          "shortLabel": "Malicious / Dual-Use",
+          "color": "#ff2d55",
+          "causalIntent": "Intentional",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-5dfbc93e6f0eaae2491f443f99e495ba",
+      "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+      "source": "BleepingComputer Security",
+      "timestamp": "2026-12-16T09:34:00.000Z",
+      "original_post_time": "2026-12-16T09:34:00.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\" [...]",
+        "source": "BleepingComputer Security",
+        "sid": "bleeping",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-9508ea2363b5f58a439cd01fea94e2a6",
+      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+      "source": "BleepingComputer Security",
+      "timestamp": "2026-12-16T08:29:14.000Z",
+      "original_post_time": "2026-12-16T08:29:14.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday. [...]",
+        "source": "BleepingComputer Security",
+        "sid": "bleeping",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D4",
+          "id": "malicious-actors",
+          "label": "Malicious Actors & Dual-Use Misuse",
+          "shortLabel": "Malicious / Dual-Use",
+          "color": "#ff2d55",
+          "causalIntent": "Intentional",
           "timing": "Post-deployment"
         }
       }
@@ -367,6 +451,34 @@
           "shortLabel": "Malicious / Dual-Use",
           "color": "#ff2d55",
           "causalIntent": "Intentional",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-9c10bb8b5a570b382754a1fa1400481b",
+      "title": "Australia is embracing AI in international development",
+      "url": "https://www.aspistrategist.org.au/australia-is-embracing-ai-in-international-development/",
+      "source": "ASPI The Strategist (Australia)",
+      "timestamp": "2026-12-16T02:30:32.000Z",
+      "original_post_time": "2026-12-16T02:30:32.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Canberra, Australia",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "details": {
+        "summary": "When the Joint Select Committee on Artificial Intelligence recently released its report Artificial Intelligence – the Australian way, one finding was particularly striking: As a regional leader, Australia has a responsibility to our neighbours in...",
+        "source": "ASPI The Strategist (Australia)",
+        "sid": "aspi-strategist",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
           "timing": "Post-deployment"
         }
       }
@@ -785,6 +897,62 @@
       }
     },
     {
+      "id": "rss-fdbf6ef92275231af3b000144bd799ef",
+      "title": "Be ‘clear-eyed’ about AI risks, embrace opportunities: General Assembly President",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169009",
+      "source": "UN Global Tech & Peace",
+      "timestamp": "2026-12-15T12:00:00.000Z",
+      "original_post_time": "2026-12-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "details": {
+        "summary": "Artificial intelligence (AI) has immense potential to accelerate development, but growing inequalities in access and mounting safety concerns threaten to undermine its benefits, the UN General Assembly heard on Tuesday.",
+        "source": "UN Global Tech & Peace",
+        "sid": "un",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Pre-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-a1a5f2317a36184c028a691bb60cf6df",
+      "title": "AI is outpacing the rules, UN chief warns as global internet forum opens in Nairobi",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169005",
+      "source": "UN Global Tech & Peace",
+      "timestamp": "2026-12-15T12:00:00.000Z",
+      "original_post_time": "2026-12-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Nairobi, Kenya",
+      "lat": -1.2921,
+      "lon": 36.8219,
+      "details": {
+        "summary": "The people who build or govern the internet and those whose lives continue to be shaped by it have gathered in the Kenyan capital this week to help forge a resilient global digital future amid the promise and threat of artificial intelligence (AI).",
+        "source": "UN Global Tech & Peace",
+        "sid": "un",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
       "id": "rss-2c2dda0a046fedbf5b219500a7570ba1",
       "title": "Pornhub Questions the EU’s Push for Age Verification in DSA Risk Reports",
       "url": "https://techpolicy.press/pornhub-questions-the-eus-push-for-age-verification-in-dsa-risk-reports",
@@ -835,6 +1003,34 @@
           "label": "Privacy & Security",
           "shortLabel": "Privacy & Security",
           "color": "#38bdf8",
+          "causalIntent": "Intentional",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-689e0418233b5e5b455f795dee9631c2",
+      "title": "Woolworths reports $180 million sales loss after cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+      "source": "BleepingComputer Security",
+      "timestamp": "2026-12-15T11:14:19.000Z",
+      "original_post_time": "2026-12-15T11:14:19.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "Canberra, Australia",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "details": {
+        "summary": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]",
+        "source": "BleepingComputer Security",
+        "sid": "bleeping",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D4",
+          "id": "malicious-actors",
+          "label": "Malicious Actors & Dual-Use Misuse",
+          "shortLabel": "Malicious / Dual-Use",
+          "color": "#ff2d55",
           "causalIntent": "Intentional",
           "timing": "Post-deployment"
         }
@@ -921,6 +1117,34 @@
           "color": "#facc15",
           "causalIntent": "Structural / Economic",
           "timing": "Pre- & Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-38184a70ac6eeac64ec54e2ee8c7ce6d",
+      "title": "Barnes & Noble discloses data breach exposing customer info",
+      "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+      "source": "BleepingComputer Security",
+      "timestamp": "2026-12-15T07:29:12.000Z",
+      "original_post_time": "2026-12-15T07:29:12.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers. [...]",
+        "source": "BleepingComputer Security",
+        "sid": "bleeping",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D2",
+          "id": "privacy-security",
+          "label": "Privacy & Security",
+          "shortLabel": "Privacy & Security",
+          "color": "#38bdf8",
+          "causalIntent": "Intentional",
+          "timing": "Post-deployment"
         }
       }
     },
@@ -1711,6 +1935,34 @@
         "source": "The Register Security & Policy",
         "sid": "theregister-sec",
         "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-6b2be5af5fa94673cf93d37893d34a50",
+      "title": "What the NSA’s advisory means for encryption",
+      "url": "https://www.aspistrategist.org.au/what-the-nsas-advisory-means-for-encryption/",
+      "source": "ASPI The Strategist (Australia)",
+      "timestamp": "2026-12-14T00:00:26.000Z",
+      "original_post_time": "2026-12-14T00:00:26.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "On 2 December 2026, the US National Security Agency (NSA) released an advisory urging owners, operators and vendors of national security systems to ‘immediately accelerate the transition to post-quantum cryptography’. The advisory said that frontier...",
+        "source": "ASPI The Strategist (Australia)",
+        "sid": "aspi-strategist",
+        "domainPillar": "Compute & Semiconductors",
         "mitRisk": {
           "code": "D7",
           "id": "ai-safety-failures",
@@ -2635,6 +2887,62 @@
       }
     },
     {
+      "id": "rss-cb5e90d9eb5f5f58d9a745b25cbecbef",
+      "title": "China’s AI labs can’t agree on what safety means",
+      "url": "https://www.aspistrategist.org.au/chinas-ai-labs-cant-agree-on-what-safety-means/",
+      "source": "ASPI The Strategist (Australia)",
+      "timestamp": "2026-12-04T04:30:54.000Z",
+      "original_post_time": "2026-12-04T04:30:54.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "details": {
+        "summary": "China’s AI governance system, which increasingly tempts states hunting for regulatory templates, is probably less ordered in practice than it appears on paper. Evidence for this is in ASPI tests in which the Chinese DeepSeek,...",
+        "source": "ASPI The Strategist (Australia)",
+        "sid": "aspi-strategist",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Pre-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-6f0b0dcca58347649e1c26805ec95976",
+      "title": "What NSA’s post quantum warning really means: plan, don’t panic",
+      "url": "https://www.aspistrategist.org.au/what-nsas-post-quantum-warning-really-means-plan-dont-panic/",
+      "source": "ASPI The Strategist (Australia)",
+      "timestamp": "2026-12-04T02:57:26.000Z",
+      "original_post_time": "2026-12-04T02:57:26.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "It’s been a busy week for stories about AI and post-quantum cryptography. The latest announcement from the US National Security Agency (NSA) seems to have caused a lot of consternation and debate, but in my...",
+        "source": "ASPI The Strategist (Australia)",
+        "sid": "aspi-strategist",
+        "domainPillar": "Compute & Semiconductors",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
       "id": "rss-8b071744c9318007c287cf8f21726c4c",
       "title": "AI is getting better at maths, raising fears it could crack encryption that keeps our online lives secure",
       "url": "https://www.malaymail.com/news/tech-gadgets/2026/12/04/ai-is-getting-better-at-maths-raising-fears-it-could-crack-encryption-that-keeps-our-online-lives-secure/245773",
@@ -2803,6 +3111,34 @@
       }
     },
     {
+      "id": "rss-407cb3e178d9a3f9b7ee17e1dac57c10",
+      "title": "Australia shouldn’t let AI build its own successors",
+      "url": "https://www.aspistrategist.org.au/australia-shouldnt-let-ai-build-its-own-successors/",
+      "source": "ASPI The Strategist (Australia)",
+      "timestamp": "2026-12-02T04:31:29.000Z",
+      "original_post_time": "2026-12-02T04:31:29.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Canberra, Australia",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "details": {
+        "summary": "Artificial intelligence companies say they might be able to fully automate research and development by next year, meaning machines would build the next generation of machines without human involvement. They also say they don’t know...",
+        "source": "ASPI The Strategist (Australia)",
+        "sid": "aspi-strategist",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
       "id": "fedreg-2026-24372",
       "title": "Request for Information Regarding Information Technology Exams",
       "url": "https://www.federalregister.gov/documents/2026/12/01/2026-24372/request-for-information-regarding-information-technology-exams",
@@ -2815,7 +3151,7 @@
       "lat": 38.9072,
       "lon": -77.0369,
       "details": {
-        "summary": "The FDIC recognizes and continues to take actions to respond to the rapidly evolving cyber and operational risk landscape for financial institutions. As part of the agency's ongoing work, this request for information and comment seeks public input on how IT examinations could more appropriately focus on significant technology- related risks, more effectively consider financial institutions' management of risks associated with emerging technologies, and support the ability of ",
+        "summary": "The FDIC recognizes and continues to take actions to respond to the rapidly evolving cyber and operational risk landscape for financial institutions. As part of the agency's ongoing work, this request for information and comment seeks public input on how IT examinations could more appropriately focus on significant technology- related risks, more effectively consider financial institutions' management of risks associated with emerging technologies, and support the ability of",
         "source": "US Federal Register (Federal Deposit Insurance Corporation)",
         "sid": "federal-register",
         "domainPillar": "None",
@@ -3025,7 +3361,7 @@
       "lat": 38.9072,
       "lon": -77.0369,
       "details": {
-        "summary": "The Department of Commerce (the Department), through the International Trade Administration (ITA), establishes the On-Demand Consortia pathway under the Super Intelligence (SI) Exports Program \\1\\ (the Program) authorized by Executive Order 14320: Promoting the Export of the American SI Technology Stack, as laid out in the Call for Proposals for Pre-Set Consortia, released on April 10, 2026 (April 2026 CFP). The Department also provides for re-designation and de- designation ",
+        "summary": "The Department of Commerce (the Department), through the International Trade Administration (ITA), establishes the On-Demand Consortia pathway under the Super Intelligence (SI) Exports Program \\1\\ (the Program) authorized by Executive Order 14320: Promoting the Export of the American SI Technology Stack, as laid out in the Call for Proposals for Pre-Set Consortia, released on April 10, 2026 (April 2026 CFP). The Department also provides for re-designation and de- designation",
         "source": "US Federal Register (Commerce Department, International Trade Administration)",
         "sid": "federal-register",
         "domainPillar": "None",
@@ -3426,7 +3762,7 @@
       "lat": 38.9072,
       "lon": -77.0369,
       "details": {
-        "summary": "In this interim final rule (IFR), the Department of Commerce is establishing new rules to prevent certain foreign actors from leveraging advanced computing power based on U.S. technology to threaten U.S. national security and foreign policy interests. First, this rule establishes new restrictions which will apply for exports, reexports, or transfers (in-country) to overseas data centers that remotely supply significant volumes of compute to companies headquartered in Country ",
+        "summary": "In this interim final rule (IFR), the Department of Commerce is establishing new rules to prevent certain foreign actors from leveraging advanced computing power based on U.S. technology to threaten U.S. national security and foreign policy interests. First, this rule establishes new restrictions which will apply for exports, reexports, or transfers (in-country) to overseas data centers that remotely supply significant volumes of compute to companies headquartered in Country",
         "source": "US Federal Register (Commerce Department, Industry and Security Bureau)",
         "sid": "federal-register",
         "domainPillar": "Compute & Semiconductors",
@@ -4408,6 +4744,84 @@
       "summary": "The AI firm will backstop interest on the loan at over 8.6 percent"
     },
     {
+      "id": "5cae58d71fdc66cfd5508e6a3570768e",
+      "title": "UK accuses Russia of cyberattack on energy: Are they on the rise?",
+      "url": "https://www.aljazeera.com/news/2026/12/16/uk-accuses-russia-of-cyberattack-on-energy-are-they-on-the-rise?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "London, UK",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-16T09:48:44.000Z",
+      "summary": "Prime Minister Andy Burnham has promised a 'robust' response to the cyberattack, allegedly carried out by Russia."
+    },
+    {
+      "id": "5dfbc93e6f0eaae2491f443f99e495ba",
+      "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "United States",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-16T09:34:00.000Z",
+      "summary": "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\" [...]"
+    },
+    {
+      "id": "9508ea2363b5f58a439cd01fea94e2a6",
+      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Washington D.C., USA",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 4,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-16T08:29:14.000Z",
+      "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday. [...]"
+    },
+    {
       "id": "dc910994e92f930374f9f4ae4596eaa8",
       "title": "Argentina’s Milei rejects AI regulation at G20, backs Trump’s stance",
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/argentinas-milei-rejects-ai-regulation-at-g20-backs-trumps-stance?traffic_source=rss",
@@ -4998,6 +5412,32 @@
       "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel…"
     },
     {
+      "id": "9c10bb8b5a570b382754a1fa1400481b",
+      "title": "Australia is embracing AI in international development",
+      "url": "https://www.aspistrategist.org.au/australia-is-embracing-ai-in-international-development/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Canberra, Australia",
+      "latitude": -35.2809,
+      "longitude": 149.13,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-16T02:30:32.000Z",
+      "summary": "When the Joint Select Committee on Artificial Intelligence recently released its report Artificial Intelligence – the Australian way, one finding was particularly striking: As a regional leader, Australia has a responsibility to our neighbours in..."
+    },
+    {
       "id": "e3284dc164ff2ce31c350743ab0a542b",
       "title": "OpenAI floats a technique that makes exploits become more effective as they run",
       "url": "https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880",
@@ -5336,6 +5776,32 @@
       "summary": "Leaders of the 12 member countries of the Economic Community of West African States (ECOWAS) have confirmed that the ECOWAS National Biometric Identity Card (ENBIC) will be accepted as a valid travel document at all official air, land and sea border crossings across the bloc from January 1, 2027. The decision is contained in the final communiqué issued following the 70th…"
     },
     {
+      "id": "f28e2d82cf4985b85d2e1ca23aa5e505",
+      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-15T20:00:03.000Z",
+      "summary": "Hundreds of organizations have been affected by a supply-chain attack that compromised the update infrastructure for SerDia, software used to diagnose DEUTZ engines, and delivered information-stealing malware. [...]"
+    },
+    {
       "id": "d83494b1d0966ddfc09326f15b86c61d",
       "title": "AI is getting smarter — and better at hiding what it’s up to",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
@@ -5516,6 +5982,32 @@
       "isAcademic": false,
       "published_at": "2026-12-15T16:00:52.000Z",
       "summary": "The billionaire owner of AI firm Anthropic, just named Time’s person of the year, likes to talk through business decisions with his trusty steed. I have some questions for Calypso, too If you’re worried about an imminent cyberpocalypse, don’t be. A very stable genius (no, not that one ) has everything under control. I speak of Anthropic’s CEO, Dario Amodei, whom Time has named…"
+    },
+    {
+      "id": "f0a85fc24bf50b19033c2f192cbf090a",
+      "title": "Trend Micro discloses data breach after NemesIIS attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D2",
+        "id": "privacy-security",
+        "label": "Privacy & Security",
+        "shortLabel": "Privacy & Security",
+        "color": "#38bdf8",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-15T16:00:30.000Z",
+      "summary": "Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials. [...]"
     },
     {
       "id": "9eb46adcdc3f28bee41bf8bad93cecac",
@@ -5814,6 +6306,58 @@
       "summary": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation…"
     },
     {
+      "id": "fdbf6ef92275231af3b000144bd799ef",
+      "title": "Be ‘clear-eyed’ about AI risks, embrace opportunities: General Assembly President",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169009",
+      "source": "UN Global Tech & Peace",
+      "sid": "un",
+      "location": "New York, USA",
+      "latitude": 40.758,
+      "longitude": -73.9855,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Pre-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-15T12:00:00.000Z",
+      "summary": "Artificial intelligence (AI) has immense potential to accelerate development, but growing inequalities in access and mounting safety concerns threaten to undermine its benefits, the UN General Assembly heard on Tuesday."
+    },
+    {
+      "id": "a1a5f2317a36184c028a691bb60cf6df",
+      "title": "AI is outpacing the rules, UN chief warns as global internet forum opens in Nairobi",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169005",
+      "source": "UN Global Tech & Peace",
+      "sid": "un",
+      "location": "Nairobi, Kenya",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-15T12:00:00.000Z",
+      "summary": "The people who build or govern the internet and those whose lives continue to be shaped by it have gathered in the Kenyan capital this week to help forge a resilient global digital future amid the promise and threat of artificial intelligence (AI)."
+    },
+    {
       "id": "2c2dda0a046fedbf5b219500a7570ba1",
       "title": "Pornhub Questions the EU’s Push for Age Verification in DSA Risk Reports",
       "url": "https://techpolicy.press/pornhub-questions-the-eus-push-for-age-verification-in-dsa-risk-reports",
@@ -5864,6 +6408,32 @@
       "isAcademic": false,
       "published_at": "2026-12-15T11:49:19.000Z",
       "summary": "Telangana’s Cyberabad Police has invited bids for around 650 AI-powered CCTV cameras across 140 locations, featuring facial recognition, ANPR, crowd analytics and traffic-violation detection. The post Cyberabad Police seeks 650 CCTV cameras for 140 locations, plans AI-based facial recognition appeared first on MEDIANAMA."
+    },
+    {
+      "id": "689e0418233b5e5b455f795dee9631c2",
+      "title": "Woolworths reports $180 million sales loss after cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Canberra, Australia",
+      "latitude": -35.2809,
+      "longitude": 149.13,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-15T11:14:19.000Z",
+      "summary": "Australian retail giant Woolworths reported $180 million in sales losses after a cyberattack forced it to shut down online shopping last week. [...]"
     },
     {
       "id": "06b12956c9383a518538ab973dc6c6ba",
@@ -5970,6 +6540,32 @@
       "summary": "The first report in our new series on AI, privacy, and security examines how current AI development and deployment threatens the privacy and digital security of at-risk groups. The post Frontiers of privacy: defending digital rights in the age of advanced AI appeared first on Access Now."
     },
     {
+      "id": "13c31158e271f7c51042a30d09ee5fbb",
+      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 4,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-15T08:55:30.000Z",
+      "summary": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]"
+    },
+    {
       "id": "ee2b966ff74f191c303a88d1444fa4c7",
       "title": "19 Malicious Firefox Extensions Target Corporate Banking Passwords, Cookies, and One-Time Codes",
       "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
@@ -6020,6 +6616,32 @@
       "isAcademic": false,
       "published_at": "2026-12-15T08:09:24.000Z",
       "summary": "Chinese chip designer Hygon Information Technology has unveiled a new artificial intelligence processor, adding momentum to China’s push to narrow the gap with top-tier foreign chipmakers and replace US-restricted Nvidia hardware. The new chip, dubbed the DCU-4G, is paired with a next-generation computing cluster architecture and engineered to handle both the training and…"
+    },
+    {
+      "id": "38184a70ac6eeac64ec54e2ee8c7ce6d",
+      "title": "Barnes & Noble discloses data breach exposing customer info",
+      "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "United States",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D2",
+        "id": "privacy-security",
+        "label": "Privacy & Security",
+        "shortLabel": "Privacy & Security",
+        "color": "#38bdf8",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-15T07:29:12.000Z",
+      "summary": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers. [...]"
     },
     {
       "id": "d67deb3199c8e6a5c7eb4bee30b9c53e",
@@ -6378,6 +7000,32 @@
       "summary": "PM hopes to finalise deal on international safeguards when UK hosts G20 next year but says getting US and China onboard will be ‘challenge’ Andy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety standards, admitting it will be a “challenge” to get the US and China to reach agreement. He was due to meet the Chinese…"
     },
     {
+      "id": "43770da0be7c7ac108ed3654ef7b342c",
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-14T21:56:54.000Z",
+      "summary": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]"
+    },
+    {
       "id": "642b389de3294b5ba13a87b8fe529b97",
       "title": "Bezeq and Sparkle Sign Italy-Israel Cable Agreement",
       "url": "https://subtelforum.com/bezeq-sparkle-italy-israel-cable-agreement/",
@@ -6402,6 +7050,32 @@
       "isAcademic": false,
       "published_at": "2026-12-14T21:00:00.000Z",
       "summary": "Bezeq and Sparkle Sign Italy-Israel Cable Agreement SubTel Forum StaffDecember 14, 2026 Illustration of a fiber-optic cable cross section. Image: iStock. Bezeq has signed a definitive agreement with Telecom Italia Sparkle to build and operate a submarine cable between Israel and Italy, according to a December 14 report by Globes. The agreement spells out how [...] The post…"
+    },
+    {
+      "id": "63d8c24d689e9cdf9e166b21a96f596e",
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-14T20:59:49.000Z",
+      "summary": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]"
     },
     {
       "id": "3d8ceb2bda20bbd6eb4f6e3501ccd9d1",
@@ -7168,6 +7842,32 @@
       "summary": "Anthropic CEO Says None of Its Models Are Too Risky to Release Bloomberg.com"
     },
     {
+      "id": "5d50a4d51b64227c119b6951f0473394",
+      "title": "AI regulation: the case for light touch and enlightened self-interest",
+      "url": "https://www.aspistrategist.org.au/ai-regulation-the-case-for-light-touch-and-enlightened-self-interest/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-14T04:30:07.000Z",
+      "summary": "We need frontier AI models. We also need to be much more discerning about which of their capabilities are made available to the public. Reconciling these objectives will require an international agreement that includes both..."
+    },
+    {
       "id": "3e141a6cc741fa1258e9e62f38467347",
       "title": "Digital rights communities and the concept of third spaces: A personal journey through global interactions",
       "url": "https://advox.globalvoices.org/2026/12/14/digital-rights-communities-and-the-concept-of-third-spaces-a-personal-journey-through-global-interactions/",
@@ -7244,6 +7944,32 @@
       "isAcademic": false,
       "published_at": "2026-12-14T01:08:39.000Z",
       "summary": "PLUS: MH 370 search resumes; Chinese and Korean AI chips challenge; and more"
+    },
+    {
+      "id": "6b2be5af5fa94673cf93d37893d34a50",
+      "title": "What the NSA’s advisory means for encryption",
+      "url": "https://www.aspistrategist.org.au/what-the-nsas-advisory-means-for-encryption/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Washington D.C., USA",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-14T00:00:26.000Z",
+      "summary": "On 2 December 2026, the US National Security Agency (NSA) released an advisory urging owners, operators and vendors of national security systems to ‘immediately accelerate the transition to post-quantum cryptography’. The advisory said that frontier..."
     },
     {
       "id": "616895a0c401fad7c56631a5636863a6",
@@ -8182,6 +8908,32 @@
       "summary": "CVE-2026-142748, a remote code execution flaw affecting Microsoft's Internet Information Services (IIS), could have a broad reach across the tech ecosystem."
     },
     {
+      "id": "41d5d027cf18537f2b7825d07d6d1ea7",
+      "title": "Defence should separate AI explainability from auditability",
+      "url": "https://www.aspistrategist.org.au/defence-should-separate-ai-explainability-from-auditability/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Conflict",
+      "severity": 3,
+      "domainPillar": "Autonomous & Defense",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-09T22:00:16.000Z",
+      "summary": "Defence should split its requirement that AI be traceable into two separate requirements: explainability where it is achievable, and auditability everywhere. Trust in military AI will depend less on explaining every decision than on being..."
+    },
+    {
       "id": "1d9519f32f98b004b7b28eea727906a0",
       "title": "AI chip export controls added to defense bill with days before possible shutdown; lawmakers whack Trump equity deals",
       "url": "https://cset.georgetown.edu/article/ai-chip-export-controls-added-to-defense-bill-with-days-before-possible-shutdown-lawmakers-whack-trump-equity-deals/",
@@ -9110,6 +9862,58 @@
       "summary": "As The Gambia approaches its presidential election on 5 December 2026, the Net Rights Coalition (NRC), a network of Internet freedom activists exchanging knowledge and experiences to defend digital rights, […] La entrada Net Rights Coalition urges the Gambian government to uphold digital rights ahead of the 2026 presidential election se publicó primero en Paradigm Initiative."
     },
     {
+      "id": "cb5e90d9eb5f5f58d9a745b25cbecbef",
+      "title": "China’s AI labs can’t agree on what safety means",
+      "url": "https://www.aspistrategist.org.au/chinas-ai-labs-cant-agree-on-what-safety-means/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Beijing, China",
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Pre-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-04T04:30:54.000Z",
+      "summary": "China’s AI governance system, which increasingly tempts states hunting for regulatory templates, is probably less ordered in practice than it appears on paper. Evidence for this is in ASPI tests in which the Chinese DeepSeek,..."
+    },
+    {
+      "id": "6f0b0dcca58347649e1c26805ec95976",
+      "title": "What NSA’s post quantum warning really means: plan, don’t panic",
+      "url": "https://www.aspistrategist.org.au/what-nsas-post-quantum-warning-really-means-plan-dont-panic/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Washington D.C., USA",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-04T02:57:26.000Z",
+      "summary": "It’s been a busy week for stories about AI and post-quantum cryptography. The latest announcement from the US National Security Agency (NSA) seems to have caused a lot of consternation and debate, but in my..."
+    },
+    {
       "id": "8b071744c9318007c287cf8f21726c4c",
       "title": "AI is getting better at maths, raising fears it could crack encryption that keeps our online lives secure",
       "url": "https://www.malaymail.com/news/tech-gadgets/2026/12/04/ai-is-getting-better-at-maths-raising-fears-it-could-crack-encryption-that-keeps-our-online-lives-secure/245773",
@@ -9292,6 +10096,32 @@
       "summary": "Although debates on autonomous weapons systems initially centered on the ethical question of delegating life-and-death decisions to machines, this issue is no longer being meaningfully addressed within the framework of the Convention on Certain Conventional Weapons (CCW). To date, autonomous weapons systems may rest on data and artificial intelligence (AI) technologies that…"
     },
     {
+      "id": "a746f23ba39768bf3df2c9f5322115db",
+      "title": "Anthropic’s infeasible attack is no reason to delay quantum-resistant encryption",
+      "url": "https://www.aspistrategist.org.au/anthropics-infeasible-attack-is-no-reason-to-delay-quantum-resistant-encryption/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-03T01:49:11.000Z",
+      "summary": "Anthropic’s announcement on 30 November that an unreleased Claude model had found a form of quantum attack on two important post-quantum algorithms is no reason to stop, pause or slow migration to post-quantum cryptography. News..."
+    },
+    {
       "id": "5ab87fbfce9cd7250016ec88540f1ea7",
       "title": "Lawmakers Probe Data Security at ID Verification Firms",
       "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
@@ -9368,6 +10198,32 @@
       "isAcademic": false,
       "published_at": "2026-12-02T12:00:00.000Z",
       "summary": "US advisory on migration to post-quantum cryptography highlights the importance of the NCSC's timelines for organisations to prepare their transition."
+    },
+    {
+      "id": "407cb3e178d9a3f9b7ee17e1dac57c10",
+      "title": "Australia shouldn’t let AI build its own successors",
+      "url": "https://www.aspistrategist.org.au/australia-shouldnt-let-ai-build-its-own-successors/",
+      "source": "ASPI The Strategist (Australia)",
+      "sid": "aspi-strategist",
+      "location": "Canberra, Australia",
+      "latitude": -35.2809,
+      "longitude": 149.13,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-02T04:31:29.000Z",
+      "summary": "Artificial intelligence companies say they might be able to fully automate research and development by next year, meaning machines would build the next generation of machines without human involvement. They also say they don’t know..."
     },
     {
       "id": "a13a2d1b07dab93f49995877fcca9305",
@@ -9498,526 +10354,6 @@
       "isAcademic": false,
       "published_at": "2026-12-01T08:59:29.000Z",
       "summary": "Access Now’s Digital Security Helpline, in collaboration with the Citizen Lab at the Munk School of Global Affairs & Public Policy at the University of Toronto (the Citizen Lab) and The post Protopterus: new Windows malware targets families and colleagues of Azerbaijani political prisoners appeared first on Access Now."
-    },
-    {
-      "id": "6f2d42decb68cb5b2d69a28bddae7cb0",
-      "title": "Four Things a Bill Prohibiting Weaponized Police Drones and Robots Must Do",
-      "url": "https://www.eff.org/deeplinks/2026/11/four-things-bill-prohibiting-weaponized-police-drones-and-robots-must-do",
-      "source": "EFF Digital Rights",
-      "sid": "eff",
-      "location": "United States",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Conflict",
-      "severity": 3,
-      "domainPillar": "Autonomous & Defense",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-30T18:20:25.000Z",
-      "summary": "Recently, the issue of “killer robots” in warfare took center stage at the United Nations’ Conference on Certain Conventional Weapons. Experts warned that there are few regulations in place on autonomous weapon technology, which has advanced rapidly in the last few years. But this isn’t just an international issue. Across the United States, many lawmakers and city residents…"
-    },
-    {
-      "id": "b4816ca86c31fc06c0d0362d7291d30d",
-      "title": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
-      "url": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
-      "source": "Wired Security & Policy",
-      "sid": "wired",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Economic",
-      "severity": 2,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-30T18:02:03.000Z",
-      "summary": "Despite doomsday rumors, Anthropic’s forthcoming research appears to affect the systems that could power post-quantum cryptography—not the encryption that’s widely used today."
-    },
-    {
-      "id": "fc6918f80d90bba5240908b1086aef20",
-      "title": "Download our Teacher's Guide to Facial Recognition in Schools: UK Edition",
-      "url": "https://privacyinternational.org/report/5904/download-our-teachers-guide-facial-recognition-schools-uk-edition",
-      "source": "Privacy International",
-      "sid": "privacyint",
-      "location": "London, UK",
-      "latitude": 51.5074,
-      "longitude": -0.1278,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Digital Rights & Surveillance",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-30T15:59:03.000Z",
-      "summary": ""
-    },
-    {
-      "id": "4e99ff06aed2503cc4e7caaa942c7b9b",
-      "title": "An Actual End-to-End Encrypted AI Chatbot Has Arrived—Sort Of",
-      "url": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
-      "source": "Wired Security & Policy",
-      "sid": "wired",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D5",
-        "id": "hci-agency",
-        "label": "Human-Computer Interaction",
-        "shortLabel": "Agency & HCI",
-        "color": "#a855f7",
-        "causalIntent": "Unintentional / Design",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-30T08:00:00.000Z",
-      "summary": "Bel-0, the first large language model to offer so-called fully homomorphic encryption, is comically slow and has limited capabilities. It also may represent a new way forward for fully private AI tools."
-    },
-    {
-      "id": "5789dc9fb9402026ed2611cb5cd5a113",
-      "title": "While Russia tries to manipulate information, local civil society is teaching Armenians media literacy",
-      "url": "https://advox.globalvoices.org/2026/11/27/while-russia-tries-to-manipulate-information-local-civil-society-is-teaching-armenians-media-literacy/",
-      "source": "Global Voices Advox",
-      "sid": "advox",
-      "location": "Moscow, Russia",
-      "latitude": 55.7558,
-      "longitude": 37.6173,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D3",
-        "id": "misinformation",
-        "label": "Misinformation & Synthetic Media",
-        "shortLabel": "Synthetic / Disinfo",
-        "color": "#fb923c",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-27T10:44:03.000Z",
-      "summary": "With the proliferation of generative AI, disinformation and propaganda campaigns have become increasingly sophisticated. Armenia’s experience shows how they operate in a country moving away from its longstanding reliance on Russia."
-    },
-    {
-      "id": "efc82b2df80df427fc446ebc562c3de0",
-      "title": "Chips, Robots & the US–China AI Race",
-      "url": "https://cset.georgetown.edu/article/chips-robots-the-us-china-ai-race/",
-      "source": "Georgetown CSET",
-      "sid": "cset",
-      "location": "Beijing, China",
-      "latitude": 39.9042,
-      "longitude": 116.4074,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-11-26T22:00:00.000Z",
-      "summary": "CSET’s Sam Bresnick joined The Great Power Show, featured on Tracking People’s Daily, to discuss the growing competition between the United States and China in artificial intelligence. During the interview, Bresnick shared his insights on technological advancements, national security concerns, and the challenges surrounding AI development in both countries. The post Chips,…"
-    },
-    {
-      "id": "bbb3cbb63213b6c6cee83b7b8538d854",
-      "title": "Heaven forbid! Anthropic CEO Amodei denies wanting humans to give up free will to AI",
-      "url": "https://www.malaymail.com/news/tech-gadgets/2026/11/26/heaven-forbid-anthropic-ceo-amodei-denies-wanting-humans-to-give-up-free-will-to-ai/244853",
-      "source": "Malay Mail Tech & Policy",
-      "sid": "malaymail-tech",
-      "location": "San Francisco, USA",
-      "latitude": 37.765,
-      "longitude": -122.435,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-26T05:18:00.000Z",
-      "summary": "SAN FRANCISCO, Nov 26 — Anthropic chief executive Dario Amodei on Wednesday denied wanting humanity to give up its free..."
-    },
-    {
-      "id": "7e4e696397ca9d528da5e876794098e4",
-      "title": "Myanmar Digital Coup Quarterly: August 2026 – October 2026",
-      "url": "https://engagemedia.org/2026/myanmar-digital-coup-quarterly-august-2026-october-2026/",
-      "source": "EngageMedia Asia-Pacific Digital Rights",
-      "sid": "engagemedia",
-      "location": "Naypyidaw, Myanmar",
-      "latitude": 19.7633,
-      "longitude": 96.0785,
-      "hasExplicitLocation": true,
-      "category": "Humanitarian",
-      "severity": 2,
-      "domainPillar": "Digital Rights & Surveillance",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-25T05:43:48.000Z",
-      "summary": "Myanmar’s digital landscape continues to be shaped by persistent digital repression. The period from August to October 2026 was marked by ongoing surveillance of online criticism, increased monitoring through the Person Scrutinization and Monitoring System, and ongoing restrictions on news and information."
-    },
-    {
-      "id": "161ca5da7ef397e6547afa2014283fb0",
-      "title": "The Biometric Dragnet",
-      "url": "https://citizenlab.ca/the-biometric-dragnet/",
-      "source": "The Citizen Lab (Toronto)",
-      "sid": "citizenlab",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Mixed",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-11-24T15:22:08.000Z",
-      "summary": "Citizen Lab researchers Emile Dirks and Moses Karanja have a short piece called “The Biometric Dragnet” in the State of AI Ethics report. The post The Biometric Dragnet appeared first on The Citizen Lab."
-    },
-    {
-      "id": "a720a5174d429fae05798623dc574d1b",
-      "title": "Introducing CORNERSTONE: delivering external services for the NCSC",
-      "url": "https://www.ncsc.gov.uk/blogs/introducing-cornerstone-delivering-external-services-for-the-ncsc",
-      "source": "UK NCSC Threat Advisories",
-      "sid": "ncsc-uk",
-      "location": "London, UK",
-      "latitude": 51.5074,
-      "longitude": -0.1278,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-24T12:00:00.000Z",
-      "summary": "The NCSC is seeking industry feedback on a new delivery model for modernising external cyber security services."
-    },
-    {
-      "id": "9c6c404222c7377a07fb0ff4074411e2",
-      "title": "“Gangsters Run the World”: Citizen Lab Founder Ron Deibert Warns of Unchecked Spyware Abuse",
-      "url": "https://citizenlab.ca/gangsters-run-the-world-citizen-lab-founder-ron-deibert-warns-of-unchecked-spyware-buse/",
-      "source": "The Citizen Lab (Toronto)",
-      "sid": "citizenlab",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-11-23T15:55:11.000Z",
-      "summary": "Director Ron Deibert spoke with IRPI Media about the “pandemic” of spyware abuse happening worldwide. The post “Gangsters Run the World”: Citizen Lab Founder Ron Deibert Warns of Unchecked Spyware Abuse appeared first on The Citizen Lab."
-    },
-    {
-      "id": "9cf566c3f61eebaea35273137baa99b5",
-      "title": "Anthropic researcher claims Claude solved a million-dollar maths problem he doesn’t fully understand",
-      "url": "https://www.malaymail.com/news/tech-gadgets/2026/11/21/anthropic-researcher-claims-claude-solved-a-million-dollar-maths-problem-he-doesnt-fully-understand/244154",
-      "source": "Malay Mail Tech & Policy",
-      "sid": "malaymail-tech",
-      "location": "United States",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D5",
-        "id": "hci-agency",
-        "label": "Human-Computer Interaction",
-        "shortLabel": "Agency & HCI",
-        "color": "#a855f7",
-        "causalIntent": "Unintentional / Design",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-21T02:00:00.000Z",
-      "summary": "WASHINGTON, Nov 21 — A researcher at AI company Anthropic said yesterday that he had used the firm’s Claude chatbot to p..."
-    },
-    {
-      "id": "5e6da20d451a8e4528ce8492a597b10a",
-      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
-      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
-      "source": "Krebs on Security",
-      "sid": "krebs",
-      "location": "Miami, USA",
-      "latitude": 25.7617,
-      "longitude": -80.1918,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 4,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-21T00:36:39.000Z",
-      "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting operation found the company was simply paying the attackers for a decryption key and charging victims a markup for work that was never…"
-    },
-    {
-      "id": "35e307c7632deca427536c7f1de480fd",
-      "title": "EFF to Congress: Mass Surveillance Is Too Important to Shove into Must-Pass Bill",
-      "url": "https://www.eff.org/deeplinks/2026/11/eff-congress-mass-surveillance-too-important-shove-must-pass-bill",
-      "source": "EFF Digital Rights",
-      "sid": "eff",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 2,
-      "domainPillar": "Digital Rights & Surveillance",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-20T21:52:51.000Z",
-      "summary": "In June 2026, the surveillance authority Section 702 of FISA expired absent a consensus among lawmakers over the terms of its reauthorization. Now, with the program set to truly turn off within the next few months, surveillance hawks and national security maximalists are rushing to renew this secretive power by shoving it into a must-pass bill, like a continuing resolution to…"
-    },
-    {
-      "id": "2282e0359cc4857e82fd0771b66fa04e",
-      "title": "Press Release: Paradigm Initiative to advance AI Governance for the Global South at the 21ST Internet Governance Forum (Nairobi, Kenya)",
-      "url": "https://paradigmhq.org/press-release-paradigm-initiative-advances-ai-governance-for-the-global-south-at-the-21st-internet-governance-forum-nairobi-kenya/",
-      "source": "Paradigm Initiative Africa",
-      "sid": "paradigm-africa",
-      "location": "Nairobi, Kenya",
-      "latitude": -1.2921,
-      "longitude": 36.8219,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-20T09:28:26.000Z",
-      "summary": "Paradigm Initiative (PIN) will be attending the 21st annual meeting of the Internet Governance Forum (IGF 2026), hosted by the Government of Kenya, from 14 to 18 December 2026 at […] La entrada Press Release: Paradigm Initiative to advance AI Governance for the Global South at the 21ST Internet Governance Forum (Nairobi, Kenya) se publicó primero en Paradigm Initiative."
-    },
-    {
-      "id": "36ea72f744b6ef7564b54c0723249e7d",
-      "title": "ARTEX Didn’t Invent New Attacks. It Ended Our Grace Period.",
-      "url": "https://smex.org/artex-didnt-invent-new-attacks-it-ended-our-grace-period/",
-      "source": "SMEX West Asia Digital Rights",
-      "sid": "smex-mena",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-19T15:59:10.000Z",
-      "summary": "Over the past few days, journalists, activists and organizations across our region have been asking the same question: should we be afraid of ARTEX? On November 13, the FBI published a flash alert, an urgent warning to organizations, about ARTEX, a hacking tool powered by artificial intelligence (AI). Attackers have used it to break into […] The post ARTEX Didn’t Invent New…"
-    },
-    {
-      "id": "2bef7161caeda8d038be56af8db2e818",
-      "title": "RIP ‘We Got Everything Before GTA 6’: The internet finally retires its favourite gaming meme",
-      "url": "https://www.malaymail.com/news/tech-gadgets/2026/11/19/rip-we-got-everything-before-gta-6-the-internet-finally-retires-its-favourite-gaming-meme/243902",
-      "source": "Malay Mail Tech & Policy",
-      "sid": "malaymail-tech",
-      "location": "Kuala Lumpur, Malaysia",
-      "latitude": 3.139,
-      "longitude": 101.6869,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-19T05:48:00.000Z",
-      "summary": "KUALA LUMPUR, Nov 19 — We got a global pandemic, artificial intelligence went mainstream, and even a new pope. All befor..."
-    },
-    {
-      "id": "2a85005878c41a50166ad8abb90392b6",
-      "title": "Surveillance Isn't Safety: A Comic About Organizing Against Flock and Other Foes",
-      "url": "https://www.eff.org/deeplinks/2026/11/surveillance-isnt-safety-comic-about-organizing-against-surveillance",
-      "source": "EFF Digital Rights",
-      "sid": "eff",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 2,
-      "domainPillar": "Digital Rights & Surveillance",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-18T15:10:53.000Z",
-      "summary": "In the new comic \"Surveillance Isn't Safety\"—available for free today— cartoonist Bryn Adams explores the growing movement against mass surveillance through their involvement in the community fight against Flock Safety in Cleveland, Ohio. It's a personal journey that will resonate widely with residents in hundreds of cities where communities are drawing the line against…"
-    },
-    {
-      "id": "c077b9eec9aa33ad474cc70476ea5da9",
-      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
-      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-      "source": "Krebs on Security",
-      "sid": "krebs",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-18T02:52:04.000Z",
-      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw data-stealing malicious software silently injected into sites like the BBC,…"
-    },
-    {
-      "id": "9aaa47f3d151982649e80a30eb4e76a6",
-      "title": "European Commission Plan to Give Frontex Trusted Flagger Status Is A Threat to Free Speech",
-      "url": "https://www.eff.org/deeplinks/2026/11/european-commission-plan-give-frontex-trusted-flagger-status-threat-free-speech",
-      "source": "EFF Digital Rights",
-      "sid": "eff",
-      "location": "Brussels, Belgium",
-      "latitude": 50.8503,
-      "longitude": 4.3517,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-11-17T11:33:26.000Z",
-      "summary": "EFF and 27 other human rights organizations called on the European Commission today to retract a dangerous proposal granting its border agency Frontex power to request that national authorities issue takedown orders for social media content and giving Frontext “trusted flagger” status under the Digital Services Act (DSA), the EU regulation governing online platforms and…"
     }
   ]
 }
