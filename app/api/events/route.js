@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArchived, getUserById } from '@/lib/db';
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
-import { RSS_FALLBACK } from '@/lib/rssParser';
+import { RSS_FALLBACK, scrapeAllRss, fetchFederalRegisterAiSignals } from '@/lib/rssParser';
+import HISTORICAL_ARCHIVE from '@/data/historicalSignalsArchive.json';
 import { getRouteCache, setRouteCache, clearRouteCache } from '@/lib/cache';
 import { geocodeText, geocodeTextWithGeoNames, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
 import { stripHtmlToCleanText } from '@/lib/textClean';
@@ -48,20 +49,20 @@ function parseEventDate(raw) {
 
 function loadStaticEvents() {
   const staticPath = path.join(process.cwd(), 'public', 'data', 'events.json');
+  const results = [];
   try {
     if (fs.existsSync(staticPath)) {
       const data = fs.readFileSync(staticPath, 'utf-8');
       const parsed = JSON.parse(data);
-      const cutoff = Date.now() - 14 * 24 * 60 * 60 * 1000;
-      return (Array.isArray(parsed) ? parsed : []).filter(e => {
-        const d = parseEventDate(e.original_post_time || e.timestamp || e.created_at);
-        return d > 0 && d >= cutoff;
-      });
+      if (Array.isArray(parsed)) results.push(...parsed);
     }
   } catch (err) {
     console.error('Error loading static events:', err);
   }
-  return [];
+  if (Array.isArray(HISTORICAL_ARCHIVE?.events)) {
+    results.push(...HISTORICAL_ARCHIVE.events);
+  }
+  return results;
 }
 
 async function fetchGdeltTechPolicy() {
@@ -183,10 +184,14 @@ export async function GET(request) {
         : 'private, no-store, max-age=0';
 
     const effectiveTier = entitlements.id || 'explorer';
-    // Public interactive map timeline supports 7d, 21d, 90d, and all horizons;
-    // higher-volume commercial API/bulk exports remain tier-gated.
-    const normalizedReq = requestedTs === 'today' || requestedTs === '24h' ? '21d' : requestedTs;
-    const ts = ['7d', '21d', '30d', '90d', 'all'].includes(normalizedReq) ? normalizedReq : '21d';
+    const allowedMaxDays = Number(entitlements.maxSignalDays || 21);
+    const normalizedReq = requestedTs === 'today' || requestedTs === '24h' ? '7d' : requestedTs;
+    const requestedTsNorm = ['7d', '21d', '30d', '90d', 'all'].includes(normalizedReq) ? normalizedReq : '7d';
+    const requestedDays =
+      requestedTsNorm === '7d' ? 7 : requestedTsNorm === '21d' ? 21 : requestedTsNorm === '30d' ? 30 : requestedTsNorm === '90d' ? 90 : 36500;
+    const horizonClamped = requestedDays > allowedMaxDays;
+    const ts = horizonClamped ? (allowedMaxDays >= 90 ? '90d' : '21d') : requestedTsNorm;
+    const requiredTier = horizonClamped ? (requestedTsNorm === 'all' ? 'team' : 'pro') : null;
     const maxDays =
       ts === '7d' ? 7 : ts === '21d' ? 21 : ts === '30d' ? 30 : ts === '90d' ? 90 : 36500;
     const markerCap =
@@ -195,17 +200,31 @@ export async function GET(request) {
 
     const emptyArchive = { ids: new Set(), urls: new Set(), titles: new Set() };
     const buildFreshPayload = async () => {
-      const [gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
+      const [gdeltEvents, fedRegEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
         Promise.race([
           fetchGdeltTechPolicy(),
-          new Promise(resolve => setTimeout(() => resolve([]), 1500))
+          new Promise(resolve => setTimeout(() => resolve([]), 3000))
+        ]).catch(() => []),
+        Promise.race([
+          fetchFederalRegisterAiSignals(20),
+          new Promise(resolve => setTimeout(() => resolve([]), 2800))
         ]).catch(() => []),
         getEvents(ts).catch(() => []),
         Promise.resolve(loadStaticEvents()),
         getArchivedInfo().catch(() => emptyArchive),
         getRssItems(220).catch(() => [])
       ]);
-      const payloadArgs = { gdeltEvents, rawDbEvents, staticEvents, archivedInfo, dbRss };
+      let effectiveRss = dbRss;
+      if ((!effectiveRss || effectiveRss.length < 15)) {
+        const liveRss = await Promise.race([
+          scrapeAllRss(),
+          new Promise(resolve => setTimeout(() => resolve([]), 3200))
+        ]).catch(() => []);
+        if (Array.isArray(liveRss) && liveRss.length > 0) {
+          effectiveRss = [...(effectiveRss || []), ...liveRss];
+        }
+      }
+      const payloadArgs = { gdeltEvents: [...gdeltEvents, ...fedRegEvents], rawDbEvents, staticEvents, archivedInfo, dbRss: effectiveRss };
       return payloadArgs;
     };
 
@@ -372,14 +391,18 @@ export async function GET(request) {
       return tb - ta;
     });
 
-    // Deduplicate by URL, normalized title, and 60% Jaccard fuzzy similarity + horizon window filter
+    // Deduplicate by URL, normalized title, and 60% Jaccard fuzzy similarity + strict horizon window filter
     const deduplicated = [];
+    const recentFloorQueue = [];
     const maxAgeMs = ts === 'all' ? Infinity : maxDays * 24 * 60 * 60 * 1000;
 
     for (const e of validatedCandidates) {
       const isPinned = e.details?.isPinned === true || e.details?.laws_disarmament === true || e.edited === true;
       const eventTime = parseEventDate(e.original_post_time || e.timestamp || e.created_at);
-      if (maxAgeMs !== Infinity && !isPinned && eventTime > 0 && now - eventTime > maxAgeMs) {
+      if (maxAgeMs !== Infinity && eventTime > 0 && now - eventTime > maxAgeMs) {
+        if (ts === '7d' && now - eventTime <= 14 * 86400000 && recentFloorQueue.length < 25) {
+          recentFloorQueue.push(e);
+        }
         continue;
       }
 
@@ -413,6 +436,20 @@ export async function GET(request) {
       }
 
       deduplicated.push(e);
+    }
+
+    if (ts === '7d' && deduplicated.length < 18 && recentFloorQueue.length > 0) {
+      const seenUrls = new Set(deduplicated.map(x => getNormUrl(x.url)).filter(Boolean));
+      const seenTitles = new Set(deduplicated.map(x => getNormTitle(x.title)).filter(Boolean));
+      for (const e of recentFloorQueue) {
+        if (deduplicated.length >= 18) break;
+        const u = getNormUrl(e.url);
+        const t = getNormTitle(e.title);
+        if ((u && seenUrls.has(u)) || (t && seenTitles.has(t))) continue;
+        if (u) seenUrls.add(u);
+        if (t) seenTitles.add(t);
+        deduplicated.push(e);
+      }
     }
 
     // Age-band balanced selection so 90d & all horizons showcase true longitudinal depth rather than flooding all slots with the last 7-14d
@@ -532,8 +569,13 @@ export async function GET(request) {
       meta: {
         tier: effectiveTier,
         horizon: ts,
+        effectiveTimespan: ts,
+        requestedHorizon: requestedTsNorm,
+        horizonClamped,
+        requiredTier,
         maxSignalWindow: ts,
-        maxSignalDays: maxDays,
+        maxSignalDays: allowedMaxDays,
+        windowDays: maxDays,
         manualExports: Boolean(entitlements.manualExports),
         markerCount: Math.min(finalMarkers.length, markerCap),
         dateRange: timestampsMs.length

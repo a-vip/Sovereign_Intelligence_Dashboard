@@ -239,12 +239,12 @@ export default function AccountModal({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    setUiTheme(localStorage.getItem('sovdash_ui_theme') || 'obsidian');
-    setMapStyle(localStorage.getItem('operator_pref_mapStyle') || 'tactical');
-    setMapMode(localStorage.getItem('sovdash_map_mode_v2') || '3d');
-    setVectorTheme(localStorage.getItem('sovdash_vector_theme') || 'obsidian');
+    setUiTheme(localStorage.getItem('sovdash_ui_theme') || 'light');
+    setMapStyle(localStorage.getItem('operator_pref_mapStyle') || 'light');
+    setMapMode(localStorage.getItem('sovdash_map_mode_v2') || 'vector');
+    setVectorTheme(localStorage.getItem('operator_pref_vectorTheme') || localStorage.getItem('sovdash_vector_theme') || 'blueprint');
     setAutoRotate(localStorage.getItem('operator_pref_autoRotate') !== 'false');
-    setTickerSpeed(localStorage.getItem('operator_pref_tickerSpeed') || 'slow');
+    setTickerSpeed(localStorage.getItem('operator_pref_tickerSpeed') || 'normal');
     setMinSeverity(parseInt(localStorage.getItem('operator_pref_minSeverity') || '1', 10));
     setSavedViewMode(localStorage.getItem('operator_pref_savedViewMode') || 'cards');
     setSavedSortBy(localStorage.getItem('operator_pref_savedSortBy') || 'saved_desc');
@@ -270,6 +270,7 @@ export default function AccountModal({
       } else if (key === 'mapMode') {
         localStorage.setItem('sovdash_map_mode_v2', value);
       } else if (key === 'vectorTheme') {
+        localStorage.setItem('operator_pref_vectorTheme', value);
         localStorage.setItem('sovdash_vector_theme', value);
       } else {
         localStorage.setItem(`operator_pref_${key}`, String(value));

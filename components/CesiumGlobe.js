@@ -4631,7 +4631,7 @@ export default function CesiumGlobe({
     if (!betaLayers) return () => clearBeta();
     const en = betaLayers.enabled || {};
     const added = [];
-    const addPin = (idPrefix, kind, color, item, heading = 0, altM = 18000) => {
+    const addPin = (idPrefix, kind, color, item, heading = 0, altM = 18000, extra = {}) => {
       const lat = Number(item?.lat);
       const lon = Number(item?.lon);
       if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
@@ -4639,7 +4639,7 @@ export default function CesiumGlobe({
       if (!payload) return;
       try {
         let ent = null;
-        const initialImage = kind === 'vip'
+        const initialImage = (kind === 'vip' || kind === 'oligarch')
           ? createVipAvatarBillboardCanvas(item, (loadedCanvas) => {
               try {
                 if (!viewer.isDestroyed() && ent?.billboard) {
@@ -4647,8 +4647,8 @@ export default function CesiumGlobe({
                   viewer.scene.requestRender();
                 }
               } catch {}
-            })
-          : createBetaBillboardCanvas(kind, color, heading);
+            }, kind === 'oligarch' ? '#a855f7' : '#f59e0b')
+          : createBetaBillboardCanvas(kind, color, heading, extra);
         ent = viewer.entities.add({
           id: `${idPrefix}-${item.id || added.length}`,
           name: payload.title,
@@ -4680,15 +4680,23 @@ export default function CesiumGlobe({
       }
       if (en.ships && Array.isArray(betaLayers.ships)) {
         betaLayers.ships.forEach((s, idx) => {
-          const isAis = s.subtype === 'ais_ship' || s.subtype === 'ais_vessel';
-          addPin(`beta-sh-${idx}`, isAis ? 'ais_ship' : 'ship', isAis ? '#2dd4bf' : '#38bdf8', s, s.heading || 0, 18000);
+          const vesselCategory = s.vesselCategory || (s.subtype === 'ais_vessel' ? 'cargo' : 'warship');
+          const shipColor = s.color || (vesselCategory === 'warship' ? '#ef4444' : vesselCategory === 'tanker' ? '#f59e0b' : '#22d3ee');
+          addPin(`beta-sh-${idx}`, 'ship', shipColor, s, s.heading || 0, 18000, { vesselCategory });
         });
       }
       if (en.aircraft && Array.isArray(betaLayers.aircraft)) {
-        betaLayers.aircraft.forEach((a, idx) => addPin(`beta-ac-${idx}`, 'aircraft', a.color || '#22d3ee', a, a.heading || 0, 32000));
+        betaLayers.aircraft.forEach((a, idx) =>
+          addPin(`beta-ac-${idx}`, 'aircraft', a.color || '#22d3ee', a, a.heading || 0, a.subtype === 'vip_gov' ? 38000 : 32000, {
+            isVipAircraft: a.subtype === 'vip_gov'
+          })
+        );
       }
       if (en.vips && Array.isArray(betaLayers.vips)) {
         betaLayers.vips.forEach((v, idx) => addPin(`beta-vp-${idx}`, 'vip', '#f59e0b', v, 0, 22000));
+      }
+      if (en.oligarchs && Array.isArray(betaLayers.oligarchs)) {
+        betaLayers.oligarchs.forEach((o, idx) => addPin(`beta-ol-${idx}`, 'oligarch', '#a855f7', o, 0, 23000));
       }
       betaEntitiesRef.current = added;
     } finally {
@@ -5107,6 +5115,52 @@ export default function CesiumGlobe({
             >
               View Tiles in 3D HD →
             </button>
+          )}
+        </div>
+      )}
+
+      {/* Aircraft & Maritime Color Legend Key (Visible only when Aircraft or Ships Beta layers are enabled) */}
+      {(betaLayers?.enabled?.aircraft || betaLayers?.enabled?.ships) && (
+        <div
+          style={{
+            position: 'absolute',
+            top: betaLayers?.gibsEnabled ? (is2DActive ? '88px' : '48px') : (is2DActive ? '52px' : '12px'),
+            left: '12px',
+            zIndex: 10,
+            background: 'var(--sov-panel-bg)',
+            border: '1px solid var(--sov-border)',
+            borderRadius: '7px',
+            padding: '6px 10px',
+            fontSize: '9px',
+            fontFamily: 'var(--font-jetbrains-fallback)',
+            color: 'var(--sov-text)',
+            boxShadow: 'var(--sov-shadow)',
+            backdropFilter: 'blur(10px)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            maxWidth: 'calc(100vw - 24px)'
+          }}
+        >
+          {betaLayers?.enabled?.aircraft && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 800, color: 'var(--sov-muted)' }}>✈️ AIR:</span>
+              <span style={{ color: '#fbbf24', fontWeight: 800 }}>● VIP / Gov (Larger)</span>
+              <span style={{ color: '#ef4444', fontWeight: 700 }}>● Military</span>
+              <span style={{ color: '#10b981', fontWeight: 700 }}>● Executive</span>
+              <span style={{ color: '#a855f7', fontWeight: 700 }}>● Cargo</span>
+              <span style={{ color: '#22d3ee', fontWeight: 700 }}>● Civil</span>
+            </div>
+          )}
+          {betaLayers?.enabled?.ships && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 800, color: 'var(--sov-muted)' }}>⚓ SEA:</span>
+              <span style={{ color: '#ef4444', fontWeight: 700 }}>● Warship</span>
+              <span style={{ color: '#f59e0b', fontWeight: 700 }}>● Oil / LNG Tanker</span>
+              <span style={{ color: '#22d3ee', fontWeight: 700 }}>● Cargo</span>
+              <span style={{ color: '#a855f7', fontWeight: 700 }}>● Cable / Research</span>
+              <span style={{ color: '#38bdf8', fontWeight: 700 }}>● Patrol</span>
+            </div>
           )}
         </div>
       )}

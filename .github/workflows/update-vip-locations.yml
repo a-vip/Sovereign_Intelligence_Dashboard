@@ -1,0 +1,36 @@
+name: Verify World Leaders & Tech Oligarchs Locations
+
+on:
+  schedule:
+    - cron: '20 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-vip-locations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify World Leaders & Tech Oligarchs from Tier-1 sources
+        run: node scripts/update-vip-locations.mjs
+
+      - name: Commit verified location snapshot
+        run: |
+          git config user.name "sovdash-vip-bot"
+          git config user.email "bot@sovdash.com"
+          git add data/vipLocations.json data/techOligarchsLocations.json
+          if git diff --cached --quiet; then
+            echo "VIP & Tech Oligarch location snapshots unchanged."
+          else
+            git commit -m "chore(vips): automated Tier-1 location verification sync"
+            git push
+          fi

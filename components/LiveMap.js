@@ -681,7 +681,7 @@ export default function LiveMap({
   const [showSourceModal, setShowSourceModal] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showSovDashAi, setShowSovDashAi] = useState(false);
-  const [timeWindowDays, setTimeWindowDays] = useState(21);
+  const [timeWindowDays, setTimeWindowDays] = useState(7);
   const [isTimelinePlaying, setIsTimelinePlaying] = useState(false);
   const [timelineCutoffMs, setTimelineCutoffMs] = useState(null);
   const [activeRegionId, setActiveRegionId] = useState('global');
@@ -725,10 +725,10 @@ export default function LiveMap({
           return 'vector';
         }
         const saved = localStorage.getItem('sovdash_map_mode_v2');
-        return saved === '2d' || saved === '3d' || saved === 'vector' ? saved : '3d';
+        return saved === '2d' || saved === '3d' || saved === 'vector' ? saved : 'vector';
       } catch {}
     }
-    return '3d';
+    return 'vector';
   });
   const [mapStyle, setMapStyle] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -744,34 +744,41 @@ export default function LiveMap({
   const [vectorTheme, setVectorTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
-        const stored = localStorage.getItem('operator_pref_vectorTheme');
+        const stored = localStorage.getItem('operator_pref_vectorTheme') || localStorage.getItem('sovdash_vector_theme');
         const valid = ['obsidian', 'editorial', 'blueprint', 'thermal', 'emerald', 'solaris'];
         if (valid.includes(stored)) return stored;
-        const uiT = localStorage.getItem('sovdash_ui_theme') || 'light';
-        return uiT === 'light' ? 'editorial' : 'obsidian';
+        return 'blueprint';
       } catch {}
     }
-    return 'editorial';
+    return 'blueprint';
   });
   const [autoRotate, setAutoRotate] = useState(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('operator_pref_autoRotate');
-      return stored === 'true';
+      return stored === null ? true : stored === 'true';
     }
-    return false;
+    return true;
   });
   const [tickerSpeed, setTickerSpeed] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('operator_pref_tickerSpeed') || 'slow';
+      return localStorage.getItem('operator_pref_tickerSpeed') || 'normal';
     }
-    return 'slow';
+    return 'normal';
   });
   
   const [isMobile, setIsMobile] = useState(false);
   const mapAreaRef = useRef(null);
 
-  // Opt-in Satellite Tracking Layer (off by default to keep initial GPU/network overhead near zero)
-  const [showSatellites, setShowSatellites] = useState(false);
+  // Satellite Tracking Layer (ON by default; persists user toggle in localStorage)
+  const [showSatellites, setShowSatellites] = useState(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = localStorage.getItem('operator_pref_showSatellites');
+        return stored === null ? true : stored === 'true';
+      } catch {}
+    }
+    return true;
+  });
 
   // Hydrate & apply global UI color theme + idle-warm Ask SovDash AI chunk for 0ms drawer open
   useEffect(() => {
@@ -804,8 +811,10 @@ export default function LiveMap({
     } catch {}
     if (nextTheme === 'light') {
       if (mapMode === 'vector') {
-        setVectorTheme('editorial');
-        try { localStorage.setItem('operator_pref_vectorTheme', 'editorial'); } catch {}
+        if (vectorTheme === 'obsidian' || vectorTheme === 'thermal') {
+          setVectorTheme('blueprint');
+          try { localStorage.setItem('operator_pref_vectorTheme', 'blueprint'); } catch {}
+        }
       } else {
         setMapStyle('light');
         try { localStorage.setItem('operator_pref_mapStyle', 'light'); } catch {}
@@ -822,14 +831,17 @@ export default function LiveMap({
     }
   }, [mapMode, mapStyle, vectorTheme]);
   const [bookmarks, setBookmarks] = useState([]);
-  const [userEntitlements, setUserEntitlements] = useState({ maxBookmarks: 25, label: 'Explorer', tier: 'explorer' });
+  const [userEntitlements, setUserEntitlements] = useState({ maxBookmarks: 25, maxSignalDays: 21, label: 'Explorer', tier: 'explorer' });
   const [quotaModalState, setQuotaModalState] = useState(null);
 
   useEffect(() => {
     let alive = true;
     const syncEntitlements = async () => {
       if (!currentUser?.email) {
-        if (alive) setUserEntitlements({ maxBookmarks: 25, label: 'Explorer', tier: 'explorer' });
+        if (alive) {
+          setUserEntitlements({ maxBookmarks: 25, maxSignalDays: 21, label: 'Explorer', tier: 'explorer' });
+          setTimeWindowDays((prev) => (prev > 21 ? 7 : prev));
+        }
         return;
       }
       try {
@@ -843,12 +855,19 @@ export default function LiveMap({
             : effectiveTier === 'team' ? 5000
               : effectiveTier === 'pro' ? 500
                 : 25;
+        const fallbackSignalDays =
+          effectiveTier === 'enterprise' || effectiveTier === 'team' ? 3650
+            : effectiveTier === 'pro' ? 90
+              : 21;
+        const resolvedSignalDays = json?.entitlements?.maxSignalDays ?? fallbackSignalDays;
         setUserEntitlements({
           ...(json?.entitlements || {}),
           tier: effectiveTier,
           label: json?.entitlements?.label || (effectiveTier === 'pro' ? 'Pro Analyst' : effectiveTier === 'team' ? 'Team & API' : effectiveTier === 'enterprise' ? 'Enterprise Custom' : 'Explorer'),
-          maxBookmarks: json?.entitlements?.maxBookmarks ?? fallbackCap
+          maxBookmarks: json?.entitlements?.maxBookmarks ?? fallbackCap,
+          maxSignalDays: resolvedSignalDays
         });
+        setTimeWindowDays((prev) => (prev > resolvedSignalDays ? 7 : prev));
       } catch {}
     };
     syncEntitlements();
@@ -1070,6 +1089,7 @@ export default function LiveMap({
   // Beta Overlays (lazy-fetched ONLY when toggled ON)
   const [isBetaOverlaysExpanded, setIsBetaOverlaysExpanded] = useState(false);
   const [betaVipsEnabled, setBetaVipsEnabled] = useState(false);
+  const [betaOligarchsEnabled, setBetaOligarchsEnabled] = useState(false);
   const [betaAircraftEnabled, setBetaAircraftEnabled] = useState(false);
   const [betaShipsEnabled, setBetaShipsEnabled] = useState(false);
   const [betaFiresEnabled, setBetaFiresEnabled] = useState(false);
@@ -1078,6 +1098,7 @@ export default function LiveMap({
   const [betaWingbitsGpsEnabled, setBetaWingbitsGpsEnabled] = useState(false);
   const [betaData, setBetaData] = useState({
     vips: [],
+    oligarchs: [],
     aircraft: [],
     ships: [],
     fires: [],
@@ -1095,6 +1116,16 @@ export default function LiveMap({
       })
       .catch(() => {});
   }, [betaVipsEnabled, betaData.vips.length]);
+
+  useEffect(() => {
+    if (!betaOligarchsEnabled || betaData.oligarchs.length > 0) return;
+    fetch('/api/beta/oligarchs', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.oligarchs)) setBetaData((p) => ({ ...p, oligarchs: d.oligarchs }));
+      })
+      .catch(() => {});
+  }, [betaOligarchsEnabled, betaData.oligarchs.length]);
 
   useEffect(() => {
     if (!(betaAircraftEnabled || betaShipsEnabled)) return;
@@ -1146,13 +1177,14 @@ export default function LiveMap({
     gibsEnabled: betaGibsEnabled,
     enabled: {
       vips: betaVipsEnabled,
+      oligarchs: betaOligarchsEnabled,
       aircraft: betaAircraftEnabled,
       ships: betaShipsEnabled,
       fires: betaFiresEnabled,
       outages: betaOutagesEnabled,
       wingbitsGps: betaWingbitsGpsEnabled
     }
-  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
+  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaOligarchsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
 
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
@@ -1310,7 +1342,7 @@ export default function LiveMap({
       if (storedStyle && storedStyle !== 'vector') {
         setMapStyle(storedStyle === 'dark' ? 'tactical' : storedStyle);
       }
-      const storedVecTheme = localStorage.getItem('operator_pref_vectorTheme');
+      const storedVecTheme = localStorage.getItem('operator_pref_vectorTheme') || localStorage.getItem('sovdash_vector_theme');
       if (storedVecTheme) {
         setVectorTheme(storedVecTheme);
       }
@@ -1320,24 +1352,18 @@ export default function LiveMap({
       }
       const sev = localStorage.getItem('operator_pref_minSeverity');
       setMinSeverity(sev !== null ? parseInt(sev) : 1);
-      setTickerSpeed(localStorage.getItem('operator_pref_tickerSpeed') || 'slow');
+      setTickerSpeed(localStorage.getItem('operator_pref_tickerSpeed') || 'normal');
     };
 
     window.addEventListener('operator_pref_changed', handlePrefChange);
     return () => window.removeEventListener('operator_pref_changed', handlePrefChange);
   }, []);
 
-  // Force auto-rotate behavior based on tour status when page loads
+  // Respect explicit auto-rotate preference on mount (defaults to Spin ON unless user disabled it)
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const hasSeenTour = localStorage.getItem('sovereign_tour_seen');
-      if (!hasSeenTour) {
-        // New user: do not auto-rotate initially
-        setAutoRotate(false);
-      } else {
-        const rotate = localStorage.getItem('operator_pref_autoRotate');
-        setAutoRotate(rotate === 'true');
-      }
+      const rotate = localStorage.getItem('operator_pref_autoRotate');
+      setAutoRotate(rotate === null ? true : rotate === 'true');
     }
   }, []);
 
@@ -1474,7 +1500,7 @@ export default function LiveMap({
     }
   }, []);
 
-  const lastHorizonRef = useRef('21d');
+  const lastHorizonRef = useRef('7d');
   const [horizonMeta, setHorizonMeta] = useState(null);
 
   const fetchEvents = useCallback(async (refresh = false) => {
@@ -1514,10 +1540,10 @@ export default function LiveMap({
           }
         });
         setMarkers(data.markers || []);
-        if (apiTimespan === '21d' && typeof window !== 'undefined' && window.sessionStorage) {
+        if (apiTimespan === '7d' && typeof window !== 'undefined' && window.sessionStorage) {
           try {
             window.sessionStorage.setItem(
-              'sovdash_fast_boot_v1',
+              'sovdash_fast_boot_7d_v2',
               JSON.stringify({ events: data.events, markers: data.markers || [], savedAt: Date.now() })
             );
           } catch {}
@@ -1710,7 +1736,7 @@ export default function LiveMap({
   useEffect(() => {
     if (typeof window !== 'undefined' && window.sessionStorage) {
       try {
-        const cachedRaw = window.sessionStorage.getItem('sovdash_fast_boot_v1');
+        const cachedRaw = window.sessionStorage.getItem('sovdash_fast_boot_7d_v2');
         if (cachedRaw) {
           const parsed = JSON.parse(cachedRaw);
           if (
@@ -3390,6 +3416,7 @@ export default function LiveMap({
           biometricWelfareEnabled,
           aiLaborEnabled,
           betaVipsEnabled,
+          betaOligarchsEnabled,
           betaAircraftEnabled,
           betaShipsEnabled,
           betaFiresEnabled,
@@ -3524,26 +3551,49 @@ export default function LiveMap({
                 </div>
                 <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
                   {[
-                    { days: 7, label: '7D' },
-                    { days: 21, label: '21D' },
-                    { days: 90, label: '90D' },
-                    { days: 365, label: 'ALL' }
+                    { days: 7, label: '7D', requiredTier: 'explorer' },
+                    { days: 21, label: '21D', requiredTier: 'explorer' },
+                    { days: 90, label: '90D', requiredTier: 'pro' },
+                    { days: 365, label: 'ALL', requiredTier: 'team' }
                   ].map((opt) => {
                     const active = timeWindowDays === opt.days;
+                    const allowedDays = Number(userEntitlements?.maxSignalDays ?? 21);
+                    const isLocked = opt.days > allowedDays;
+                    const activeTier = userEntitlements?.tier || 'explorer';
                     return (
                       <button
                         key={opt.label}
                         type="button"
+                        title={
+                          isLocked
+                            ? `${opt.label} historical intelligence requires ${opt.days === 90 ? 'Pro Analyst ($29/mo)' : 'Team & API ($129/mo)'}`
+                            : `View ${opt.label} signal horizon`
+                        }
                         onClick={() => {
+                          if (isLocked) {
+                            setQuotaModalState({
+                              resourceLabel: opt.days === 90 ? '90-Day Intelligence Horizon' : 'Full Multi-Year Signal Archive (ALL)',
+                              used: allowedDays,
+                              limit: opt.days,
+                              currentTier: activeTier,
+                              recommendedTier: opt.days === 90 ? 'Pro Analyst ($29/mo)' : 'Team & API ($129/mo)',
+                              upgradeNote:
+                                opt.days === 90
+                                  ? '90-day longitudinal event history and extended comparative timelines are unlocked on Pro Analyst ($29/mo) and above. Explorer includes 7D and 21D live horizons.'
+                                  : 'The full multi-year historical archive (ALL · 2020–2026+) requires Team & API ($129/mo) or Enterprise access.',
+                              isGuest: !currentUser?.email
+                            });
+                            return;
+                          }
                           setTimelineCutoffMs(null);
                           setIsTimelinePlaying(false);
                           setTimeWindowDays(opt.days);
                         }}
                         style={{
                           flex: 1,
-                          background: active ? 'var(--sov-accent-soft)' : 'transparent',
-                          border: `1px solid ${active ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
-                          color: active ? 'var(--sov-accent)' : 'var(--sov-muted)',
+                          background: active ? 'var(--sov-accent-soft)' : isLocked ? 'rgba(245, 158, 11, 0.06)' : 'transparent',
+                          border: `1px solid ${active ? 'var(--sov-accent)' : isLocked ? 'rgba(245, 158, 11, 0.35)' : 'var(--sov-border)'}`,
+                          color: active ? 'var(--sov-accent)' : isLocked ? '#f59e0b' : 'var(--sov-muted)',
                           borderRadius: '4px',
                           padding: '4px 0',
                           fontSize: '9.5px',
@@ -3552,7 +3602,7 @@ export default function LiveMap({
                           cursor: 'pointer'
                         }}
                       >
-                        {opt.label}
+                        {isLocked ? `🔒 ${opt.label}` : opt.label}
                       </button>
                     );
                   })}
@@ -4022,6 +4072,7 @@ export default function LiveMap({
                     onClick={() => {
                       const newSatVal = !showSatellites;
                       setShowSatellites(newSatVal);
+                      try { localStorage.setItem('operator_pref_showSatellites', String(newSatVal)); } catch {}
                       if (!newSatVal) {
                         setSelectedSatellite(null);
                       }
@@ -4151,6 +4202,7 @@ export default function LiveMap({
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                       {[
                         { label: 'VIPs / World Leaders', icon: '👤', on: betaVipsEnabled, toggle: () => setBetaVipsEnabled(!betaVipsEnabled), color: '#f59e0b', count: betaData.vips.length },
+                        { label: 'Tech & AI Oligarchs', icon: '💼', on: betaOligarchsEnabled, toggle: () => setBetaOligarchsEnabled(!betaOligarchsEnabled), color: '#a855f7', count: betaData.oligarchs.length },
                         { label: 'Global Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
                         { label: 'Naval & Ships (USNI/AIS)', icon: '⚓', on: betaShipsEnabled, toggle: () => setBetaShipsEnabled(!betaShipsEnabled), color: '#38bdf8', count: betaData.ships.length },
                         { label: 'Active Fires (FIRMS)', icon: '🔥', on: betaFiresEnabled, toggle: () => setBetaFiresEnabled(!betaFiresEnabled), color: '#f97316', count: betaData.fires.length },
@@ -4189,9 +4241,6 @@ export default function LiveMap({
                           </div>
                         </div>
                       ))}
-                      <div style={{ fontSize: '9px', color: 'var(--sov-muted)', lineHeight: 1.35, padding: '4px 4px 1px', opacity: 0.85 }}>
-                        Live open feeds (OpenSky + adsb.lol, NASA FIRMS/GIBS, USNI/Digitraffic AIS, IODA) + Wikipedia VIP portraits. GeoNames town index powers news pin geocoding.
-                      </div>
                     </div>
                   )}
                 </div>

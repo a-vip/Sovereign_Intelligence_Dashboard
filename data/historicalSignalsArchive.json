@@ -1,0 +1,3286 @@
+{
+  "generatedAt": "2026-12-16T08:50:46.886Z",
+  "count": 164,
+  "events": [
+    {
+      "id": "bf-g20-miami-ai-2026-12-14",
+      "title": "G20 Miami Leaders Summit Advances Cross-Border Frontier AI Incident Reporting Pledge",
+      "url": "https://www.g20.org/",
+      "source": "G20 Heads of Government / E3G",
+      "timestamp": "2026-12-14T16:00:00.000Z",
+      "original_post_time": "2026-12-14T16:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Miami, Florida, USA",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "edited": true,
+      "details": {
+        "summary": "G20 leaders meeting in Miami finalized principles for cross-jurisdictional frontier AI incident escalation and sovereign compute resilience ahead of the 2027 UK G20 presidency.",
+        "source": "G20 Heads of Government / E3G",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-seoul-basic-act-audit-2026-12-05",
+      "title": "South Korea MSIT Issues High-Impact AI Operator Transparency Audit Checklist",
+      "url": "https://www.msit.go.kr/eng/index.do",
+      "source": "Ministry of Science and ICT (ROK)",
+      "timestamp": "2026-12-05T08:00:00.000Z",
+      "original_post_time": "2026-12-05T08:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Seoul, South Korea",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "edited": true,
+      "details": {
+        "summary": "Clarifies domestic representative obligations and cumulative compute thresholds under South Korea Basic Act on AI Development and Trust.",
+        "source": "Ministry of Science and ICT (ROK)",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-uk-ai-safety-whitehall-2026-12-04",
+      "title": "UK AI Security Institute Publishes Winter 2026 Autonomous Cyber-Offense Evaluation Protocol",
+      "url": "https://www.aisi.gov.uk/",
+      "source": "UK AI Security Institute (AISI)",
+      "timestamp": "2026-12-04T11:00:00.000Z",
+      "original_post_time": "2026-12-04T11:00:00.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "London, United Kingdom",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "edited": true,
+      "details": {
+        "summary": "Updated pre-deployment capability evaluations measuring automated vulnerability chaining and critical national infrastructure cyber risks in frontier models.",
+        "source": "UK AI Security Institute (AISI)",
+        "domainPillar": "Autonomous & Defense",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-tokyo-ai-safety-2026-12-03",
+      "title": "Japan AI Safety Institute & Hiroshima Process Expand Bi-Lateral Red-Teaming Exchange",
+      "url": "https://aisi.go.jp/",
+      "source": "J-AISI / Cabinet Office Japan",
+      "timestamp": "2026-12-03T09:00:00.000Z",
+      "original_post_time": "2026-12-03T09:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Tokyo, Japan",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "edited": true,
+      "details": {
+        "summary": "Synchronizes adversarial testing benchmarks across Indo-Pacific treaty partners under Japan AI Promotion Act guidance.",
+        "source": "J-AISI / Cabinet Office Japan",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-eu-omnibus-2026-12-02",
+      "title": "EU Digital Omnibus on AI (Regulation 2026/1744) Prohibits AI-Generated NCII & CSAM",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+      "source": "EUR-Lex (Official Journal)",
+      "timestamp": "2026-12-02T12:00:00.000Z",
+      "original_post_time": "2026-12-02T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Brussels, Belgium",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "EU Digital Omnibus Regulation (EU) 2026/1744 brought new Article 5 prohibitions on AI systems generating NCII and CSAM into force while phasing Annex III/I high-risk deadlines to 2027-2028.",
+        "source": "EUR-Lex (Official Journal)",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-california-sb53-disclosure-2026-12-01",
+      "title": "California SB 53 Whistleblower & Frontier Compute Disclosure Rules Enter Operational Review",
+      "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+      "source": "California Attorney General / Legislature",
+      "timestamp": "2026-12-01T14:00:00.000Z",
+      "original_post_time": "2026-12-01T14:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Sacramento, California, USA",
+      "lat": 38.5816,
+      "lon": -121.4944,
+      "edited": true,
+      "details": {
+        "summary": "Establishes $1M per-violation civil enforcement authority and anonymous internal safety reporting protections for frontier model developers exceeding 10^26 FLOPs.",
+        "source": "California Attorney General / Legislature",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-singapore-imda-agentic-2026-11-29",
+      "title": "Singapore IMDA Expands Agentic AI Testing Framework with Global AI Verify Network",
+      "url": "https://www.imda.gov.sg/",
+      "source": "IMDA Singapore",
+      "timestamp": "2026-11-29T10:00:00.000Z",
+      "original_post_time": "2026-11-29T10:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "edited": true,
+      "details": {
+        "summary": "Introduces tool-use guardrails, financial permission boundaries, and continuous behavioral telemetry norms for enterprise autonomous AI agents.",
+        "source": "IMDA Singapore",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-nairobi-au-compute-2026-11-28",
+      "title": "African Union & Kenya Konza Hub Launch Green Geothermal AI Compute & Data Governance Compact",
+      "url": "https://au.int/",
+      "source": "Smart Africa / AU Commission",
+      "timestamp": "2026-11-28T11:00:00.000Z",
+      "original_post_time": "2026-11-28T11:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Nairobi, Kenya",
+      "lat": -1.2921,
+      "lon": 36.8219,
+      "edited": true,
+      "details": {
+        "summary": "Mobilizes renewable geothermal compute capacity in East Africa alongside continental data-sovereignty clauses.",
+        "source": "Smart Africa / AU Commission",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-taiwan-hsinchu-fab-2026-11-27",
+      "title": "Taiwan Tightens Export-Control Screening on Sub-2nm AI Accelerator Packaging Materials",
+      "url": "https://www.moea.gov.tw/",
+      "source": "MOEA Taiwan",
+      "timestamp": "2026-11-27T07:30:00.000Z",
+      "original_post_time": "2026-11-27T07:30:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Hsinchu, Taiwan",
+      "lat": 24.8138,
+      "lon": 120.9675,
+      "edited": true,
+      "details": {
+        "summary": "Strengthens CoWoS advanced packaging supply-chain end-use verification to curb unauthorized frontier AI accelerator diversion.",
+        "source": "MOEA Taiwan",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-brazil-anpd-biometrics-2026-11-26",
+      "title": "Brazil ANPD & Congress Advance PL 2338 Risk Tiering and Biometric Scraping Enforcement",
+      "url": "https://www.gov.br/anpd/pt-br",
+      "source": "ANPD Brazil",
+      "timestamp": "2026-11-26T15:00:00.000Z",
+      "original_post_time": "2026-11-26T15:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Brasilia, Brazil",
+      "lat": -15.7975,
+      "lon": -47.8919,
+      "edited": true,
+      "details": {
+        "summary": "Follows ANPD sanctions on commercial facial-training data harvesting while Chamber rapporteurs debate final PL 2338 statutory risk classification.",
+        "source": "ANPD Brazil",
+        "domainPillar": "Digital Rights & Surveillance",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-un-ccw-laws-2026-11-20",
+      "title": "UN CCW Seventh Review Conference Mandates GGE Instrument on Autonomous Weapons (2027-2028)",
+      "url": "https://disarmament.unoda.org/the-convention-on-certain-conventional-weapons/",
+      "source": "UNOG / CCW Disarmament",
+      "timestamp": "2026-11-20T12:00:00.000Z",
+      "original_post_time": "2026-11-20T12:00:00.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Geneva, Switzerland",
+      "lat": 46.2265,
+      "lon": 6.1404,
+      "edited": true,
+      "details": {
+        "summary": "Following UN First Committee vote A/C.1/81/L.37 (163-5-9), the CCW Seventh Review Conference mandated a 2027-2028 GGE schedule on an international LAWS instrument.",
+        "source": "UNOG / CCW Disarmament",
+        "domainPillar": "Autonomous & Defense",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-apec-brics-ai-2026-10",
+      "title": "BRICS AI Study Group & New Development Bank Advance Cross-Border Compute Governance Principles",
+      "url": "https://www.ndb.int/",
+      "source": "BRICS / New Development Bank",
+      "timestamp": "2026-10-24T12:00:00.000Z",
+      "original_post_time": "2026-10-24T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Shanghai, China",
+      "lat": 31.2304,
+      "lon": 121.4737,
+      "edited": true,
+      "details": {
+        "summary": "BRICS+ digital ministers expanded cooperation on sovereign AI cloud infrastructure, Global South capacity building, and cross-border standards.",
+        "source": "BRICS / New Development Bank",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-ny-raise-2026-10",
+      "title": "New York Enacts RAISE Act Imposing Frontier AI Safety & Incident Reporting Duties for 2027",
+      "url": "https://www.nysenate.gov/",
+      "source": "NY State Senate / Governor",
+      "timestamp": "2026-10-15T12:00:00.000Z",
+      "original_post_time": "2026-10-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Albany, New York, USA",
+      "lat": 42.6526,
+      "lon": -73.7562,
+      "edited": true,
+      "details": {
+        "summary": "Signed frontier model transparency statute requiring large developers to publish safety protocols ahead of the Jan 1, 2027 effective date.",
+        "source": "NY State Senate / Governor",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-asean-defa-ai-2026-09",
+      "title": "ASEAN Digital Ministers Adopt Expanded GenAI Governance & Cross-Border Model Testing Playbook",
+      "url": "https://asean.org/",
+      "source": "ASEAN Secretariat",
+      "timestamp": "2026-09-18T12:00:00.000Z",
+      "original_post_time": "2026-09-18T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Jakarta, Indonesia",
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "edited": true,
+      "details": {
+        "summary": "Advances shared regional red-teaming benchmarks across Singapore, Indonesia, Vietnam, Thailand, Malaysia, and the Philippines.",
+        "source": "ASEAN Secretariat",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-au-ai-strategy-impl-2026-08",
+      "title": "African Union Smart Africa Alliance Publishes Sovereign AI Compute & Data Localization Roadmap",
+      "url": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy",
+      "source": "African Union Commission",
+      "timestamp": "2026-08-22T12:00:00.000Z",
+      "original_post_time": "2026-08-22T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Addis Ababa, Ethiopia",
+      "lat": 9.032,
+      "lon": 38.7469,
+      "edited": true,
+      "details": {
+        "summary": "Implements Phase II of the AU Continental AI Strategy focusing on African-language corpora and public-sector algorithmic procurement standards.",
+        "source": "African Union Commission",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-eu-art50-2026",
+      "title": "EU AI Act Art. 50 Transparency & Digital Omnibus Timeline Live",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "EUR-Lex",
+      "timestamp": "2026-08-15T12:00:00.000Z",
+      "original_post_time": "2026-08-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Brussels, Belgium",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "Binding machine-readable synthetic-content marking & deepfake disclosure applies across EU single market.",
+        "source": "EUR-Lex",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-eu-ai-act-art50-2026-08",
+      "title": "EU AI Act Article 50 General Transparency & Synthetic Content Marking Obligations Apply",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "source": "European AI Office",
+      "timestamp": "2026-08-02T12:00:00.000Z",
+      "original_post_time": "2026-08-02T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Brussels, Belgium",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "Mandates machine-readable watermarking and provenance for synthetic media and explicit AI interaction disclosure across EU member states.",
+        "source": "European AI Office",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-gm-2026",
+      "title": "Global Majority AI Safety Network Alignment Convening",
+      "url": "https://cipesa.org/",
+      "source": "CIPESA / AU Commission",
+      "timestamp": "2026-06-15T12:00:00.000Z",
+      "original_post_time": "2026-06-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Nairobi, Kenya",
+      "lat": -1.2921,
+      "lon": 36.8219,
+      "edited": true,
+      "details": {
+        "summary": "Bridges African, ASEAN, and Latin American safety institutes with G7 red-teaming standards.",
+        "source": "CIPESA / AU Commission",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-coe-ai-treaty-eu-2026-05",
+      "title": "European Union Ratifies Council of Europe Framework Convention on AI (CETS No. 225)",
+      "url": "https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225",
+      "source": "Council of Europe Treaty Office",
+      "timestamp": "2026-05-15T12:00:00.000Z",
+      "original_post_time": "2026-05-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Strasbourg, France",
+      "lat": 48.5971,
+      "lon": 7.772,
+      "edited": true,
+      "details": {
+        "summary": "Binding international human-rights and rule-of-law treaty covering public and private AI lifecycles across signatory democratic states.",
+        "source": "Council of Europe Treaty Office",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-coe-ratified-2026",
+      "title": "Council of Europe AI Treaty (CETS 225) Ratified by EU",
+      "url": "https://www.coe.int/",
+      "source": "Council of Europe",
+      "timestamp": "2026-05-15T12:00:00.000Z",
+      "original_post_time": "2026-05-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Strasbourg, France",
+      "lat": 48.5734,
+      "lon": 7.7521,
+      "edited": true,
+      "details": {
+        "summary": "Ratification locks binding international human-rights obligations for public & private AI deployments.",
+        "source": "Council of Europe",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-in-jamnagar-2026",
+      "title": "Jamnagar & Navi Mumbai Sovereign AI Park (350 MW)",
+      "url": "https://indiaai.gov.in/",
+      "source": "IndiaAI Mission / Epoch AI",
+      "timestamp": "2026-05-15T12:00:00.000Z",
+      "original_post_time": "2026-05-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Jamnagar / Navi Mumbai, India",
+      "lat": 22.4707,
+      "lon": 70.0577,
+      "edited": true,
+      "details": {
+        "summary": "Massive domestic GPU training capacity expanding Global South compute sovereignty.",
+        "source": "IndiaAI Mission / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-uk-culham-2026",
+      "title": "UK Culham AI Growth Zone Compute Cluster (260 MW)",
+      "url": "https://www.gov.uk/",
+      "source": "UK DSIT",
+      "timestamp": "2026-04-15T12:00:00.000Z",
+      "original_post_time": "2026-04-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Oxfordshire / Culham, UK",
+      "lat": 51.653,
+      "lon": -1.233,
+      "edited": true,
+      "details": {
+        "summary": "Flagship UK sovereign compute corridor linked to UK AISI evaluation protocols.",
+        "source": "UK DSIT",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-eu-giga-2026",
+      "title": "EU AI Gigafactories & EuroHPC Frontier Deployment (380 MW)",
+      "url": "https://eurohpc-ju.europa.eu/",
+      "source": "EuroHPC / European Commission",
+      "timestamp": "2026-03-15T12:00:00.000Z",
+      "original_post_time": "2026-03-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Jülich / Barcelona, EU",
+      "lat": 50.905,
+      "lon": 6.412,
+      "edited": true,
+      "details": {
+        "summary": "Sovereign European AI training infrastructure fully governed by EU AI Act Article 51–55 systemic-risk compliance.",
+        "source": "EuroHPC / European Commission",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-br-2338-2026",
+      "title": "Brazil PL 2338 Risk & Algorithmic Rights Framework Operationalized",
+      "url": "https://www25.senado.leg.br/",
+      "source": "Senado Federal / ANPD",
+      "timestamp": "2026-03-15T12:00:00.000Z",
+      "original_post_time": "2026-03-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Brasília / São Paulo, Brazil",
+      "lat": -15.7975,
+      "lon": -47.8919,
+      "edited": true,
+      "details": {
+        "summary": "Establishes ANPD coordinated AI oversight, high-risk algorithmic impact assessments, and civil liability protections across South America.",
+        "source": "Senado Federal / ANPD",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-uae-stargate-2026",
+      "title": "Abu Dhabi 1 GW UAE–US Frontier AI Campus Buildout",
+      "url": "https://epoch.ai/",
+      "source": "UAE AI Office / Epoch AI",
+      "timestamp": "2026-02-15T12:00:00.000Z",
+      "original_post_time": "2026-02-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "Abu Dhabi, UAE",
+      "lat": 24.4539,
+      "lon": 54.3773,
+      "edited": true,
+      "details": {
+        "summary": "Gigawatt-scale Middle East AI compute hub operating under bilateral export-control charters outside binding statutory risk law.",
+        "source": "UAE AI Office / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "bf-kr-ai-basic-act-2026-01",
+      "title": "South Korea Basic Act on AI Development & Trust Enters Legal Enforcement",
+      "url": "https://www.msit.go.kr/eng/index.do",
+      "source": "Ministry of Science and ICT (ROK)",
+      "timestamp": "2026-01-22T12:00:00.000Z",
+      "original_post_time": "2026-01-22T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Seoul, South Korea",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "edited": true,
+      "details": {
+        "summary": "Comprehensive national AI statute governing high-impact AI systems, compute thresholds, and domestic representative obligations.",
+        "source": "Ministry of Science and ICT (ROK)",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-kr-eff-2026",
+      "title": "South Korea AI Basic Act Enters Binding Force",
+      "url": "https://www.msit.go.kr/",
+      "source": "MSIT South Korea",
+      "timestamp": "2026-01-15T12:00:00.000Z",
+      "original_post_time": "2026-01-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Seoul, South Korea",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "edited": true,
+      "details": {
+        "summary": "Full statutory enforcement covering >10²⁶ FLOP lifecycle safety obligations, impact assessments, and watermarking.",
+        "source": "MSIT South Korea",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-cn-innermong-2026",
+      "title": "Hohhot / Ulanqab Sovereign AI Compute Hub (340 MW)",
+      "url": "https://epoch.ai/",
+      "source": "Epoch AI / CAC Registry",
+      "timestamp": "2026-01-15T12:00:00.000Z",
+      "original_post_time": "2026-01-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Hohhot, Inner Mongolia, China",
+      "lat": 40.8414,
+      "lon": 111.7519,
+      "edited": true,
+      "details": {
+        "summary": "Cold-climate wind-powered AI training corridor regulated under national CAC algorithmic filing statutes.",
+        "source": "Epoch AI / CAC Registry",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-za-ng-2025",
+      "title": "Nigeria NAIS & South Africa National AI Policy Enforcement",
+      "url": "https://nitda.gov.ng/",
+      "source": "NITDA / DCDT",
+      "timestamp": "2025-11-15T12:00:00.000Z",
+      "original_post_time": "2025-11-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Abuja / Pretoria",
+      "lat": 9.0765,
+      "lon": 7.3986,
+      "edited": true,
+      "details": {
+        "summary": "Africa's largest digital economies anchor data-protection automated-decision enforcement alongside sovereign AI strategies.",
+        "source": "NITDA / DCDT",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-gema-v-openai-munich-2025",
+      "title": "GEMA v. OpenAI (Song Lyrics Memorization & EU TDM Exceptions Test) (Germany / EU)",
+      "url": "https://www.gesetze-im-internet.de/urhg/__44b.html",
+      "source": "German Federal Ministry of Justice / EUR-Lex",
+      "timestamp": "2025-11-11T12:00:00.000Z",
+      "original_post_time": "2025-11-11T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Germany / EU (Landgericht München I (Regional Court Munich I))",
+      "lat": 48.1351,
+      "lon": 11.582,
+      "edited": true,
+      "details": {
+        "summary": "European collective rights society bellwether testing whether commercial LLMs memorizing verbatim German song lyrics inside model weights qualify under EU DSM Article 4 Text & Data Mining exemptions.",
+        "source": "German Federal Ministry of Justice / EUR-Lex",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-getty-v-stability-ukhc-2025",
+      "title": "Getty Images (US) Inc & Others v. Stability AI Ltd (United Kingdom)",
+      "url": "https://www.bailii.org/ew/cases/EWHC/Ch/2025/2863.html",
+      "source": "BAILII British & Irish Legal Information",
+      "timestamp": "2025-11-04T12:00:00.000Z",
+      "original_post_time": "2025-11-04T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United Kingdom (High Court of Justice of England & Wales (Chancery Division))",
+      "lat": 51.5136,
+      "lon": -0.1132,
+      "edited": true,
+      "details": {
+        "summary": "Held that UK-distributed Stable Diffusion model weights did not themselves contain or store copies of training works for secondary copyright infringement under CDPA ss. 22–23, while sustaining narrower watermark-linked trademark infringement findings.",
+        "source": "BAILII British & Irish Legal Information",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-saudi-humain-2025",
+      "title": "Saudi Arabia Sovereign AI Compute Buildout (500 MW)",
+      "url": "https://epoch.ai/",
+      "source": "SDAIA / Epoch AI",
+      "timestamp": "2025-10-15T12:00:00.000Z",
+      "original_post_time": "2025-10-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Riyadh / Dammam, Saudi Arabia",
+      "lat": 24.7136,
+      "lon": 46.6753,
+      "edited": true,
+      "details": {
+        "summary": "Gulf sovereign GPU deployment coupling PDPL data-transfer mandates with US-Saudi compute export understandings.",
+        "source": "SDAIA / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-ca-sb53-2025",
+      "title": "California Enacts SB 53 (Frontier AI Transparency & Whistleblower Law)",
+      "url": "https://leginfo.legislature.ca.gov/",
+      "source": "California Legislature",
+      "timestamp": "2025-09-15T12:00:00.000Z",
+      "original_post_time": "2025-09-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Sacramento, California, USA",
+      "lat": 38.5816,
+      "lon": -121.4944,
+      "edited": true,
+      "details": {
+        "summary": "First binding US statutory duty requiring frontier safety frameworks, catastrophic-incident disclosure, and insider whistleblower shield.",
+        "source": "California Legislature",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-stargate-tx-2025",
+      "title": "Stargate Abilene Campus Phase 1 Energized (1.2 GW Scale)",
+      "url": "https://epoch.ai/",
+      "source": "Epoch AI / OpenAI",
+      "timestamp": "2025-09-15T12:00:00.000Z",
+      "original_post_time": "2025-09-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "Abilene, Texas, USA",
+      "lat": 32.4487,
+      "lon": -99.7331,
+      "edited": true,
+      "details": {
+        "summary": "Gigawatt-scale frontier AI training campus exceeding 1 GW single-site power capacity.",
+        "source": "Epoch AI / OpenAI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-un-panel-2025",
+      "title": "UN Establishes Independent International Scientific Panel on AI",
+      "url": "https://news.un.org/",
+      "source": "United Nations Pact for the Future",
+      "timestamp": "2025-09-15T12:00:00.000Z",
+      "original_post_time": "2025-09-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "New York / UNGA",
+      "lat": 40.7489,
+      "lon": -73.968,
+      "edited": true,
+      "details": {
+        "summary": "UN Global Digital Compact institutionalizes an IPCC-style global scientific AI risk panel and Global Dialogue on AI Governance.",
+        "source": "United Nations Pact for the Future",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-eu-gpai-2025",
+      "title": "EU AI Act GPAI Systemic-Risk Model Duties Effective",
+      "url": "https://digital-strategy.ec.europa.eu/",
+      "source": "European AI Office",
+      "timestamp": "2025-08-15T12:00:00.000Z",
+      "original_post_time": "2025-08-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Brussels, Belgium",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "Binding training-data summaries, adversarial red-teaming, and incident reporting take effect for frontier foundation models.",
+        "source": "European AI Office",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-johor-2025",
+      "title": "Johor–Singapore Hyperscale AI Cluster Milestone (420 MW)",
+      "url": "https://www.datacenterdynamics.com/",
+      "source": "Data Center Dynamics / NAIO",
+      "timestamp": "2025-08-15T12:00:00.000Z",
+      "original_post_time": "2025-08-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Johor Bahru, Malaysia",
+      "lat": 1.4927,
+      "lon": 103.7414,
+      "edited": true,
+      "details": {
+        "summary": "Southeast Asia's fastest-scaling AI compute cluster ahead of binding ASEAN statutory enforcement.",
+        "source": "Data Center Dynamics / NAIO",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-kadrey-v-meta-ndcal-2023",
+      "title": "Kadrey et al. v. Meta Platforms, Inc. (LLaMA Books Corpus) (United States (California))",
+      "url": "https://www.courtlistener.com/docket/67569326/kadrey-v-meta-platforms-inc/",
+      "source": "CourtListener / RECAP Archive",
+      "timestamp": "2025-06-25T12:00:00.000Z",
+      "original_post_time": "2025-06-25T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (California) (U.S. District Court, N.D. Cal.)",
+      "lat": 37.7798,
+      "lon": -122.4191,
+      "edited": true,
+      "details": {
+        "summary": "Clarified US summary-judgment fair use doctrine for open-weight LLMs: plaintiffs bear a heavy evidentiary burden to substantiate fourth-factor market dilution from AI-generated substitutes.",
+        "source": "CourtListener / RECAP Archive",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-bartz-v-anthropic-ndcal-2024",
+      "title": "Bartz et al. v. Anthropic PBC (Lawful Scan vs Piracy Distinction) (United States (California))",
+      "url": "https://www.courtlistener.com/docket/69058235/bartz-v-anthropic-pbc/",
+      "source": "CourtListener / RECAP Archive",
+      "timestamp": "2025-06-23T12:00:00.000Z",
+      "original_post_time": "2025-06-23T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (California) (U.S. District Court, N.D. Cal.)",
+      "lat": 37.7775,
+      "lon": -122.4098,
+      "edited": true,
+      "details": {
+        "summary": "Bifurcated LLM training fair use: training Claude on legitimately purchased & destructively scanned print books was held exceedingly transformative fair use, whereas downloading pirated books from Books3/LibGen for central library retention was denied summary judgment.",
+        "source": "CourtListener / RECAP Archive",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-vn-digital-2025",
+      "title": "Vietnam Enacts Law on Digital Technology Industry (Risk-Tiered AI)",
+      "url": "https://e.vnexpress.net/",
+      "source": "National Assembly Vietnam",
+      "timestamp": "2025-06-15T12:00:00.000Z",
+      "original_post_time": "2025-06-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Hanoi, Vietnam",
+      "lat": 21.0285,
+      "lon": 105.8542,
+      "edited": true,
+      "details": {
+        "summary": "ASEAN's first statutory risk-based AI regulation including synthetic-content watermarking and compute incentives.",
+        "source": "National Assembly Vietnam",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-walters-v-openai-ga-2025",
+      "title": "Walters v. OpenAI, L.L.C. (First Defamation Merits Dismissal on AI Hallucinations) (United States (Georgia))",
+      "url": "https://www.courtlistener.com/docket/67486853/walters-v-openai-llc/",
+      "source": "CourtListener / Georgia Superior Court",
+      "timestamp": "2025-05-19T12:00:00.000Z",
+      "original_post_time": "2025-05-19T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "United States (Georgia) (Superior Court of Gwinnett County, Georgia)",
+      "lat": 33.9562,
+      "lon": -83.988,
+      "edited": true,
+      "details": {
+        "summary": "Granted summary judgment to OpenAI in the first U.S. AI-hallucination defamation suit, finding prominent probabilistic disclaimers negated reasonable reliance and plaintiff failed to establish actual malice.",
+        "source": "CourtListener / Georgia Superior Court",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-jp-act-2025",
+      "title": "Japan Enacts AI Promotion & Investigation Act",
+      "url": "https://www8.cao.go.jp/",
+      "source": "Cabinet Office Japan",
+      "timestamp": "2025-05-15T12:00:00.000Z",
+      "original_post_time": "2025-05-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Tokyo, Japan",
+      "lat": 35.6895,
+      "lon": 139.6917,
+      "edited": true,
+      "details": {
+        "summary": "Creates statutory authority for government investigation of serious AI rights violations and transparency reporting.",
+        "source": "Cabinet Office Japan",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-katiba-worldcoin-kenya-2025",
+      "title": "Katiba Institute & Others v. Data Protection Commissioner & Tools for Humanity (Worldcoin) (Kenya)",
+      "url": "https://newkenyalaw.org/akn/ke/judgment/kehc/2025/5629/eng@2025-05-05",
+      "source": "National Council for Law Reporting (KenyaLaw)",
+      "timestamp": "2025-05-05T12:00:00.000Z",
+      "original_post_time": "2025-05-05T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "Kenya (High Court of Kenya at Nairobi (Constitutional & Human Rights Division))",
+      "lat": -1.2833,
+      "lon": 36.8219,
+      "edited": true,
+      "details": {
+        "summary": "Landmark African constitutional judgment declaring Worldcoin's mass iris scanning unconstitutional without a prior Data Protection Impact Assessment (DPIA) and invalidating coerced cryptocurrency-incentivized consent, ordering permanent erasure under ODPC supervision.",
+        "source": "National Council for Law Reporting (KenyaLaw)",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-concord-v-anthropic-ndcal-2024",
+      "title": "Concord Music Group, Inc. v. Anthropic PBC (Lyrics & Guardrails) (United States (California))",
+      "url": "https://www.courtlistener.com/docket/68894808/concord-music-group-inc-v-anthropic-pbc/",
+      "source": "CourtListener / RECAP Archive",
+      "timestamp": "2025-03-25T12:00:00.000Z",
+      "original_post_time": "2025-03-25T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (California) (U.S. District Court, N.D. Cal.)",
+      "lat": 37.3348,
+      "lon": -121.8891,
+      "edited": true,
+      "details": {
+        "summary": "Music publishers secured formal guardrail stipulation requiring technical output-filtering protections against copyrighted lyric regurgitation while pursuing DMCA CMI and fair use challenges.",
+        "source": "CourtListener / RECAP Archive",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-thaler-v-perlmutter-dc-2023",
+      "title": "Thaler v. Perlmutter (AI Copyright Human Authorship) (United States (D.C. Cir.))",
+      "url": "https://www.courtlistener.com/docket/67704155/thaler-v-perlmutter/",
+      "source": "CourtListener / U.S. Federal Courts",
+      "timestamp": "2025-03-18T12:00:00.000Z",
+      "original_post_time": "2025-03-18T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (D.C. Cir.) (U.S. Court of Appeals for the D.C. Circuit / D.D.C.)",
+      "lat": 38.8946,
+      "lon": -77.0188,
+      "edited": true,
+      "details": {
+        "summary": "Affirmed Copyright Office refusal to register an image autonomously generated by 'Creativity Machine', cementing human authorship as a bedrock requirement under the Copyright Act of 1976.",
+        "source": "CourtListener / U.S. Federal Courts",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-rainier-2025",
+      "title": "Amazon–Anthropic Project Rainier (Indiana 450 MW)",
+      "url": "https://epoch.ai/",
+      "source": "AWS / Epoch AI",
+      "timestamp": "2025-03-15T12:00:00.000Z",
+      "original_post_time": "2025-03-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "New Carlisle, Indiana, USA",
+      "lat": 41.705,
+      "lon": -86.51,
+      "edited": true,
+      "details": {
+        "summary": "Hundreds of thousands of Trainium2 accelerators built outside comprehensive US federal AI safety legislation.",
+        "source": "AWS / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-austria-dsb-schrems-nyob-ai-2024",
+      "title": "Case C-203/22 (Dun & Bradstreet Austria: Right to Meaningful Algorithmic Logic) (European Union / Austria)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0203",
+      "source": "EUR-Lex Official Union Law",
+      "timestamp": "2025-02-27T12:00:00.000Z",
+      "original_post_time": "2025-02-27T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "European Union / Austria (Court of Justice of the European Union (First Chamber))",
+      "lat": 48.2082,
+      "lon": 16.3738,
+      "edited": true,
+      "details": {
+        "summary": "Clarified GDPR Art. 15(1)(h): individuals subjected to automated credit/AI scoring have a binding right to genuinely understandable counterfactual and weighting explanations—trade-secret claims must be reviewed by courts, not used to refuse users outright.",
+        "source": "EUR-Lex Official Union Law",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-eu-prohib-2025",
+      "title": "EU AI Act Article 5 Prohibited AI & AI Literacy Mandatory",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "European Commission",
+      "timestamp": "2025-02-15T12:00:00.000Z",
+      "original_post_time": "2025-02-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Brussels, Belgium",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "Binding bans enter enforcement covering social scoring, untargeted facial scraping, and emotion surveillance.",
+        "source": "European Commission",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-paris-summit-2025",
+      "title": "Paris AI Action Summit & France INESIA Safety Institute",
+      "url": "https://www.elysee.fr/",
+      "source": "France INESIA / ROOST",
+      "timestamp": "2025-02-15T12:00:00.000Z",
+      "original_post_time": "2025-02-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Paris, France",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "edited": true,
+      "details": {
+        "summary": "Establishes Current AI public-interest fund and French national evaluation agency INESIA.",
+        "source": "France INESIA / ROOST",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-thomson-reuters-v-ross-del-2025",
+      "title": "Thomson Reuters Enterprise Centre GmbH v. Ross Intelligence Inc. (United States (Delaware))",
+      "url": "https://www.courtlistener.com/docket/17148573/thomson-reuters-enterprise-centre-gmbh-v-ross-intelligence-inc/",
+      "source": "CourtListener / U.S. District Court D. Del.",
+      "timestamp": "2025-02-11T12:00:00.000Z",
+      "original_post_time": "2025-02-11T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "United States (Delaware) (U.S. District Court, D. Del. (Bibas, J. sitting by designation))",
+      "lat": 39.7447,
+      "lon": -75.5484,
+      "edited": true,
+      "details": {
+        "summary": "Reversed earlier denial and granted summary judgment against an AI legal-search engine's fair use defense, finding commercial training on Westlaw headnotes directly competed with plaintiff's licensing and AI-training market.",
+        "source": "CourtListener / U.S. District Court D. Del.",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-korea-kakao-pay-pipc-2025",
+      "title": "PIPC Enforcement Against Kakao Pay & Alipay Cross-Border Scoring Transfers (South Korea)",
+      "url": "https://www.pipc.go.kr/eng/index.do",
+      "source": "South Korea PIPC Official Portal",
+      "timestamp": "2025-01-22T12:00:00.000Z",
+      "original_post_time": "2025-01-22T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "South Korea (Personal Information Protection Commission (PIPC), South Korea)",
+      "lat": 37.3947,
+      "lon": 127.1112,
+      "edited": true,
+      "details": {
+        "summary": "Imposed KRW 5.968 billion penalty for transferring 40.45 million users' personal credit/behavioral data overseas without consent to compute Alipay NSF predictive fraud/credit-scoring indices.",
+        "source": "South Korea PIPC Official Portal",
+        "domainPillar": "Data Protection & Cross-Border",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-india-aisi-2025",
+      "title": "IndiaAI Safety Institute Launched in Bengaluru & New Delhi",
+      "url": "https://indiaai.gov.in/",
+      "source": "MeitY India",
+      "timestamp": "2025-01-15T12:00:00.000Z",
+      "original_post_time": "2025-01-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Bengaluru, India",
+      "lat": 12.9716,
+      "lon": 77.5946,
+      "edited": true,
+      "details": {
+        "summary": "Hub-and-spoke safety institute testing multilingual Indic foundation models and DPI safeguards.",
+        "source": "MeitY India",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-mavundla-ai-citations-za-2025",
+      "title": "Mavundla v. MEC: Dept of Co-operative Government KZN (AI Legal Hallucinations) (South Africa)",
+      "url": "https://www.saflii.org/za/cases/ZAKZPHC/2025/2.html",
+      "source": "SAFLII Southern African Legal Information",
+      "timestamp": "2025-01-08T12:00:00.000Z",
+      "original_post_time": "2025-01-08T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "South Africa (High Court of South Africa (KwaZulu-Natal Division, Pietermaritzburg))",
+      "lat": -29.6006,
+      "lon": 30.3794,
+      "edited": true,
+      "details": {
+        "summary": "Struck seven non-existent case citations fabricated by an AI legal assistant, admonished counsel over unchecked LLM output, and referred the conduct to the Legal Practice Council for disciplinary investigation.",
+        "source": "SAFLII Southern African Legal Information",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-edpb-opinion-ai-models-2024",
+      "title": "EDPB Opinion 28/2024 on Certain Data Protection Aspects of AI Models (European Union (Brussels))",
+      "url": "https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en",
+      "source": "European Data Protection Board",
+      "timestamp": "2024-12-17T12:00:00.000Z",
+      "original_post_time": "2024-12-17T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "European Union (Brussels) (European Data Protection Board (EDPB))",
+      "lat": 50.8427,
+      "lon": 4.3827,
+      "edited": true,
+      "details": {
+        "summary": "Defined the EU-wide legal standard governing when neural network weights may be considered anonymous, how legitimate interest must balance web scraping of personal data, and downstream deployer liability for unlawfully trained foundation models.",
+        "source": "European Data Protection Board",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-kr-basic-2024",
+      "title": "South Korea National Assembly Enacts AI Basic Act",
+      "url": "https://www.msit.go.kr/",
+      "source": "National Assembly of South Korea",
+      "timestamp": "2024-12-15T12:00:00.000Z",
+      "original_post_time": "2024-12-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Seoul, South Korea",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "edited": true,
+      "details": {
+        "summary": "Asia's first comprehensive national AI statute governing high-impact systems, generative AI watermarking, and compute safety.",
+        "source": "National Assembly of South Korea",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-ca-kr-aisi-2024",
+      "title": "Canada AISI & Korea AI Safety Institute Inaugural Convening",
+      "url": "https://ised-isde.canada.ca/",
+      "source": "ISED Canada / MSIT Korea",
+      "timestamp": "2024-11-15T12:00:00.000Z",
+      "original_post_time": "2024-11-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Ottawa / Seoul",
+      "lat": 45.4215,
+      "lon": -75.6972,
+      "edited": true,
+      "details": {
+        "summary": "Global safety institute network expands to San Francisco ministerial across 10 partner states.",
+        "source": "ISED Canada / MSIT Korea",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-meta-ohio-2024",
+      "title": "Meta New Albany & Temple Hyperscale AI Training Builds",
+      "url": "https://epoch.ai/",
+      "source": "Epoch AI",
+      "timestamp": "2024-10-15T12:00:00.000Z",
+      "original_post_time": "2024-10-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "New Albany, Ohio, USA",
+      "lat": 40.0812,
+      "lon": -82.8088,
+      "edited": true,
+      "details": {
+        "summary": "Llama-4 era hyperscale training cluster buildout powered under regional nuclear/grid PPAs.",
+        "source": "Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-kneschke-v-laion-hamburg-2024",
+      "title": "Robert Kneschke v. LAION e.V. (AI Training Dataset TDM Ruling) (Germany)",
+      "url": "https://openjur.de/u/2495651.html",
+      "source": "openJur / German Federal Law",
+      "timestamp": "2024-09-27T12:00:00.000Z",
+      "original_post_time": "2024-09-27T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Germany (Landgericht Hamburg (Regional Court of Hamburg))",
+      "lat": 53.5511,
+      "lon": 9.9937,
+      "edited": true,
+      "details": {
+        "summary": "First EU judicial interpretation holding that LAION's non-commercial image-caption dataset creation fell within the scientific research Text & Data Mining exception (UrhG § 60d), while offering vital dicta on machine-readable robots/opt-outs under Art. 4 DSM.",
+        "source": "openJur / German Federal Law",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-pipc-worldcoin-korea-2024",
+      "title": "PIPC Enforcement Action Against Worldcoin Foundation & Tools for Humanity (South Korea)",
+      "url": "https://www.pipc.go.kr/eng/index.do",
+      "source": "South Korea PIPC Official Portal",
+      "timestamp": "2024-09-25T12:00:00.000Z",
+      "original_post_time": "2024-09-25T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "South Korea (Personal Information Protection Commission (PIPC), South Korea)",
+      "lat": 37.5759,
+      "lon": 126.9768,
+      "edited": true,
+      "details": {
+        "summary": "Fined Worldcoin KRW 1.104 billion for collecting iris biometric scans in Korea without statutory legal basis, failing cross-border transfer notices, and omitting Korean-language deletion workflows.",
+        "source": "South Korea PIPC Official Portal",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-coe-sign-2024",
+      "title": "Council of Europe Framework Convention on AI (CETS 225) Opened",
+      "url": "https://www.coe.int/en/web/artificial-intelligence",
+      "source": "Council of Europe",
+      "timestamp": "2024-09-15T12:00:00.000Z",
+      "original_post_time": "2024-09-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Strasbourg, France",
+      "lat": 48.5734,
+      "lon": 7.7521,
+      "edited": true,
+      "details": {
+        "summary": "First legally binding international treaty on AI, human rights, democracy, and rule of law signed by EU, US, UK, Japan, Israel & LATAM observers.",
+        "source": "Council of Europe",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-colossus1-2024",
+      "title": "xAI Colossus Memphis 100k-GPU Cluster Online (150 MW)",
+      "url": "https://epoch.ai/",
+      "source": "Epoch AI / Memphis Light",
+      "timestamp": "2024-09-15T12:00:00.000Z",
+      "original_post_time": "2024-09-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Memphis, Tennessee, USA",
+      "lat": 35.1495,
+      "lon": -90.049,
+      "edited": true,
+      "details": {
+        "summary": "Record-speed 122-day 100k H100 buildout marking the transition past 100 MW single-site training clusters.",
+        "source": "Epoch AI / Memphis Light",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-dpc-x-ai-grok-ireland-2024",
+      "title": "Irish Data Protection Commission v. X (Grok EU Data Training Halt) (Ireland / European Union)",
+      "url": "https://www.dataprotection.ie/en/news-media/press-releases",
+      "source": "Data Protection Commission Ireland",
+      "timestamp": "2024-09-04T12:00:00.000Z",
+      "original_post_time": "2024-09-04T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Ireland / European Union (High Court of Ireland / Data Protection Commission)",
+      "lat": 53.3458,
+      "lon": -6.2725,
+      "edited": true,
+      "details": {
+        "summary": "First urgent Irish High Court GDPR injunction proceedings targeting a frontier AI lab, securing permanent deletion/undertaking barring use of unconsented EU user posts harvested before opt-out rollout to train Grok.",
+        "source": "Data Protection Commission Ireland",
+        "domainPillar": "Data Protection & Cross-Border",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-realpage-antitrust-doj-mdtenn-2024",
+      "title": "In re RealPage, Inc. Rental Software Antitrust Litigation & DOJ Action (United States (Tennessee))",
+      "url": "https://www.justice.gov/opa/pr/justice-department-sues-realpage-algorithmic-pricing-scheme-harms-millions-american-renters",
+      "source": "U.S. Department of Justice",
+      "timestamp": "2024-08-23T12:00:00.000Z",
+      "original_post_time": "2024-08-23T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (Tennessee) (U.S. District Court, M.D. Tenn. / DOJ Antitrust)",
+      "lat": 36.1589,
+      "lon": -86.7844,
+      "edited": true,
+      "details": {
+        "summary": "Sustained per se/rule-of-reason Section 1 Sherman Act claims holding that delegating pricing decisions to a shared algorithmic revenue-optimization model fed by competitors' private non-public data constitutes unlawful price-fixing.",
+        "source": "U.S. Department of Justice",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-euaiact-2024",
+      "title": "EU AI Act (Regulation (EU) 2024/1689) Enters Into Force",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "EUR-Lex",
+      "timestamp": "2024-08-15T12:00:00.000Z",
+      "original_post_time": "2024-08-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Brussels, Belgium",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "World's first binding horizontal AI statute across 27 EU member states, introducing >10²⁵ FLOP GPAI systemic risk tiers.",
+        "source": "EUR-Lex",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-au-addis-2024",
+      "title": "African Union Continental AI Strategy Adopted (55 Member States)",
+      "url": "https://au.int/",
+      "source": "African Union Commission",
+      "timestamp": "2024-08-15T12:00:00.000Z",
+      "original_post_time": "2024-08-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Addis Ababa, Ethiopia",
+      "lat": 9.0054,
+      "lon": 38.7636,
+      "edited": true,
+      "details": {
+        "summary": "AU Executive Council ratifies continent-wide roadmap for sovereign African compute, data governance, and ethical AI protection.",
+        "source": "African Union Commission",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-andersen-v-stability-ndcal-2023",
+      "title": "Andersen et al. v. Stability AI Ltd., Midjourney Inc. & DeviantArt (United States (California))",
+      "url": "https://www.courtlistener.com/docket/66732129/andersen-v-stability-ai-ltd/",
+      "source": "CourtListener / RECAP Archive",
+      "timestamp": "2024-08-12T12:00:00.000Z",
+      "original_post_time": "2024-08-12T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (California) (U.S. District Court, N.D. Cal.)",
+      "lat": 37.7819,
+      "lon": -122.4152,
+      "edited": true,
+      "details": {
+        "summary": "Judge Orrick allowed visual artists' direct copyright infringement and Lanham Act false-endorsement claims involving artist-name prompt triggers and compressed training representations to proceed to discovery.",
+        "source": "CourtListener / RECAP Archive",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-colombia-t323-24-chatgpt-2024",
+      "title": "Sentencia T-323/24 (Constitutional Guidelines on Judicial Use of Generative AI) (Colombia)",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2024/T-323-24.htm",
+      "source": "Corte Constitucional de Colombia",
+      "timestamp": "2024-08-02T12:00:00.000Z",
+      "original_post_time": "2024-08-02T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Colombia (Corte Constitucional de Colombia)",
+      "lat": 4.5981,
+      "lon": -74.0758,
+      "edited": true,
+      "details": {
+        "summary": "First apex constitutional ruling in the Americas establishing binding rules for judges using ChatGPT/LLMs: AI cannot replace human judicial reasoning ('non-delegation') and demands full transparency, verification against hallucinations, and data confidentiality.",
+        "source": "Corte Constitucional de Colombia",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-arijit-singh-ai-voice-bombay-2024",
+      "title": "Arijit Singh v. Codible Ventures LLP (AI Voice Cloning Injunction) (India)",
+      "url": "https://indiankanoon.org/search/?formInput=Arijit+Singh+Codible+Ventures+LLP",
+      "source": "Bombay High Court / Indian Kanoon",
+      "timestamp": "2024-07-26T12:00:00.000Z",
+      "original_post_time": "2024-07-26T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "India (High Court of Judicature at Bombay)",
+      "lat": 18.9298,
+      "lon": 72.8304,
+      "edited": true,
+      "details": {
+        "summary": "Granted comprehensive dynamic injunction barring RVC and generative AI platforms from cloning a singer's vocal timbre, singing style, or persona without consent, linking AI voice cloning to performers' moral rights.",
+        "source": "Bombay High Court / Indian Kanoon",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-mobley-v-workday-ndcal-2024",
+      "title": "Mobley v. Workday, Inc. (AI Hiring Vendor Agency Liability) (United States (California))",
+      "url": "https://www.courtlistener.com/docket/66826696/mobley-v-workday-inc/",
+      "source": "CourtListener / RECAP Archive",
+      "timestamp": "2024-07-12T12:00:00.000Z",
+      "original_post_time": "2024-07-12T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "United States (California) (U.S. District Court, N.D. Cal.)",
+      "lat": 37.7805,
+      "lon": -122.4165,
+      "edited": true,
+      "details": {
+        "summary": "First major federal ruling allowing disparate-impact discrimination claims (ADEA/Title VII) to proceed directly against an AI HR-screening SaaS vendor as an 'agent' of customer employers.",
+        "source": "CourtListener / RECAP Archive",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-anpd-meta-ai-brazil-2024",
+      "title": "ANPD Preventive Suspension Against Meta Generative AI Training (Brazil)",
+      "url": "https://www.gov.br/anpd/pt-br",
+      "source": "ANPD Brazil Official Portal",
+      "timestamp": "2024-07-02T12:00:00.000Z",
+      "original_post_time": "2024-07-02T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Brazil (Autoridade Nacional de Proteção de Dados (ANPD), Brazil)",
+      "lat": -15.7942,
+      "lon": -47.8822,
+      "edited": true,
+      "details": {
+        "summary": "Issued an immediate preventive ban prohibiting Meta from training generative AI on Brazilian Facebook/Instagram public posts under 'legitimate interest', forcing clear prominent notice and non-burdensome opt-out controls.",
+        "source": "ANPD Brazil Official Portal",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-moody-v-netchoice-scotus-2024",
+      "title": "Moody v. NetChoice, LLC (Algorithmic Feeds & First Amendment) (United States (Federal))",
+      "url": "https://www.supremecourt.gov/opinions/23pdf/22-277_d18f.pdf",
+      "source": "U.S. Supreme Court Official Opinions",
+      "timestamp": "2024-07-01T12:00:00.000Z",
+      "original_post_time": "2024-07-01T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "United States (Federal) (Supreme Court of the United States)",
+      "lat": 38.8898,
+      "lon": -77.0031,
+      "edited": true,
+      "details": {
+        "summary": "Held that curated algorithmic ranking and content-moderation feeds constitute expressive editorial judgment protected by the First Amendment against state viewpoint-mandated de-ranking bans.",
+        "source": "U.S. Supreme Court Official Opinions",
+        "domainPillar": "Platform & Speech Algorithms",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-sg-aisi-2024",
+      "title": "Singapore AI Safety Red-Teaming & Digital Trust Centre",
+      "url": "https://www.imda.gov.sg/",
+      "source": "IMDA Singapore",
+      "timestamp": "2024-06-15T12:00:00.000Z",
+      "original_post_time": "2024-06-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "edited": true,
+      "details": {
+        "summary": "Hosts Global South & multilingual ASEAN frontier safety evaluations (Moonshot / AI Verify).",
+        "source": "IMDA Singapore",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-cn-guizhou-2024",
+      "title": "China East-Data-West-Compute National Cluster Expansion",
+      "url": "https://epoch.ai/",
+      "source": "NDRC China / Epoch AI",
+      "timestamp": "2024-06-15T12:00:00.000Z",
+      "original_post_time": "2024-06-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Guiyang, Guizhou, China",
+      "lat": 26.647,
+      "lon": 106.6302,
+      "edited": true,
+      "details": {
+        "summary": "Hydro-powered western sovereign compute corridor bound by CAC generative AI & algorithm registry rules.",
+        "source": "NDRC China / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-pietrzak-ecthr-2024",
+      "title": "Pietrzak and Bychawska-Siniarska and Others v. Poland (Council of Europe / Poland)",
+      "url": "https://hudoc.echr.coe.int/eng?i=001-233867",
+      "source": "Council of Europe HUDOC",
+      "timestamp": "2024-05-28T12:00:00.000Z",
+      "original_post_time": "2024-05-28T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "Council of Europe / Poland (European Court of Human Rights (First Section))",
+      "lat": 52.2297,
+      "lon": 21.0122,
+      "edited": true,
+      "details": {
+        "summary": "Targeted and bulk telecommunications retention powers paired with secret operational surveillance violated ECHR Article 8 due to absence of notification, strict necessity thresholds, and independent judicial remedy.",
+        "source": "Council of Europe HUDOC",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-eu-office-2024",
+      "title": "European AI Office & Seoul International Network of AISIs",
+      "url": "https://digital-strategy.ec.europa.eu/",
+      "source": "European Commission / MSIT Korea",
+      "timestamp": "2024-05-15T12:00:00.000Z",
+      "original_post_time": "2024-05-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Brussels / Seoul",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "EU AI Office formalizes GPAI systemic-risk enforcement alongside 10-nation Seoul AI Summit safety network.",
+        "source": "European Commission / MSIT Korea",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-usco-2024",
+      "title": "Colorado AI Act (SB 24-205) High-Risk Discrimination Statute",
+      "url": "https://leg.colorado.gov/",
+      "source": "Colorado General Assembly",
+      "timestamp": "2024-05-15T12:00:00.000Z",
+      "original_post_time": "2024-05-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Denver, Colorado, USA",
+      "lat": 39.7392,
+      "lon": -104.9903,
+      "edited": true,
+      "details": {
+        "summary": "First US state comprehensive statute regulating high-risk algorithmic consequential decisions.",
+        "source": "Colorado General Assembly",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-india-subhashish-bose-deepfake-2025",
+      "title": "Jackie Shroff v. Peppy Store & Others (AI Chatbot & Voice/Meme Protection) (India)",
+      "url": "https://indiankanoon.org/search/?formInput=Jackie+Shroff+Peppy+Store",
+      "source": "Delhi High Court / Indian Kanoon",
+      "timestamp": "2024-05-15T12:00:00.000Z",
+      "original_post_time": "2024-05-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "India (High Court of Delhi)",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "edited": true,
+      "details": {
+        "summary": "Extended Delhi High Court's AI personality-rights shield specifically to unlicensed AI conversational chatbots mimicking an actor's identity and speech patterns, while preserving protected satire.",
+        "source": "Delhi High Court / Indian Kanoon",
+        "domainPillar": "Platform & Speech Algorithms",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-beijing-ai-voice-personality-2024",
+      "title": "Yin v. Beijing IntellTech Co. (China's First AI Voice Rights Infringement Judgment) (China)",
+      "url": "https://english.bjinternetcourt.gov.cn/",
+      "source": "Beijing Internet Court",
+      "timestamp": "2024-04-23T12:00:00.000Z",
+      "original_post_time": "2024-04-23T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "China (Beijing Internet Court)",
+      "lat": 39.8821,
+      "lon": 116.3189,
+      "edited": true,
+      "details": {
+        "summary": "First judicial ruling globally holding that a natural person's recognizable voice remains a protected statutory personality right under Civil Code Art. 1023 against unauthorized AI text-to-speech cloning.",
+        "source": "Beijing Internet Court",
+        "domainPillar": "Platform & Speech Algorithms",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-france-autorite-concurrence-google-2024",
+      "title": "Autorité de la concurrence Décision 24-D-03 (€250M Google Gemini / News Publishers Fine) (France)",
+      "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-au-respect-des-engagements-figurant-dans-la-decision-de-lautorite-de-la",
+      "source": "Autorité de la concurrence France",
+      "timestamp": "2024-03-20T12:00:00.000Z",
+      "original_post_time": "2024-03-20T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "France (Autorité de la concurrence (France))",
+      "lat": 48.8599,
+      "lon": 2.3292,
+      "edited": true,
+      "details": {
+        "summary": "Fined Google €250 million for failing to notify press publishers and honor opt-outs when ingesting French news archives into Bard/Gemini LLM training under neighboring-rights commitments.",
+        "source": "Autorité de la concurrence France",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-us-sec-delphia-global-predictions-2024",
+      "title": "SEC v. Delphia (USA) Inc. & Global Predictions Inc. (First 'AI Washing' Charges) (United States (Federal))",
+      "url": "https://www.sec.gov/newsroom/press-releases/2024-36",
+      "source": "U.S. Securities & Exchange Commission",
+      "timestamp": "2024-03-18T12:00:00.000Z",
+      "original_post_time": "2024-03-18T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "United States (Federal) (U.S. Securities and Exchange Commission (SEC))",
+      "lat": 38.8981,
+      "lon": -77.0079,
+      "edited": true,
+      "details": {
+        "summary": "First SEC enforcement actions penalizing investment advisers for false and misleading statements regarding unimplemented predictive 'AI-driven' investment algorithms ('AI washing').",
+        "source": "U.S. Securities & Exchange Commission",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-japan-jpo-ai-copyright-guidelines-2024",
+      "title": "Japan Cultural Affairs Council Interpretation on Copyright Art. 30-4 (Non-Enjoyment AI Training) (Japan)",
+      "url": "https://www.bunka.go.jp/english/policy/copyright/",
+      "source": "Government of Japan (Bunkacho)",
+      "timestamp": "2024-03-15T12:00:00.000Z",
+      "original_post_time": "2024-03-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Japan (Agency for Cultural Affairs (Bunkacho), Government of Japan)",
+      "lat": 35.6762,
+      "lon": 139.7503,
+      "edited": true,
+      "details": {
+        "summary": "Clarified Japan's flagship Article 30-4 TDM exception: while broad commercial AI training is lawful, targeted fine-tuning/RAG aimed at exploiting an author's specific expressive style ('style mimicry') or bypassing paywalls unreasonably prejudices copyright owners.",
+        "source": "Government of Japan (Bunkacho)",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-brazil-tse-deepfake-res23732-2024",
+      "title": "TSE Resolution No. 23.732/2024 (Electoral Ban on AI Deepfakes & Undisclosed Bots) (Brazil)",
+      "url": "https://www.tse.jus.br/",
+      "source": "Superior Electoral Court of Brazil (TSE)",
+      "timestamp": "2024-02-27T12:00:00.000Z",
+      "original_post_time": "2024-02-27T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Brazil (Tribunal Superior Eleitoral (TSE), Brazil)",
+      "lat": -15.8141,
+      "lon": -47.8783,
+      "edited": true,
+      "details": {
+        "summary": "Bans electoral deepfakes outright, requires explicit labeling of permitted synthetic AI content, bars campaign chatbots simulating human candidates, and holds platforms jointly liable for non-removal.",
+        "source": "Superior Electoral Court of Brazil (TSE)",
+        "domainPillar": "Platform & Speech Algorithms",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-ico-serco-biometrics-uk-2024",
+      "title": "ICO Enforcement Notice against Serco Leisure Operating Ltd (United Kingdom)",
+      "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/02/ico-orders-serco-leisure-to-stop-using-facial-recognition-technology/",
+      "source": "UK Information Commissioner's Office",
+      "timestamp": "2024-02-23T12:00:00.000Z",
+      "original_post_time": "2024-02-23T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "United Kingdom (UK Information Commissioner's Office (ICO))",
+      "lat": 52.4862,
+      "lon": -1.8904,
+      "edited": true,
+      "details": {
+        "summary": "Ordered cessation and deletion of facial-recognition and fingerprint attendance tracking across 38 UK leisure facilities, ruling employee consent is invalid due to power imbalance when less intrusive alternatives exist.",
+        "source": "UK Information Commissioner's Office",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-us-caisi-2024",
+      "title": "US AI Safety Institute (NIST) & AISIC Consortium Launch",
+      "url": "https://www.nist.gov/aisi",
+      "source": "NIST US AISI",
+      "timestamp": "2024-02-15T12:00:00.000Z",
+      "original_post_time": "2024-02-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Washington D.C., USA",
+      "lat": 39.14,
+      "lon": -77.22,
+      "edited": true,
+      "details": {
+        "summary": "Over 200 member labs and evaluators align on federal frontier safety benchmarking and pre-release voluntary evaluations.",
+        "source": "NIST US AISI",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-jp-aisi-2024",
+      "title": "Japan AI Safety Institute (J-AISI) Established",
+      "url": "https://aisi.go.jp/",
+      "source": "IPA Japan / METI",
+      "timestamp": "2024-02-15T12:00:00.000Z",
+      "original_post_time": "2024-02-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Tokyo, Japan",
+      "lat": 35.6895,
+      "lon": 139.6917,
+      "edited": true,
+      "details": {
+        "summary": "Leads G7 Hiroshima AI Process international evaluation benchmarks under IPA Japan.",
+        "source": "IPA Japan / METI",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-moffatt-v-air-canada-bccrt-2024",
+      "title": "Moffatt v. Air Canada (Enterprise Chatbot Negligent Misrepresentation) (Canada (British Columbia))",
+      "url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+      "source": "CanLII Canadian Legal Information",
+      "timestamp": "2024-02-14T12:00:00.000Z",
+      "original_post_time": "2024-02-14T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Canada (British Columbia) (British Columbia Civil Resolution Tribunal)",
+      "lat": 48.4284,
+      "lon": -123.3656,
+      "edited": true,
+      "details": {
+        "summary": "Rejected airline's argument that its customer-support chatbot was a 'separate legal entity', holding businesses strictly responsible for negligent misrepresentation from hallucinated AI website policies.",
+        "source": "CanLII Canadian Legal Information",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-guangzhou-ultraman-ai-2024",
+      "title": "Ultraman AIGC Service Liability Ruling (China)",
+      "url": "https://www.court.gov.cn/",
+      "source": "People's Courts of China",
+      "timestamp": "2024-02-08T12:00:00.000Z",
+      "original_post_time": "2024-02-08T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "China (Guangzhou Internet Court)",
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "edited": true,
+      "details": {
+        "summary": "World's first final judgment holding a commercial generative-AI SaaS platform directly liable for outputting infringing copyrighted character derivatives and ordering prompt keyword filtering and AI watermarking.",
+        "source": "People's Courts of China",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-nyt-v-openai-sdny-2023",
+      "title": "The New York Times Co. v. Microsoft Corp. & OpenAI (United States (New York))",
+      "url": "https://www.courtlistener.com/docket/68117049/the-new-york-times-company-v-microsoft-corporation/",
+      "source": "CourtListener / RECAP Archive",
+      "timestamp": "2023-12-27T12:00:00.000Z",
+      "original_post_time": "2023-12-27T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "United States (New York) (U.S. District Court, S.D.N.Y.)",
+      "lat": 40.7131,
+      "lon": -74.0005,
+      "edited": true,
+      "details": {
+        "summary": "Flagship US generative AI copyright and DMCA CMI litigation testing whether web-scale LLM pretraining and RAG synthetic news synthesis unlawfully substitute for licensed journalism.",
+        "source": "CourtListener / RECAP Archive",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-icj-autonomous-weapons-nuclear-advisory",
+      "title": "UN / ICJ Martens Clause Principles Governing Autonomous Weapons & IHL Compliance (International (The Hague))",
+      "url": "https://www.icj-cij.org/",
+      "source": "ICJ The Hague",
+      "timestamp": "2023-12-22T12:00:00.000Z",
+      "original_post_time": "2023-12-22T12:00:00.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "International (The Hague) (United Nations / International Court of Justice Reference)",
+      "lat": 52.0867,
+      "lon": 4.2954,
+      "edited": true,
+      "details": {
+        "summary": "Reaffirms binding International Humanitarian Law principles of distinction, proportionality, and meaningful human control—requiring command accountability so autonomous targeting AI never operates outside international law.",
+        "source": "ICJ The Hague",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-thaler-v-comptroller-uksc-2023",
+      "title": "Thaler v. Comptroller-General of Patents, Designs and Trade Marks (DABUS) (United Kingdom)",
+      "url": "https://www.bailii.org/uk/cases/UKSC/2023/49.html",
+      "source": "UK Supreme Court / BAILII",
+      "timestamp": "2023-12-20T12:00:00.000Z",
+      "original_post_time": "2023-12-20T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "United Kingdom (Supreme Court of the United Kingdom)",
+      "lat": 51.5007,
+      "lon": -0.1277,
+      "edited": true,
+      "details": {
+        "summary": "Unanimously held an 'inventor' under sections 7 and 13 of the Patents Act 1977 must be a natural person; an autonomous AI system (DABUS) cannot be named inventor nor transfer patent ownership by accession.",
+        "source": "UK Supreme Court / BAILII",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-rite-aid-ftc-frt-ban-2023",
+      "title": "FTC v. Rite Aid Corp. (5-Year Algorithmic Biometric Ban & Unfairness Order) (United States (Federal))",
+      "url": "https://www.courtlistener.com/?q=%22Rite+Aid%22+%22facial+recognition%22",
+      "source": "U.S. Federal Trade Commission",
+      "timestamp": "2023-12-19T12:00:00.000Z",
+      "original_post_time": "2023-12-19T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "United States (Federal) (Federal Trade Commission / E.D. Pa. Consent Order)",
+      "lat": 39.9516,
+      "lon": -75.1502,
+      "edited": true,
+      "details": {
+        "summary": "Imposed unprecedented 5-year complete ban on Rite Aid's use of AI facial recognition under Section 5 FTC Act after low-confidence matches disproportionately flagged Black, Asian, and Latino shoppers as shoplifters.",
+        "source": "U.S. Federal Trade Commission",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-schufa-scoring-cjeu-2023",
+      "title": "OQ v. Land Hessen & SCHUFA Holding AG (Credit Scoring) (European Union / Germany)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0634",
+      "source": "EUR-Lex Official Union Law",
+      "timestamp": "2023-12-07T12:00:00.000Z",
+      "original_post_time": "2023-12-07T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "European Union / Germany (Court of Justice of the European Union (First Chamber))",
+      "lat": 50.0782,
+      "lon": 8.2398,
+      "edited": true,
+      "details": {
+        "summary": "Automated computation of an algorithmic credit probability score constitutes prohibited 'automated individual decision-making' under GDPR Article 22 when a third-party lender relies deterministically on that score.",
+        "source": "EUR-Lex Official Union Law",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-uk-harbers-zhang-chatgpt-tribunal-2023",
+      "title": "Harber v. Commissioners for HMRC (UK Tribunal AI Citation Benchmark) (United Kingdom)",
+      "url": "https://www.bailii.org/uk/cases/UKFTT/TC/2023/1007.html",
+      "source": "BAILII Official Law Report",
+      "timestamp": "2023-12-04T12:00:00.000Z",
+      "original_post_time": "2023-12-04T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "United Kingdom (First-tier Tribunal (Tax Chamber), United Kingdom)",
+      "lat": 51.5142,
+      "lon": -0.1051,
+      "edited": true,
+      "details": {
+        "summary": "Rejected an appeal relying on nine non-existent FTT cases invented by an AI chatbot, warning that unverified hallucinations waste judicial resources and undermine the administration of justice.",
+        "source": "BAILII Official Law Report",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-li-v-liu-beijing-internet-2023",
+      "title": "Li Yunkai v. Liu Yuanchun (First AI Image Copyrightability Judgment) (China)",
+      "url": "https://english.bjinternetcourt.gov.cn/",
+      "source": "Beijing Internet Court Official Portal",
+      "timestamp": "2023-11-27T12:00:00.000Z",
+      "original_post_time": "2023-11-27T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "China (Beijing Internet Court)",
+      "lat": 39.8732,
+      "lon": 116.3065,
+      "edited": true,
+      "details": {
+        "summary": "Directly diverged from U.S. Copyright Office orthodoxy by holding a Stable Diffusion-generated image copyrightable because the human creator invested original intellectual choices across 150+ iterative prompts, negative weights, and seeds.",
+        "source": "Beijing Internet Court Official Portal",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-bletchley-2023",
+      "title": "Bletchley Declaration & UK AI Safety Institute Launch",
+      "url": "https://www.aisi.gov.uk/",
+      "source": "UK DSIT / AI Safety Institute",
+      "timestamp": "2023-11-15T12:00:00.000Z",
+      "original_post_time": "2023-11-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Bletchley Park / Cambridge, UK",
+      "lat": 51.9977,
+      "lon": -0.7407,
+      "edited": true,
+      "details": {
+        "summary": "First international Frontier AI Safety Summit (28 states + EU) launching the world's first state-backed technical safety evaluation institute.",
+        "source": "UK DSIT / AI Safety Institute",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-us-eo14110-2023",
+      "title": "US Executive Order 14110 (10²⁶ FLOP Compute Reporting)",
+      "url": "https://www.nist.gov/aisi",
+      "source": "White House",
+      "timestamp": "2023-10-15T12:00:00.000Z",
+      "original_post_time": "2023-10-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "edited": true,
+      "details": {
+        "summary": "Invoked Defense Production Act reporting for frontier training runs exceeding 10²⁶ FLOP and dual-use CBRN/cyber red-teaming.",
+        "source": "White House",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-norway-datatilsynet-grindr-2021",
+      "title": "Datatilsynet & Privacy Appeals Board v. Grindr LLC (Behavioral AdTech Profiling) (Norway / EEA)",
+      "url": "https://www.edpb.europa.eu/news/national-news/2023/norwegian-dpa-grindr-fine-upheld-privacy-appeals-board_en",
+      "source": "Norwegian Data Protection Authority",
+      "timestamp": "2023-09-29T12:00:00.000Z",
+      "original_post_time": "2023-09-29T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Norway / EEA (Norwegian Privacy Appeals Board (Personvernnemnda))",
+      "lat": 59.9139,
+      "lon": 10.7522,
+      "edited": true,
+      "details": {
+        "summary": "Upheld NOK 65M penalty confirming that sharing app-membership signals capable of inferring protected Art. 9 traits with automated RTB bidding algorithms requires explicit freely-given opt-in consent.",
+        "source": "Norwegian Data Protection Authority",
+        "domainPillar": "Data Protection & Cross-Border",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-anil-kapoor-deepfake-delhi-2023",
+      "title": "Anil Kapoor v. Simply Life India & Others (John Doe AI Deepfake Order) (India)",
+      "url": "https://indiankanoon.org/search/?formInput=Anil+Kapoor+Simply+Life+India",
+      "source": "Delhi High Court / Indian Kanoon",
+      "timestamp": "2023-09-20T12:00:00.000Z",
+      "original_post_time": "2023-09-20T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "India (High Court of Delhi)",
+      "lat": 28.6109,
+      "lon": 77.2392,
+      "edited": true,
+      "details": {
+        "summary": "Restrained unnamed 'John Doe' actors from deploying Midjourney/generative AI face-swap tools, deepfakes, and voice cloning to misappropriate an actor's persona across domain names and apps.",
+        "source": "Delhi High Court / Indian Kanoon",
+        "domainPillar": "Platform & Speech Algorithms",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-cn-genai-2023",
+      "title": "China Interim Generative AI Measures Take Effect",
+      "url": "https://digichina.stanford.edu/",
+      "source": "CAC / Zhejiang Regulatory Filing",
+      "timestamp": "2023-08-15T12:00:00.000Z",
+      "original_post_time": "2023-08-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Hangzhou, China",
+      "lat": 30.2741,
+      "lon": 120.1551,
+      "edited": true,
+      "details": {
+        "summary": "Establishes pre-release safety evaluations and training-data accountability across commercial Chinese LLMs.",
+        "source": "CAC / Zhejiang Regulatory Filing",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-chile-emotiv-neurodata-2023",
+      "title": "Girardi con Emotiv Inc. (World's First Supreme Court Neurorights Ruling) (Chile)",
+      "url": "https://www.pjud.cl/",
+      "source": "Supreme Court of Chile (PJUD)",
+      "timestamp": "2023-08-09T12:00:00.000Z",
+      "original_post_time": "2023-08-09T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Chile (Corte Suprema de Chile (Tercera Sala))",
+      "lat": -33.4408,
+      "lon": -70.6542,
+      "edited": true,
+      "details": {
+        "summary": "World's first Supreme Court ruling enforcing constitutional neurorights (Art. 19 N° 1), ordering wearable EEG/AI brain-computer interface maker Emotiv Inc. to delete all neural cloud telemetry despite commercial research retention clauses.",
+        "source": "Supreme Court of Chile (PJUD)",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-pe-31814-2023",
+      "title": "Peru Enacts National AI Law No. 31814",
+      "url": "https://hiperderecho.org/",
+      "source": "Congreso del Perú / Hiperderecho",
+      "timestamp": "2023-07-15T12:00:00.000Z",
+      "original_post_time": "2023-07-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Lima, Peru",
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "edited": true,
+      "details": {
+        "summary": "Latin America's earliest standalone statutory AI governance legislation.",
+        "source": "Congreso del Perú / Hiperderecho",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-uae-condor-2023",
+      "title": "UAE G42 Condor Galaxy AI Supercomputer Online",
+      "url": "https://epoch.ai/",
+      "source": "G42 / Epoch AI",
+      "timestamp": "2023-07-15T12:00:00.000Z",
+      "original_post_time": "2023-07-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Abu Dhabi, UAE",
+      "lat": 24.4539,
+      "lon": 54.3773,
+      "edited": true,
+      "details": {
+        "summary": "Gulf sovereign AI training buildout spotlighting US-UAE semiconductor export governance.",
+        "source": "G42 / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-glukhin-russia-ecthr-2023",
+      "title": "Glukhin v. Russia (Live & Retrospective Facial Recognition) (Council of Europe / Cross-Border)",
+      "url": "https://hudoc.echr.coe.int/eng?i=001-225655",
+      "source": "Council of Europe HUDOC",
+      "timestamp": "2023-07-04T12:00:00.000Z",
+      "original_post_time": "2023-07-04T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "Council of Europe / Cross-Border (European Court of Human Rights (Third Section))",
+      "lat": 48.5734,
+      "lon": 7.7521,
+      "edited": true,
+      "details": {
+        "summary": "First ECtHR ruling condemning police deployment of facial recognition technology on public transit CCTV and social-media scraping to identify peaceful solo protesters as a severe violation of Articles 8 and 10.",
+        "source": "Council of Europe HUDOC",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-south-africa-sasria-discretionary-ai-note",
+      "title": "Parker v. Forsyth N.O. & Others (Global South Early AI Hallucination Ruling) (South Africa)",
+      "url": "https://www.saflii.org/",
+      "source": "SAFLII Southern African Legal Information",
+      "timestamp": "2023-06-29T12:00:00.000Z",
+      "original_post_time": "2023-06-29T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "South Africa (Regional Court Johannesburg (South Africa))",
+      "lat": -26.2041,
+      "lon": 28.0473,
+      "edited": true,
+      "details": {
+        "summary": "First African judgment sanctioning attorneys with punitive costs after relying on unverified ChatGPT-invented judicial citations in pleadings, warning legal practitioners never to treat LLMs as authoritative reporters.",
+        "source": "SAFLII Southern African Legal Information",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-mata-v-avianca-sdny-2023",
+      "title": "Mata v. Avianca, Inc. (ChatGPT Hallucinated Citations Sanctions) (United States (New York))",
+      "url": "https://www.courtlistener.com/docket/63107798/mata-v-avianca-inc/",
+      "source": "CourtListener / RECAP Archive",
+      "timestamp": "2023-06-22T12:00:00.000Z",
+      "original_post_time": "2023-06-22T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "United States (New York) (U.S. District Court, S.D.N.Y.)",
+      "lat": 40.7138,
+      "lon": -74.0002,
+      "edited": true,
+      "details": {
+        "summary": "Sanctioned attorneys under Fed. R. Civ. P. 11 for submitting briefs containing fabricated judicial opinions hallucinated by ChatGPT and persisting after judicial inquiry.",
+        "source": "CourtListener / RECAP Archive",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-gonzalez-v-google-scotus-2023",
+      "title": "Gonzalez v. Google LLC (Section 230 & Recommendation Algorithms) (United States (Federal))",
+      "url": "https://www.supremecourt.gov/opinions/22pdf/21-1333_6j7a.pdf",
+      "source": "U.S. Supreme Court Official Opinions",
+      "timestamp": "2023-05-18T12:00:00.000Z",
+      "original_post_time": "2023-05-18T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "United States (Federal) (Supreme Court of the United States)",
+      "lat": 38.8919,
+      "lon": -77.0039,
+      "edited": true,
+      "details": {
+        "summary": "Vacated Ninth Circuit ruling on companion *Twitter v. Taamneh* grounds while declining to strip Section 230 immunity from neutral recommendation-ranking algorithms—leaving generative AI immunity unresolved.",
+        "source": "U.S. Supreme Court Official Opinions",
+        "domainPillar": "Platform & Speech Algorithms",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-conseil-const-jo2024-france-2023",
+      "title": "Decision n° 2023-850 DC (Loi relative aux Jeux Olympiques et Paralympiques de 2024) (France)",
+      "url": "https://www.conseil-constitutionnel.fr/decision/2023/2023850DC.htm",
+      "source": "Conseil constitutionnel France",
+      "timestamp": "2023-05-17T12:00:00.000Z",
+      "original_post_time": "2023-05-17T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "France (Conseil constitutionnel)",
+      "lat": 48.8635,
+      "lon": 2.3369,
+      "edited": true,
+      "details": {
+        "summary": "Upheld experimental real-time algorithmic video analytics (VSA) for crowd anomalies and abandoned packages ahead of Paris 2024 strictly because the statute banned biometric identification and imposed sunset and ministerial-decree guardrails.",
+        "source": "Conseil constitutionnel France",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-brazil-superior-court-facial-transit-2023",
+      "title": "Ação Civil Pública n° 1090663-42 (ViaQuatro São Paulo Metro Facial Analytics Ban) (Brazil)",
+      "url": "https://www.tjsp.jus.br/",
+      "source": "Tribunal de Justiça de São Paulo",
+      "timestamp": "2023-05-10T12:00:00.000Z",
+      "original_post_time": "2023-05-10T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Brazil (Tribunal de Justiça de São Paulo (TJSP))",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "edited": true,
+      "details": {
+        "summary": "Upheld injunction and collective moral damages banning automated emotion-recognition/age-detection digital billboard cameras in São Paulo subway stations for capturing passengers' faces without express consent.",
+        "source": "Tribunal de Justiça de São Paulo",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-garante-chatgpt-italy-2023",
+      "title": "Provvedimento n. 112/2023 (Garante Privacy Temporary Limitation on ChatGPT) (Italy)",
+      "url": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/9870832",
+      "source": "Garante Privacy Italy",
+      "timestamp": "2023-03-30T12:00:00.000Z",
+      "original_post_time": "2023-03-30T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Italy (Garante per la protezione dei dati personali)",
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "edited": true,
+      "details": {
+        "summary": "First Western national regulatory suspension of ChatGPT, forcing OpenAI to establish transparent training-data notices, EU opt-out/rectification workflows for hallucinated personal data, and age verification.",
+        "source": "Garante Privacy Italy",
+        "domainPillar": "Data Protection & Cross-Border",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-msft-gpt4-2023",
+      "title": "GPT-4 Class Frontier Training Infrastructure Scaled",
+      "url": "https://epoch.ai/",
+      "source": "Epoch AI / Microsoft",
+      "timestamp": "2023-03-15T12:00:00.000Z",
+      "original_post_time": "2023-03-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Cheyenne / West Des Moines, USA",
+      "lat": 41.14,
+      "lon": -104.8202,
+      "edited": true,
+      "details": {
+        "summary": "Multi-dozen-MW A100 supercomputing era ushering in >10²⁵ FLOP frontier models without mandatory pre-deployment safety testing.",
+        "source": "Epoch AI / Microsoft",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-inter-american-hr-ai-ethics-2025",
+      "title": "Corte IDH / CIDH Regional Principles on Neurotechnology & Automated Surveillance in the Americas (OAS / Inter-American System)",
+      "url": "https://www.corteidh.or.cr/index.cfm?lang=en",
+      "source": "Inter-American Court of Human Rights",
+      "timestamp": "2023-03-09T12:00:00.000Z",
+      "original_post_time": "2023-03-09T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "OAS / Inter-American System (Inter-American Court & Commission on Human Rights (San José))",
+      "lat": 9.9281,
+      "lon": -84.0907,
+      "edited": true,
+      "details": {
+        "summary": "Established regional Inter-American human-rights benchmarks linking Article 11 of the American Convention on Human Rights (privacy/dignity) to limits on state biometric surveillance and cognitive/AI manipulation.",
+        "source": "Inter-American Court of Human Rights",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-narayanan-v-usco-thaler-alt",
+      "title": "U.S. Copyright Office Zarya of the Dawn Partial Cancellation (AI-Assisted Works) (United States (Federal))",
+      "url": "https://www.copyright.gov/docs/zarya-of-the-dawn.pdf",
+      "source": "U.S. Copyright Office",
+      "timestamp": "2023-02-21T12:00:00.000Z",
+      "original_post_time": "2023-02-21T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (Federal) (U.S. Copyright Office Review Board)",
+      "lat": 38.8878,
+      "lon": -77.0052,
+      "edited": true,
+      "details": {
+        "summary": "Granted copyright for human-authored narrative text and creative comic selection/arrangement, but cancelled registration for individual Midjourney-generated panels due to lack of predictable human execution control.",
+        "source": "U.S. Copyright Office",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-motaung-v-sama-meta-kenya-2023",
+      "title": "Daniel Motaung v. Samasource Kenya EPZ Ltd & Meta Platforms (AI Content Moderator Rights) (Kenya)",
+      "url": "https://newkenyalaw.org/",
+      "source": "National Council for Law Reporting (KenyaLaw)",
+      "timestamp": "2023-02-06T12:00:00.000Z",
+      "original_post_time": "2023-02-06T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Kenya (Employment and Labour Relations Court of Kenya at Nairobi)",
+      "lat": -1.2804,
+      "lon": 36.8261,
+      "edited": true,
+      "details": {
+        "summary": "Refused Meta's jurisdictional shield argument and held that US parent AI/platform corporations are proper parties subject to constitutional and labor accountability in African courts where outsourced RLHF/moderation labor occurs.",
+        "source": "National Council for Law Reporting (KenyaLaw)",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-cn-deep-2023",
+      "title": "China Deep Synthesis (Synthetic Media) Regulations Live",
+      "url": "https://digichina.stanford.edu/",
+      "source": "CAC / Stanford DigiChina",
+      "timestamp": "2023-01-15T12:00:00.000Z",
+      "original_post_time": "2023-01-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "edited": true,
+      "details": {
+        "summary": "Mandatory cryptographic watermarking and consent rules targeting deepfakes and generative synthesis.",
+        "source": "CAC / Stanford DigiChina",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-chatgpt-inflection-2022",
+      "title": "ChatGPT Public Release Catalyzes Global Generative AI Policy Pivot",
+      "url": "https://hai.stanford.edu/ai-index",
+      "source": "OpenAI / Stanford AI Index",
+      "timestamp": "2022-11-15T12:00:00.000Z",
+      "original_post_time": "2022-11-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "San Francisco, USA",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "edited": true,
+      "details": {
+        "summary": "Triggered worldwide parliamentary hearings, Copyright Office reviews, and emergency EU AI Act GPAI amendments.",
+        "source": "OpenAI / Stanford AI Index",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-cnil-clearview-france-2022",
+      "title": "Délibération SAN-2022-019 (CNIL v. Clearview AI Inc.) (France)",
+      "url": "https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000046461660",
+      "source": "Légifrance Official Gazette",
+      "timestamp": "2022-10-17T12:00:00.000Z",
+      "original_post_time": "2022-10-17T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "France (Commission Nationale de l'Informatique et des Libertés (CNIL))",
+      "lat": 48.8495,
+      "lon": 2.3133,
+      "edited": true,
+      "details": {
+        "summary": "Imposed maximum €20 million GDPR fine and ordered global cessation of scraping photos of individuals in France to train Clearview's facial recognition vector database without Art. 6 legal basis (followed by €5.2M non-compliance penalty).",
+        "source": "Légifrance Official Gazette",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-eu-dsa-enacted-2022",
+      "title": "EU Digital Services Act Enacted & White House AI Bill of Rights Released",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065",
+      "source": "EUR-Lex / White House OSTP",
+      "timestamp": "2022-10-15T12:00:00.000Z",
+      "original_post_time": "2022-10-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Brussels / Washington D.C.",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "edited": true,
+      "details": {
+        "summary": "Established binding EU systemic risk mitigation for VLOPs alongside U.S. OSTP algorithmic fairness & fallback principles.",
+        "source": "EUR-Lex / White House OSTP",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-argentina-caba-frt-odia-2022",
+      "title": "ODIA v. Gobierno de la Ciudad Autónoma de Buenos Aires (SRFP Facial Recognition) (Argentina)",
+      "url": "https://ijudicial.gob.ar/2022/declararon-la-inconstitucionalidad-del-sistema-de-reconocimiento-facial-de-profugos/",
+      "source": "Buenos Aires Judiciary iJudicial",
+      "timestamp": "2022-09-07T12:00:00.000Z",
+      "original_post_time": "2022-09-07T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Argentina (Juzgado Contencioso Administrativo y Tributario N° 4 CABA)",
+      "lat": -34.6037,
+      "lon": -58.3816,
+      "edited": true,
+      "details": {
+        "summary": "Declared Buenos Aires' live fugitive facial recognition system (SRFP) unconstitutional after discovering unauthorized queries on millions of non-suspect citizens, judges, journalists, and human-rights activists.",
+        "source": "Buenos Aires Judiciary iJudicial",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-thaler-v-vidal-fedcir-2022",
+      "title": "Thaler v. Vidal (U.S. Patent Inventorship) (United States (Fed. Cir.))",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/cafc/21-2347/21-2347-2022-08-05.html",
+      "source": "U.S. Federal Circuit / Justia",
+      "timestamp": "2022-08-05T12:00:00.000Z",
+      "original_post_time": "2022-08-05T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "United States (Fed. Cir.) (U.S. Court of Appeals for the Federal Circuit)",
+      "lat": 38.8989,
+      "lon": -77.0342,
+      "edited": true,
+      "details": {
+        "summary": "Unambiguously interpreted the Patent Act's term 'individual' to require a human being, barring AI models (DABUS) from being listed as sole or joint patent inventors.",
+        "source": "U.S. Federal Circuit / Justia",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-serap-ecowas-twitter-2022",
+      "title": "SERAP v. Federal Republic of Nigeria (Social Media Suspension & Digital Rights) (ECOWAS Regional Tribunal (Abuja))",
+      "url": "https://www.courtecowas.org/",
+      "source": "ECOWAS Community Court of Justice",
+      "timestamp": "2022-07-14T12:00:00.000Z",
+      "original_post_time": "2022-07-14T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "ECOWAS Regional Tribunal (Abuja) (ECOWAS Community Court of Justice)",
+      "lat": 9.0765,
+      "lon": 7.3986,
+      "edited": true,
+      "details": {
+        "summary": "Declared Nigeria's sweeping suspension of Twitter (X) over automated algorithmic moderation disputes an unlawful breach of Article 9 of the African Charter and ICCPR Article 19.",
+        "source": "ECOWAS Community Court of Justice",
+        "domainPillar": "Platform & Speech Algorithms",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-ligue-droits-humains-pnr-cjeu-2022",
+      "title": "Ligue des droits humains ASBL v. Conseil des ministres (EU PNR) (European Union / Belgium)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62019CJ0817",
+      "source": "EUR-Lex Official Union Law",
+      "timestamp": "2022-06-21T12:00:00.000Z",
+      "original_post_time": "2022-06-21T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "European Union / Belgium (Court of Justice of the European Union (Grand Chamber))",
+      "lat": 50.8466,
+      "lon": 4.3528,
+      "edited": true,
+      "details": {
+        "summary": "Bans opaque self-learning machine learning ('black-box' AI) in automated passenger screening because autonomous weight adjustments undermine judicial review, explainability, and non-discrimination.",
+        "source": "EUR-Lex Official Union Law",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-aclu-v-clearview-il-2022",
+      "title": "ACLU v. Clearview AI, Inc. (Illinois BIPA Settlement) (United States (Illinois))",
+      "url": "https://www.aclu.org/cases/aclu-v-clearview-ai",
+      "source": "ACLU Official Case Docket",
+      "timestamp": "2022-05-11T12:00:00.000Z",
+      "original_post_time": "2022-05-11T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "United States (Illinois) (Circuit Court of Cook County, Illinois)",
+      "lat": 41.8837,
+      "lon": -87.6305,
+      "edited": true,
+      "details": {
+        "summary": "Court-approved consent decree permanently barring Clearview AI from selling access to its scraped 3-billion+ faceprint database to most private U.S. businesses nationwide.",
+        "source": "ACLU Official Case Docket",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-mexico-scjn-panaut-2022",
+      "title": "Acción de Inconstitucionalidad 82/2021 (SCJN Invalidates Biometric Registry PANAUT) (Mexico)",
+      "url": "https://www.scjn.gob.mx/multimedia/comunicados/comunicado-148-2022",
+      "source": "Supreme Court of Mexico (SCJN)",
+      "timestamp": "2022-04-25T12:00:00.000Z",
+      "original_post_time": "2022-04-25T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "Mexico (Suprema Corte de Justicia de la Nación (SCJN), Mexico)",
+      "lat": 19.4316,
+      "lon": -99.1311,
+      "edited": true,
+      "details": {
+        "summary": "Struck down the federal law creating PANAUT—a mandatory registry collecting fingerprints, iris scans, and facial biometrics from every Mexican mobile subscriber—failing constitutional proportionality and privacy guarantees.",
+        "source": "Supreme Court of Mexico (SCJN)",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-hiq-v-linkedin-9cir-2022",
+      "title": "hiQ Labs, Inc. v. LinkedIn Corp. (Public Scraping) (United States (9th Cir.))",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/17-16783/17-16783-2022-04-18.html",
+      "source": "U.S. 9th Circuit / Justia",
+      "timestamp": "2022-04-18T12:00:00.000Z",
+      "original_post_time": "2022-04-18T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (9th Cir.) (U.S. Court of Appeals for the Ninth Circuit)",
+      "lat": 37.7814,
+      "lon": -122.4112,
+      "edited": true,
+      "details": {
+        "summary": "Reaffirmed after *Van Buren* remand that automated scraping of publicly accessible web profiles not gated behind authentication generally is not 'without authorization' under the CFAA.",
+        "source": "U.S. 9th Circuit / Justia",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-thaler-australia-fcafc-2022",
+      "title": "Commissioner of Patents v. Thaler (DABUS Australia) (Australia)",
+      "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FCAFC/2022/62.html",
+      "source": "AustLII Australasian Legal Information",
+      "timestamp": "2022-04-13T12:00:00.000Z",
+      "original_post_time": "2022-04-13T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "Australia (Full Court of the Federal Court of Australia)",
+      "lat": -37.8136,
+      "lon": 144.9631,
+      "edited": true,
+      "details": {
+        "summary": "Unanimous 5-judge Full Federal Court overturned the trial judge (High Court refused special leave), holding only a natural human mind can be named 'inventor' under the Patents Act 1990 (Cth).",
+        "source": "AustLII Australasian Legal Information",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-cn-algo-2022",
+      "title": "China CAC Algorithmic Recommendation Regulations Enforced",
+      "url": "https://digichina.stanford.edu/",
+      "source": "Cyberspace Administration of China / DigiChina",
+      "timestamp": "2022-03-15T12:00:00.000Z",
+      "original_post_time": "2022-03-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "edited": true,
+      "details": {
+        "summary": "First major national binding statute requiring algorithmic filing registries, opt-out rights, and anti-price-discrimination rules.",
+        "source": "Cyberspace Administration of China / DigiChina",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-meta-rsc-2022",
+      "title": "Meta AI Research SuperCluster (RSC) Online",
+      "url": "https://epoch.ai/",
+      "source": "Meta AI / Epoch AI",
+      "timestamp": "2022-01-15T12:00:00.000Z",
+      "original_post_time": "2022-01-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Fort Worth / US Cluster",
+      "lat": 32.7555,
+      "lon": -97.3308,
+      "edited": true,
+      "details": {
+        "summary": "6,080–16,000 A100 GPU research cluster deployed ahead of national AI safety evaluation institutes.",
+        "source": "Meta AI / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-unesco-ethics-ai-global-standard-2021",
+      "title": "UNESCO Global Recommendation on the Ethics of Artificial Intelligence (International / Multilateral (Paris))",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "source": "UNESCO United Nations",
+      "timestamp": "2021-11-23T12:00:00.000Z",
+      "original_post_time": "2021-11-23T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "International / Multilateral (Paris) (United Nations Educational, Scientific and Cultural Organization (193 Member States))",
+      "lat": 48.8498,
+      "lon": 2.3065,
+      "edited": true,
+      "details": {
+        "summary": "First universal 193-state normative instrument explicitly calling on states to ban AI systems used for social scoring and mass biometric surveillance while mandating Ethical Impact Assessments.",
+        "source": "UNESCO United Nations",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-unesco-2021",
+      "title": "UNESCO Recommendation on the Ethics of AI (193 States)",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "source": "UNESCO",
+      "timestamp": "2021-11-15T12:00:00.000Z",
+      "original_post_time": "2021-11-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Paris, France",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "edited": true,
+      "details": {
+        "summary": "First global normative instrument setting human-rights, environmental, and non-discrimination guardrails across 193 member states.",
+        "source": "UNESCO",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-clearview-oaic-australia-2021",
+      "title": "Commissioner Initiated Investigation into Clearview AI, Inc. (OAIC) (Australia)",
+      "url": "https://www.oaic.gov.au/updates/news-and-media/clearview-ai-breached-australians-privacy",
+      "source": "Office of the Australian Information Commissioner",
+      "timestamp": "2021-10-14T12:00:00.000Z",
+      "original_post_time": "2021-10-14T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Australia (Office of the Australian Information Commissioner (OAIC))",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "edited": true,
+      "details": {
+        "summary": "Joint UK-Australia determination concluding Clearview AI covertly harvested sensitive biometric templates of Australians from public social media without consent, violating Australian Privacy Principles 3.3 and 10.",
+        "source": "Office of the Australian Information Commissioner",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-katiba-huduma-namba-kenya-2021",
+      "title": "Katiba Institute v. Cabinet Secretary (Huduma Namba Digital ID) (Kenya)",
+      "url": "https://newkenyalaw.org/akn/ke/judgment/kehc/2021/130/eng@2021-10-14",
+      "source": "National Council for Law Reporting (KenyaLaw)",
+      "timestamp": "2021-10-14T12:00:00.000Z",
+      "original_post_time": "2021-10-14T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Kenya (High Court of Kenya at Nairobi)",
+      "lat": -1.2921,
+      "lon": 36.8172,
+      "edited": true,
+      "details": {
+        "summary": "Declared the national biometric digital ID ('Huduma Namba') rollout unlawful under Article 31 because the state failed to conduct a mandatory Data Protection Impact Assessment before processing millions of citizens' biometrics.",
+        "source": "National Council for Law Reporting (KenyaLaw)",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-cn-pipl-2021",
+      "title": "China Enacts Personal Information Protection Law (PIPL Art. 24 Automated Decisions)",
+      "url": "https://digichina.stanford.edu/",
+      "source": "NPC China / DigiChina",
+      "timestamp": "2021-08-15T12:00:00.000Z",
+      "original_post_time": "2021-08-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "edited": true,
+      "details": {
+        "summary": "Imposed strict explainability, opt-out rights against automated decision pricing, and mandatory biometric consent rules.",
+        "source": "NPC China / DigiChina",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-thaler-dabus-southafrica-2021",
+      "title": "CIPC Acceptance of DABUS Patent Application ZA 2021/03242 (Sole AI Patent Grant) (South Africa)",
+      "url": "https://www.cipc.co.za/",
+      "source": "South Africa CIPC Official Registry",
+      "timestamp": "2021-07-28T12:00:00.000Z",
+      "original_post_time": "2021-07-28T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "South Africa (Companies and Intellectual Property Commission (CIPC), South Africa)",
+      "lat": -25.7479,
+      "lon": 28.2293,
+      "edited": true,
+      "details": {
+        "summary": "Historic anomaly in global IP law: South Africa's CIPC granted the world's first and only patent listing an autonomous AI machine (DABUS) as sole inventor due to depository formal examination rules.",
+        "source": "South Africa CIPC Official Registry",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-tpuv4-2021",
+      "title": "Google Cloud TPU v4 Supercomputer Pod Cluster (Oklahoma)",
+      "url": "https://epoch.ai/",
+      "source": "Google / Epoch AI",
+      "timestamp": "2021-06-15T12:00:00.000Z",
+      "original_post_time": "2021-06-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Pryor, Oklahoma, USA",
+      "lat": 36.3084,
+      "lon": -95.3169,
+      "edited": true,
+      "details": {
+        "summary": "Optical-circuit-switched TPU v4 pod infrastructure accelerating foundation-model scaling.",
+        "source": "Google / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-robodebt-pryce-australia-2021",
+      "title": "Prygodicz v. Commonwealth of Australia (Robodebt Class Action) (Australia)",
+      "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/FCA/2021/634.html",
+      "source": "AustLII / Federal Court of Australia",
+      "timestamp": "2021-06-11T12:00:00.000Z",
+      "original_post_time": "2021-06-11T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Australia (Federal Court of Australia)",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "edited": true,
+      "details": {
+        "summary": "Approved AU$1.8 billion landmark settlement voiding automated social-security income-averaging debt notices, triggering a Royal Commission condemning unlawful 'blind' government automation.",
+        "source": "AustLII / Federal Court of Australia",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-van-buren-v-us-scotus-2021",
+      "title": "Van Buren v. United States (CFAA Exceeds Authorized Access) (United States (Federal))",
+      "url": "https://www.supremecourt.gov/opinions/20pdf/19-783_k53l.pdf",
+      "source": "U.S. Supreme Court Official Opinions",
+      "timestamp": "2021-06-03T12:00:00.000Z",
+      "original_post_time": "2021-06-03T12:00:00.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "United States (Federal) (Supreme Court of the United States)",
+      "lat": 38.8914,
+      "lon": -77.0056,
+      "edited": true,
+      "details": {
+        "summary": "Narrowed the Computer Fraud and Abuse Act so 'exceeds authorized access' applies only to accessing off-limits computer gates/folders, not violating website terms-of-service purpose restrictions.",
+        "source": "U.S. Supreme Court Official Opinions",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-big-brother-watch-ecthr-2021",
+      "title": "Big Brother Watch and Others v. United Kingdom (Council of Europe (Strasbourg))",
+      "url": "https://hudoc.echr.coe.int/eng?i=001-210077",
+      "source": "Council of Europe HUDOC",
+      "timestamp": "2021-05-25T12:00:00.000Z",
+      "original_post_time": "2021-05-25T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "Council of Europe (Strasbourg) (European Court of Human Rights (Grand Chamber))",
+      "lat": 48.5971,
+      "lon": 7.7755,
+      "edited": true,
+      "details": {
+        "summary": "Mass algorithmic selector interception and bulk data-mining regimes must satisfy eight 'end-to-end safeguards', including ex ante independent authorization and protection of confidential journalistic sources.",
+        "source": "Council of Europe HUDOC",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-eu-ai-proposal-2021",
+      "title": "European Commission Tables First Comprehensive AI Act Proposal (COM/2021/206)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0206",
+      "source": "EUR-Lex",
+      "timestamp": "2021-04-15T12:00:00.000Z",
+      "original_post_time": "2021-04-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Brussels, Belgium",
+      "lat": 50.8466,
+      "lon": 4.3528,
+      "edited": true,
+      "details": {
+        "summary": "World’s first risk-tiered cross-sectoral AI statutory bill banning subliminal manipulation and real-time biometric mass surveillance.",
+        "source": "EUR-Lex",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-guo-bing-safari-facial-china-2021",
+      "title": "Guo Bing v. Hangzhou Safari Park (First Chinese FRT Lawsuit) (China)",
+      "url": "https://www.court.gov.cn/",
+      "source": "People's Courts of China",
+      "timestamp": "2021-04-09T12:00:00.000Z",
+      "original_post_time": "2021-04-09T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "China (Hangzhou Intermediate People's Court)",
+      "lat": 30.1489,
+      "lon": 119.9922,
+      "edited": true,
+      "details": {
+        "summary": "Struck down unilateral imposition of mandatory facial recognition scanning on annual pass holders, ordering full deletion of facial geometry data and inspiring SPC Judicial Interpretation on facial recognition abuse.",
+        "source": "People's Courts of China",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-google-v-oracle-scotus-2021",
+      "title": "Google LLC v. Oracle America, Inc. (United States (Federal))",
+      "url": "https://www.supremecourt.gov/opinions/20pdf/18-956_d18f.pdf",
+      "source": "U.S. Supreme Court Official Opinions",
+      "timestamp": "2021-04-05T12:00:00.000Z",
+      "original_post_time": "2021-04-05T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "United States (Federal) (Supreme Court of the United States)",
+      "lat": 38.8906,
+      "lon": -77.0044,
+      "edited": true,
+      "details": {
+        "summary": "Copying ~11,500 lines of functional Java API declaring code to build a new transformative platform constituted fair use as a matter of law under 17 U.S.C. § 107.",
+        "source": "U.S. Supreme Court Official Opinions",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-amabhungane-rica-zacc-2021",
+      "title": "AmaBhungane Centre for Investigative Journalism NPC v. Minister of Justice (RICA) (South Africa)",
+      "url": "https://www.saflii.org/za/cases/ZACC/2021/3.html",
+      "source": "SAFLII Southern African Legal Information",
+      "timestamp": "2021-02-04T12:00:00.000Z",
+      "original_post_time": "2021-02-04T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "South Africa (Constitutional Court of South Africa)",
+      "lat": -26.1886,
+      "lon": 28.0428,
+      "edited": true,
+      "details": {
+        "summary": "Declared bulk signals surveillance and RICA interception powers unconstitutional under Section 14 for omitting post-surveillance notification, safeguards for bulk communications capture, and source protection.",
+        "source": "SAFLII Southern African Legal Information",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-canada-privacy-clearview-pipeda-2021",
+      "title": "OPC Joint Investigation of Clearview AI, Inc. (PIPEDA Report 2021-001) (Canada (Federal & Provincial))",
+      "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+      "source": "Office of the Privacy Commissioner of Canada",
+      "timestamp": "2021-02-02T12:00:00.000Z",
+      "original_post_time": "2021-02-02T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Canada (Federal & Provincial) (Office of the Privacy Commissioner of Canada (Joint Provincial DPAs))",
+      "lat": 45.4215,
+      "lon": -75.6972,
+      "edited": true,
+      "details": {
+        "summary": "Joint federal-provincial commissioners held that scraping billions of public images to train commercial facial-recognition models had no 'appropriate purpose' under PIPEDA Section 5(3), forcing Clearview's withdrawal from Canada.",
+        "source": "Office of the Privacy Commissioner of Canada",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-deliveroo-frank-bologna-2020",
+      "title": "FILT-CGIL Bologna et al. v. Deliveroo Italy S.r.l. ('Frank' Algorithm) (Italy)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0762",
+      "source": "EUR-Lex / Italian Labor Jurisprudence",
+      "timestamp": "2020-12-31T12:00:00.000Z",
+      "original_post_time": "2020-12-31T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Italy (Tribunale Ordinario di Bologna (Sezione Lavoro))",
+      "lat": 44.4949,
+      "lon": 11.3426,
+      "edited": true,
+      "details": {
+        "summary": "Declared Deliveroo's shift-allocation algorithm 'Frank' indirectly discriminatory because its blind reputational scoring penalized riders equally for unexcused absences, illness, caregiving, and protected union strikes.",
+        "source": "EUR-Lex / Italian Labor Jurisprudence",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-eu-dsa-draft-2020",
+      "title": "European Commission Proposes Digital Services Act (Algorithmic Transparency)",
+      "url": "https://eur-lex.europa.eu/",
+      "source": "European Commission",
+      "timestamp": "2020-12-15T12:00:00.000Z",
+      "original_post_time": "2020-12-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Brussels, Belgium",
+      "lat": 50.8503,
+      "lon": 4.3517,
+      "edited": true,
+      "details": {
+        "summary": "Initiated binding EU systemic-risk audits and recommender-system transparency mandates on Very Large Online Platforms.",
+        "source": "European Commission",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-la-quadrature-du-net-cjeu-2020",
+      "title": "La Quadrature du Net and Others v. Premier ministre (European Union / France)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62018CJ0511",
+      "source": "EUR-Lex Official Union Law",
+      "timestamp": "2020-10-06T12:00:00.000Z",
+      "original_post_time": "2020-10-06T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "European Union / France (Court of Justice of the European Union (Grand Chamber))",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "edited": true,
+      "details": {
+        "summary": "General and indiscriminate bulk retention and real-time automated algorithmic analysis of electronic communications metadata violates EU fundamental rights outside narrowly bounded national-security threats subject to independent judicial review.",
+        "source": "EUR-Lex Official Union Law",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-bridges-v-south-wales-police-ewca-2020",
+      "title": "R (Bridges) v. Chief Constable of South Wales Police (United Kingdom)",
+      "url": "https://www.bailii.org/ew/cases/EWCA/Civ/2020/1058.html",
+      "source": "BAILII Official Law Report",
+      "timestamp": "2020-08-11T12:00:00.000Z",
+      "original_post_time": "2020-08-11T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "United Kingdom (Court of Appeal of England & Wales (Civil Division))",
+      "lat": 51.4816,
+      "lon": -3.1791,
+      "edited": true,
+      "details": {
+        "summary": "Automated Facial Recognition ('AFR Locate') violated ECHR Art. 8 ('in accordance with the law'), failed Data Protection Act 2018 DPIA requirements, and breached the Public Sector Equality Duty by failing to verify demographic bias rates.",
+        "source": "BAILII Official Law Report",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-schrems-ii-cjeu-2020",
+      "title": "Data Protection Commissioner v. Facebook Ireland Ltd & Maximillian Schrems (Schrems II) (European Union (Luxemburg))",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62018CJ0311",
+      "source": "EUR-Lex Official Union Law",
+      "timestamp": "2020-07-16T12:00:00.000Z",
+      "original_post_time": "2020-07-16T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "European Union (Luxemburg) (Court of Justice of the European Union (Grand Chamber))",
+      "lat": 49.6213,
+      "lon": 6.1426,
+      "edited": true,
+      "details": {
+        "summary": "Invalidated the EU-US Privacy Shield and required Transfer Impact Assessments and supplementary technical safeguards for cross-border cloud and AI training data flows.",
+        "source": "EUR-Lex Official Union Law",
+        "domainPillar": "Data Protection & Cross-Border",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-gpt3-2020",
+      "title": "OpenAI GPT-3 (175B Parameters) Scaling Milestone",
+      "url": "https://epoch.ai/",
+      "source": "OpenAI / Epoch AI",
+      "timestamp": "2020-06-15T12:00:00.000Z",
+      "original_post_time": "2020-06-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "San Francisco, USA",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "edited": true,
+      "details": {
+        "summary": "Demonstrated emergent few-shot reasoning from scaled autoregressive language modeling before national AI statutes.",
+        "source": "OpenAI / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-inst-gpai-2020",
+      "title": "Global Partnership on Artificial Intelligence (GPAI) Launched",
+      "url": "https://gpai.ai/",
+      "source": "OECD / GPAI",
+      "timestamp": "2020-06-15T12:00:00.000Z",
+      "original_post_time": "2020-06-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Paris / Montreal",
+      "lat": 45.5017,
+      "lon": -73.5673,
+      "edited": true,
+      "details": {
+        "summary": "First G7/OECD multilateral body dedicated to bridging technical AI science and human-rights policymaking.",
+        "source": "OECD / GPAI",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-comp-azure-2020",
+      "title": "Microsoft–OpenAI 285k-Core AI Supercomputer (Iowa)",
+      "url": "https://epoch.ai/",
+      "source": "Microsoft Build / Epoch AI",
+      "timestamp": "2020-05-15T12:00:00.000Z",
+      "original_post_time": "2020-05-15T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Des Moines, USA",
+      "lat": 41.5868,
+      "lon": -93.625,
+      "edited": true,
+      "details": {
+        "summary": "Early mega-scale transformer training cluster (10,000 V100 GPUs) pre-dating any statutory frontier AI safety law.",
+        "source": "Microsoft Build / Epoch AI",
+        "domainPillar": "Compute & Semiconductors",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-stf-adi-6387-brazil-2020",
+      "title": "ADI 6387 MC-Ref (Constitutional Autonomy of Data Protection & AI Profiling) (Brazil)",
+      "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=5895165",
+      "source": "Supremo Tribunal Federal Brazil",
+      "timestamp": "2020-05-07T12:00:00.000Z",
+      "original_post_time": "2020-05-07T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "Brazil (Supremo Tribunal Federal (STF) of Brazil)",
+      "lat": -15.8027,
+      "lon": -47.8614,
+      "edited": true,
+      "details": {
+        "summary": "10–1 Full Constitutional Bench blocked bulk mandatory transfer of 200M+ telecom records to IBGE, elevating personal data protection to an autonomous Fundamental Right before Brazil's constitutional amendment (EC 115/2022).",
+        "source": "Supremo Tribunal Federal Brazil",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-quoine-v-b2c2-sgca-2020",
+      "title": "Quoine Pte Ltd v. B2C2 Ltd (Deterministic Algorithmic Contracts) (Singapore)",
+      "url": "https://www.elitigation.sg/gd/s/2020_SGCAI_2",
+      "source": "Singapore Judiciary eLitigation",
+      "timestamp": "2020-02-24T12:00:00.000Z",
+      "original_post_time": "2020-02-24T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Singapore (Singapore Court of Appeal (SICC))",
+      "lat": 1.2894,
+      "lon": 103.8519,
+      "edited": true,
+      "details": {
+        "summary": "Leading common-law apex ruling holding contracts formed autonomously by deterministic software remain binding unless the *programmer's* state of mind at coding time shows unconscionability or unilateral mistake knowledge.",
+        "source": "Singapore Judiciary eLitigation",
+        "domainPillar": "Liability, Safety & Agency",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "tm-law-uk-ico-code-2020",
+      "title": "UK ICO AI Auditing Framework Draft & Age Appropriate Design Code Laid",
+      "url": "https://ico.org.uk/",
+      "source": "UK ICO",
+      "timestamp": "2020-02-15T12:00:00.000Z",
+      "original_post_time": "2020-02-15T12:00:00.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "London, United Kingdom",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "edited": true,
+      "details": {
+        "summary": "Early national regulatory guidance establishing algorithmic bias audits, explainability, and minor protections.",
+        "source": "UK ICO",
+        "domainPillar": "AI Governance & Policy",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-syri-njcm-netherlands-2020",
+      "title": "NJCM et al. v. State of the Netherlands (SyRI Welfare Algorithm) (Netherlands)",
+      "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBDHA:2020:1878",
+      "source": "Rechtspraak.nl Judiciary",
+      "timestamp": "2020-02-05T12:00:00.000Z",
+      "original_post_time": "2020-02-05T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "Netherlands (District Court of The Hague (Rechtbank Den Haag))",
+      "lat": 52.0811,
+      "lon": 4.3455,
+      "edited": true,
+      "details": {
+        "summary": "Struck down the statutory System Risk Indication (SyRI) welfare-fraud risk-scoring legislation under ECHR Article 8(2) because secret risk indicators, disproportionate cross-ministry data linking, and lack of verifiability prevented fair balance and anti-stigmatization.",
+        "source": "Rechtspraak.nl Judiciary",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-bipa-aclu-scotus-google-photos-2019",
+      "title": "Patel v. Facebook, Inc. (9th Cir. Facial Geometry Article III Standing) (United States (9th Cir.))",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/18-15982/18-15982-2019-08-08.html",
+      "source": "U.S. 9th Circuit / Justia",
+      "timestamp": "2019-08-08T12:00:00.000Z",
+      "original_post_time": "2019-08-08T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "United States (9th Cir.) (U.S. Court of Appeals for the Ninth Circuit)",
+      "lat": 37.4848,
+      "lon": -122.1484,
+      "edited": true,
+      "details": {
+        "summary": "Confirmed automated neural face-tagging extracting immutable facial geometry without consent inflicts concrete Article III privacy injury—leading to Facebook's $650M class settlement.",
+        "source": "U.S. 9th Circuit / Justia",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-rosenbach-v-six-flags-ill-2019",
+      "title": "Rosenbach v. Six Flags Entertainment Corp. (BIPA Standing) (United States (Illinois))",
+      "url": "https://law.justia.com/cases/illinois/supreme-court/2019/123186.html",
+      "source": "Illinois Supreme Court / Justia",
+      "timestamp": "2019-01-25T12:00:00.000Z",
+      "original_post_time": "2019-01-25T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "United States (Illinois) (Supreme Court of Illinois)",
+      "lat": 39.7983,
+      "lon": -89.6549,
+      "edited": true,
+      "details": {
+        "summary": "Unlawful capture of fingerprints or facial geometry without informed written consent under Illinois BIPA establishes concrete legal injury without proving secondary financial loss or identity theft.",
+        "source": "Illinois Supreme Court / Justia",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-carpenter-v-us-scotus-2018",
+      "title": "Carpenter v. United States (Digital Surveillance Mosaic Theory) (United States (Federal))",
+      "url": "https://www.supremecourt.gov/opinions/17pdf/16-402_h315.pdf",
+      "source": "U.S. Supreme Court Official Opinions",
+      "timestamp": "2018-06-22T12:00:00.000Z",
+      "original_post_time": "2018-06-22T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "United States (Federal) (Supreme Court of the United States)",
+      "lat": 38.8911,
+      "lon": -77.0034,
+      "edited": true,
+      "details": {
+        "summary": "Rejected third-party doctrine for historical cell-site location data: pervasive, automated longitudinal tracking reveals the 'privacies of life' and requires a Fourth Amendment warrant.",
+        "source": "U.S. Supreme Court Official Opinions",
+        "domainPillar": "Surveillance & Biometrics",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-puttaswamy-india-2017",
+      "title": "Justice K.S. Puttaswamy (Retd.) v. Union of India (Biometric Privacy) (India)",
+      "url": "https://indiankanoon.org/doc/91938676/",
+      "source": "Supreme Court of India / Indian Kanoon",
+      "timestamp": "2017-08-24T12:00:00.000Z",
+      "original_post_time": "2017-08-24T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "India (Supreme Court of India (9-Judge Constitutional Bench))",
+      "lat": 28.6221,
+      "lon": 77.2397,
+      "edited": true,
+      "details": {
+        "summary": "Unanimous 9-judge bench elevated informational privacy and bodily/biometric autonomy to a Fundamental Right under Article 21, mandating strict legality, necessity, and proportionality for digital profiling and Aadhaar biometrics.",
+        "source": "Supreme Court of India / Indian Kanoon",
+        "domainPillar": "Constitutional & Public AI",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-houston-teachers-evaas-2017",
+      "title": "Houston Federation of Teachers v. Houston Independent School District (EVAAS Black-Box) (United States (Texas))",
+      "url": "https://law.justia.com/cases/federal/district-courts/texas/txsdce/4:2014cv01189/1164151/122/",
+      "source": "U.S. District Court S.D. Tex.",
+      "timestamp": "2017-05-04T12:00:00.000Z",
+      "original_post_time": "2017-05-04T12:00:00.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "United States (Texas) (U.S. District Court, S.D. Tex.)",
+      "lat": 29.7589,
+      "lon": -95.3677,
+      "edited": true,
+      "details": {
+        "summary": "Held public school teachers stated valid Procedural Due Process claims where a proprietary SAS EVAAS value-added score terminated contracts yet prevented independent auditability under trade-secret assertions.",
+        "source": "U.S. District Court S.D. Tex.",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-state-v-loomis-wis-2016",
+      "title": "State of Wisconsin v. Loomis (COMPAS Recidivism AI) (United States (Wisconsin))",
+      "url": "https://law.justia.com/cases/wisconsin/supreme-court/2016/2015ap000157-cr.html",
+      "source": "Wisconsin Supreme Court / Justia",
+      "timestamp": "2016-07-13T12:00:00.000Z",
+      "original_post_time": "2016-07-13T12:00:00.000Z",
+      "category": "Political",
+      "severity": 5,
+      "location": "United States (Wisconsin) (Supreme Court of Wisconsin)",
+      "lat": 43.0747,
+      "lon": -89.3841,
+      "edited": true,
+      "details": {
+        "summary": "Permitted consideration of proprietary COMPAS risk-assessment scores at criminal sentencing only if accompanied by strict judicial warnings and never used as the determinative factor.",
+        "source": "Wisconsin Supreme Court / Justia",
+        "domainPillar": "Algorithmic Fairness & Rights",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-authors-guild-v-google-2cir-2015",
+      "title": "Authors Guild v. Google, Inc. (Google Books) (United States (2d Cir.))",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/ca2/13-4829/13-4829-2015-10-16.html",
+      "source": "U.S. 2nd Circuit / Justia",
+      "timestamp": "2015-10-16T12:00:00.000Z",
+      "original_post_time": "2015-10-16T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "United States (2d Cir.) (U.S. Court of Appeals for the Second Circuit)",
+      "lat": 40.7133,
+      "lon": -74.0017,
+      "edited": true,
+      "details": {
+        "summary": "Digitizing millions of copyrighted books without authorization to enable algorithmic full-text computational search and short non-substitutive snippets was transformative fair use.",
+        "source": "U.S. 2nd Circuit / Justia",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-google-spain-cjeu-2014",
+      "title": "Google Spain SL v. AEPD & Mario Costeja Gonzalez (European Union / Spain)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62012CJ0131",
+      "source": "EUR-Lex Official Union Law",
+      "timestamp": "2014-05-13T12:00:00.000Z",
+      "original_post_time": "2014-05-13T12:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 5,
+      "location": "European Union / Spain (Court of Justice of the European Union (Grand Chamber))",
+      "lat": 40.4168,
+      "lon": -3.7038,
+      "edited": true,
+      "details": {
+        "summary": "Search engine operators process personal data as data controllers when automatically indexing web pages, establishing the foundational European 'right to erasure / delisting' against algorithmic retrieval.",
+        "source": "EUR-Lex Official Union Law",
+        "domainPillar": "Data Protection & Cross-Border",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-sega-v-accolade-9cir-1992",
+      "title": "Sega Enterprises Ltd. v. Accolade, Inc. (Intermediate Copying Fair Use) (United States (9th Cir.))",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/F2/977/1510/146368/",
+      "source": "U.S. 9th Circuit / Justia",
+      "timestamp": "1992-10-20T12:00:00.000Z",
+      "original_post_time": "1992-10-20T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 4,
+      "location": "United States (9th Cir.) (U.S. Court of Appeals for the Ninth Circuit)",
+      "lat": 37.7824,
+      "lon": -122.4125,
+      "edited": true,
+      "details": {
+        "summary": "Intermediate wholesale copying of copyrighted software code strictly to analyze unprotectable functional rules and achieve compatibility is non-exploitative fair use.",
+        "source": "U.S. 9th Circuit / Justia",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    },
+    {
+      "id": "hist-cl-feist-v-rural-scotus-1991",
+      "title": "Feist Publications, Inc. v. Rural Telephone Service Co. (Modicum of Creativity) (United States (Federal))",
+      "url": "https://supreme.justia.com/cases/federal/us/499/340/",
+      "source": "U.S. Supreme Court / Justia",
+      "timestamp": "1991-03-27T12:00:00.000Z",
+      "original_post_time": "1991-03-27T12:00:00.000Z",
+      "category": "Economic",
+      "severity": 5,
+      "location": "United States (Federal) (Supreme Court of the United States)",
+      "lat": 38.8901,
+      "lon": -77.0049,
+      "edited": true,
+      "details": {
+        "summary": "Rejected 'sweat of the brow' copyright in factual compilations, holding constitutional originality requires independent creation plus at least a minimal human spark of creativity.",
+        "source": "U.S. Supreme Court / Justia",
+        "domainPillar": "AI Copyright & Training Data",
+        "backfilled": true
+      }
+    }
+  ]
+}

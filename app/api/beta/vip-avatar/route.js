@@ -1,41 +1,49 @@
 import { NextResponse } from 'next/server';
+import { ALL_VIP_SLUGS } from '@/lib/vipRosters';
 
 export const dynamic = 'force-dynamic';
 
-const ALLOWED_SLUGS = new Set([
-  'Donald_Trump',
-  'Keir_Starmer',
-  'Emmanuel_Macron',
-  'Friedrich_Merz',
-  'Ursula_von_der_Leyen',
-  'António_Guterres',
-  'Xi_Jinping',
-  'Narendra_Modi',
-  'Shigeru_Ishiba',
-  'Luiz_Inácio_Lula_da_Silva',
-  'Volodymyr_Zelenskyy',
-  'Benjamin_Netanyahu',
-  'Mohammed_bin_Salman',
-  'Mohamed_bin_Zayed_Al_Nahyan',
-  'Recep_Tayyip_Erdoğan',
-  'Lee_Jae-myung',
-  'Mark_Carney',
-  'Anthony_Albanese',
-  'Cyril_Ramaphosa',
-  'Prabowo_Subianto',
-  'Bola_Tinubu',
-  'Claudia_Sheinbaum'
-]);
-
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const avatarCache = new Map();
+
+async function resolveWikipediaThumbUrl(slug, headers) {
+  try {
+    const summaryRes = await fetch(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`,
+      { headers, signal: AbortSignal.timeout(4500) }
+    );
+    if (summaryRes.ok) {
+      const json = await summaryRes.json();
+      const candidate = json?.thumbnail?.source || json?.originalimage?.source;
+      if (candidate && /^https:\/\//i.test(candidate)) return candidate;
+    }
+  } catch {}
+
+  // Fallback to Action API pageimages with redirect resolution
+  try {
+    const queryRes = await fetch(
+      `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(slug)}&prop=pageimages&piprop=thumbnail&pithumbsize=240&redirects=1&format=json`,
+      { headers, signal: AbortSignal.timeout(4500) }
+    );
+    if (queryRes.ok) {
+      const qj = await queryRes.json();
+      const pages = qj?.query?.pages || {};
+      for (const page of Object.values(pages)) {
+        const src = page?.thumbnail?.source;
+        if (src && /^https:\/\//i.test(src)) return src;
+      }
+    }
+  } catch {}
+
+  return null;
+}
 
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
     const slug = String(searchParams.get('slug') || '').trim();
 
-    if (!ALLOWED_SLUGS.has(slug)) {
+    if (!ALL_VIP_SLUGS.has(slug)) {
       return NextResponse.json({ error: 'Unknown VIP portrait slug' }, { status: 400 });
     }
 
@@ -52,20 +60,12 @@ export async function GET(request) {
     }
 
     const wikiHeaders = {
-      'User-Agent': 'SovereignObservatory/2.5 (https://app.sovdash.com; contact@sovdash.com)',
+      'User-Agent': 'SovereignObservatory/2.6 (https://app.sovdash.com; contact@sovdash.com)',
       Accept: 'application/json'
     };
 
-    const summaryRes = await fetch(
-      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`,
-      { headers: wikiHeaders, signal: AbortSignal.timeout(4500) }
-    );
-    if (!summaryRes.ok) {
-      return NextResponse.json({ error: `Wikipedia summary HTTP ${summaryRes.status}` }, { status: 404 });
-    }
-    const summaryJson = await summaryRes.json();
-    const thumbUrl = summaryJson?.thumbnail?.source || summaryJson?.originalimage?.source;
-    if (!thumbUrl || !/^https:\/\//i.test(thumbUrl)) {
+    const thumbUrl = await resolveWikipediaThumbUrl(slug, wikiHeaders);
+    if (!thumbUrl) {
       return NextResponse.json({ error: 'No portrait thumbnail available' }, { status: 404 });
     }
 
