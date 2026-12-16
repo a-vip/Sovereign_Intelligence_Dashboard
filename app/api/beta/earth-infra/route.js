@@ -5,11 +5,6 @@ export const dynamic = 'force-dynamic';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 let infraCache = { fetchedAt: 0, fires: [], outages: [], providers: null };
 
-const GIBS_TRUE_COLOR_TEMPLATE =
-  'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg';
-const GIBS_THERMAL_TEMPLATE =
-  'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_Thermal_Anomalies_All/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png';
-
 const FALLBACK_OUTAGES = [
   { id: 'ioda-fb-1', title: 'Red Sea Subsea & Regional Routing Disruption', country: 'Yemen / Red Sea', lat: 15.37, lon: 44.19, score: 82, source: 'IODA / Cloudflare Radar Baseline', sourceUrl: 'https://radar.cloudflare.com/outage-center' },
   { id: 'ioda-fb-2', title: 'Sudan Telecommunications Blackout Corridor', country: 'Sudan', lat: 15.50, lon: 32.56, score: 91, source: 'IODA / Cloudflare Radar Baseline', sourceUrl: 'https://ioda.inetintel.cc.gatech.edu/' },
@@ -205,12 +200,6 @@ async function fetchOutages() {
 export async function GET() {
   try {
     const now = Date.now();
-    const gibsPayload = {
-      date: 'LIVE (MODIS)',
-      trueColorTemplate: GIBS_TRUE_COLOR_TEMPLATE,
-      thermalTemplate: GIBS_THERMAL_TEMPLATE,
-      previewUrl: 'https://worldview.earthdata.nasa.gov/'
-    };
 
     if (infraCache.fires.length > 0 && now - infraCache.fetchedAt < CACHE_TTL_MS) {
       return NextResponse.json(
@@ -220,7 +209,6 @@ export async function GET() {
           providers: infraCache.providers,
           fires: infraCache.fires,
           outages: infraCache.outages,
-          gibs: gibsPayload,
           configuredKeys: {
             nasaFirms: Boolean(process.env.NASA_FIRMS_MAP_KEY),
             cloudflareRadar: Boolean(process.env.CLOUDFLARE_RADAR_TOKEN),
@@ -235,7 +223,6 @@ export async function GET() {
     const providers = {
       fires: firesRes.provider,
       outages: outagesRes.provider,
-      gibs: 'NASA GIBS MODIS Terra True Color',
       wingbits: process.env.WINGBITS_API_KEY ? 'Wingbits Live GNSS' : 'Wingbits / GPSJam ADS-B'
     };
     infraCache = {
@@ -252,7 +239,6 @@ export async function GET() {
         providers,
         fires: firesRes.items,
         outages: outagesRes.items,
-        gibs: gibsPayload,
         configuredKeys: {
           nasaFirms: Boolean(process.env.NASA_FIRMS_MAP_KEY),
           cloudflareRadar: Boolean(process.env.CLOUDFLARE_RADAR_TOKEN),

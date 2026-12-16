@@ -1098,7 +1098,6 @@ export default function LiveMap({
   const [betaFiresEnabled, setBetaFiresEnabled] = useState(false);
   const [betaMilitaryBasesEnabled, setBetaMilitaryBasesEnabled] = useState(false);
   const [betaRainViewerEnabled, setBetaRainViewerEnabled] = useState(false);
-  const [betaGibsEnabled, setBetaGibsEnabled] = useState(false);
   const [betaOutagesEnabled, setBetaOutagesEnabled] = useState(false);
   const [betaWingbitsGpsEnabled, setBetaWingbitsGpsEnabled] = useState(false);
   const [betaData, setBetaData] = useState({
@@ -1111,7 +1110,6 @@ export default function LiveMap({
     militaryBases: [],
     outages: [],
     wingbitsGps: [],
-    gibs: null,
     rainViewer: null
   });
 
@@ -1180,8 +1178,8 @@ export default function LiveMap({
   }, [betaAircraftEnabled, betaShipsEnabled, betaData.aircraft.length, betaData.ships.length]);
 
   useEffect(() => {
-    if (!(betaFiresEnabled || betaOutagesEnabled || betaGibsEnabled)) return;
-    if (betaData.gibs && betaData.fires.length > 0 && betaData.outages.length > 0) return;
+    if (!(betaFiresEnabled || betaOutagesEnabled)) return;
+    if (betaData.fires.length > 0 && betaData.outages.length > 0) return;
     fetch('/api/beta/earth-infra', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -1189,13 +1187,12 @@ export default function LiveMap({
           setBetaData((p) => ({
             ...p,
             fires: Array.isArray(d.fires) ? d.fires : p.fires,
-            outages: Array.isArray(d.outages) ? d.outages : p.outages,
-            gibs: d.gibs || p.gibs
+            outages: Array.isArray(d.outages) ? d.outages : p.outages
           }));
         }
       })
       .catch(() => {});
-  }, [betaFiresEnabled, betaOutagesEnabled, betaGibsEnabled, betaData.gibs, betaData.fires.length, betaData.outages.length]);
+  }, [betaFiresEnabled, betaOutagesEnabled, betaData.fires.length, betaData.outages.length]);
 
   useEffect(() => {
     if (!betaWingbitsGpsEnabled || betaData.wingbitsGps.length > 0) return;
@@ -1229,7 +1226,6 @@ export default function LiveMap({
 
   const betaLayersProp = useMemo(() => ({
     ...betaData,
-    gibsEnabled: betaGibsEnabled,
     rainViewerEnabled: betaRainViewerEnabled,
     enabled: {
       vips: betaVipsEnabled,
@@ -1242,7 +1238,7 @@ export default function LiveMap({
       outages: betaOutagesEnabled,
       wingbitsGps: betaWingbitsGpsEnabled
     }
-  }), [betaData, betaGibsEnabled, betaRainViewerEnabled, betaVipsEnabled, betaOligarchsEnabled, betaIccWarrantsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaMilitaryBasesEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
+  }), [betaData, betaRainViewerEnabled, betaVipsEnabled, betaOligarchsEnabled, betaIccWarrantsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaMilitaryBasesEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
 
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
@@ -2319,34 +2315,54 @@ export default function LiveMap({
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', width: '100%', background: 'var(--sov-bg)', overflow: 'hidden' }}>
       {/* Clean Unified Header Bar */}
       <header style={{
-        height: isMobile ? '48px' : '52px',
+        height: isMobile ? '46px' : '52px',
         background: 'var(--sov-header-bg)',
         borderBottom: '1px solid var(--sov-border)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: isMobile ? '0 12px' : '0 18px',
-        gap: '12px',
+        padding: isMobile ? '0 8px' : '0 18px',
+        gap: isMobile ? '6px' : '12px',
         boxSizing: 'border-box',
         zIndex: 1001,
         backdropFilter: 'blur(12px)',
         position: 'relative',
-        flexShrink: 0
+        flexShrink: 0,
+        width: '100%',
+        overflow: 'visible'
       }}>
         {/* Left Brand (Single non-wrapping row) */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0, minWidth: 0 }}>
-          <img
-            src="/icon.svg"
-            alt="Sovereign"
-            style={{ width: '24px', height: '24px', borderRadius: '6px', flexShrink: 0 }}
-          />
+        <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '5px' : '10px', flexShrink: 0, minWidth: 0 }}>
+          <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
+            <img
+              src="/icon.svg"
+              alt="Sovereign"
+              style={{ width: isMobile ? '20px' : '24px', height: isMobile ? '20px' : '24px', borderRadius: '6px', flexShrink: 0 }}
+            />
+            {isMobile && (
+              <span
+                title="Live Signal Telemetry Active"
+                style={{
+                  position: 'absolute',
+                  right: '-2px',
+                  bottom: '-2px',
+                  width: '7px',
+                  height: '7px',
+                  borderRadius: '50%',
+                  background: '#10b981',
+                  border: '1.5px solid var(--sov-header-bg)',
+                  boxShadow: '0 0 6px #10b981'
+                }}
+              />
+            )}
+          </div>
           <h1 style={{
-            fontSize: isMobile ? '13px' : '14px',
+            fontSize: isMobile ? '11.5px' : '14px',
             fontWeight: 800,
             color: 'var(--sov-text)',
             margin: 0,
             fontFamily: 'var(--font-jetbrains-fallback)',
-            letterSpacing: '0.12em',
+            letterSpacing: isMobile ? '0.07em' : '0.12em',
             textTransform: 'uppercase',
             whiteSpace: 'nowrap'
           }}>
@@ -2364,27 +2380,29 @@ export default function LiveMap({
               GLOBAL AI POLICY DASHBOARD
             </span>
           )}
-          <span
-            title="Live Signal Telemetry Active"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              padding: isMobile ? '4px' : '2px 7px',
-              borderRadius: '999px',
-              background: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              color: '#10b981',
-              fontSize: '9.5px',
-              fontWeight: 700,
-              fontFamily: 'var(--font-jetbrains-fallback)',
-              whiteSpace: 'nowrap',
-              flexShrink: 0
-            }}
-          >
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 6px #10b981' }} />
-            {!isMobile && 'LIVE'}
-          </span>
+          {!isMobile && (
+            <span
+              title="Live Signal Telemetry Active"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '2px 7px',
+                borderRadius: '999px',
+                background: 'rgba(16, 185, 129, 0.1)',
+                border: '1px solid rgba(16, 185, 129, 0.3)',
+                color: '#10b981',
+                fontSize: '9.5px',
+                fontWeight: 700,
+                fontFamily: 'var(--font-jetbrains-fallback)',
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}
+            >
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 6px #10b981' }} />
+              LIVE
+            </span>
+          )}
         </div>
 
         {/* Right Compact Menu Bar */}
@@ -3523,7 +3541,6 @@ export default function LiveMap({
           betaFiresEnabled,
           betaMilitaryBasesEnabled,
           betaRainViewerEnabled,
-          betaGibsEnabled,
           betaOutagesEnabled,
           betaWingbitsGpsEnabled
         ].filter(Boolean).length;
@@ -4384,21 +4401,6 @@ export default function LiveMap({
                         { label: 'ICC Arrest Warrants', icon: '⚖️', on: betaIccWarrantsEnabled, toggle: () => setBetaIccWarrantsEnabled(!betaIccWarrantsEnabled), color: '#dc2626', count: betaData.iccWarrants.length },
                         { label: 'Global Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
                         { label: 'Naval & Ships (USNI/AIS)', icon: '⚓', on: betaShipsEnabled, toggle: () => setBetaShipsEnabled(!betaShipsEnabled), color: '#38bdf8', count: betaData.ships.length },
-                        {
-                          label: 'NASA GIBS Imagery',
-                          icon: '🛰️',
-                          on: betaGibsEnabled,
-                          toggle: () => {
-                            const next = !betaGibsEnabled;
-                            setBetaGibsEnabled(next);
-                            if (next) {
-                              setMapMode('3d');
-                              setMapStyle('satellite');
-                            }
-                          },
-                          color: '#10b981',
-                          count: 0
-                        },
                         { label: 'RainViewer Radar', icon: '🌧️', on: betaRainViewerEnabled, toggle: () => setBetaRainViewerEnabled(!betaRainViewerEnabled), color: '#38bdf8', count: 0 },
                         { label: 'Radar Outages (CF/IODA)', icon: '⚡', on: betaOutagesEnabled, toggle: () => setBetaOutagesEnabled(!betaOutagesEnabled), color: '#f43f5e', count: betaData.outages.length },
                         { label: 'Wingbits GNSS Interf.', icon: '📡', on: betaWingbitsGpsEnabled, toggle: () => setBetaWingbitsGpsEnabled(!betaWingbitsGpsEnabled), color: '#ef4444', count: betaData.wingbitsGps.length }

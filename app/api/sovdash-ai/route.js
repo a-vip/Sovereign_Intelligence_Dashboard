@@ -178,6 +178,22 @@ export async function POST(request) {
     if (requestedPresetId) {
       const matchedModel = USER_SELECTABLE_AI_MODELS.find((m) => m.id === requestedPresetId);
       if (matchedModel) {
+        const hasProAccess =
+          auth.user?.role === 'admin' ||
+          account.tier === 'pro' ||
+          account.tier === 'team' ||
+          account.tier === 'enterprise';
+        if (matchedModel.tier === 'pro' && !hasProAccess) {
+          return NextResponse.json(
+            {
+              success: false,
+              code: 'UPGRADE_REQUIRED',
+              error: `${matchedModel.label} requires Pro Analyst ($29/mo) or Team & API ($129/mo). Upgrade your plan or select a free open-weight model.`,
+              upgradeUrl: 'https://sovdash.com/pricing.html#pro'
+            },
+            { status: 403 }
+          );
+        }
         configOverride = {
           provider: matchedModel.provider,
           modelId: matchedModel.modelId,

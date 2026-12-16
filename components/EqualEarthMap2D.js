@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { fetchWeatherRadarMosaic, fetchRainViewerBetaMosaic, buildEqualEarthRadarCanvas, fetchNasaGibsMosaic, buildEqualEarthGibsCanvas } from '@/lib/weatherRadarHelper';
+import { fetchWeatherRadarMosaic, fetchRainViewerBetaMosaic, buildEqualEarthRadarCanvas } from '@/lib/weatherRadarHelper';
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
@@ -508,7 +508,6 @@ export default function EqualEarthMap2D({
   const [storms, setStorms] = useState([]);
   const [radarCanvas, setRadarCanvas] = useState(null);
   const [rainViewerBetaCanvas, setRainViewerBetaCanvas] = useState(null);
-  const [gibsCanvas, setGibsCanvas] = useState(null);
   const [zoomLabel, setZoomLabel] = useState('1.0x');
 
   const requestDraw = useCallback(() => {
@@ -612,16 +611,6 @@ export default function EqualEarthMap2D({
       setStorms([]);
     }
 
-    if (betaLayers?.gibsEnabled) {
-      fetchNasaGibsMosaic(layerCache, betaLayers?.gibs?.trueColorTemplate)
-        .then((mosaic) => {
-          if (cancelled || !mosaic) return;
-          const eeGibs = buildEqualEarthGibsCanvas(mosaic, invertEqualEarth, EE_MAX_X, EE_MAX_Y, layerCache);
-          if (!cancelled && eeGibs) setGibsCanvas(eeGibs);
-        })
-        .catch(() => {});
-    }
-
     if (betaLayers?.rainViewerEnabled) {
       fetchRainViewerBetaMosaic(layerCache, betaLayers?.rainViewer?.tileUrlTemplate)
         .then((mosaic) => {
@@ -658,8 +647,6 @@ export default function EqualEarthMap2D({
     biometricWelfareEnabled,
     aiLaborEnabled,
     weatherEnabled,
-    betaLayers?.gibsEnabled,
-    betaLayers?.gibs?.trueColorTemplate,
     betaLayers?.rainViewerEnabled,
     betaLayers?.rainViewer?.tileUrlTemplate,
     regulationsUpdateTrigger,
@@ -921,17 +908,6 @@ export default function EqualEarthMap2D({
       ctx.closePath();
       ctx.fillStyle = palette.isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(2, 6, 23, 0.42)';
       ctx.fill();
-    }
-
-    // 4A. NASA GIBS MODIS Terra True Color Imagery (Equal Earth Reprojected Mosaic)
-    if (betaLayers?.gibsEnabled && gibsCanvas) {
-      const [x0, y0] = toScreen(-EE_MAX_X, EE_MAX_Y);
-      const [x1, y1] = toScreen(EE_MAX_X, -EE_MAX_Y);
-      ctx.save();
-      ctx.globalAlpha = 0.78;
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(gibsCanvas, x0, y0, x1 - x0, y1 - y0);
-      ctx.restore();
     }
 
     // 4B. Live Precipitation Radar Overlay (NASA GIBS IMERG + RainViewer NEXRAD projected to Equal Earth)
@@ -1737,7 +1713,6 @@ export default function EqualEarthMap2D({
     storms,
     radarCanvas,
     rainViewerBetaCanvas,
-    gibsCanvas,
     repelledMarkers,
     eventsEnabled,
     showSatellites,

@@ -127,26 +127,29 @@ export default function DashboardTopMenus({
   const menuBorder = isLightUi ? 'rgba(148, 163, 184, 0.5)' : 'rgba(56, 189, 248, 0.3)';
   const subSurface = isLightUi ? '#f1f5f9' : 'rgba(15, 23, 42, 0.72)';
 
-  const pillBtnStyle = (active = false, iconOnly = false) => ({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: iconOnly ? 0 : '5px',
-    height: '30px',
-    width: iconOnly ? '30px' : 'auto',
-    padding: iconOnly ? 0 : '0 10px',
-    borderRadius: '6px',
-    border: `1px solid ${active ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
-    background: active ? 'var(--sov-accent-soft)' : 'var(--sov-card-bg)',
-    color: active ? 'var(--sov-accent)' : 'var(--sov-text)',
-    fontSize: '11px',
-    fontWeight: 700,
-    fontFamily: 'var(--font-jetbrains-fallback)',
-    cursor: 'pointer',
-    whiteSpace: 'nowrap',
-    flexShrink: 0,
-    outline: 'none'
-  });
+  const pillBtnStyle = (active = false, iconOnly = false) => {
+    const btnDim = isMobile ? '27px' : '30px';
+    return {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: iconOnly ? 0 : '5px',
+      height: btnDim,
+      width: iconOnly ? btnDim : 'auto',
+      padding: iconOnly ? 0 : '0 10px',
+      borderRadius: '6px',
+      border: `1px solid ${active ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
+      background: active ? 'var(--sov-accent-soft)' : 'var(--sov-card-bg)',
+      color: active ? 'var(--sov-accent)' : 'var(--sov-text)',
+      fontSize: '11px',
+      fontWeight: 700,
+      fontFamily: 'var(--font-jetbrains-fallback)',
+      cursor: 'pointer',
+      whiteSpace: 'nowrap',
+      flexShrink: 0,
+      outline: 'none'
+    };
+  };
 
   return (
     <div
@@ -154,12 +157,9 @@ export default function DashboardTopMenus({
       style={{
         display: 'flex',
         alignItems: 'center',
-        gap: isMobile ? '5px' : '8px',
+        gap: isMobile ? '3px' : '8px',
         position: 'relative',
-        flexShrink: 0,
-        maxWidth: isMobile ? 'calc(100vw - 135px)' : 'none',
-        overflowX: isMobile ? 'auto' : 'visible',
-        scrollbarWidth: 'none'
+        flexShrink: 0
       }}
     >
       {/* 1. Ask AI Copilot */}
@@ -284,8 +284,9 @@ export default function DashboardTopMenus({
               onAvatarClick(currentUser.impersonatingTier ? 'simulate' : 'overview');
             }}
             style={{
-              height: '30px',
-              padding: isMobile ? '0 6px' : '0 9px 0 4px',
+              height: isMobile ? '27px' : '30px',
+              width: isMobile ? '27px' : 'auto',
+              padding: isMobile ? 0 : '0 9px 0 4px',
               borderRadius: '999px',
               border: `1px solid ${currentUser.impersonatingTier ? (isLightUi ? 'rgba(180,83,9,0.55)' : 'rgba(245,158,11,0.65)') : currentUser.tier === 'team' ? 'rgba(52,211,153,0.55)' : currentUser.tier === 'pro' ? 'rgba(0,240,255,0.55)' : 'rgba(16,185,129,0.5)'}`,
               background: currentUser.impersonatingTier ? 'rgba(245,158,11,0.16)' : 'rgba(16, 185, 129, 0.12)',
@@ -296,6 +297,7 @@ export default function DashboardTopMenus({
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: '6px'
             }}
             title={`Account Center, Saved Archive & Plan: ${currentUser.fullName || currentUser.email}`}

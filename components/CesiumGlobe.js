@@ -680,7 +680,6 @@ export default function CesiumGlobe({
   const ethicsEntitiesRef = useRef([]);
   const temporalEntitiesRef = useRef([]);
   const betaEntitiesRef = useRef([]);
-  const nasaGibsLayerRef = useRef(null);
   const rainViewerLayerRef = useRef(null);
   const gpsJammingEntitiesRef = useRef([]);
   const dataCenterEntitiesRef = useRef([]);
@@ -4785,52 +4784,7 @@ export default function CesiumGlobe({
     };
   }, [betaLayers, scriptsLoaded, mapError, viewerReady, scheduleSceneRenders]);
 
-  // K. NASA GIBS MODIS True Color Imagery Overlay (Cesium 3D HD)
-  useEffect(() => {
-    if (!viewerRef.current || !scriptsLoaded || mapError || !viewerReady || !globeSurfaceReady) return;
-    const viewer = viewerRef.current;
-    const Cesium = window.Cesium;
-    if (!Cesium) return;
-
-    const removeGibs = () => {
-      if (nasaGibsLayerRef.current && !viewer.isDestroyed()) {
-        try { viewer.imageryLayers.remove(nasaGibsLayerRef.current); } catch {}
-        nasaGibsLayerRef.current = null;
-        try { viewer.scene.requestRender(); } catch {}
-      }
-    };
-
-    if (!betaLayers?.gibsEnabled) {
-      removeGibs();
-      return;
-    }
-
-    const templateUrl =
-      betaLayers?.gibs?.trueColorTemplate ||
-      'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg';
-
-    removeGibs();
-    try {
-      const gibsProvider = new Cesium.UrlTemplateImageryProvider({
-        url: templateUrl,
-        tilingScheme: new Cesium.WebMercatorTilingScheme(),
-        tileWidth: 256,
-        tileHeight: 256,
-        maximumLevel: 9,
-        credit: 'NASA GIBS MODIS Terra True Color'
-      });
-      const gibsLayer = viewer.imageryLayers.addImageryProvider(gibsProvider);
-      gibsLayer.alpha = 0.86;
-      nasaGibsLayerRef.current = gibsLayer;
-      viewer.scene.requestRender();
-    } catch (err) {
-      console.warn('NASA GIBS overlay failed:', err);
-    }
-
-    return () => removeGibs();
-  }, [betaLayers?.gibsEnabled, betaLayers?.gibs?.trueColorTemplate, scriptsLoaded, mapError, viewerReady, globeSurfaceReady]);
-
-  // L. Pure RainViewer Live Weather Radar Beta Overlay (Cesium 3D HD)
+  // K. Pure RainViewer Live Weather Radar Beta Overlay (Cesium 3D HD)
   useEffect(() => {
     if (!viewerRef.current || !scriptsLoaded || mapError || !viewerReady || !globeSurfaceReady) return;
     const viewer = viewerRef.current;
@@ -5208,60 +5162,12 @@ export default function CesiumGlobe({
         </div>
       )}
 
-      {/* NASA GIBS MODIS True Color Imagery Indicator */}
-      {betaLayers?.gibsEnabled && (
-        <div
-          style={{
-            position: 'absolute',
-            top: is2DActive ? '52px' : '12px',
-            left: '12px',
-            zIndex: 10,
-            background: 'var(--sov-panel-bg)',
-            border: '1px solid rgba(16, 185, 129, 0.45)',
-            borderRadius: '7px',
-            padding: '6px 10px',
-            fontSize: '9.5px',
-            fontFamily: 'var(--font-jetbrains-fallback)',
-            color: 'var(--sov-text)',
-            boxShadow: 'var(--sov-shadow)',
-            backdropFilter: 'blur(10px)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            flexWrap: 'wrap',
-            maxWidth: 'calc(100vw - 24px)'
-          }}
-        >
-          <span style={{ fontWeight: 800, color: 'var(--sov-emerald)' }}>
-            🛰️ NASA GIBS MODIS TRUE COLOR ({betaLayers?.gibs?.date || 'Latest'} · LIVE)
-          </span>
-          {false && (isVectorGlobeStyle || is2DActive) && onMapModeChange && (
-            <button
-              type="button"
-              onClick={() => onMapModeChange('3d')}
-              style={{
-                background: 'var(--sov-accent-soft)',
-                border: '1px solid var(--sov-accent)',
-                borderRadius: '4px',
-                color: 'var(--sov-accent)',
-                padding: '2px 7px',
-                fontSize: '9px',
-                fontWeight: 800,
-                cursor: 'pointer'
-              }}
-            >
-              View Tiles in 3D HD →
-            </button>
-          )}
-        </div>
-      )}
-
       {/* Aircraft & Maritime Color Legend Key (Visible only when Aircraft or Ships Beta layers are enabled) */}
       {(betaLayers?.enabled?.aircraft || betaLayers?.enabled?.ships) && (
         <div
           style={{
             position: 'absolute',
-            top: betaLayers?.gibsEnabled ? (is2DActive ? '88px' : '48px') : (is2DActive ? '52px' : '12px'),
+            top: is2DActive ? '52px' : '12px',
             left: '12px',
             zIndex: 10,
             background: 'var(--sov-panel-bg)',

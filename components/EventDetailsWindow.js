@@ -148,7 +148,7 @@ export default function EventDetailsWindow({
       if (mobile) {
         setPos({
           x: 10,
-          y: Math.max(58, Math.round(window.innerHeight * 0.22))
+          y: 56
         });
       } else {
         setPos({
@@ -523,7 +523,9 @@ export default function EventDetailsWindow({
         transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
         width: isMobile ? 'calc(100vw - 20px)' : '420px',
         maxWidth: '420px',
-        maxHeight: isMobile ? 'calc(100dvh - 100px)' : 'calc(100vh - 110px)',
+        maxHeight: isMobile
+          ? `calc(100dvh - ${Math.min(Math.max(pos.y + 12, 68), 220)}px)`
+          : `calc(100vh - ${Math.min(Math.max(pos.y + 20, 96), 240)}px)`,
         background: 'var(--sov-panel-bg)',
         border: '1px solid var(--sov-border)',
         borderRadius: '12px',
@@ -712,7 +714,22 @@ export default function EventDetailsWindow({
       </div>
 
       {/* Scrollable Body */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div
+        onWheel={(e) => e.stopPropagation()}
+        onTouchMove={(e) => e.stopPropagation()}
+        style={{
+          flex: '1 1 0%',
+          minHeight: 0,
+          overflowY: 'auto',
+          overscrollBehavior: 'contain',
+          WebkitOverflowScrolling: 'touch',
+          touchAction: 'pan-y',
+          padding: isMobile ? '14px 14px 20px' : '16px 18px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px'
+        }}
+      >
         {!editMode ? (
           <>
             {isAiCaseLaw ? (
@@ -1477,9 +1494,9 @@ export default function EventDetailsWindow({
                   </div>
                 )}
 
-                {/* Collapsible Media & Visual Evidence Dropdown (before Sources) */}
+                {/* Collapsible Media Dropdown (before Sources) */}
                 {eventMediaList.length > 0 && (
-                  <div style={{ border: '1px solid var(--sov-border)', borderRadius: '8px', background: 'var(--sov-card-bg)', overflow: 'hidden' }}>
+                  <div style={{ border: '1px solid var(--sov-border)', borderRadius: '8px', background: 'var(--sov-card-bg)', flexShrink: 0 }}>
                     <button
                       type="button"
                       onClick={() => setShowMedia((m) => !m)}
@@ -1505,13 +1522,13 @@ export default function EventDetailsWindow({
                         ) : (
                           <ImageIcon size={13} color="var(--sov-accent)" />
                         )}
-                        <span>MEDIA &amp; VISUAL EVIDENCE ({eventMediaList.length})</span>
+                        <span>MEDIA ({eventMediaList.length})</span>
                       </span>
                       {showMedia ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </button>
 
                     {showMedia && (
-                      <div style={{ padding: '8px 10px', borderTop: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <div style={{ padding: '8px 10px', borderTop: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '340px', overflowY: 'auto', WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}>
                         {eventMediaList.map((mItem, idx) => {
                           const mType = String(mItem?.type || 'image').toLowerCase();
                           const mUrl = String(mItem?.url || '').trim();
@@ -1685,9 +1702,9 @@ export default function EventDetailsWindow({
                   </div>
                 )}
 
-                {/* Collapsible Media & Visual Evidence Dropdown (before Sources) */}
+                {/* Collapsible Media Dropdown (before Sources) */}
                 {eventMediaList.length > 0 && (
-                  <div style={{ border: '1px solid var(--sov-border)', borderRadius: '8px', background: 'var(--sov-card-bg)', overflow: 'hidden' }}>
+                  <div style={{ border: '1px solid var(--sov-border)', borderRadius: '8px', background: 'var(--sov-card-bg)', flexShrink: 0 }}>
                     <button
                       type="button"
                       onClick={() => setShowMedia((m) => !m)}
@@ -1713,13 +1730,13 @@ export default function EventDetailsWindow({
                         ) : (
                           <ImageIcon size={13} color="var(--sov-accent)" />
                         )}
-                        <span>MEDIA &amp; VISUAL EVIDENCE ({eventMediaList.length})</span>
+                        <span>MEDIA ({eventMediaList.length})</span>
                       </span>
                       {showMedia ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </button>
 
                     {showMedia && (
-                      <div style={{ padding: '8px 10px', borderTop: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <div style={{ padding: '8px 10px', borderTop: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '340px', overflowY: 'auto', WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}>
                         {eventMediaList.map((mItem, idx) => {
                           const mType = String(mItem?.type || 'image').toLowerCase();
                           const mUrl = String(mItem?.url || '').trim();

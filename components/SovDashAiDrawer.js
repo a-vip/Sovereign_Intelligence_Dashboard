@@ -18,23 +18,111 @@ import {
   MapPin,
   Maximize2,
   Minimize2,
-  Loader2
+  Loader2,
+  ArrowRight
 } from 'lucide-react';
 import { LexMachinaVerifyButton } from './LexMachina';
 
 const DEFAULT_MODEL_LIST = [
-  { id: 'auto-opensource:best', shortLabel: 'Auto Cascade', label: 'Auto (Resilient Reasoning Cascade)', tier: 'free', badge: 'AUTO · FREE' },
-  { id: 'groq:openai/gpt-oss-120b', shortLabel: 'GPT-OSS 120B', label: 'GPT-OSS 120B Reasoning (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
-  { id: 'groq:qwen/qwen3-32b', shortLabel: 'Qwen 3 32B', label: 'Qwen 3 32B Reasoning (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
-  { id: 'groq:llama-3.3-70b-versatile', shortLabel: 'Llama 3.3 70B', label: 'Llama 3.3 70B Instruct (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
-  { id: 'openrouter:deepseek/deepseek-r1:free', shortLabel: 'DeepSeek R1', label: 'DeepSeek R1 Reasoning (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
-  { id: 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free', shortLabel: 'Nemotron 550B', label: 'Nemotron 3 Ultra 550B (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
-  { id: 'gemma:gemma-4-31b-it', shortLabel: 'Gemma 4 31B', label: 'Gemma 4 31B Open-Weights (Free)', tier: 'free', badge: 'OPEN · FREE' },
-  { id: 'gemini:gemini-3-flash-preview', shortLabel: 'Gemini 3 Flash', label: 'Gemini 3 Flash Thinking (Free Tier)', tier: 'free', badge: 'FAST · THINK' },
-  { id: 'gemini:gemini-2.5-flash', shortLabel: 'Gemini 2.5 Flash', label: 'Gemini 2.5 Flash (Pro Slot)', tier: 'pro', badge: 'PRO' },
-  { id: 'deepseek:deepseek-chat', shortLabel: 'DeepSeek V3', label: 'DeepSeek V3 Chat (Pro Slot)', tier: 'pro', badge: 'PRO' },
-  { id: 'deterministic:citation-synthesizer', shortLabel: 'Citation-Locked', label: 'Sovereign Citation-Locked RAG (0% Hallucination)', tier: 'free', badge: '0% HALLUCINATION' }
+  { id: 'openai:gpt-6.2-sol', logoKey: 'openai', group: 'frontier', shortLabel: 'GPT-6.2 Sol', label: 'GPT-6.2 Sol', tier: 'pro', maxBadge: false },
+  { id: 'openai:gpt-6.2-astra', logoKey: 'openai', group: 'frontier', shortLabel: 'GPT-6.2 Astra', label: 'GPT-6.2 Astra', tier: 'pro', maxBadge: true },
+  { id: 'gemini:gemini-4-neon', logoKey: 'gemini', group: 'frontier', shortLabel: 'Gemini 4 Neon', label: 'Gemini 4 Neon', tier: 'pro', maxBadge: false },
+  { id: 'gemini:gemini-4-hydrogen', logoKey: 'gemini', group: 'frontier', shortLabel: 'Gemini 4 Hydrogen', label: 'Gemini 4 Hydrogen', tier: 'pro', maxBadge: false },
+  { id: 'anthropic:claude-sonnet-5.5', logoKey: 'anthropic', group: 'frontier', shortLabel: 'Claude Sonnet 5.5', label: 'Claude Sonnet 5.5', tier: 'pro', maxBadge: false },
+  { id: 'anthropic:claude-opus-5.5', logoKey: 'anthropic', group: 'frontier', shortLabel: 'Claude Opus 5.5', label: 'Claude Opus 5.5', tier: 'pro', maxBadge: true },
+  { id: 'anthropic:claude-fable-5.2', logoKey: 'anthropic', group: 'frontier', shortLabel: 'Claude Fable 5.2', label: 'Claude Fable 5.2', tier: 'pro', maxBadge: true },
+  { id: 'openrouter:moonshotai/kimi-k3', logoKey: 'kimi', group: 'frontier', shortLabel: 'Kimi K3', label: 'Kimi K3', tier: 'pro', maxBadge: false },
+  { id: 'openrouter:z-ai/glm-5.3', logoKey: 'glm', group: 'frontier', shortLabel: 'GLM 5.3', label: 'GLM 5.3', tier: 'pro', maxBadge: false },
+  { id: 'openrouter:x-ai/grok-4.7', logoKey: 'grok', group: 'frontier', shortLabel: 'Grok 4.7', label: 'Grok 4.7', tier: 'pro', maxBadge: false },
+  { id: 'openrouter:nvidia/nemotron-3.5-super-vl', logoKey: 'nvidia', group: 'frontier', shortLabel: 'Nemotron 3.5 Super VL', label: 'Nemotron 3.5 Super VL', tier: 'pro', maxBadge: false },
+
+  { id: 'auto-opensource:best', logoKey: 'sovdash', group: 'open', shortLabel: 'Auto', label: 'Auto (Resilient Cascade)', tier: 'free', maxBadge: false },
+  { id: 'groq:openai/gpt-oss-120b', logoKey: 'openai', group: 'open', shortLabel: 'GPT-OSS 120B', label: 'GPT-OSS 120B (Open)', tier: 'free', maxBadge: false },
+  { id: 'groq:qwen/qwen3-32b', logoKey: 'qwen', group: 'open', shortLabel: 'Qwen 3 32B', label: 'Qwen 3 32B (Open)', tier: 'free', maxBadge: false },
+  { id: 'groq:llama-3.3-70b-versatile', logoKey: 'meta', group: 'open', shortLabel: 'Llama 3.3 70B', label: 'Llama 3.3 70B (Open)', tier: 'free', maxBadge: false },
+  { id: 'openrouter:deepseek/deepseek-r1:free', logoKey: 'deepseek', group: 'open', shortLabel: 'DeepSeek R1', label: 'DeepSeek R1 (Open)', tier: 'free', maxBadge: false },
+  { id: 'gemma:gemma-4-31b-it', logoKey: 'gemini', group: 'open', shortLabel: 'Gemma 4 31B', label: 'Gemma 4 31B (Open)', tier: 'free', maxBadge: false },
+  { id: 'gemini:gemini-3-flash-preview', logoKey: 'gemini', group: 'open', shortLabel: 'Gemini 3 Flash', label: 'Gemini 3 Flash (Free Tier)', tier: 'free', maxBadge: false },
+  { id: 'deterministic:citation-synthesizer', logoKey: 'sovdash', group: 'open', shortLabel: 'Citation-Locked', label: 'Sovereign Citation-Locked RAG', tier: 'free', maxBadge: false }
 ];
+
+function ModelBrandIcon({ logoKey = 'sovdash', size = 15 }) {
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', style: { flexShrink: 0, display: 'inline-block' } };
+  if (logoKey === 'openai') {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3.2 2" />
+        <polygon points="12,5.5 17.6,9 17.6,15 12,18.5 6.4,15 6.4,9" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (logoKey === 'gemini') {
+    return (
+      <svg {...common} fill="currentColor">
+        <path d="M12 2.5C12.7 7.8 16.2 11.3 21.5 12C16.2 12.7 12.7 16.2 12 21.5C11.3 16.2 7.8 12.7 2.5 12C7.8 11.3 11.3 7.8 12 2.5Z" />
+      </svg>
+    );
+  }
+  if (logoKey === 'anthropic') {
+    return (
+      <svg {...common} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+        <line x1="12" y1="3" x2="12" y2="21" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
+        <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
+      </svg>
+    );
+  }
+  if (logoKey === 'kimi') {
+    return (
+      <svg {...common} fill="currentColor">
+        <rect x="4" y="4.5" width="3.1" height="15" rx="0.8" />
+        <polygon points="15.5,4.5 9,12 15.8,19.5 19.6,19.5 12.8,12 19.3,4.5" />
+        <circle cx="19" cy="6.2" r="1.7" />
+      </svg>
+    );
+  }
+  if (logoKey === 'glm') {
+    return (
+      <svg {...common} fill="currentColor">
+        <path d="M4.5 5.5H19.5V8.6L9.4 16H19.5V19H4.5V15.9L14.6 8.5H4.5V5.5Z" />
+      </svg>
+    );
+  }
+  if (logoKey === 'grok') {
+    return (
+      <svg {...common} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <circle cx="12" cy="12" r="7.5" />
+        <line x1="5" y1="19" x2="19" y2="5" />
+      </svg>
+    );
+  }
+  if (logoKey === 'nvidia') {
+    return (
+      <svg {...common} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+        <path d="M3.5 12C6 7.5 10.5 6 15.5 7.5C18.5 8.4 20.3 10.3 20.8 12C19.2 15.5 15.2 17.5 10.5 17C7.2 16.6 5.1 14.7 3.5 12Z" />
+        <circle cx="12.2" cy="12" r="2.2" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (logoKey === 'meta') {
+    return (
+      <svg {...common} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 14.5C4 9.8 6.8 7 9.4 7C12.1 7 13.6 17 16.2 17C18.5 17 20 14.6 20 11.2C20 8.2 18.2 7 16.2 7C13.6 7 12.1 17 9.4 17C6.8 17 4 14.9 4 14.5Z" />
+      </svg>
+    );
+  }
+  if (logoKey === 'deepseek' || logoKey === 'qwen') {
+    return (
+      <svg {...common} stroke="currentColor" strokeWidth="1.8">
+        <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" />
+        <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+      </svg>
+    );
+  }
+  return <Sparkles size={size - 1} />;
+}
 
 const STARTER_PROMPTS = [
   'What are the most recent AI related events which have happened in USA?',
@@ -835,6 +923,7 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
   const [quotaInfo, setQuotaInfo] = useState(null);
   const [includePrivateDocs, setIncludePrivateDocs] = useState(true);
   const [availableModels, setAvailableModels] = useState(DEFAULT_MODEL_LIST);
+  const [showModelMenu, setShowModelMenu] = useState(false);
   const [selectedModel, setSelectedModel] = useState(() => {
     try {
       return (typeof window !== 'undefined' && localStorage.getItem('sovdash_ai_model')) || 'auto-opensource:best';
@@ -845,6 +934,25 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
 
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
+  const modelMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!showModelMenu) return;
+    const onDown = (e) => {
+      if (modelMenuRef.current && !modelMenuRef.current.contains(e.target)) {
+        setShowModelMenu(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setShowModelMenu(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [showModelMenu]);
 
   useEffect(() => {
     const checkViewport = () => setIsMobile(typeof window !== 'undefined' && window.innerWidth < 768);
@@ -1689,83 +1797,229 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
             </div>
           )}
 
-          {/* Multi-Model Selector Bar */}
-          <div
-            style={{
-              flexShrink: 0,
-              padding: '6px 12px',
-              borderTop: '1px solid var(--sov-border)',
-              background: 'var(--sov-panel-bg)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '8px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: 1 }}>
-              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--sov-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', flexShrink: 0 }}>
-                Model
-              </span>
-              <select
-                value={selectedModel}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setSelectedModel(val);
-                  try { localStorage.setItem('sovdash_ai_model', val); } catch {}
-                }}
-                aria-label="Select Ask SovDash AI Model"
+          {/* Custom Frontier + Open Model Switcher Bar */}
+          {(() => {
+            const hasProAccess =
+              currentUser?.role === 'admin' ||
+              quotaInfo?.tier === 'pro' ||
+              quotaInfo?.tier === 'team' ||
+              quotaInfo?.tier === 'enterprise' ||
+              currentUser?.tier === 'pro' ||
+              currentUser?.tier === 'team' ||
+              currentUser?.tier === 'enterprise';
+            const activeModelObj = availableModels.find((m) => m.id === selectedModel) || availableModels.find((m) => m.id === 'auto-opensource:best') || availableModels[0];
+            const frontierModels = availableModels.filter((m) => m.group === 'frontier' || m.tier === 'pro');
+            const openModels = availableModels.filter((m) => m.group !== 'frontier' && m.tier !== 'pro');
+
+            return (
+              <div
+                ref={modelMenuRef}
                 style={{
-                  flex: 1,
-                  minWidth: 0,
-                  maxWidth: '250px',
-                  padding: '3px 7px',
-                  borderRadius: '6px',
-                  border: '1px solid var(--sov-border)',
-                  background: 'var(--sov-card-bg)',
-                  color: 'var(--sov-text)',
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  outline: 'none'
+                  flexShrink: 0,
+                  padding: '6px 12px',
+                  borderTop: '1px solid var(--sov-border)',
+                  background: 'var(--sov-panel-bg)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  position: 'relative'
                 }}
               >
-                <optgroup label="Free Public &amp; Open Models (Resilient Fallback)">
-                  {availableModels.filter((m) => m.tier === 'free').map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </optgroup>
-                <optgroup label="Pro / Frontier Models">
-                  {availableModels.filter((m) => m.tier !== 'free').map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </optgroup>
-              </select>
-            </div>
-            {(() => {
-              const cur = availableModels.find((m) => m.id === selectedModel) || availableModels[0];
-              const isPro = cur?.tier === 'pro';
-              return (
-                <span
+                <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--sov-muted)', letterSpacing: '0.03em' }}>
+                  Full Ecosystem RAG
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setShowModelMenu((v) => !v)}
+                  aria-expanded={showModelMenu}
+                  aria-label="Choose AI Model"
                   style={{
-                    padding: '2px 6px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '4px 10px',
                     borderRadius: '999px',
-                    fontSize: '9.5px',
-                    fontWeight: 700,
-                    whiteSpace: 'nowrap',
-                    border: `1px solid ${isPro ? 'rgba(245,158,11,0.45)' : 'rgba(16,185,129,0.38)'}`,
-                    background: isPro ? 'rgba(245,158,11,0.12)' : 'rgba(16,185,129,0.12)',
-                    color: isPro ? '#fbbf24' : '#34d399'
+                    border: '1px solid var(--sov-border)',
+                    background: 'var(--sov-card-bg)',
+                    color: 'var(--sov-text)',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    cursor: 'pointer'
                   }}
                 >
-                  {cur?.badge || 'FREE'}
-                </span>
-              );
-            })()}
-          </div>
+                  <ModelBrandIcon logoKey={activeModelObj?.logoKey} size={13} />
+                  <span>{activeModelObj?.shortLabel || 'Model'}</span>
+                  <ChevronDown size={12} style={{ opacity: 0.7 }} />
+                </button>
+
+                {showModelMenu && (
+                  <div
+                    role="menu"
+                    style={{
+                      position: 'absolute',
+                      right: '10px',
+                      bottom: 'calc(100% + 6px)',
+                      width: 'min(295px, calc(100vw - 32px))',
+                      maxHeight: '380px',
+                      overflowY: 'auto',
+                      overscrollBehavior: 'contain',
+                      WebkitOverflowScrolling: 'touch',
+                      borderRadius: '14px',
+                      border: '1px solid var(--sov-border)',
+                      background: 'var(--sov-panel-bg)',
+                      boxShadow: '0 18px 48px rgba(0, 0, 0, 0.55)',
+                      backdropFilter: 'blur(18px)',
+                      padding: '8px',
+                      zIndex: 10090,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '3px'
+                    }}
+                  >
+                    {/* Top Highlighted Upgrade Banner (matching reference screenshot) */}
+                    <a
+                      href="https://sovdash.com/pricing.html#pro"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        padding: '9px 11px',
+                        borderRadius: '10px',
+                        background: 'rgba(13, 148, 136, 0.14)',
+                        border: '1px solid rgba(20, 184, 166, 0.35)',
+                        color: 'var(--sov-text)',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                        marginBottom: '4px'
+                      }}
+                    >
+                      <span>Access the top AI models</span>
+                      <ArrowRight size={14} color="#2dd4bf" />
+                    </a>
+
+                    {/* Top Frontier AI Models Group */}
+                    {frontierModels.map((m) => {
+                      const isLocked = m.tier === 'pro' && !hasProAccess;
+                      const isActive = selectedModel === m.id;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => {
+                            if (isLocked) {
+                              setShowModelMenu(false);
+                              window.open('https://sovdash.com/pricing.html#pro', '_blank', 'noopener,noreferrer');
+                              return;
+                            }
+                            setSelectedModel(m.id);
+                            try { localStorage.setItem('sovdash_ai_model', m.id); } catch {}
+                            setShowModelMenu(false);
+                          }}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '8px',
+                            width: '100%',
+                            padding: '6px 9px',
+                            borderRadius: '8px',
+                            border: 'none',
+                            background: isActive ? 'var(--sov-accent-soft)' : 'transparent',
+                            color: isLocked ? 'var(--sov-muted)' : 'var(--sov-text)',
+                            fontSize: '12px',
+                            fontWeight: isActive ? 700 : 500,
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            opacity: isLocked ? 0.85 : 1
+                          }}
+                        >
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                            <ModelBrandIcon logoKey={m.logoKey} size={14} />
+                            <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {m.label}
+                            </span>
+                            {m.maxBadge && (
+                              <span
+                                style={{
+                                  fontSize: '9.5px',
+                                  fontWeight: 700,
+                                  padding: '1px 5px',
+                                  borderRadius: '5px',
+                                  border: '1px solid var(--sov-border)',
+                                  background: 'var(--sov-card-bg)',
+                                  color: 'var(--sov-muted)',
+                                  flexShrink: 0
+                                }}
+                              >
+                                Max
+                              </span>
+                            )}
+                          </span>
+                          <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center' }}>
+                            {isLocked ? (
+                              <Lock size={12} style={{ opacity: 0.72 }} />
+                            ) : isActive ? (
+                              <Check size={13} color="var(--sov-accent)" />
+                            ) : null}
+                          </span>
+                        </button>
+                      );
+                    })}
+
+                    <div style={{ height: '1px', background: 'var(--sov-border)', margin: '5px 4px' }} />
+                    <div style={{ padding: '2px 9px', fontSize: '9.5px', fontWeight: 800, color: '#34d399', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                      Free &amp; Open Models
+                    </div>
+
+                    {openModels.map((m) => {
+                      const isActive = selectedModel === m.id;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedModel(m.id);
+                            try { localStorage.setItem('sovdash_ai_model', m.id); } catch {}
+                            setShowModelMenu(false);
+                          }}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '8px',
+                            width: '100%',
+                            padding: '6px 9px',
+                            borderRadius: '8px',
+                            border: 'none',
+                            background: isActive ? 'var(--sov-accent-soft)' : 'transparent',
+                            color: 'var(--sov-text)',
+                            fontSize: '12px',
+                            fontWeight: isActive ? 700 : 500,
+                            cursor: 'pointer',
+                            textAlign: 'left'
+                          }}
+                        >
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                            <ModelBrandIcon logoKey={m.logoKey} size={14} />
+                            <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {m.label}
+                            </span>
+                          </span>
+                          {isActive && <Check size={13} color="var(--sov-accent)" style={{ flexShrink: 0 }} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Clean Composer */}
           <form

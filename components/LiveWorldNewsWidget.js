@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   Tv, Play, Pause, Volume2, VolumeX, Subtitles, Maximize2, Minimize2,
-  X, ExternalLink, RefreshCw, Search, Grid, Headphones, Minus, GripHorizontal
+  X, RefreshCw, Search, Grid, Headphones, Minus, GripHorizontal, Settings
 } from 'lucide-react';
 import CountryFlag from './CountryFlag';
 
@@ -54,12 +54,6 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UCKVsdeoHExltrWMuK0hOWmg', name: 'KTN News', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#dc2626' }
 ];
 
-const OFFICIAL_EXTERNAL_BROADCASTS = [
-  { name: 'BBC News Live', flag: '🇬🇧', url: 'https://www.bbc.com/news/live' },
-  { name: 'CBC News Live', flag: '🇨🇦', url: 'https://www.cbc.ca/news/live' },
-  { name: 'Reuters Video', flag: '🌐', url: 'https://www.reuters.com/video/' }
-];
-
 const REGION_TABS = ['All', 'Global', 'Europe & UK', 'Americas', 'Middle East', 'Asia-Pacific', 'Africa'];
 
 function sendYtCommand(iframeEl, func, args = []) {
@@ -90,6 +84,8 @@ function LiveStreamWindow({
   const [resolving, setResolving] = useState(true);
   const [reloadTick, setReloadTick] = useState(0);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [showSettingsMenu, setShowSettingsMenu] = useState(false);
+  const [qualityPref, setQualityPref] = useState('default');
 
   useEffect(() => {
     let alive = true;
@@ -243,6 +239,14 @@ function LiveStreamWindow({
       url.searchParams.delete('cc_load_policy');
     }
     url.searchParams.set('mute', '1');
+    url.searchParams.set('controls', '0');
+    url.searchParams.set('disablekb', '1');
+    url.searchParams.set('fs', '0');
+    url.searchParams.set('modestbranding', '1');
+    url.searchParams.set('rel', '0');
+    url.searchParams.set('iv_load_policy', '3');
+    url.searchParams.set('playsinline', '1');
+    url.searchParams.set('enablejsapi', '1');
     return url.toString();
   }, [embedUrl, win.captions]);
 
@@ -307,21 +311,6 @@ function LiveStreamWindow({
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '3px', flexShrink: 0 }}>
-          <a
-            href={watchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Watch directly on YouTube"
-            style={{
-              color: 'var(--sov-muted)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              padding: '3px',
-              borderRadius: '4px'
-            }}
-          >
-            <ExternalLink size={12} />
-          </a>
           <button
             type="button"
             onClick={() => onUpdate(win.channel.id, { minimized: !win.minimized })}
@@ -378,33 +367,70 @@ function LiveStreamWindow({
                 >
                   Retry Verification
                 </button>
-                <a
-                  href={win.channel.officialLiveUrl || watchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ background: 'rgba(239,68,68,0.18)', border: '1px solid #ef4444', color: '#fca5a5', borderRadius: '5px', padding: '4px 10px', fontSize: '10px', fontWeight: 700, textDecoration: 'none' }}
-                >
-                  Official Broadcast ↗
-                </a>
               </div>
             </div>
           ) : (
-            <iframe
-              key={`${win.channel.id}-${win.captions ? 'cc1' : 'cc0'}-${reloadTick}`}
-              ref={iframeRef}
-              src={effectiveEmbedSrc}
-              onLoad={() => setTimeout(applyAudioState, 400)}
-              title={`${win.channel.name} Live Stream`}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              style={{
-                width: '100%',
-                height: '100%',
-                border: 'none',
-                display: 'block',
-                pointerEvents: isInteracting || anyDragging ? 'none' : 'auto'
-              }}
-            />
+            <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+              <iframe
+                key={`${win.channel.id}-${win.captions ? 'cc1' : 'cc0'}-${reloadTick}`}
+                ref={iframeRef}
+                src={effectiveEmbedSrc}
+                onLoad={() => setTimeout(applyAudioState, 400)}
+                title={`${win.channel.name} Live Stream`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  border: 'none',
+                  display: 'block',
+                  pointerEvents: 'none'
+                }}
+              />
+              {/* Hover & click shield prevents YouTube native hover controls / outbound links */}
+              <div
+                onClick={() => {
+                  setShowSettingsMenu(false);
+                  onUpdate(win.channel.id, { paused: !win.paused });
+                }}
+                onDoubleClick={() =>
+                  onUpdate(win.channel.id, {
+                    width: win.width > 460 ? (isMobile ? 310 : 380) : (isMobile ? Math.min(360, window.innerWidth - 16) : 560),
+                    height: win.height > 310 ? 255 : 365,
+                    minimized: false
+                  })
+                }
+                title={win.paused ? 'Click to resume live stream' : 'Click to pause · Double-click to resize'}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  zIndex: 2,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: win.paused ? 'rgba(2, 6, 23, 0.35)' : 'transparent'
+                }}
+              >
+                {win.paused && (
+                  <div
+                    style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '50%',
+                      background: 'rgba(15, 23, 42, 0.85)',
+                      border: '1px solid var(--sov-accent)',
+                      color: 'var(--sov-accent)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.5)'
+                    }}
+                  >
+                    <Play size={18} />
+                  </div>
+                )}
+              </div>
+            </div>
           )}
         </div>
       )}
@@ -538,7 +564,122 @@ function LiveStreamWindow({
             >
               <RefreshCw size={10} />
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowSettingsMenu((s) => !s)}
+              title="Stream Settings (Quality, CC, Live Sync)"
+              style={{
+                background: showSettingsMenu ? 'var(--sov-accent-soft)' : 'transparent',
+                border: `1px solid ${showSettingsMenu ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
+                color: showSettingsMenu ? 'var(--sov-accent)' : 'var(--sov-muted)',
+                borderRadius: '4px',
+                padding: '3px',
+                cursor: 'pointer',
+                display: 'inline-flex'
+              }}
+            >
+              <Settings size={10} />
+            </button>
           </div>
+
+          {showSettingsMenu && (
+            <div
+              style={{
+                position: 'absolute',
+                left: '8px',
+                bottom: `${controlsHeight + 6}px`,
+                minWidth: '175px',
+                background: 'var(--sov-panel-bg)',
+                border: '1px solid var(--sov-border)',
+                borderRadius: '9px',
+                padding: '8px',
+                boxShadow: '0 14px 36px rgba(2, 6, 23, 0.55)',
+                zIndex: 15,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px'
+              }}
+            >
+              <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--sov-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                Stream Quality
+              </div>
+              <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
+                {[
+                  { id: 'default', label: 'Auto' },
+                  { id: 'hd1080', label: '1080p' },
+                  { id: 'hd720', label: '720p' },
+                  { id: 'large', label: '480p' },
+                  { id: 'medium', label: '360p' }
+                ].map((q) => (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => {
+                      setQualityPref(q.id);
+                      sendYtCommand(iframeRef.current, 'setPlaybackQuality', [q.id]);
+                      setShowSettingsMenu(false);
+                    }}
+                    style={{
+                      padding: '2px 6px',
+                      borderRadius: '5px',
+                      border: `1px solid ${qualityPref === q.id ? 'var(--sov-accent)' : 'var(--sov-border)'}`,
+                      background: qualityPref === q.id ? 'var(--sov-accent-soft)' : 'var(--sov-card-bg)',
+                      color: qualityPref === q.id ? 'var(--sov-accent)' : 'var(--sov-text)',
+                      fontSize: '9.5px',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {q.label}
+                  </button>
+                ))}
+              </div>
+              <div style={{ height: '1px', background: 'var(--sov-border)' }} />
+              <div style={{ display: 'flex', gap: '5px' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onUpdate(win.channel.id, { captions: !win.captions });
+                    setShowSettingsMenu(false);
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '4px 6px',
+                    borderRadius: '5px',
+                    border: '1px solid var(--sov-border)',
+                    background: 'var(--sov-card-bg)',
+                    color: 'var(--sov-text)',
+                    fontSize: '9.5px',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {win.captions ? 'CC: On' : 'CC: Off'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReloadTick((n) => n + 1);
+                    setShowSettingsMenu(false);
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '4px 6px',
+                    borderRadius: '5px',
+                    border: '1px solid var(--sov-border)',
+                    background: 'var(--sov-card-bg)',
+                    color: 'var(--sov-accent)',
+                    fontSize: '9.5px',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  Live Sync
+                </button>
+              </div>
+            </div>
+          )}
 
           <span style={{ fontSize: '8.5px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {win.channel.country}
@@ -841,28 +982,6 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
                 </button>
               );
             })}
-          </div>
-
-          {/* Official Direct Broadcast Links for Broadcasters Without Embeddable 24/7 YouTube Streams */}
-          <div style={{ padding: '8px 12px', borderTop: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '9px', fontWeight: 800, color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
-              DIRECT PORTALS (NO 24/7 YT EMBED):
-            </span>
-            <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
-              {OFFICIAL_EXTERNAL_BROADCASTS.map((ext) => (
-                <a
-                  key={ext.name}
-                  href={ext.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 7px', borderRadius: '999px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '9.5px', fontWeight: 700, textDecoration: 'none' }}
-                >
-                  <CountryFlag emoji={ext.flag} country={ext.name} size={13} />
-                  <span>{ext.name}</span>
-                  <ExternalLink size={9} />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       )}

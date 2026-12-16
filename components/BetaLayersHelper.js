@@ -582,6 +582,7 @@ export function buildBetaEventPayload(kind, item) {
         source: item.source || 'DoD / MoD / NATO / CSIS / IISS',
         summary: [
           `Installation: ${item.name} (${item.branch || 'Military Base'}).`,
+          item.status ? `Operational Status: ${item.status}.` : 'Operational Status: Active.',
           `Host Nation: ${item.country || 'International'}.`,
           item.operatorCountry ? `Operating Force: ${item.operatorCountry}.` : '',
           item.notes || ''
@@ -676,6 +677,7 @@ export function drawCanvasBetaLayers({
         title: `🛡️ ${base.name}`,
         details: {
           Branch: base.branch || 'Military Base',
+          Status: base.status || 'Active',
           Host: base.country || 'International',
           Operator: base.operatorCountry || base.country || 'National Forces',
           Source: base.source || 'Defense Registry'
