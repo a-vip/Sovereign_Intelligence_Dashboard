@@ -5,7 +5,7 @@ import InteractiveCanvasGlobe3D from './InteractiveCanvasGlobe3D';
 import SupplyChainStageBar, { drawSupplyChainStageShape } from './SupplyChainStageBar';
 import { AiCaseLawLegendBar, disperseCaseLawCoords, createCaseLawBillboardCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import EthicsLayersLegendBar, { createEthicsBillboardCanvas } from './EthicsLayersLegendBar';
-import { createBetaBillboardCanvas, buildBetaEventPayload } from './BetaLayersHelper';
+import { createBetaBillboardCanvas, createVipAvatarBillboardCanvas, buildBetaEventPayload } from './BetaLayersHelper';
 
 const SEV_COLORS = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
 const GOOGLE_API_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '').replace(/['"]/g, '');
@@ -4638,12 +4638,23 @@ export default function CesiumGlobe({
       const payload = buildBetaEventPayload(kind, item);
       if (!payload) return;
       try {
-        const ent = viewer.entities.add({
+        let ent = null;
+        const initialImage = kind === 'vip'
+          ? createVipAvatarBillboardCanvas(item, (loadedCanvas) => {
+              try {
+                if (!viewer.isDestroyed() && ent?.billboard) {
+                  ent.billboard.image = loadedCanvas;
+                  viewer.scene.requestRender();
+                }
+              } catch {}
+            })
+          : createBetaBillboardCanvas(kind, color, heading);
+        ent = viewer.entities.add({
           id: `${idPrefix}-${item.id || added.length}`,
           name: payload.title,
           position: Cesium.Cartesian3.fromDegrees(lon, lat, altM),
           billboard: {
-            image: createBetaBillboardCanvas(kind, color, heading),
+            image: initialImage,
             scaleByDistance: new Cesium.NearFarScalar(1.0e6, 1.05, 1.8e7, 0.72),
             horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
             verticalOrigin: Cesium.VerticalOrigin.CENTER,
@@ -4661,9 +4672,6 @@ export default function CesiumGlobe({
       if (en.wingbitsGps && Array.isArray(betaLayers.wingbitsGps)) {
         betaLayers.wingbitsGps.slice(0, 120).forEach((c, idx) => addPin(`beta-wb-${idx}`, 'wingbits_gps', '#ef4444', c, 0, 12000));
       }
-      if (en.places && Array.isArray(betaLayers.places)) {
-        betaLayers.places.forEach((p, idx) => addPin(`beta-pl-${idx}`, 'place', '#22d3ee', p, 0, 14000));
-      }
       if (en.fires && Array.isArray(betaLayers.fires)) {
         betaLayers.fires.forEach((f, idx) => addPin(`beta-fi-${idx}`, 'fire', '#f97316', f, 0, 16000));
       }
@@ -4671,7 +4679,10 @@ export default function CesiumGlobe({
         betaLayers.outages.forEach((o, idx) => addPin(`beta-ou-${idx}`, 'outage', '#f43f5e', o, 0, 17000));
       }
       if (en.ships && Array.isArray(betaLayers.ships)) {
-        betaLayers.ships.forEach((s, idx) => addPin(`beta-sh-${idx}`, 'ship', '#38bdf8', s, 0, 18000));
+        betaLayers.ships.forEach((s, idx) => {
+          const isAis = s.subtype === 'ais_ship' || s.subtype === 'ais_vessel';
+          addPin(`beta-sh-${idx}`, isAis ? 'ais_ship' : 'ship', isAis ? '#2dd4bf' : '#38bdf8', s, s.heading || 0, 18000);
+        });
       }
       if (en.aircraft && Array.isArray(betaLayers.aircraft)) {
         betaLayers.aircraft.forEach((a, idx) => addPin(`beta-ac-${idx}`, 'aircraft', a.color || '#22d3ee', a, a.heading || 0, 32000));
@@ -4703,15 +4714,19 @@ export default function CesiumGlobe({
       }
     };
 
-    if (!betaLayers?.gibsEnabled || !betaLayers?.gibs?.trueColorTemplate) {
+    if (!betaLayers?.gibsEnabled) {
       removeGibs();
       return;
     }
 
+    const templateUrl =
+      betaLayers?.gibs?.trueColorTemplate ||
+      'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg';
+
     removeGibs();
     try {
       const gibsProvider = new Cesium.UrlTemplateImageryProvider({
-        url: betaLayers.gibs.trueColorTemplate,
+        url: templateUrl,
         tilingScheme: new Cesium.WebMercatorTilingScheme(),
         tileWidth: 256,
         tileHeight: 256,
@@ -4719,7 +4734,7 @@ export default function CesiumGlobe({
         credit: 'NASA GIBS MODIS Terra True Color'
       });
       const gibsLayer = viewer.imageryLayers.addImageryProvider(gibsProvider);
-      gibsLayer.alpha = 0.72;
+      gibsLayer.alpha = 0.86;
       nasaGibsLayerRef.current = gibsLayer;
       viewer.scene.requestRender();
     } catch (err) {
@@ -5073,9 +5088,9 @@ export default function CesiumGlobe({
           }}
         >
           <span style={{ fontWeight: 800, color: 'var(--sov-emerald)' }}>
-            🛰️ NASA GIBS MODIS TRUE COLOR ({betaLayers?.gibs?.date || 'Latest'})
+            🛰️ NASA GIBS MODIS TRUE COLOR ({betaLayers?.gibs?.date || 'Latest'} · LIVE)
           </span>
-          {(isVectorGlobeStyle || is2DActive) && onMapModeChange && (
+          {false && (isVectorGlobeStyle || is2DActive) && onMapModeChange && (
             <button
               type="button"
               onClick={() => onMapModeChange('3d')}

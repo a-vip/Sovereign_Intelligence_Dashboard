@@ -1076,7 +1076,6 @@ export default function LiveMap({
   const [betaGibsEnabled, setBetaGibsEnabled] = useState(false);
   const [betaOutagesEnabled, setBetaOutagesEnabled] = useState(false);
   const [betaWingbitsGpsEnabled, setBetaWingbitsGpsEnabled] = useState(false);
-  const [betaPlacesEnabled, setBetaPlacesEnabled] = useState(false);
   const [betaData, setBetaData] = useState({
     vips: [],
     aircraft: [],
@@ -1084,7 +1083,6 @@ export default function LiveMap({
     fires: [],
     outages: [],
     wingbitsGps: [],
-    places: [],
     gibs: null
   });
 
@@ -1143,16 +1141,6 @@ export default function LiveMap({
       .catch(() => {});
   }, [betaWingbitsGpsEnabled, betaData.wingbitsGps.length]);
 
-  useEffect(() => {
-    if (!betaPlacesEnabled || betaData.places.length > 0) return;
-    fetch('/api/beta/places', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (Array.isArray(d?.places)) setBetaData((p) => ({ ...p, places: d.places }));
-      })
-      .catch(() => {});
-  }, [betaPlacesEnabled, betaData.places.length]);
-
   const betaLayersProp = useMemo(() => ({
     ...betaData,
     gibsEnabled: betaGibsEnabled,
@@ -1162,10 +1150,9 @@ export default function LiveMap({
       ships: betaShipsEnabled,
       fires: betaFiresEnabled,
       outages: betaOutagesEnabled,
-      wingbitsGps: betaWingbitsGpsEnabled,
-      places: betaPlacesEnabled
+      wingbitsGps: betaWingbitsGpsEnabled
     }
-  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled, betaPlacesEnabled]);
+  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
 
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
@@ -3408,8 +3395,7 @@ export default function LiveMap({
           betaFiresEnabled,
           betaGibsEnabled,
           betaOutagesEnabled,
-          betaWingbitsGpsEnabled,
-          betaPlacesEnabled
+          betaWingbitsGpsEnabled
         ].filter(Boolean).length;
 
         return (
@@ -4164,14 +4150,13 @@ export default function LiveMap({
                   {isBetaOverlaysExpanded && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                       {[
-                        { label: 'VIPs / World Leaders', icon: '👑', on: betaVipsEnabled, toggle: () => setBetaVipsEnabled(!betaVipsEnabled), color: '#f59e0b', count: betaData.vips.length },
-                        { label: 'Mil / VIP Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
+                        { label: 'VIPs / World Leaders', icon: '👤', on: betaVipsEnabled, toggle: () => setBetaVipsEnabled(!betaVipsEnabled), color: '#f59e0b', count: betaData.vips.length },
+                        { label: 'Global Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
                         { label: 'Naval & Ships (USNI/AIS)', icon: '⚓', on: betaShipsEnabled, toggle: () => setBetaShipsEnabled(!betaShipsEnabled), color: '#38bdf8', count: betaData.ships.length },
                         { label: 'Active Fires (FIRMS)', icon: '🔥', on: betaFiresEnabled, toggle: () => setBetaFiresEnabled(!betaFiresEnabled), color: '#f97316', count: betaData.fires.length },
                         { label: 'NASA GIBS Imagery', icon: '🛰️', on: betaGibsEnabled, toggle: () => setBetaGibsEnabled(!betaGibsEnabled), color: '#10b981', count: 0 },
                         { label: 'Radar Outages (CF/IODA)', icon: '⚡', on: betaOutagesEnabled, toggle: () => setBetaOutagesEnabled(!betaOutagesEnabled), color: '#f43f5e', count: betaData.outages.length },
-                        { label: 'Wingbits GNSS Interf.', icon: '📡', on: betaWingbitsGpsEnabled, toggle: () => setBetaWingbitsGpsEnabled(!betaWingbitsGpsEnabled), color: '#ef4444', count: betaData.wingbitsGps.length },
-                        { label: 'Places (GeoNames)', icon: '📍', on: betaPlacesEnabled, toggle: () => setBetaPlacesEnabled(!betaPlacesEnabled), color: '#22d3ee', count: betaData.places.length }
+                        { label: 'Wingbits GNSS Interf.', icon: '📡', on: betaWingbitsGpsEnabled, toggle: () => setBetaWingbitsGpsEnabled(!betaWingbitsGpsEnabled), color: '#ef4444', count: betaData.wingbitsGps.length }
                       ].map((row) => (
                         <div
                           key={row.label}
@@ -4205,7 +4190,7 @@ export default function LiveMap({
                         </div>
                       ))}
                       <div style={{ fontSize: '9px', color: 'var(--sov-muted)', lineHeight: 1.35, padding: '4px 4px 1px', opacity: 0.85 }}>
-                        Live open feeds (adsb.lol, NASA EONET/GIBS, IODA) + AI media/USNI estimates. Click any pin for provenance.
+                        Live open feeds (OpenSky + adsb.lol, NASA FIRMS/GIBS, USNI/Digitraffic AIS, IODA) + Wikipedia VIP portraits. GeoNames town index powers news pin geocoding.
                       </div>
                     </div>
                   )}

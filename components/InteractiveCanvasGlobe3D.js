@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
-import { fetchWeatherRadarMosaic, renderSphericalRadarOverlay } from '@/lib/weatherRadarHelper';
+import { fetchWeatherRadarMosaic, renderSphericalRadarOverlay, fetchNasaGibsMosaic, renderSphericalGibsOverlay } from '@/lib/weatherRadarHelper';
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
@@ -625,6 +625,8 @@ export default function InteractiveCanvasGlobe3D({
   const [radarMosaic, setRadarMosaic] = useState(null);
   const [radarTimeLabel, setRadarTimeLabel] = useState('');
   const radarCacheRef = useRef({});
+  const [gibsMosaic, setGibsMosaic] = useState(null);
+  const gibsCacheRef = useRef({});
   const [zoomLabel, setZoomLabel] = useState('1.0x');
   const [isCompact, setIsCompact] = useState(false);
   const satLoopRef = useRef(null);
@@ -754,6 +756,14 @@ export default function InteractiveCanvasGlobe3D({
     } else {
       setStorms([]);
     }
+
+    if (betaLayers?.gibsEnabled) {
+      fetchNasaGibsMosaic(layerCache, betaLayers?.gibs?.trueColorTemplate)
+        .then((mosaic) => {
+          if (!cancelled && mosaic) setGibsMosaic(mosaic);
+        })
+        .catch(() => {});
+    }
     return () => {
       cancelled = true;
     };
@@ -773,6 +783,8 @@ export default function InteractiveCanvasGlobe3D({
     biometricWelfareEnabled,
     aiLaborEnabled,
     weatherEnabled,
+    betaLayers?.gibsEnabled,
+    betaLayers?.gibs?.trueColorTemplate,
     regulationsUpdateTrigger,
     layerCache
   ]);
@@ -1189,6 +1201,21 @@ export default function InteractiveCanvasGlobe3D({
       ctx.shadowBlur = 8;
       ctx.stroke();
       ctx.restore();
+    }
+
+    // 5A. NASA GIBS MODIS Terra True Color Satellite Imagery Surface
+    if (betaLayers?.gibsEnabled && gibsMosaic) {
+      renderSphericalGibsOverlay(ctx, gibsCacheRef.current, gibsMosaic, {
+        lon0,
+        lat0,
+        cx,
+        cy,
+        R,
+        width,
+        height,
+        isFast: isDraggingRef.current,
+        alpha: 0.78
+      });
     }
 
     // 5B. Live Spherical Precipitation Radar Surface (NASA GIBS IMERG + RainViewer NEXRAD)
@@ -2074,13 +2101,14 @@ export default function InteractiveCanvasGlobe3D({
       });
     }
 
-    // 11B. Beta Overlays (VIPs, Military/VIP Aircraft, Naval Ships, Fires, Outages, Places, Wingbits GPS)
+    // 11B. Beta Overlays (VIPs, Military/VIP Aircraft, Naval Ships, Fires, Outages, Wingbits GPS)
     if (betaLayers) {
       drawCanvasBetaLayers({
         ctx,
         betaLayers,
         zoom,
         hitPoints,
+        onAssetLoad: () => requestDraw(),
         projectPoint: (lon, lat) => {
           const [px, py, z] = projLonLat(lon, lat);
           return [px, py, z >= 0.02 && onScreen(px, py, 20)];
@@ -2115,6 +2143,7 @@ export default function InteractiveCanvasGlobe3D({
     weatherEnabled,
     storms,
     radarMosaic,
+    gibsMosaic,
     oilGasEnabled,
     internetCablesEnabled,
     gpsJammingEnabled,

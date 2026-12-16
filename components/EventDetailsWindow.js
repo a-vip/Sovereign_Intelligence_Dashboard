@@ -738,18 +738,49 @@ export default function EventDetailsWindow({
               </div>
             ) : (
               <>
-                <h2
-                  style={{
-                    margin: 0,
-                    fontSize: '16px',
-                    fontWeight: 700,
-                    lineHeight: 1.4,
-                    color: 'var(--sov-text)',
-                    fontFamily: 'var(--font-inter-fallback)'
-                  }}
-                >
-                  {event.title || event.name}
-                </h2>
+                {event.avatarUrl ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <img
+                      src={event.avatarUrl}
+                      alt={event.vipName || event.title || 'Leader profile'}
+                      style={{
+                        width: '54px',
+                        height: '54px',
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        objectPosition: 'center 22%',
+                        border: '2px solid #f59e0b',
+                        flexShrink: 0,
+                        background: 'var(--sov-card-bg)'
+                      }}
+                    />
+                    <h2
+                      style={{
+                        margin: 0,
+                        fontSize: '16px',
+                        fontWeight: 700,
+                        lineHeight: 1.38,
+                        color: 'var(--sov-text)',
+                        fontFamily: 'var(--font-inter-fallback)'
+                      }}
+                    >
+                      {event.title || event.name}
+                    </h2>
+                  </div>
+                ) : (
+                  <h2
+                    style={{
+                      margin: 0,
+                      fontSize: '16px',
+                      fontWeight: 700,
+                      lineHeight: 1.4,
+                      color: 'var(--sov-text)',
+                      fontFamily: 'var(--font-inter-fallback)'
+                    }}
+                  >
+                    {event.title || event.name}
+                  </h2>
+                )}
 
                 {/* Clean Contextual Subtitle */}
                 {isDataCenter ? (

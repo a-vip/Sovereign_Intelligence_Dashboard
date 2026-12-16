@@ -3,7 +3,7 @@ import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArc
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { RSS_FALLBACK } from '@/lib/rssParser';
 import { getRouteCache, setRouteCache, clearRouteCache } from '@/lib/cache';
-import { geocodeText, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
+import { geocodeText, geocodeTextWithGeoNames, decodeHtmlEntities, disperseCoLocatedEvents } from '@/lib/geocoder';
 import { stripHtmlToCleanText } from '@/lib/textClean';
 import { classifyTechPolicySignal } from '@/lib/policyClassifier';
 import { extractImpersonatedTier, extractSessionPayload } from '@/lib/adminAuth';
@@ -79,7 +79,7 @@ async function fetchGdeltTechPolicy() {
       const cls = classifyTechPolicySignal(cleanTitle, '', a.domain || '');
       if (!cls.isRelevant) continue;
 
-      const geo = geocodeText(cleanTitle, a.sourcecountry || '', a.domain || '');
+      const geo = await geocodeTextWithGeoNames(cleanTitle, a.sourcecountry || '', a.domain || '');
       if (!geo.hasExplicitLocation || geo.lat === null || geo.lon === null) continue;
 
       const parsedMs = parseEventDate(a.seendate);
