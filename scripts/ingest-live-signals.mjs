@@ -24,6 +24,8 @@ import { scrapeAllRss, fetchFederalRegisterAiSignals } from '../lib/rssParser.js
 import { classifyTechPolicySignal } from '../lib/policyClassifier.js';
 import { geocodeText, decodeHtmlEntities } from '../lib/geocoder.js';
 import { stripHtmlToCleanText } from '../lib/textClean.js';
+import { fetchAllGlobalDisasters } from '../lib/disasterFeeds.js';
+import { enrichEventsWithMedia } from '../lib/mediaExtractor.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -123,10 +125,11 @@ async function main() {
   const retentionFloorMs = now - 90 * 86400000;
   const existing = loadExisting();
 
-  const [rssScraped, fedRegSignals, googleBatches] = await Promise.all([
+  const [rssScraped, fedRegSignals, googleBatches, disasterSignals] = await Promise.all([
     scrapeAllRss().catch(() => []),
     fetchFederalRegisterAiSignals(30).catch(() => []),
-    Promise.all(PILLAR_QUERIES.map(fetchTier1GoogleNewsQuery))
+    Promise.all(PILLAR_QUERIES.map(fetchTier1GoogleNewsQuery)),
+    fetchAllGlobalDisasters({ include90dBackfill: true }).catch(() => [])
   ]);
 
   const eventsByKey = new Map();
@@ -142,7 +145,19 @@ async function main() {
 
     const uKey = normUrl(ev.url);
     const tKey = normTitle(cleanTitle);
-    if ((uKey && eventsByKey.has(`u:${uKey}`)) || (tKey && eventsByKey.has(`t:${tKey}`))) return;
+    const existingRec = (uKey && eventsByKey.get(`u:${uKey}`)) || (tKey && eventsByKey.get(`t:${tKey}`)) || null;
+    const incomingMedia = Array.isArray(ev.details?.media) && ev.details.media.length > 0
+      ? ev.details.media
+      : Array.isArray(ev.media) && ev.media.length > 0
+        ? ev.media
+        : [];
+    if (existingRec) {
+      if ((!existingRec.details?.media || existingRec.details.media.length === 0) && incomingMedia.length > 0) {
+        existingRec.media = incomingMedia;
+        existingRec.details = { ...(existingRec.details || {}), media: incomingMedia };
+      }
+      return;
+    }
 
     const rec = {
       id: ev.id || md5(ev.url || cleanTitle),
@@ -156,8 +171,10 @@ async function main() {
       location: ev.location || 'Global',
       lat: Number(lat.toFixed(4)),
       lon: Number(lon.toFixed(4)),
+      ...(incomingMedia.length > 0 ? { media: incomingMedia } : {}),
       details: {
         ...(ev.details || {}),
+        ...(incomingMedia.length > 0 ? { media: incomingMedia } : {}),
         summary: stripHtmlToCleanText(ev.details?.summary || ev.summary || `${ev.source || 'OSINT'} reported in ${ev.location}.`).slice(0, 480)
       }
     };
@@ -275,7 +292,13 @@ async function main() {
     }
   }
 
-  // 3b) Authoritative X / OSINT Handles (Bluesky/Telegram/Google News X-status/FxTwitter media)
+  // 3b) Authoritative Global Disasters (USGS 30d + 90d Backfill, GDACS, NOAA NHC, AI Grid/Emergency Systems)
+  for (const dis of disasterSignals || []) {
+    addEvent(dis);
+  }
+  console.log(`[ingest-live] Global Disaster feeds collected: ${(disasterSignals || []).length}`);
+
+  // 3c) Authoritative X / OSINT Handles (Bluesky/Telegram/Google News X-status/FxTwitter media)
   try {
     const { ingestEnabledSocialSources } = await import('../lib/socialOsintIngestor.js');
     const socialRes = await ingestEnabledSocialSources({ persistToDb: false, maxHandles: 24 });
@@ -287,9 +310,19 @@ async function main() {
     console.warn('[ingest-live] Social OSINT ingest skipped:', socErr.message);
   }
 
-  const uniqueEvents = Array.from(new Set(eventsByKey.values()))
-    .sort((a, b) => Date.parse(b.original_post_time) - Date.parse(a.original_post_time))
-    .slice(0, 450);
+  const allSorted = Array.from(new Set(eventsByKey.values()))
+    .sort((a, b) => Date.parse(b.original_post_time) - Date.parse(a.original_post_time));
+
+  // Keep balanced coverage across 7d, 21d, and 90d backfill horizons (Disasters + OSINT + Policy)
+  const uniqueEvents = allSorted.slice(0, 650);
+
+  // 4) Backfill & enrich existing/new direct-URL feed items with article banner / photo / video evidence
+  try {
+    const enrichedCount = await enrichEventsWithMedia(uniqueEvents, { maxFetch: 65, concurrency: 8 });
+    console.log(`[ingest-live] Media enriched on ${enrichedCount} articles (total with media: ${uniqueEvents.filter((e) => e.details?.media?.length > 0).length}).`);
+  } catch (mediaErr) {
+    console.warn('[ingest-live] Media enrichment skipped:', mediaErr.message);
+  }
 
   const uniqueRss = Array.from(new Set(rssByKey.values()))
     .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))

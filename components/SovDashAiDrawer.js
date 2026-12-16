@@ -22,6 +22,20 @@ import {
 } from 'lucide-react';
 import { LexMachinaVerifyButton } from './LexMachina';
 
+const DEFAULT_MODEL_LIST = [
+  { id: 'auto-opensource:best', shortLabel: 'Auto Cascade', label: 'Auto (Resilient Reasoning Cascade)', tier: 'free', badge: 'AUTO · FREE' },
+  { id: 'groq:openai/gpt-oss-120b', shortLabel: 'GPT-OSS 120B', label: 'GPT-OSS 120B Reasoning (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
+  { id: 'groq:qwen/qwen3-32b', shortLabel: 'Qwen 3 32B', label: 'Qwen 3 32B Reasoning (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
+  { id: 'groq:llama-3.3-70b-versatile', shortLabel: 'Llama 3.3 70B', label: 'Llama 3.3 70B Instruct (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
+  { id: 'openrouter:deepseek/deepseek-r1:free', shortLabel: 'DeepSeek R1', label: 'DeepSeek R1 Reasoning (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
+  { id: 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free', shortLabel: 'Nemotron 550B', label: 'Nemotron 3 Ultra 550B (Open · Free)', tier: 'free', badge: 'OPEN · FREE' },
+  { id: 'gemma:gemma-4-31b-it', shortLabel: 'Gemma 4 31B', label: 'Gemma 4 31B Open-Weights (Free)', tier: 'free', badge: 'OPEN · FREE' },
+  { id: 'gemini:gemini-3-flash-preview', shortLabel: 'Gemini 3 Flash', label: 'Gemini 3 Flash Thinking (Free Tier)', tier: 'free', badge: 'FAST · THINK' },
+  { id: 'gemini:gemini-2.5-flash', shortLabel: 'Gemini 2.5 Flash', label: 'Gemini 2.5 Flash (Pro Slot)', tier: 'pro', badge: 'PRO' },
+  { id: 'deepseek:deepseek-chat', shortLabel: 'DeepSeek V3', label: 'DeepSeek V3 Chat (Pro Slot)', tier: 'pro', badge: 'PRO' },
+  { id: 'deterministic:citation-synthesizer', shortLabel: 'Citation-Locked', label: 'Sovereign Citation-Locked RAG (0% Hallucination)', tier: 'free', badge: '0% HALLUCINATION' }
+];
+
 const STARTER_PROMPTS = [
   'What are the most recent AI related events which have happened in USA?',
   'Who is the national AI supervisory agency in Spain?',
@@ -820,6 +834,14 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
   const [errorMsg, setErrorMsg] = useState('');
   const [quotaInfo, setQuotaInfo] = useState(null);
   const [includePrivateDocs, setIncludePrivateDocs] = useState(true);
+  const [availableModels, setAvailableModels] = useState(DEFAULT_MODEL_LIST);
+  const [selectedModel, setSelectedModel] = useState(() => {
+    try {
+      return (typeof window !== 'undefined' && localStorage.getItem('sovdash_ai_model')) || 'auto-opensource:best';
+    } catch {
+      return 'auto-opensource:best';
+    }
+  });
 
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
@@ -840,6 +862,7 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
         if (!active || !json?.success) return;
         setSessions(json.sessions || []);
         if (json.quota) setQuotaInfo(json.quota);
+        if (Array.isArray(json.models) && json.models.length > 0) setAvailableModels(json.models);
       })
       .catch(() => {});
     return () => {
@@ -931,7 +954,8 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
           prompt: promptText,
           sessionId,
           history: nextHistory,
-          includePrivateDocs
+          includePrivateDocs,
+          modelPreset: selectedModel
         })
       });
       const json = await res.json();
@@ -951,6 +975,9 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
           reasoning: json.reasoning,
           citations: json.citations || [],
           latencyMs: json.latencyMs,
+          modelUsed: json.modelUsed,
+          providerUsed: json.providerUsed,
+          fallbackTriggered: json.fallbackTriggered,
           feedback: null
         }
       ]);
@@ -1370,6 +1397,8 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
                       {isReasonOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
                       <span>
                         Thought for {secStr} · {(m.citations || []).length} sources
+                        {m.modelUsed ? ` · ${m.modelUsed}` : ''}
+                        {m.fallbackTriggered ? ' (Fallback)' : ''}
                       </span>
                     </button>
                   )}
@@ -1659,6 +1688,84 @@ export default function SovDashAiDrawer({ isOpen, onClose, currentUser, onReques
               )}
             </div>
           )}
+
+          {/* Multi-Model Selector Bar */}
+          <div
+            style={{
+              flexShrink: 0,
+              padding: '6px 12px',
+              borderTop: '1px solid var(--sov-border)',
+              background: 'var(--sov-panel-bg)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: 1 }}>
+              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--sov-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', flexShrink: 0 }}>
+                Model
+              </span>
+              <select
+                value={selectedModel}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSelectedModel(val);
+                  try { localStorage.setItem('sovdash_ai_model', val); } catch {}
+                }}
+                aria-label="Select Ask SovDash AI Model"
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  maxWidth: '250px',
+                  padding: '3px 7px',
+                  borderRadius: '6px',
+                  border: '1px solid var(--sov-border)',
+                  background: 'var(--sov-card-bg)',
+                  color: 'var(--sov-text)',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  outline: 'none'
+                }}
+              >
+                <optgroup label="Free Public &amp; Open Models (Resilient Fallback)">
+                  {availableModels.filter((m) => m.tier === 'free').map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Pro / Frontier Models">
+                  {availableModels.filter((m) => m.tier !== 'free').map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
+            {(() => {
+              const cur = availableModels.find((m) => m.id === selectedModel) || availableModels[0];
+              const isPro = cur?.tier === 'pro';
+              return (
+                <span
+                  style={{
+                    padding: '2px 6px',
+                    borderRadius: '999px',
+                    fontSize: '9.5px',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                    border: `1px solid ${isPro ? 'rgba(245,158,11,0.45)' : 'rgba(16,185,129,0.38)'}`,
+                    background: isPro ? 'rgba(245,158,11,0.12)' : 'rgba(16,185,129,0.12)',
+                    color: isPro ? '#fbbf24' : '#34d399'
+                  }}
+                >
+                  {cur?.badge || 'FREE'}
+                </span>
+              );
+            })()}
+          </div>
 
           {/* Clean Composer */}
           <form

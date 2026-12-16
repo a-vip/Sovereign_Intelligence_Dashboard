@@ -66,22 +66,26 @@ export function drawEthicsLayerPinCanvas(ctx, kind, x, y, radius, color, lightBa
     ctx.fillStyle = color;
     ctx.fill();
   } else if (kind === 'environmental') {
-    // Color-coded water droplet icon for Env. Justice (Water & CO2 stress)
+    // Exact circular-bottom water droplet icon matching the Env. Justice legend key (ShapeGlyph viewBox 12x12)
+    // Scaled from path: M6 1.1 C6 1.1 2.2 5.4 2.2 7.6 A3.8 3.8 0 0 0 9.8 7.6 C9.8 5.4 6 1.1 6 1.1 Z
+    const s = (r * 2.15) / 12;
+    const tx = (px) => (px - 6) * s;
+    const ty = (py) => (py - 6.3) * s;
     ctx.beginPath();
-    ctx.moveTo(0, -r * 1.18);
-    ctx.bezierCurveTo(r * 0.55, -r * 0.42, r * 0.92, r * 0.16, r * 0.84, r * 0.56);
-    ctx.bezierCurveTo(r * 0.72, r * 1.06, -r * 0.72, r * 1.06, -r * 0.84, r * 0.56);
-    ctx.bezierCurveTo(-r * 0.92, r * 0.16, -r * 0.55, -r * 0.42, 0, -r * 1.18);
+    ctx.moveTo(tx(6), ty(1.1));
+    ctx.bezierCurveTo(tx(6), ty(1.1), tx(2.2), ty(5.4), tx(2.2), ty(7.6));
+    ctx.arc(tx(6), ty(7.6), 3.8 * s, Math.PI, 0, true);
+    ctx.bezierCurveTo(tx(9.8), ty(5.4), tx(6), ty(1.1), tx(6), ty(1.1));
     ctx.closePath();
     ctx.fillStyle = color;
     ctx.fill();
-    ctx.lineWidth = 1.45;
+    ctx.lineWidth = Math.max(1.2, r * 0.21);
     ctx.strokeStyle = strokeMain;
     ctx.stroke();
 
-    // Subtle specular droplet gleam inside left lobe
+    // Specular highlight matching legend glyph circle (4.6, 7.2, r=1.05)
     ctx.beginPath();
-    ctx.arc(-r * 0.28, r * 0.25, Math.max(1.2, r * 0.2), 0, Math.PI * 2);
+    ctx.arc(tx(4.6), ty(7.2), Math.max(1.1, 1.05 * s), 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
     ctx.fill();
   } else {
@@ -111,11 +115,13 @@ export function createEthicsBillboardCanvas(kind, color, size = 32) {
   if (ethicsBillboardCache.has(key)) return ethicsBillboardCache.get(key);
   if (typeof document === 'undefined') return null;
 
+  const dpr = 2;
   const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
   const ctx = canvas.getContext('2d');
-  drawEthicsLayerPinCanvas(ctx, kind, size / 2, size / 2, size * 0.24, color, true);
+  ctx.scale(dpr, dpr);
+  drawEthicsLayerPinCanvas(ctx, kind, size / 2, size / 2, size * 0.25, color, true);
   ethicsBillboardCache.set(key, canvas);
   return canvas;
 }

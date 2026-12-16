@@ -300,6 +300,31 @@ export function drawPlaneSilhouette(ctx, color = '#22d3ee', scale = 1.0) {
   ctx.restore();
 }
 
+export function drawMilitaryBaseShape(ctx, color = '#ef4444', scale = 1.0) {
+  ctx.save();
+  ctx.scale(scale, scale);
+  // Crisp tactical military base shield/pentagon marker
+  ctx.beginPath();
+  ctx.moveTo(0, -7.8);
+  ctx.lineTo(6.6, -2.8);
+  ctx.lineTo(4.4, 6.2);
+  ctx.lineTo(-4.4, 6.2);
+  ctx.lineTo(-6.6, -2.8);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+
+  // Inner bright crosshair dot
+  ctx.beginPath();
+  ctx.arc(0, 0.2, 2.0, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+}
+
 export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 0, extra = {}) {
   if (typeof document === 'undefined') return null;
   const isShip = kind === 'ship' || kind === 'ais_ship';
@@ -310,7 +335,7 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   const cacheKey = `${kind}-${color}-${roundedHeading}-${isVipAc ? 'vip' : 'std'}-${isShip ? `${vesselCategory}-${isCarrier ? 'cv' : 'st'}` : ''}`;
   if (betaSpriteCache[cacheKey]) return betaSpriteCache[cacheKey];
 
-  const size = kind === 'wingbits_gps' ? 38 : isVipAc ? 38 : isShip ? (isCarrier ? 26 : 22) : 32;
+  const size = kind === 'wingbits_gps' ? 38 : isVipAc ? 38 : isShip ? (isCarrier ? 26 : 22) : kind === 'military_base' ? 24 : 32;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -321,6 +346,9 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   ctx.save();
   if (kind === 'vip' || kind === 'oligarch' || kind === 'icc_warrant') {
     drawCircularPortrait(ctx, cx, cy, 12.5, null, kind === 'oligarch' ? 'TO' : kind === 'icc_warrant' ? 'IC' : 'VP', color || '#f59e0b');
+  } else if (kind === 'military_base') {
+    ctx.translate(cx, cy);
+    drawMilitaryBaseShape(ctx, color || '#ef4444', 1.0);
   } else if (kind === 'aircraft') {
     if (isVipAc) {
       ctx.beginPath();
@@ -442,10 +470,13 @@ export function buildBetaEventPayload(kind, item) {
     const acName = item.specificAircraftName || item.aircraftType || 'ADS-B Aircraft';
     return {
       id: item.id,
-      title: `${flagStr}✈️ ${item.callsign} · ${acName}`,
+      title: `✈️ ${item.callsign} · ${acName}`,
       category: 'Surveillance',
       severity: item.subtype === 'vip_gov' || item.subtype === 'recon_isr' ? 3 : 2,
-      location: item.originCountry || (item.countryName ? `${flagStr}${item.countryName}` : `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`),
+      location: item.originCountry || item.countryName || `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`,
+      countryCode: item.countryCode || null,
+      countryFlag: item.countryFlag || null,
+      countryName: item.countryName || item.originCountry || '',
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'ADS-B Live Telemetry',
@@ -457,7 +488,7 @@ export function buildBetaEventPayload(kind, item) {
         source: item.source || 'ADS-B Feed',
         summary: [
           `Aircraft: ${acName}${item.aircraftType ? ` (${item.aircraftType})` : ''}.`,
-          item.countryName ? `Nation / Flag: ${flagStr}${item.countryName}.` : '',
+          item.countryName ? `Nation / Flag: ${item.countryName}.` : '',
           item.operatorUnit ? `Operator / Wing: ${item.operatorUnit}.` : '',
           item.vipNote ? `Mission Profile: ${item.vipNote}` : '',
           `ICAO Hex: ${item.hex || 'N/A'}${item.registration ? ` | Tail: ${item.registration}` : ''}${item.route ? ` | Route: ${item.route}` : ''} | Altitude: ${item.altFt != null ? `${item.altFt.toLocaleString()} ft` : 'N/A'} | Ground Speed: ${item.speedKt != null ? `${item.speedKt} kt` : 'N/A'} | Heading: ${item.heading ?? 0}°`
@@ -467,13 +498,15 @@ export function buildBetaEventPayload(kind, item) {
   }
   if (kind === 'ship') {
     const isWarship = item.vesselCategory === 'warship';
-    const flagStr = item.countryFlag ? `${item.countryFlag} ` : '';
     return {
       id: item.id,
-      title: `${flagStr}${isWarship ? '⚓' : '🚢'} ${item.name}`,
+      title: `${isWarship ? '⚓' : '🚢'} ${item.name}`,
       category: isWarship ? 'Conflict' : 'Economic',
       severity: isWarship ? 3 : 2,
-      location: item.countryName ? `${flagStr}${item.countryName}${item.theater ? ` · ${item.theater}` : ''}` : (item.theater || `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`),
+      location: item.countryName ? `${item.countryName}${item.theater ? ` · ${item.theater}` : ''}` : (item.theater || `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`),
+      countryCode: item.countryCode || null,
+      countryFlag: item.countryFlag || null,
+      countryName: item.countryName || '',
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'Naval & AIS Tracker',
@@ -524,6 +557,35 @@ export function buildBetaEventPayload(kind, item) {
         domainPillar: 'Beta: Cloudflare Radar Outages',
         source: item.source || 'Cloudflare Radar / IODA',
         summary: `BGP / traffic disruption event recorded for ${item.country || 'region'}${item.score ? ` (severity score: ${Math.round(item.score)})` : ''}.`
+      }
+    };
+  }
+  if (kind === 'military_base') {
+    return {
+      id: item.id,
+      title: `🛡️ ${item.name}`,
+      category: 'Conflict',
+      severity: item.branch === 'Joint / Strategic' || item.branch === 'Space / ISR' ? 4 : 3,
+      location: item.operatorCountry && item.operatorCountry !== item.country
+        ? `${item.country} (${item.operatorCountry})`
+        : item.country || 'Global',
+      countryCode: item.operatorCode || item.countryCode || null,
+      countryName: item.operatorCountry || item.country || '',
+      lat: item.lat,
+      lon: item.lon,
+      source: item.source || 'Authoritative Defense Registry',
+      url: item.sourceUrl || 'https://www.defense.gov/',
+      timestamp: new Date().toISOString(),
+      isBetaOverlay: true,
+      details: {
+        domainPillar: `Global Military Bases · ${item.branch || 'Defense Installation'}`,
+        source: item.source || 'DoD / MoD / NATO / CSIS / IISS',
+        summary: [
+          `Installation: ${item.name} (${item.branch || 'Military Base'}).`,
+          `Host Nation: ${item.country || 'International'}.`,
+          item.operatorCountry ? `Operating Force: ${item.operatorCountry}.` : '',
+          item.notes || ''
+        ].filter(Boolean).join(' ')
       }
     };
   }
@@ -591,6 +653,34 @@ export function drawCanvasBetaLayers({
           Affected: `${cell.badAircraft || 0} / ${cell.totalAircraft || 0} aircraft`
         },
         payload: buildBetaEventPayload('wingbits_gps', cell)
+      });
+    }
+  }
+
+  // 1B. Authoritative Global Military Bases
+  if (en.militaryBases && Array.isArray(betaLayers.militaryBases)) {
+    for (const base of betaLayers.militaryBases) {
+      const [sx, sy, vis] = projectPoint(Number(base.lon), Number(base.lat));
+      if (!vis) continue;
+      ctx.save();
+      ctx.translate(sx, sy);
+      drawMilitaryBaseShape(ctx, base.color || '#ef4444', zoom >= 2.2 ? 1.0 : 0.85);
+      ctx.restore();
+
+      hitPoints.push({
+        x: sx,
+        y: sy,
+        r: 9,
+        priority: 12,
+        tooltipType: 'generic',
+        title: `🛡️ ${base.name}`,
+        details: {
+          Branch: base.branch || 'Military Base',
+          Host: base.country || 'International',
+          Operator: base.operatorCountry || base.country || 'National Forces',
+          Source: base.source || 'Defense Registry'
+        },
+        payload: buildBetaEventPayload('military_base', base)
       });
     }
   }

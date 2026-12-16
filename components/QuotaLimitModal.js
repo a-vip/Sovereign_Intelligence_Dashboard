@@ -10,6 +10,8 @@ import { ShieldAlert, Sparkles, ArrowUpRight, Key, X, Check } from 'lucide-react
 export default function QuotaLimitModal({
   isOpen,
   onClose,
+  mode = 'quota', // 'quota' | 'feature'
+  currentPlanSummary = '',
   resourceLabel = 'Account Allowance',
   used = 0,
   limit = 25,
@@ -22,12 +24,21 @@ export default function QuotaLimitModal({
 }) {
   if (!isOpen) return null;
 
+  const isFeatureGate = mode === 'feature';
   const pct = limit && limit > 0 ? Math.min(100, Math.round((Number(used) / Number(limit)) * 100)) : 100;
   const normalizedTier = String(currentTier || 'explorer').toLowerCase();
   const isPro = normalizedTier === 'pro';
   const upgradeHref = isPro
     ? 'https://sovdash.com/pricing.html#team'
     : 'https://sovdash.com/pricing.html#pro';
+  const planDisplayName =
+    normalizedTier === 'enterprise'
+      ? 'Enterprise'
+      : normalizedTier === 'team'
+        ? 'Team & API ($129/mo)'
+        : normalizedTier === 'pro'
+          ? 'Pro Analyst ($29/mo)'
+          : 'Free Explorer ($0/mo)';
 
   const tierBenefits = isPro
     ? [
@@ -116,7 +127,7 @@ export default function QuotaLimitModal({
                   textTransform: 'uppercase'
                 }}
               >
-                {normalizedTier.toUpperCase()} PLAN LIMIT REACHED
+                {isFeatureGate ? `${normalizedTier.toUpperCase()} PLAN · UPGRADE TO UNLOCK` : `${normalizedTier.toUpperCase()} PLAN LIMIT REACHED`}
               </div>
               <h3
                 id="sov-quota-modal-title"
@@ -127,7 +138,7 @@ export default function QuotaLimitModal({
                   color: 'var(--sov-text)'
                 }}
               >
-                {resourceLabel} Full ({used}/{limit})
+                {isFeatureGate ? resourceLabel : `${resourceLabel} Full (${used}/${limit})`}
               </h3>
             </div>
           </div>
@@ -154,49 +165,71 @@ export default function QuotaLimitModal({
 
         {/* Body */}
         <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          {/* Usage Meter */}
-          <div
-            style={{
-              padding: '12px 14px',
-              borderRadius: '10px',
-              background: 'var(--sov-card-bg)',
-              border: '1px solid var(--sov-border)'
-            }}
-          >
+          {/* Usage Meter OR Current Plan Badge */}
+          {isFeatureGate ? (
             <div
               style={{
+                padding: '11px 14px',
+                borderRadius: '10px',
+                background: 'var(--sov-card-bg)',
+                border: '1px solid var(--sov-border)',
                 display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                fontSize: '11.5px',
-                fontWeight: 700,
-                marginBottom: '7px'
+                flexDirection: 'column',
+                gap: '4px'
               }}
             >
-              <span>Current Usage</span>
-              <span style={{ color: '#f59e0b', fontFamily: 'var(--font-jetbrains-fallback)' }}>
-                {used} / {limit} used ({pct}%)
-              </span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '11.5px', fontWeight: 700 }}>
+                <span style={{ color: 'var(--sov-muted)' }}>Your Current Plan</span>
+                <span style={{ color: '#f59e0b', fontFamily: 'var(--font-jetbrains-fallback)' }}>{planDisplayName}</span>
+              </div>
+              <div style={{ fontSize: '11.5px', color: 'var(--sov-muted)', lineHeight: 1.45 }}>
+                {currentPlanSummary || 'Includes 7D & 21D live intelligence horizons, global map layers, and 25 saved signals.'}
+              </div>
             </div>
+          ) : (
             <div
               style={{
-                width: '100%',
-                height: '7px',
-                borderRadius: '999px',
-                background: 'rgba(148, 163, 184, 0.2)',
-                overflow: 'hidden'
+                padding: '12px 14px',
+                borderRadius: '10px',
+                background: 'var(--sov-card-bg)',
+                border: '1px solid var(--sov-border)'
               }}
             >
               <div
                 style={{
-                  width: `${pct}%`,
-                  height: '100%',
-                  background: 'linear-gradient(90deg, #f59e0b 0%, #ef4444 100%)',
-                  borderRadius: '999px'
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  marginBottom: '7px'
                 }}
-              />
+              >
+                <span>Current Usage</span>
+                <span style={{ color: '#f59e0b', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                  {used} / {limit} used ({pct}%)
+                </span>
+              </div>
+              <div
+                style={{
+                  width: '100%',
+                  height: '7px',
+                  borderRadius: '999px',
+                  background: 'rgba(148, 163, 184, 0.2)',
+                  overflow: 'hidden'
+                }}
+              >
+                <div
+                  style={{
+                    width: `${pct}%`,
+                    height: '100%',
+                    background: 'linear-gradient(90deg, #f59e0b 0%, #ef4444 100%)',
+                    borderRadius: '999px'
+                  }}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.55, color: 'var(--sov-muted)' }}>
             {upgradeNote}
@@ -336,7 +369,7 @@ export default function QuotaLimitModal({
                   cursor: 'pointer'
                 }}
               >
-                Manage Existing Items
+                {isFeatureGate ? 'Stay on Current Plan' : 'Manage Existing Items'}
               </button>
             </div>
           </div>

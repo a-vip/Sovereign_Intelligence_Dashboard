@@ -27,8 +27,12 @@ export async function OPTIONS(request) {
 export async function GET(request) {
   const corsHeaders = getCrossOriginAccountHeaders(request);
   try {
-    await initDb();
     const session = extractSessionPayload(request);
+    try {
+      await initDb();
+    } catch (dbErr) {
+      console.warn('[/api/auth/session] initDb warning:', dbErr?.message);
+    }
 
     if (!session?.email) {
       const explorer = getTierSpec('explorer');
@@ -76,7 +80,26 @@ export async function GET(request) {
     };
 
     const impersonatedTier = extractImpersonatedTier(request, session);
-    const account = await resolveEffectiveAccountContext(user, { impersonatedTier });
+    let account;
+    try {
+      account = await resolveEffectiveAccountContext(user, { impersonatedTier });
+    } catch (acctErr) {
+      console.warn('[/api/auth/session] resolveEffectiveAccountContext fallback:', acctErr?.message);
+      const fallbackTier = impersonatedTier || (user.role === 'admin' ? 'enterprise' : user.tier || 'explorer');
+      const fallbackEnt = getTierSpec(fallbackTier);
+      account = {
+        email: String(user.email || session.email).toLowerCase(),
+        role: impersonatedTier ? 'analyst' : user.role || 'analyst',
+        realRole: user.role || 'analyst',
+        tier: fallbackEnt.id,
+        entitlements: fallbackEnt,
+        isRealAdmin: user.role === 'admin',
+        impersonatingTier: impersonatedTier || null,
+        quotaOwnerKey: `user:${String(user.email || session.email).toLowerCase()}`,
+        workspace: null,
+        licenseKey: user.license_key || null
+      };
+    }
 
     const [usage, members, privateDocs, bookmarks, watchlists, licenses, preferences] = await Promise.all([
       getMonthlyUsage(account.quotaOwnerKey).catch(() => ({ aiQueries: 0, apiRequests: 0, mcpRequests: 0 })),

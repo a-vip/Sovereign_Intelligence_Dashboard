@@ -29,6 +29,7 @@ import CitationProvenanceCard from './CitationProvenanceCard';
 import { computeAdmiraltyGrade, normalizeSignalId } from '@/lib/provenance';
 import { classifyMitRiskDomain } from '@/lib/mitRiskTaxonomy';
 import { stripHtmlToCleanText } from '@/lib/textClean';
+import CountryFlag, { flagEmojiToIso2, stripFlagEmojis } from './CountryFlag';
 
 const CAT_COLORS = {
   Conflict: '#ff2d55',
@@ -781,10 +782,22 @@ export default function EventDetailsWindow({
                         fontWeight: 700,
                         lineHeight: 1.38,
                         color: 'var(--sov-text)',
-                        fontFamily: 'var(--font-inter-fallback)'
+                        fontFamily: 'var(--font-inter-fallback)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        flexWrap: 'wrap'
                       }}
                     >
-                      {event.title || event.name}
+                      {(event.countryCode || flagEmojiToIso2(event.title) || event.countryFlag) && (
+                        <CountryFlag
+                          code={event.countryCode || flagEmojiToIso2(event.title)}
+                          emoji={event.countryFlag}
+                          country={event.countryName || event.location}
+                          size={18}
+                        />
+                      )}
+                      <span>{stripFlagEmojis(event.title || event.name)}</span>
                     </h2>
                   </div>
                 ) : (
@@ -795,10 +808,22 @@ export default function EventDetailsWindow({
                       fontWeight: 700,
                       lineHeight: 1.4,
                       color: 'var(--sov-text)',
-                      fontFamily: 'var(--font-inter-fallback)'
+                      fontFamily: 'var(--font-inter-fallback)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      flexWrap: 'wrap'
                     }}
                   >
-                    {event.title || event.name}
+                    {(event.countryCode || flagEmojiToIso2(event.title) || event.countryFlag) && (
+                      <CountryFlag
+                        code={event.countryCode || flagEmojiToIso2(event.title)}
+                        emoji={event.countryFlag}
+                        country={event.countryName || event.location}
+                        size={18}
+                      />
+                    )}
+                    <span>{stripFlagEmojis(event.title || event.name)}</span>
                   </h2>
                 )}
 
@@ -811,7 +836,15 @@ export default function EventDetailsWindow({
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
-                    <span>{isRegulation ? event.jurisdiction : event.location || event.country || 'Global'}</span>
+                    {(event.countryCode || flagEmojiToIso2(event.location) || event.countryFlag) && (
+                      <CountryFlag
+                        code={event.countryCode || flagEmojiToIso2(event.location)}
+                        emoji={event.countryFlag}
+                        country={event.countryName || event.location}
+                        size={14}
+                      />
+                    )}
+                    <span>{isRegulation ? event.jurisdiction : stripFlagEmojis(event.location || event.country || 'Global')}</span>
                     {displayDate && <span>· {displayDate}</span>}
                     {!isRegulation && <span>· {displaySource}</span>}
                   </div>

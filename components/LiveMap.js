@@ -1096,6 +1096,8 @@ export default function LiveMap({
   const [betaAircraftEnabled, setBetaAircraftEnabled] = useState(false);
   const [betaShipsEnabled, setBetaShipsEnabled] = useState(false);
   const [betaFiresEnabled, setBetaFiresEnabled] = useState(false);
+  const [betaMilitaryBasesEnabled, setBetaMilitaryBasesEnabled] = useState(false);
+  const [betaRainViewerEnabled, setBetaRainViewerEnabled] = useState(false);
   const [betaGibsEnabled, setBetaGibsEnabled] = useState(false);
   const [betaOutagesEnabled, setBetaOutagesEnabled] = useState(false);
   const [betaWingbitsGpsEnabled, setBetaWingbitsGpsEnabled] = useState(false);
@@ -1106,9 +1108,11 @@ export default function LiveMap({
     aircraft: [],
     ships: [],
     fires: [],
+    militaryBases: [],
     outages: [],
     wingbitsGps: [],
-    gibs: null
+    gibs: null,
+    rainViewer: null
   });
 
   useEffect(() => {
@@ -1203,9 +1207,30 @@ export default function LiveMap({
       .catch(() => {});
   }, [betaWingbitsGpsEnabled, betaData.wingbitsGps.length]);
 
+  useEffect(() => {
+    if (!betaMilitaryBasesEnabled || betaData.militaryBases.length > 0) return;
+    fetch('/api/beta/military-bases', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.bases)) setBetaData((p) => ({ ...p, militaryBases: d.bases }));
+      })
+      .catch(() => {});
+  }, [betaMilitaryBasesEnabled, betaData.militaryBases.length]);
+
+  useEffect(() => {
+    if (!betaRainViewerEnabled || betaData.rainViewer?.tileUrlTemplate) return;
+    fetch('/api/beta/rainviewer', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.tileUrlTemplate) setBetaData((p) => ({ ...p, rainViewer: d }));
+      })
+      .catch(() => {});
+  }, [betaRainViewerEnabled, betaData.rainViewer?.tileUrlTemplate]);
+
   const betaLayersProp = useMemo(() => ({
     ...betaData,
     gibsEnabled: betaGibsEnabled,
+    rainViewerEnabled: betaRainViewerEnabled,
     enabled: {
       vips: betaVipsEnabled,
       oligarchs: betaOligarchsEnabled,
@@ -1213,10 +1238,11 @@ export default function LiveMap({
       aircraft: betaAircraftEnabled,
       ships: betaShipsEnabled,
       fires: betaFiresEnabled,
+      militaryBases: betaMilitaryBasesEnabled,
       outages: betaOutagesEnabled,
       wingbitsGps: betaWingbitsGpsEnabled
     }
-  }), [betaData, betaGibsEnabled, betaVipsEnabled, betaOligarchsEnabled, betaIccWarrantsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
+  }), [betaData, betaGibsEnabled, betaRainViewerEnabled, betaVipsEnabled, betaOligarchsEnabled, betaIccWarrantsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaMilitaryBasesEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
 
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
@@ -2335,7 +2361,7 @@ export default function LiveMap({
               paddingLeft: '10px',
               whiteSpace: 'nowrap'
             }}>
-              GLOBAL AI POLICY OBSERVATORY
+              GLOBAL AI POLICY DASHBOARD
             </span>
           )}
           <span
@@ -3495,6 +3521,8 @@ export default function LiveMap({
           betaAircraftEnabled,
           betaShipsEnabled,
           betaFiresEnabled,
+          betaMilitaryBasesEnabled,
+          betaRainViewerEnabled,
           betaGibsEnabled,
           betaOutagesEnabled,
           betaWingbitsGpsEnabled
@@ -3647,15 +3675,20 @@ export default function LiveMap({
                         onClick={() => {
                           if (isLocked) {
                             setQuotaModalState({
-                              resourceLabel: opt.days === 90 ? '90-Day Intelligence Horizon' : 'Full Multi-Year Signal Archive (ALL)',
+                              mode: 'feature',
+                              currentPlanSummary:
+                                activeTier === 'pro'
+                                  ? 'Pro Analyst includes 7D, 21D & 90D horizons. Full Multi-Year Archive (ALL) is unlocked on Team & API ($129/mo).'
+                                  : 'Free Explorer includes 7D & 21D live intelligence horizons. Upgrade to unlock 90D & Full Multi-Year Archive.',
+                              resourceLabel: opt.days === 90 ? '90-Day Historical Horizon' : 'Full Multi-Year Archive (ALL)',
                               used: allowedDays,
                               limit: opt.days,
                               currentTier: activeTier,
                               recommendedTier: opt.days === 90 ? 'Pro Analyst ($29/mo)' : 'Team & API ($129/mo)',
                               upgradeNote:
                                 opt.days === 90
-                                  ? '90-day longitudinal event history and extended comparative timelines are unlocked on Pro Analyst ($29/mo) and above. Explorer includes 7D and 21D live horizons.'
-                                  : 'The full multi-year historical archive (ALL · 2020–2026+) requires Team & API ($129/mo) or Enterprise access.',
+                                  ? 'Unlock 90-day longitudinal timelines, historical trends, and extended horizon playback with Pro Analyst ($29/mo) or higher.'
+                                  : 'Unlock the complete 2020–2026+ multi-year archive (ALL), team workspace, and REST/MCP APIs with Team & API ($129/mo).',
                               isGuest: !currentUser?.email
                             });
                             return;
@@ -4140,6 +4173,76 @@ export default function LiveMap({
                     }} />
                   </div>
 
+                  {/* Active Fires Option (promoted directly after Internet & Cables) */}
+                  <div
+                    onClick={() => setBetaFiresEnabled(!betaFiresEnabled)}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '3px 4px',
+                      cursor: 'pointer',
+                      borderRadius: '4px',
+                      transition: 'background 0.2s ease',
+                      userSelect: 'none'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
+                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10.5px', color: betaFiresEnabled ? 'var(--sov-text)' : 'var(--sov-muted)' }}>
+                      <span style={{ width: '14px', textAlign: 'center', fontSize: '11px', opacity: betaFiresEnabled ? 1 : 0.4 }}>🔥</span>
+                      <span style={{ fontWeight: '500', fontFamily: 'var(--font-main)' }}>Active Fires</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      {betaFiresEnabled && betaData.fires.length > 0 && (
+                        <span style={{ fontSize: '8.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#f97316', fontWeight: 700 }}>{betaData.fires.length}</span>
+                      )}
+                      <div style={{
+                        width: '6px',
+                        height: '6px',
+                        borderRadius: '50%',
+                        background: betaFiresEnabled ? '#f97316' : '#334155',
+                        boxShadow: betaFiresEnabled ? '0 0 6px #f97316' : 'none',
+                        transition: 'all 0.2s ease'
+                      }} />
+                    </div>
+                  </div>
+
+                  {/* Military Bases Option */}
+                  <div
+                    onClick={() => setBetaMilitaryBasesEnabled(!betaMilitaryBasesEnabled)}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '3px 4px',
+                      cursor: 'pointer',
+                      borderRadius: '4px',
+                      transition: 'background 0.2s ease',
+                      userSelect: 'none'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
+                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10.5px', color: betaMilitaryBasesEnabled ? 'var(--sov-text)' : 'var(--sov-muted)' }}>
+                      <span style={{ width: '14px', textAlign: 'center', fontSize: '11px', opacity: betaMilitaryBasesEnabled ? 1 : 0.45 }}>🛡️</span>
+                      <span style={{ fontWeight: '500', fontFamily: 'var(--font-main)' }}>Military Bases</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      {betaMilitaryBasesEnabled && betaData.militaryBases.length > 0 && (
+                        <span style={{ fontSize: '8.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: '#ef4444', fontWeight: 700 }}>{betaData.militaryBases.length}</span>
+                      )}
+                      <div style={{
+                        width: '6px',
+                        height: '6px',
+                        borderRadius: '50%',
+                        background: betaMilitaryBasesEnabled ? '#ef4444' : '#334155',
+                        boxShadow: betaMilitaryBasesEnabled ? '0 0 6px #ef4444' : 'none',
+                        transition: 'all 0.2s ease'
+                      }} />
+                    </div>
+                  </div>
+
 
 
                   {/* Satellite Tracking Option */}
@@ -4281,8 +4384,22 @@ export default function LiveMap({
                         { label: 'ICC Arrest Warrants', icon: '⚖️', on: betaIccWarrantsEnabled, toggle: () => setBetaIccWarrantsEnabled(!betaIccWarrantsEnabled), color: '#dc2626', count: betaData.iccWarrants.length },
                         { label: 'Global Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
                         { label: 'Naval & Ships (USNI/AIS)', icon: '⚓', on: betaShipsEnabled, toggle: () => setBetaShipsEnabled(!betaShipsEnabled), color: '#38bdf8', count: betaData.ships.length },
-                        { label: 'Active Fires (FIRMS)', icon: '🔥', on: betaFiresEnabled, toggle: () => setBetaFiresEnabled(!betaFiresEnabled), color: '#f97316', count: betaData.fires.length },
-                        { label: 'NASA GIBS Imagery', icon: '🛰️', on: betaGibsEnabled, toggle: () => setBetaGibsEnabled(!betaGibsEnabled), color: '#10b981', count: 0 },
+                        {
+                          label: 'NASA GIBS Imagery',
+                          icon: '🛰️',
+                          on: betaGibsEnabled,
+                          toggle: () => {
+                            const next = !betaGibsEnabled;
+                            setBetaGibsEnabled(next);
+                            if (next) {
+                              setMapMode('3d');
+                              setMapStyle('satellite');
+                            }
+                          },
+                          color: '#10b981',
+                          count: 0
+                        },
+                        { label: 'RainViewer Radar', icon: '🌧️', on: betaRainViewerEnabled, toggle: () => setBetaRainViewerEnabled(!betaRainViewerEnabled), color: '#38bdf8', count: 0 },
                         { label: 'Radar Outages (CF/IODA)', icon: '⚡', on: betaOutagesEnabled, toggle: () => setBetaOutagesEnabled(!betaOutagesEnabled), color: '#f43f5e', count: betaData.outages.length },
                         { label: 'Wingbits GNSS Interf.', icon: '📡', on: betaWingbitsGpsEnabled, toggle: () => setBetaWingbitsGpsEnabled(!betaWingbitsGpsEnabled), color: '#ef4444', count: betaData.wingbitsGps.length }
                       ].map((row) => (
@@ -5007,6 +5124,8 @@ export default function LiveMap({
         <QuotaLimitModal
           isOpen={Boolean(quotaModalState)}
           onClose={() => setQuotaModalState(null)}
+          mode={quotaModalState.mode || 'quota'}
+          currentPlanSummary={quotaModalState.currentPlanSummary || ''}
           resourceLabel={quotaModalState.resourceLabel}
           used={quotaModalState.used}
           limit={quotaModalState.limit}

@@ -5,6 +5,7 @@ import {
   Tv, Play, Pause, Volume2, VolumeX, Subtitles, Maximize2, Minimize2,
   X, ExternalLink, RefreshCw, Search, Grid, Headphones, Minus, GripHorizontal
 } from 'lucide-react';
+import CountryFlag from './CountryFlag';
 
 export const LIVE_NEWS_CHANNELS = [
   // Global & Multilingual Wires
@@ -290,7 +291,7 @@ function LiveStreamWindow({
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
           <GripHorizontal size={13} color="var(--sov-muted)" style={{ flexShrink: 0, opacity: 0.75 }} />
           <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 6px #ef4444', flexShrink: 0 }} />
-          <span style={{ fontSize: '12px' }}>{win.channel.flag}</span>
+          <CountryFlag emoji={win.channel.flag} country={win.channel.country} size={15} />
           <span
             style={{
               fontSize: '10.5px',
@@ -813,7 +814,7 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
-                    <span style={{ fontSize: '16px', flexShrink: 0 }}>{ch.flag}</span>
+                    <CountryFlag emoji={ch.flag} country={ch.country} size={18} />
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--sov-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {ch.name}
@@ -856,7 +857,7 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
                   rel="noopener noreferrer"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 7px', borderRadius: '999px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '9.5px', fontWeight: 700, textDecoration: 'none' }}
                 >
-                  <span>{ext.flag}</span>
+                  <CountryFlag emoji={ext.flag} country={ext.name} size={13} />
                   <span>{ext.name}</span>
                   <ExternalLink size={9} />
                 </a>

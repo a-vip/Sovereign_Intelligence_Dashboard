@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { initDb, saveEvents, getEvents, getRssItems, getArchivedInfo, isEventArchived, getUserById } from '@/lib/db';
 import { getStopKillerRobotsSignals } from '@/lib/researchFunnel';
 import { RSS_FALLBACK, scrapeAllRss, fetchFederalRegisterAiSignals } from '@/lib/rssParser';
+import { fetchAllGlobalDisasters } from '@/lib/disasterFeeds';
 import HISTORICAL_ARCHIVE from '@/data/historicalSignalsArchive.json';
 import LIVE_SIGNALS_SNAPSHOT from '@/data/liveSignalsSnapshot.json';
 
@@ -227,7 +228,7 @@ export async function GET(request) {
 
     const emptyArchive = { ids: new Set(), urls: new Set(), titles: new Set() };
     const buildFreshPayload = async () => {
-      const [gdeltEvents, fedRegEvents, rollingSnapshotEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
+      const [gdeltEvents, fedRegEvents, liveDisasterEvents, rollingSnapshotEvents, rawDbEvents, staticEvents, archivedInfo, dbRss] = await Promise.all([
         Promise.race([
           fetchGdeltTechPolicy(),
           new Promise(resolve => setTimeout(() => resolve([]), 3000))
@@ -235,6 +236,10 @@ export async function GET(request) {
         Promise.race([
           fetchFederalRegisterAiSignals(20),
           new Promise(resolve => setTimeout(() => resolve([]), 2800))
+        ]).catch(() => []),
+        Promise.race([
+          fetchAllGlobalDisasters({ include90dBackfill: false }),
+          new Promise(resolve => setTimeout(() => resolve([]), 3200))
         ]).catch(() => []),
         getRollingLiveSnapshotEvents().catch(() => []),
         getEvents(ts).catch(() => []),
@@ -253,7 +258,7 @@ export async function GET(request) {
         }
       }
       const payloadArgs = {
-        gdeltEvents: [...gdeltEvents, ...fedRegEvents],
+        gdeltEvents: [...gdeltEvents, ...fedRegEvents, ...liveDisasterEvents],
         rawDbEvents,
         staticEvents: [...rollingSnapshotEvents, ...staticEvents],
         archivedInfo,

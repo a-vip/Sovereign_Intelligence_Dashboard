@@ -228,31 +228,48 @@ export default function DashboardTopMenus({
         <RefreshCw size={13} className={refreshing ? 'spinning' : ''} style={{ color: refreshing ? 'var(--sov-accent)' : 'var(--sov-text)' }} />
       </button>
 
-      {/* 3. Observatory Modules Dropdown (Icon-only on mobile!) */}
+      {/* 3. Telegram Live Alerts Channel (@sov_dash) */}
+      <a
+        href="https://t.me/sov_dash"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          ...pillBtnStyle(false, true),
+          textDecoration: 'none',
+          color: '#38bdf8'
+        }}
+        title="Telegram Alerts"
+        aria-label="Telegram Alerts"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.94 3.46a1.1 1.1 0 0 0-1.15-.17L2.64 10.6c-.87.35-.86 1.59.02 1.92l4.46 1.66 1.72 5.45c.22.7 1.12.91 1.63.38l2.53-2.64 4.74 3.49c.63.46 1.52.12 1.68-.64l2.78-15.46a1.1 1.1 0 0 0-.26-1.3ZM9.4 13.73l8.67-6.37c.16-.12.35.09.22.24l-7.09 7.64-.28 3.24-1.52-4.75Z" />
+        </svg>
+      </a>
+
+      {/* 4. Observatory Modules Dropdown (Minimal Icon-Only) */}
       <button
         type="button"
         data-tour="observatory"
         onClick={() => setOpenMenu((prev) => (prev === 'observatory' ? null : 'observatory'))}
-        style={pillBtnStyle(openMenu === 'observatory', isMobile)}
+        style={pillBtnStyle(openMenu === 'observatory', true)}
         aria-expanded={openMenu === 'observatory'}
-        title="Observatory Modules (Atlas, Compare, Index, Briefs, Whitepaper, API)"
+        aria-label="Observatory"
+        title="Observatory — Atlas, Compare, Index, Briefs, Whitepaper & API"
       >
         <LayoutGrid size={13} style={{ color: 'var(--sov-accent)' }} />
-        {!isMobile && <span>Observatory</span>}
-        {!isMobile && <ChevronDown size={12} />}
       </button>
 
-      {/* 4. Theme & Settings Dropdown */}
+      {/* 5. Theme & Settings Dropdown (Minimal Icon-Only) */}
       <button
         type="button"
         data-tour="settings-trigger"
         onClick={() => setOpenMenu((prev) => (prev === 'settings' ? null : 'settings'))}
-        style={pillBtnStyle(openMenu === 'settings', isMobile)}
+        style={pillBtnStyle(openMenu === 'settings', true)}
         aria-expanded={openMenu === 'settings'}
-        title="Color Theme, Map Style, Sources & Settings"
+        aria-label="Theme & Settings"
+        title="Theme & Settings — Color Theme, Map Style, Sources & Preferences"
       >
         <SlidersHorizontal size={13} style={{ color: 'var(--sov-accent)' }} />
-        {!isMobile && <span>Theme &amp; Settings</span>}
       </button>
 
       {/* 5. Account & Tier Pill */}

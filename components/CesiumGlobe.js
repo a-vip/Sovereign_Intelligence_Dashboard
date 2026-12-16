@@ -159,22 +159,24 @@ const createEmojiCanvas = (emoji, size = 32) => {
 
 const createCircleCanvas = (color, size = 16, outlineColor = '#ffffff', outlineWidth = 1.5) => {
   if (typeof document === 'undefined') return null;
-  const cacheKey = `circle-grounded-${color}-${size}-${outlineColor}-${outlineWidth}`;
+  const cacheKey = `circle-hd2-${color}-${size}-${outlineColor}-${outlineWidth}`;
   if (canvasCache[cacheKey]) return canvasCache[cacheKey];
 
+  const dpr = 2;
+  const logicalSize = Math.ceil(size + outlineWidth * 2 + 8);
   const canvas = document.createElement('canvas');
-  const totalSize = size + outlineWidth * 2 + 10;
-  canvas.width = totalSize;
-  canvas.height = totalSize;
+  canvas.width = logicalSize * dpr;
+  canvas.height = logicalSize * dpr;
   const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
 
-  const center = totalSize / 2;
+  const center = logicalSize / 2;
   const radius = size / 2;
 
-  // Grounding contact halo (anchored visibly on both light and dark Carto tiles)
+  // Clean radial contact shadow
   ctx.beginPath();
   ctx.arc(center, center, radius + outlineWidth + 2, 0, 2 * Math.PI);
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
   ctx.fill();
 
   ctx.beginPath();
@@ -253,12 +255,12 @@ const MISSION_COLORS = {
   science: '#ec4899'
 };
 
-const createSatelliteGlyphCanvas = (color = '#38bdf8', isSelected = false) => {
+const createSatelliteGlyphCanvas = (color = '#38bdf8', isSelected = false, isStation = false) => {
   if (typeof document === 'undefined') return null;
-  const cacheKey = `sat-backlight-${color}-${isSelected ? '1' : '0'}`;
+  const cacheKey = `sat-hd2-${color}-${isSelected ? '1' : '0'}-${isStation ? '1' : '0'}`;
   if (canvasCache[cacheKey]) return canvasCache[cacheKey];
 
-  const size = isSelected ? 52 : 38;
+  const size = isSelected ? 46 : isStation ? 36 : 30;
   const dpr = 2;
   const canvas = document.createElement('canvas');
   canvas.width = size * dpr;
@@ -267,21 +269,28 @@ const createSatelliteGlyphCanvas = (color = '#38bdf8', isSelected = false) => {
   ctx.scale(dpr, dpr);
   const c = size / 2;
 
-  // Soft category-colored backlight glow only (no opaque circle or border ring)
-  const grad = ctx.createRadialGradient(c, c, 2, c, c, size * 0.48);
-  grad.addColorStop(0, `${color}b8`);
+  const grad = ctx.createRadialGradient(c, c, 2, c, c, c * 0.92);
+  grad.addColorStop(0, `${color}bf`);
   grad.addColorStop(0.45, `${color}44`);
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
-  const iconPx = isSelected ? 26 : 19;
+  if (isSelected || isStation) {
+    ctx.beginPath();
+    ctx.arc(c, c, isSelected ? 17 : 13, 0, Math.PI * 2);
+    ctx.strokeStyle = isSelected ? '#00f0ff' : color;
+    ctx.lineWidth = isSelected ? 1.5 : 1.0;
+    ctx.stroke();
+  }
+
+  const iconPx = isSelected ? 22 : isStation ? 18 : 15;
   ctx.shadowColor = color;
-  ctx.shadowBlur = isSelected ? 12 : 8;
+  ctx.shadowBlur = isSelected ? 8 : 5;
   ctx.font = `${iconPx}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('🛰️', c, c + 1);
+  ctx.fillText('🛰️', c, c + 0.8);
 
   canvasCache[cacheKey] = canvas;
   return canvas;
@@ -672,6 +681,7 @@ export default function CesiumGlobe({
   const temporalEntitiesRef = useRef([]);
   const betaEntitiesRef = useRef([]);
   const nasaGibsLayerRef = useRef(null);
+  const rainViewerLayerRef = useRef(null);
   const gpsJammingEntitiesRef = useRef([]);
   const dataCenterEntitiesRef = useRef([]);
   const aiRegulationsEntitiesRef = useRef([]);
@@ -2901,9 +2911,12 @@ export default function CesiumGlobe({
           const prevProps = existing.properties ? (typeof existing.properties.getValue === 'function' ? existing.properties.getValue(Cesium.JulianDate.now()) : existing.properties) : null;
           const needsVisualUpdate = !prevProps || prevProps.severity !== m.severity || prevProps.title !== (m.title || m.name);
 
+          const pinLogicalSize = Math.ceil(nodeDiameter + outlineWidth * 2 + 8);
           if (needsVisualUpdate) {
             if (existing.billboard) {
               existing.billboard.image = createCircleCanvas(sevColorStr, nodeDiameter, outlineColor, outlineWidth);
+              existing.billboard.width = pinLogicalSize;
+              existing.billboard.height = pinLogicalSize;
             }
             if (existing.label) {
               existing.label.text = `${m.title || m.name}\n[Severity ${m.severity} • ${m.category}]`;
@@ -2923,12 +2936,15 @@ export default function CesiumGlobe({
 
           existing.properties = m;
         } else {
+          const pinLogicalSize = Math.ceil(nodeDiameter + outlineWidth * 2 + 8);
           const added = viewer.entities.add({
             id: threatId,
             name: m.title || m.name,
             position: newPos,
             billboard: {
               image: createCircleCanvas(sevColorStr, nodeDiameter, outlineColor, outlineWidth),
+              width: pinLogicalSize,
+              height: pinLogicalSize,
               scaleByDistance: new Cesium.NearFarScalar(1.5e6, 0.96, 1.8e7, 0.72),
               heightReference: targetHeightRef,
               horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
@@ -3016,6 +3032,8 @@ export default function CesiumGlobe({
       satellites.forEach(sat => {
         const altInMeters = sat.altitude * 1000;
         const isSelected = selectedSatellite && selectedSatellite.code === sat.code;
+        const isStation = sat.missionType === 'station' || /ISS|TIANGONG/i.test(sat.name || '');
+        const satLogicalSize = isSelected ? 46 : isStation ? 36 : 30;
         const satId = `sat-${sat.code}`;
         const newPos = Cesium.Cartesian3.fromDegrees(sat.longitude, sat.latitude, altInMeters);
 
@@ -3032,7 +3050,9 @@ export default function CesiumGlobe({
             existingSat.label.backgroundColor = labelBgColor;
           }
           if (existingSat.billboard) {
-            existingSat.billboard.image = createSatelliteGlyphCanvas(satColor, isSelected);
+            existingSat.billboard.image = createSatelliteGlyphCanvas(satColor, isSelected, isStation);
+            existingSat.billboard.width = satLogicalSize;
+            existingSat.billboard.height = satLogicalSize;
           }
           existingSat.properties = { ...sat, isSatellite: true };
         } else {
@@ -3041,8 +3061,10 @@ export default function CesiumGlobe({
             name: sat.name,
             position: newPos,
             billboard: {
-              image: createSatelliteGlyphCanvas(satColor, isSelected),
-              scaleByDistance: new Cesium.NearFarScalar(2.0e6, 1.1, 2.5e7, 0.72),
+              image: createSatelliteGlyphCanvas(satColor, isSelected, isStation),
+              width: satLogicalSize,
+              height: satLogicalSize,
+              scaleByDistance: new Cesium.NearFarScalar(2.0e6, 1.08, 2.5e7, 0.72),
               heightReference: Cesium.HeightReference.NONE,
               disableDepthTestDistance: 100000.0,
               horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
@@ -4481,13 +4503,14 @@ export default function CesiumGlobe({
             try {
               const markerImage = kind === 'supplyChain'
                 ? createStageMarkerCanvas(item.stage || 'extraction', color, '#ffffff')
-                : createEthicsBillboardCanvas(kind, color, 32) || createCircleCanvas(color, 10.5, '#0f172a', 1.4);
+                : createEthicsBillboardCanvas(kind, color, 28) || createCircleCanvas(color, 10.5, '#0f172a', 1.4);
               const ent = viewer.entities.add({
                 id: `ethics-${kind}-${item.id}`,
                 name: item.name,
                 position: Cesium.Cartesian3.fromDegrees(item.lon, item.lat, is3DActive ? 0 : 14500.0),
                 billboard: {
                   image: markerImage,
+                  ...(kind === 'supplyChain' ? {} : { width: 24, height: 24 }),
                   scaleByDistance: new Cesium.NearFarScalar(1.2e6, 1.05, 1.8e7, 0.76),
                   horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
                   verticalOrigin: Cesium.VerticalOrigin.CENTER,
@@ -4687,6 +4710,9 @@ export default function CesiumGlobe({
       if (en.wingbitsGps && Array.isArray(betaLayers.wingbitsGps)) {
         betaLayers.wingbitsGps.slice(0, 120).forEach((c, idx) => addPin(`beta-wb-${idx}`, 'wingbits_gps', '#ef4444', c, 0, 12000));
       }
+      if (en.militaryBases && Array.isArray(betaLayers.militaryBases)) {
+        betaLayers.militaryBases.forEach((b, idx) => addPin(`beta-mb-${idx}`, 'military_base', b.color || '#ef4444', b, 0, 14000));
+      }
       if (en.fires && Array.isArray(betaLayers.fires)) {
         betaLayers.fires.forEach((f, idx) => addPin(`beta-fi-${idx}`, 'fire', '#f97316', f, 0, 16000));
       }
@@ -4803,6 +4829,65 @@ export default function CesiumGlobe({
 
     return () => removeGibs();
   }, [betaLayers?.gibsEnabled, betaLayers?.gibs?.trueColorTemplate, scriptsLoaded, mapError, viewerReady, globeSurfaceReady]);
+
+  // L. Pure RainViewer Live Weather Radar Beta Overlay (Cesium 3D HD)
+  useEffect(() => {
+    if (!viewerRef.current || !scriptsLoaded || mapError || !viewerReady || !globeSurfaceReady) return;
+    const viewer = viewerRef.current;
+    const Cesium = window.Cesium;
+    if (!Cesium) return;
+
+    const removeRv = () => {
+      if (rainViewerLayerRef.current && !viewer.isDestroyed()) {
+        try { viewer.imageryLayers.remove(rainViewerLayerRef.current); } catch {}
+        rainViewerLayerRef.current = null;
+        try { viewer.scene.requestRender(); } catch {}
+      }
+    };
+
+    if (!betaLayers?.rainViewerEnabled) {
+      removeRv();
+      return;
+    }
+
+    let cancelled = false;
+    const attachTemplate = (templateUrl) => {
+      if (cancelled || !templateUrl || !viewerRef.current || viewer.isDestroyed()) return;
+      removeRv();
+      try {
+        const rvProvider = new Cesium.UrlTemplateImageryProvider({
+          url: templateUrl,
+          tilingScheme: new Cesium.WebMercatorTilingScheme(),
+          tileWidth: 256,
+          tileHeight: 256,
+          maximumLevel: 7,
+          credit: 'RainViewer Live Weather Radar'
+        });
+        const rvLayer = viewer.imageryLayers.addImageryProvider(rvProvider);
+        rvLayer.alpha = 0.78;
+        rainViewerLayerRef.current = rvLayer;
+        viewer.scene.requestRender();
+      } catch (err) {
+        console.warn('RainViewer Beta overlay failed:', err);
+      }
+    };
+
+    if (betaLayers?.rainViewer?.tileUrlTemplate) {
+      attachTemplate(betaLayers.rainViewer.tileUrlTemplate);
+    } else {
+      fetch('/api/beta/rainviewer', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.tileUrlTemplate) attachTemplate(d.tileUrlTemplate);
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      cancelled = true;
+      removeRv();
+    };
+  }, [betaLayers?.rainViewerEnabled, betaLayers?.rainViewer?.tileUrlTemplate, scriptsLoaded, mapError, viewerReady, globeSurfaceReady]);
 
   // Safe utility to parse any tooltip string content (e.g. collapsed cached single-line formats)
   // into a beautifully structured, premium tactical key-value dossier layout.

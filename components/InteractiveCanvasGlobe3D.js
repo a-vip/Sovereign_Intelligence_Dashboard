@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
-import { fetchWeatherRadarMosaic, renderSphericalRadarOverlay, fetchNasaGibsMosaic, renderSphericalGibsOverlay } from '@/lib/weatherRadarHelper';
+import { fetchWeatherRadarMosaic, fetchRainViewerBetaMosaic, renderSphericalRadarOverlay, fetchNasaGibsMosaic, renderSphericalGibsOverlay } from '@/lib/weatherRadarHelper';
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
@@ -623,8 +623,10 @@ export default function InteractiveCanvasGlobe3D({
   const [overlayTick, setOverlayTick] = useState(0);
   const [storms, setStorms] = useState([]);
   const [radarMosaic, setRadarMosaic] = useState(null);
+  const [rainViewerBetaMosaic, setRainViewerBetaMosaic] = useState(null);
   const [radarTimeLabel, setRadarTimeLabel] = useState('');
   const radarCacheRef = useRef({});
+  const rainViewerCacheRef = useRef({});
   const [gibsMosaic, setGibsMosaic] = useState(null);
   const gibsCacheRef = useRef({});
   const [zoomLabel, setZoomLabel] = useState('1.0x');
@@ -764,6 +766,14 @@ export default function InteractiveCanvasGlobe3D({
         })
         .catch(() => {});
     }
+
+    if (betaLayers?.rainViewerEnabled) {
+      fetchRainViewerBetaMosaic(layerCache, betaLayers?.rainViewer?.tileUrlTemplate)
+        .then((mosaic) => {
+          if (!cancelled && mosaic) setRainViewerBetaMosaic(mosaic);
+        })
+        .catch(() => {});
+    }
     return () => {
       cancelled = true;
     };
@@ -785,6 +795,8 @@ export default function InteractiveCanvasGlobe3D({
     weatherEnabled,
     betaLayers?.gibsEnabled,
     betaLayers?.gibs?.trueColorTemplate,
+    betaLayers?.rainViewerEnabled,
+    betaLayers?.rainViewer?.tileUrlTemplate,
     regulationsUpdateTrigger,
     layerCache
   ]);
@@ -1230,6 +1242,20 @@ export default function InteractiveCanvasGlobe3D({
     // 5B. Live Spherical Precipitation Radar Surface (NASA GIBS IMERG + RainViewer NEXRAD)
     if (weatherEnabled && radarMosaic) {
       renderSphericalRadarOverlay(ctx, radarCacheRef.current, radarMosaic, {
+        lon0,
+        lat0,
+        cx,
+        cy,
+        R,
+        width,
+        height,
+        isFast: isDraggingRef.current
+      });
+    }
+
+    // 5C. Pure RainViewer Doppler Radar Beta Overlay
+    if (betaLayers?.rainViewerEnabled && rainViewerBetaMosaic) {
+      renderSphericalRadarOverlay(ctx, rainViewerCacheRef.current, rainViewerBetaMosaic, {
         lon0,
         lat0,
         cx,
@@ -2152,6 +2178,7 @@ export default function InteractiveCanvasGlobe3D({
     weatherEnabled,
     storms,
     radarMosaic,
+    rainViewerBetaMosaic,
     gibsMosaic,
     oilGasEnabled,
     internetCablesEnabled,

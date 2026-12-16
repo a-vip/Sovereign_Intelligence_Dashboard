@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { fetchWeatherRadarMosaic, buildEqualEarthRadarCanvas, fetchNasaGibsMosaic, buildEqualEarthGibsCanvas } from '@/lib/weatherRadarHelper';
+import { fetchWeatherRadarMosaic, fetchRainViewerBetaMosaic, buildEqualEarthRadarCanvas, fetchNasaGibsMosaic, buildEqualEarthGibsCanvas } from '@/lib/weatherRadarHelper';
 import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowhead } from './SupplyChainStageBar';
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
@@ -507,6 +507,7 @@ export default function EqualEarthMap2D({
   const [overlayTick, setOverlayTick] = useState(0);
   const [storms, setStorms] = useState([]);
   const [radarCanvas, setRadarCanvas] = useState(null);
+  const [rainViewerBetaCanvas, setRainViewerBetaCanvas] = useState(null);
   const [gibsCanvas, setGibsCanvas] = useState(null);
   const [zoomLabel, setZoomLabel] = useState('1.0x');
 
@@ -621,6 +622,23 @@ export default function EqualEarthMap2D({
         .catch(() => {});
     }
 
+    if (betaLayers?.rainViewerEnabled) {
+      fetchRainViewerBetaMosaic(layerCache, betaLayers?.rainViewer?.tileUrlTemplate)
+        .then((mosaic) => {
+          if (cancelled || !mosaic) return;
+          const eeRv = buildEqualEarthRadarCanvas(mosaic, invertEqualEarth, EE_MAX_X, EE_MAX_Y, {
+            radarEqualEarthCanvas: layerCache.rainViewerBetaEeCanvas,
+            radarEqualEarthFetchedAt: layerCache.rainViewerBetaEeTs
+          });
+          if (!cancelled && eeRv) {
+            layerCache.rainViewerBetaEeCanvas = eeRv;
+            layerCache.rainViewerBetaEeTs = mosaic.fetchedAt;
+            setRainViewerBetaCanvas(eeRv);
+          }
+        })
+        .catch(() => {});
+    }
+
     return () => {
       cancelled = true;
     };
@@ -642,6 +660,8 @@ export default function EqualEarthMap2D({
     weatherEnabled,
     betaLayers?.gibsEnabled,
     betaLayers?.gibs?.trueColorTemplate,
+    betaLayers?.rainViewerEnabled,
+    betaLayers?.rainViewer?.tileUrlTemplate,
     regulationsUpdateTrigger,
     layerCache
   ]);
@@ -922,6 +942,17 @@ export default function EqualEarthMap2D({
       ctx.globalAlpha = 0.86;
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(radarCanvas, x0, y0, x1 - x0, y1 - y0);
+      ctx.restore();
+    }
+
+    // 4C. Pure RainViewer Doppler Radar Beta Overlay
+    if (betaLayers?.rainViewerEnabled && rainViewerBetaCanvas) {
+      const [x0, y0] = toScreen(-EE_MAX_X, EE_MAX_Y);
+      const [x1, y1] = toScreen(EE_MAX_X, -EE_MAX_Y);
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(rainViewerBetaCanvas, x0, y0, x1 - x0, y1 - y0);
       ctx.restore();
     }
 
@@ -1705,6 +1736,7 @@ export default function EqualEarthMap2D({
     overlayTick,
     storms,
     radarCanvas,
+    rainViewerBetaCanvas,
     gibsCanvas,
     repelledMarkers,
     eventsEnabled,
