@@ -55,6 +55,17 @@ const GDELT_DOC_API =
 
 const CURATED_STATIC_MARKERS = [];
 
+function cleanDisplaySource(raw = '', socialHandle = '') {
+  const s = String(raw || '')
+    .replace(/\s*[—–-]\s*Authoritative X\s*\/\s*OSINT Wire/gi, '')
+    .replace(/\(\s*Authoritative X\s*\/\s*OSINT Wire\s*\)/gi, '')
+    .trim();
+  if (socialHandle && /^@/.test(socialHandle)) return socialHandle;
+  const m = s.match(/^(@[A-Za-z0-9_]+)\s*\([^)]+\)$/);
+  if (m) return m[1];
+  return s;
+}
+
 function generateHashId(url, title) {
   const seed = url || title || Math.random().toString();
   return crypto.createHash('md5').update(seed).digest('hex');
@@ -395,9 +406,13 @@ export async function GET(request) {
 
         if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) return null;
 
+        const cleanSrc = cleanDisplaySource(e.source, e.details?.socialHandle);
+        const cleanDetSrc = cleanDisplaySource(e.details?.source || e.source, e.details?.socialHandle);
+
         return {
           ...e,
           title: cleanTitle,
+          ...(cleanSrc ? { source: cleanSrc } : {}),
           category: isVerifiedDisaster
             ? 'Disaster'
             : (isEdited || isPinned || isSocialOsint)
@@ -409,6 +424,7 @@ export async function GET(request) {
           lon,
           details: {
             ...(e.details || {}),
+            ...(cleanDetSrc ? { source: cleanDetSrc } : {}),
             domainPillar: e.details?.domainPillar || cls.domainPillar,
             summary: cleanSummary.length > 300 ? `${cleanSummary.slice(0, 297)}...` : cleanSummary
           }

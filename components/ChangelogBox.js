@@ -4,6 +4,69 @@ import { X, ChevronDown, ChevronRight, Terminal } from 'lucide-react';
 
 const CHANGELOG_DATA = [
   {
+    version: 'v3.4.0',
+    date: '2026-12-16',
+    title: '242 Military Bases, Frontier AI Switcher, X/OSINT & Telegram Automation',
+    isMajor: true,
+    bullets: [
+      'Expanded Global Military Bases registry to 242 verified installations with operational posture status (`Active` vs `Contested / Posture Shifted`), and removed legacy NASA GIBS imagery.',
+      'Upgraded Ask SovDash AI with a custom Frontier + Open Model switcher (GPT-6.2, Gemini 4, Claude 5.5/5.2, Kimi K3, GLM 5.3, Grok 4.7, Nemotron 3.5 + open-weight fallbacks) and full base/VIP/oligarch indexing.',
+      'Hardened Live World News windows with embedded control bars (custom Settings Gear quality/CC/Live Sync popover), removed broken external portals, and fixed mobile header & Media drawer scrolling.',
+      'Expanded X/OSINT feeds to 39 military & AI-policy handles (@WarshipCam, @sudanwarmonitor, @EndGameWW3, @EpochAIResearch, @csetgeorgetown, @citizenlab, etc.), upgraded article hero-image extraction, and connected structured live broadcasts to @sov_dash on Telegram.'
+    ]
+  },
+  {
+    version: 'v3.3.0',
+    date: '2026-12-15',
+    title: 'Live World News Wall, VIPs/Oligarchs/ICC Layers & Naval/Air Telemetry',
+    isMajor: true,
+    bullets: [
+      'Launched draggable multi-window Live World News player with 42 verified global streams, solo audio routing, and mobile snap dock.',
+      'Introduced continuous-sync VIP World Leaders, Global Tech Oligarchs, and ICC Arrest Warrants layers with verified portraits and collision tethers.',
+      'Upgraded global ADS-B aircraft (VIP golden / military red hulls) and AIS naval warship/tanker silhouettes with cross-device flag badges, USGS/GDACS/NHC disasters, RainViewer radar, and WP-style Admin Analytics.'
+    ]
+  },
+  {
+    version: 'v3.2.0',
+    date: '2026-12-14',
+    title: 'Mobile Observatory Polish, Multilateral Blocs & Strict Tier Quotas',
+    isMajor: true,
+    bullets: [
+      'Redesigned Jurisdiction Dossier & Executive Brief exporter with mobile responsiveness, clean typography, and multilateral bloc filters (EU, BRICS, ASEAN, G7/NATO).',
+      'Built native Android APK CI build workflow, enforced 7D/21D/90D/ALL tier horizon & 25-bookmark quotas with clear upgrade prompts, and expanded historical backfill continuity.'
+    ]
+  },
+  {
+    version: 'v3.1.0',
+    date: '2026-12-08',
+    title: 'Global AI Case Law Archive, Academic Audit & Editorial Light Default',
+    isMajor: true,
+    bullets: [
+      'Deployed 90-case global AI precedent archive (widget, map pins, key & automated GitHub Case Law engine) wired into Lex Machina v5.0 RAG.',
+      'Completed primary-source DOI/CrossRef/arXiv reference verification, dual-axis Compute–Governance gap metrics, SAGRI sensitivity analysis, and set Editorial Paper (Light) + Atlas Blueprint as default viewport.'
+    ]
+  },
+  {
+    version: 'v3.0.0',
+    date: '2026-12-03',
+    title: 'Cross-Subdomain Account Sync, Admin View-As & Lex Machina v5.0',
+    isMajor: true,
+    bullets: [
+      'Unified SovDash account sessions, billing entitlements, and saved bookmarks across `sovdash.com` and `app.sovdash.com`, with in-app password reset & profile preferences.',
+      'Added Admin View-As tier simulator (`Explorer`, `Pro`, `Team`, `Enterprise`) and integrated 3-channel Lex Machina v5.0 provision/BM25 retrieval.'
+    ]
+  },
+  {
+    version: 'v2.9.0',
+    date: '2026-11-27',
+    title: 'Sovereign Vector 3D (60fps), OHLC Markets Terminal & 4-Tier Licensing',
+    isMajor: true,
+    bullets: [
+      'Shipped 6-theme Sovereign Vector 3D WebGL/Canvas globe with full satellite, weather, regulation, and ethics overlay parity.',
+      'Upgraded Monitor Markets into an OHLC technical terminal with symbol search, Peer Compare, and launched 4-tier Team Workspace, Private Team Document RAG & authenticated MCP keys.'
+    ]
+  },
+  {
     version: 'v2.8.0',
     date: '2026-11-24',
     title: 'Ask SovDash Floating Assistant, 60 Jurisdictions & Gemma-4 Reasoning',
@@ -132,7 +195,7 @@ const CHANGELOG_DATA = [
 ];
 
 export default function ChangelogBox({ onClose }) {
-  const [expandedVersions, setExpandedVersions] = useState({ 'v2.8.0': true });
+  const [expandedVersions, setExpandedVersions] = useState({ 'v3.4.0': true });
   const [pos, setPos] = useState({ x: 100, y: 120 });
   const [dragging, setDragging] = useState(false);
   const dragRef = useRef({ startX: 0, startY: 0, startPosX: 0, startPosY: 0 });
@@ -239,7 +302,7 @@ export default function ChangelogBox({ onClose }) {
             CHANGELOG
           </span>
           <span style={{ fontSize: '10px', color: 'var(--sov-accent)', fontWeight: 700, fontFamily: 'var(--font-jetbrains-fallback)' }}>
-            v2.8.0
+            v3.4.0
           </span>
         </div>
         <button

@@ -159,11 +159,23 @@ async function main() {
       return;
     }
 
+    const cleanSource = (raw = '', socialHandle = '') => {
+      const s = String(raw || '')
+        .replace(/\s*[—–-]\s*Authoritative X\s*\/\s*OSINT Wire/gi, '')
+        .replace(/\(\s*Authoritative X\s*\/\s*OSINT Wire\s*\)/gi, '')
+        .trim();
+      if (socialHandle && /^@/.test(socialHandle)) return socialHandle;
+      const m = s.match(/^(@[A-Za-z0-9_]+)\s*\([^)]+\)$/);
+      return (m ? m[1] : s) || 'OSINT Wire';
+    };
+    const nextSource = cleanSource(ev.source, ev.details?.socialHandle).slice(0, 120);
+    const nextDetSource = cleanSource(ev.details?.source || ev.source, ev.details?.socialHandle);
+
     const rec = {
       id: ev.id || md5(ev.url || cleanTitle),
       title: cleanTitle,
       url: ev.url,
-      source: String(ev.source || 'OSINT Wire').slice(0, 120),
+      source: nextSource,
       timestamp: new Date(tsMs).toISOString(),
       original_post_time: new Date(tsMs).toISOString(),
       category: ev.category || 'Political',
@@ -174,8 +186,9 @@ async function main() {
       ...(incomingMedia.length > 0 ? { media: incomingMedia } : {}),
       details: {
         ...(ev.details || {}),
+        source: nextDetSource,
         ...(incomingMedia.length > 0 ? { media: incomingMedia } : {}),
-        summary: stripHtmlToCleanText(ev.details?.summary || ev.summary || `${ev.source || 'OSINT'} reported in ${ev.location}.`).slice(0, 480)
+        summary: stripHtmlToCleanText(ev.details?.summary || ev.summary || `${nextSource} reported in ${ev.location}.`).slice(0, 480)
       }
     };
     if (uKey) eventsByKey.set(`u:${uKey}`, rec);
@@ -301,7 +314,7 @@ async function main() {
   // 3c) Authoritative X / OSINT Handles (Bluesky/Telegram/Google News X-status/FxTwitter media)
   try {
     const { ingestEnabledSocialSources } = await import('../lib/socialOsintIngestor.js');
-    const socialRes = await ingestEnabledSocialSources({ persistToDb: false, maxHandles: 24 });
+    const socialRes = await ingestEnabledSocialSources({ persistToDb: false, maxHandles: 60 });
     for (const ev of socialRes.events || []) {
       addEvent(ev);
     }

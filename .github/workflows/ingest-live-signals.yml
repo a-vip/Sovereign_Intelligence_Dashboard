@@ -2,7 +2,7 @@ name: Rolling Live OSINT Signals Ingestion
 
 on:
   schedule:
-    - cron: '15 */3 * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,14 +31,28 @@ jobs:
           node scripts/sync-live-news.mjs
 
       - name: Commit updated live signals snapshot
+        id: commit_snapshot
         run: |
           git config user.name "sovdash-osint-bot"
           git config user.email "bot@sovdash.com"
           git add data/liveSignalsSnapshot.json data/liveNewsStreams.json
           if git diff --cached --quiet; then
             echo "Live signals snapshot unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "chore(osint): 3h rolling live signals, X/OSINT & live news snapshot"
+            git commit -m "chore(osint): rolling live signals, X/OSINT & live news snapshot"
             git pull --rebase origin main || true
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger Simultaneous Telegram Broadcast
+        if: steps.commit_snapshot.outputs.changed == 'true' && env.TG_TOKEN != ''
+        env:
+          TG_TOKEN: ${{ secrets.TG_DISPATCH_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $TG_TOKEN" \
+            "https://api.github.com/repos/a-vip/sovdash-telegram-broadcaster/actions/workflows/telegram-broadcast.yml/dispatches" \
+            -d '{"ref":"main"}' || true

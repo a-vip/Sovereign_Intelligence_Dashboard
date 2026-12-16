@@ -110,7 +110,7 @@ export function WpDashboardView({ analytics, onNavigate, onRunSocialSync, syncin
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px' }}>
         <KpiCard icon={Globe2} label="PUBLISHED SIGNALS" value={(k.totalEvents || 0).toLocaleString()} sub={`${k.events24h || 0} added last 24h · ${k.events7d || 0} in 7d`} color="#38bdf8" />
         <KpiCard icon={ImageIcon} label="MEDIA-RICH SIGNALS" value={(k.eventsWithMedia || 0).toLocaleString()} sub="Attached photos, GIFs & clips" color="#a855f7" />
-        <KpiCard icon={Radio} label="X / OSINT HANDLES" value={`${k.enabledSocialHandles || 0} / ${k.totalSocialHandles || 24}`} sub="Active authoritative wires" color="#10b981" />
+        <KpiCard icon={Radio} label="X / OSINT HANDLES" value={`${k.enabledSocialHandles || 0} / ${k.totalSocialHandles || 41}`} sub="Active X & AI OSINT feeds" color="#10b981" />
         <KpiCard icon={Users} label="OPERATORS & USERS" value={(k.totalUsers || 0).toLocaleString()} sub={`${k.totalBookmarks || 0} archived signals · ${k.pendingFeedback || 0} feedback`} color="#f59e0b" />
       </div>
 
