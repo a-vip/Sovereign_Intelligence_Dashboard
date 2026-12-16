@@ -66,17 +66,24 @@ export function drawEthicsLayerPinCanvas(ctx, kind, x, y, radius, color, lightBa
     ctx.fillStyle = color;
     ctx.fill();
   } else if (kind === 'environmental') {
-    // Inverted equilateral triangle for Water / Carbon basin stress
+    // Color-coded water droplet icon for Env. Justice (Water & CO2 stress)
     ctx.beginPath();
-    ctx.moveTo(0, r + 1.4);
-    ctx.lineTo(r + 0.4, -r * 0.8);
-    ctx.lineTo(-(r + 0.4), -r * 0.8);
+    ctx.moveTo(0, -r * 1.18);
+    ctx.bezierCurveTo(r * 0.55, -r * 0.42, r * 0.92, r * 0.16, r * 0.84, r * 0.56);
+    ctx.bezierCurveTo(r * 0.72, r * 1.06, -r * 0.72, r * 1.06, -r * 0.84, r * 0.56);
+    ctx.bezierCurveTo(-r * 0.92, r * 0.16, -r * 0.55, -r * 0.42, 0, -r * 1.18);
     ctx.closePath();
     ctx.fillStyle = color;
     ctx.fill();
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.45;
     ctx.strokeStyle = strokeMain;
     ctx.stroke();
+
+    // Subtle specular droplet gleam inside left lobe
+    ctx.beginPath();
+    ctx.arc(-r * 0.28, r * 0.25, Math.max(1.2, r * 0.2), 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.fill();
   } else {
     // Censorship (OONI / IODA): solid circle + outer segmented signal ring
     ctx.beginPath();
@@ -146,7 +153,7 @@ const LAYER_META = [
     key: 'envJusticeEnabled',
     kind: 'environmental',
     title: 'Env. Justice (Water & CO2)',
-    shapeLabel: 'Triangle',
+    shapeLabel: 'Water Drop',
     items: [
       { color: '#ef4444', label: 'Extreme Water Stress (>80%)' },
       { color: '#f97316', label: 'High Stress / Fossil Grid' },
@@ -179,7 +186,13 @@ function ShapeGlyph({ kind, color, stroke }) {
   if (kind === 'environmental') {
     return (
       <svg width="12" height="12" viewBox="0 0 12 12" style={{ flexShrink: 0 }}>
-        <polygon points="6,10.5 1.2,2.2 10.8,2.2" fill={color} stroke={stroke} strokeWidth="1.2" />
+        <path
+          d="M6 1.1 C6 1.1 2.2 5.4 2.2 7.6 A3.8 3.8 0 0 0 9.8 7.6 C9.8 5.4 6 1.1 6 1.1 Z"
+          fill={color}
+          stroke={stroke}
+          strokeWidth="1.15"
+        />
+        <circle cx="4.6" cy="7.2" r="1.05" fill="rgba(255,255,255,0.75)" />
       </svg>
     );
   }

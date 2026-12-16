@@ -3,29 +3,58 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   Tv, Play, Pause, Volume2, VolumeX, Subtitles, Maximize2, Minimize2,
-  X, ExternalLink, RefreshCw, Search, Grid, Layers, Headphones, Minus
+  X, ExternalLink, RefreshCw, Search, Grid, Headphones, Minus, GripHorizontal
 } from 'lucide-react';
 
 export const LIVE_NEWS_CHANNELS = [
+  // Global & Multilingual Wires
   { id: 'UCNye-wNBqNL5ZzHSJj3l8Bg', name: 'Al Jazeera English', country: 'Qatar / Global', flag: '🇶🇦', region: 'Global', color: '#f59e0b' },
+  { id: 'UCfiwzLy-8yKzIbsmZTzxDgw', name: 'Al Jazeera Arabic', country: 'Qatar / MENA', flag: '🇶🇦', region: 'Middle East', color: '#d97706' },
   { id: 'UCIALMKvObZNtJ6AmdCLP7Lg', name: 'Bloomberg Television', country: 'United States / Global', flag: '🇺🇸', region: 'Global', color: '#38bdf8' },
   { id: 'UC5O114-PQNYkurlTg6hekZw', name: 'UN Web TV', country: 'United Nations HQ', flag: '🇺🇳', region: 'Global', color: '#0ea5e9' },
+  // Europe & UK
+  { id: 'UC16niRr50-MSBwiO3YDb3RA', name: 'BBC News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#b91c1c' },
   { id: 'UCoMdktPbSTixAyNGwb-UYkQ', name: 'Sky News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#ef4444' },
+  { id: 'UC0vn8ISa4LKMunLbzaXLnOQ', name: 'GB News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#2563eb' },
   { id: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', name: 'France 24 English', country: 'France', flag: '🇫🇷', region: 'Europe & UK', color: '#3b82f6' },
+  { id: 'UCCCPCZNChQdGa9EkATeye4g', name: 'France 24 Français', country: 'France', flag: '🇫🇷', region: 'Europe & UK', color: '#1d4ed8' },
+  { id: 'UCUdOoVWuWmgo1wByzcsyKDQ', name: 'France 24 Español', country: 'France / LatAm', flag: '🇫🇷', region: 'Europe & UK', color: '#0284c7' },
   { id: 'UCknLrEdhRCp1aegoMqRaCZg', name: 'DW News', country: 'Germany', flag: '🇩🇪', region: 'Europe & UK', color: '#22d3ee' },
+  { id: 'UCT4Jg8h03dD0iN3Pb5L0PMA', name: 'DW Español', country: 'Germany / LatAm', flag: '🇩🇪', region: 'Europe & UK', color: '#06b6d4' },
   { id: 'UCSrZ3UV4jOidv8ppoVuvW9Q', name: 'Euronews', country: 'Pan-European', flag: '🇪🇺', region: 'Europe & UK', color: '#60a5fa' },
+  // Americas (US, Canada & Latin America)
+  { id: 'UCXIJgqnII2ZOINSWNOGFThA', name: 'Fox News', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#dc2626' },
+  { id: 'UCJg9wBPyKMNA5sRDnvzmkdg', name: 'LiveNOW from FOX', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#2563eb' },
   { id: 'UCBi2mrWuNuyYy4gbM6fU18Q', name: 'ABC News Live', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#38bdf8' },
   { id: 'UCeY0bbntWzzVIaj2z3QigXg', name: 'NBC News NOW', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#a855f7' },
   { id: 'UC8p1vwvWtl6T73JiExfWs1g', name: 'CBS News 24/7', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#6366f1' },
+  { id: 'UC6ZFN9Tx6xh-skXCuRHCDpQ', name: 'PBS NewsHour', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#0ea5e9' },
+  { id: 'UCTln5ss6h6L_xNfMeujfPbg', name: 'Scripps News', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#14b8a6' },
   { id: 'UCuFFtHWoLl5fauMMD5Ww2jA', name: 'CBC News', country: 'Canada', flag: '🇨🇦', region: 'Americas', color: '#ef4444' },
+  { id: 'UCj6PcyLvpnIRT_2W_mwa9Aw', name: 'TN Todo Noticias', country: 'Argentina', flag: '🇦🇷', region: 'Americas', color: '#38bdf8' },
+  { id: 'UCFxHplbcoJK9m70c4VyTIxg', name: 'MILENIO', country: 'Mexico', flag: '🇲🇽', region: 'Americas', color: '#10b981' },
+  { id: 'UCoa-D_VfMkFrCYodrOC9-mA', name: 'Band Jornalismo', country: 'Brazil', flag: '🇧🇷', region: 'Americas', color: '#22c55e' },
+  { id: 'UCvdwhh_fDyWccR42-rReZLw', name: 'CNN Brasil', country: 'Brazil', flag: '🇧🇷', region: 'Americas', color: '#e11d48' },
+  // Middle East
   { id: 'UC7fWeaHhqgM4Ry-RMpM2YYw', name: 'TRT World', country: 'Türkiye', flag: '🇹🇷', region: 'Middle East', color: '#14b8a6' },
   { id: 'UCahpxixMCwoANAftn6IxkTg', name: 'Al Arabiya English', country: 'Saudi Arabia / UAE', flag: '🇸🇦', region: 'Middle East', color: '#10b981' },
+  // Asia-Pacific & Global South
   { id: 'UC83jt4dlz1Gjl58fzQrrKZg', name: 'CNA (Channel NewsAsia)', country: 'Singapore', flag: '🇸🇬', region: 'Asia-Pacific', color: '#ef4444' },
   { id: 'UCSPEjw8F2nQDtmUKPFNF7_A', name: 'NHK World-Japan', country: 'Japan', flag: '🇯🇵', region: 'Asia-Pacific', color: '#38bdf8' },
   { id: 'UC_gUM8rL-Lrg6O3adPW9K1g', name: 'WION', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#f97316' },
   { id: 'UCZFMm1mMw0F81Z37aaEzTUA', name: 'NDTV 24x7', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#e11d48' },
+  { id: 'UCYPvAwZP8pZhSMW8qs7cVCw', name: 'India Today', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#ea580c' },
+  { id: 'UC_vt34wimdCzdkrzVejwX9g', name: 'Geo News', country: 'Pakistan', flag: '🇵🇰', region: 'Asia-Pacific', color: '#16a34a' },
+  { id: 'UCVgO39Bk5sMo66-6o6Spn6Q', name: 'ABC News Australia', country: 'Australia', flag: '🇦🇺', region: 'Asia-Pacific', color: '#0284c7' },
+  { id: 'UCCJBSLNtozkO-NqjpPZujiQ', name: 'TaiwanPlus News', country: 'Taiwan', flag: '🇹🇼', region: 'Asia-Pacific', color: '#6366f1' },
+  // Africa & Global South
   { id: 'UC1_E8NeF5QHY2dtdLRBCCLA', name: 'Africanews', country: 'Republic of Congo / Pan-Africa', flag: '🌍', region: 'Africa', color: '#10b981' },
-  { id: 'UCEXGDNclvmg6RW0vipJYsTQ', name: 'Channels Television', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#22c55e' }
+  { id: 'UCEXGDNclvmg6RW0vipJYsTQ', name: 'Channels Television', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#22c55e' },
+  { id: 'UCyEJX-kSj0kOOCS7Qlq2G7g', name: 'ARISE News', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#f59e0b' },
+  { id: 'UC8yH-uI81UUtEMDsowQyx1g', name: 'SABC News', country: 'South Africa', flag: '🇿🇦', region: 'Africa', color: '#14b8a6' },
+  { id: 'UCI3RT5PGmdi1KVp9FG_CneA', name: 'eNCA', country: 'South Africa', flag: '🇿🇦', region: 'Africa', color: '#3b82f6' },
+  { id: 'UCKVsdeoHExltrWMuK0hOWmg', name: 'KTN News', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#dc2626' },
+  { id: 'UClLuu9p9zMmE4TDg8s2E2cQ', name: 'Citizen TV Kenya', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#16a34a' }
 ];
 
 const REGION_TABS = ['All', 'Global', 'Europe & UK', 'Americas', 'Middle East', 'Asia-Pacific', 'Africa'];
@@ -43,6 +72,8 @@ function LiveStreamWindow({
   win,
   otherWindows,
   isMobile,
+  anyDragging,
+  onDraggingChange,
   onFocus,
   onUpdate,
   onClose,
@@ -54,6 +85,7 @@ function LiveStreamWindow({
   const [watchUrl, setWatchUrl] = useState(`https://www.youtube.com/channel/${win.channel.id}/live`);
   const [resolving, setResolving] = useState(true);
   const [reloadTick, setReloadTick] = useState(0);
+  const [isInteracting, setIsInteracting] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -82,14 +114,18 @@ function LiveStreamWindow({
     };
   }, [win.channel.id, reloadTick]);
 
-  // Apply mute/unmute & play/pause via YouTube IFrame postMessage API
-  useEffect(() => {
+  const applyAudioState = useCallback(() => {
     if (!iframeRef.current) return;
     sendYtCommand(iframeRef.current, win.muted ? 'mute' : 'unMute');
     if (!win.muted) {
       sendYtCommand(iframeRef.current, 'setVolume', [win.volume ?? 75]);
     }
   }, [win.muted, win.volume]);
+
+  // Apply mute/unmute & play/pause strictly via YouTube IFrame postMessage API (never reload stream)
+  useEffect(() => {
+    applyAudioState();
+  }, [applyAudioState]);
 
   useEffect(() => {
     if (!iframeRef.current) return;
@@ -98,8 +134,10 @@ function LiveStreamWindow({
 
   const startDrag = (e) => {
     if (e.target.closest('button') || e.target.closest('input') || e.target.closest('a')) return;
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     onFocus(win.channel.id);
+    setIsInteracting(true);
+    onDraggingChange?.(true);
     const point = e.touches?.[0] || e;
     interactionRef.current = {
       mode: 'drag',
@@ -111,9 +149,11 @@ function LiveStreamWindow({
   };
 
   const startResize = (e) => {
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     e.stopPropagation();
     onFocus(win.channel.id);
+    setIsInteracting(true);
+    onDraggingChange?.(true);
     const point = e.touches?.[0] || e;
     interactionRef.current = {
       mode: 'resize',
@@ -128,6 +168,7 @@ function LiveStreamWindow({
     const handleMove = (e) => {
       const act = interactionRef.current;
       if (!act) return;
+      if (e.cancelable) e.preventDefault();
       const point = e.touches?.[0] || e;
       const dx = point.clientX - act.startX;
       const dy = point.clientY - act.startY;
@@ -135,47 +176,56 @@ function LiveStreamWindow({
       const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
 
       if (act.mode === 'drag') {
-        let nx = Math.max(4, Math.min(vw - 140, act.origX + dx));
-        let ny = Math.max(44, Math.min(vh - 64, act.origY + dy));
+        const rawX = Math.max(4, Math.min(vw - 120, act.origX + dx));
+        const rawY = Math.max(44, Math.min(vh - 56, act.origY + dy));
+        let nx = rawX;
+        let ny = rawY;
 
-        // Magnetic edge snapping (16px threshold) so separate live news windows dock neatly side-by-side
-        const SNAP = 16;
-        for (const ow of otherWindows) {
-          if (ow.minimized) continue;
-          // Snap left edge to neighbor's right edge, or right edge to neighbor's left edge
-          if (Math.abs(nx - (ow.x + ow.width + 6)) < SNAP) nx = ow.x + ow.width + 6;
-          else if (Math.abs((nx + win.width + 6) - ow.x) < SNAP) nx = ow.x - win.width - 6;
-          else if (Math.abs(nx - ow.x) < SNAP) nx = ow.x;
+        // Gentle magnetic edge snap (8px threshold, skipped when holding Shift or dragging apart)
+        if (!e.shiftKey) {
+          const SNAP = 8;
+          for (const ow of otherWindows) {
+            if (ow.minimized) continue;
+            if (Math.abs(rawX - (ow.x + ow.width + 6)) < SNAP) nx = ow.x + ow.width + 6;
+            else if (Math.abs((rawX + win.width + 6) - ow.x) < SNAP) nx = ow.x - win.width - 6;
+            else if (Math.abs(rawX - ow.x) < SNAP) nx = ow.x;
 
-          // Snap top edge to neighbor's bottom edge or align tops
-          if (Math.abs(ny - (ow.y + ow.height + 6)) < SNAP) ny = ow.y + ow.height + 6;
-          else if (Math.abs((ny + win.height + 6) - ow.y) < SNAP) ny = ow.y - win.height - 6;
-          else if (Math.abs(ny - ow.y) < SNAP) ny = ow.y;
+            if (Math.abs(rawY - (ow.y + ow.height + 6)) < SNAP) ny = ow.y + ow.height + 6;
+            else if (Math.abs((rawY + win.height + 6) - ow.y) < SNAP) ny = ow.y - win.height - 6;
+            else if (Math.abs(rawY - ow.y) < SNAP) ny = ow.y;
+          }
         }
         onUpdate(win.channel.id, { x: Math.round(nx), y: Math.round(ny) });
       } else if (act.mode === 'resize') {
-        const nw = Math.max(260, Math.min(vw - win.x - 8, act.origW + dx));
-        const nh = Math.max(195, Math.min(vh - win.y - 8, act.origH + dy));
+        const nw = Math.max(isMobile ? 250 : 280, Math.min(vw - win.x - 8, act.origW + dx));
+        const nh = Math.max(190, Math.min(vh - win.y - 8, act.origH + dy));
         onUpdate(win.channel.id, { width: Math.round(nw), height: Math.round(nh) });
       }
     };
 
     const handleEnd = () => {
-      interactionRef.current = null;
+      if (interactionRef.current) {
+        interactionRef.current = null;
+        setIsInteracting(false);
+        onDraggingChange?.(false);
+      }
     };
 
     window.addEventListener('mousemove', handleMove);
     window.addEventListener('mouseup', handleEnd);
     window.addEventListener('touchmove', handleMove, { passive: false });
     window.addEventListener('touchend', handleEnd);
+    window.addEventListener('touchcancel', handleEnd);
     return () => {
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('mouseup', handleEnd);
       window.removeEventListener('touchmove', handleMove);
       window.removeEventListener('touchend', handleEnd);
+      window.removeEventListener('touchcancel', handleEnd);
     };
-  }, [win.channel.id, win.x, win.y, win.width, win.height, otherWindows, onUpdate]);
+  }, [win.channel.id, win.x, win.y, win.width, win.height, otherWindows, isMobile, onUpdate, onDraggingChange]);
 
+  // Never depend on win.muted so toggling SOLO / Mute never mutates iframe src or reloads the stream
   const effectiveEmbedSrc = useMemo(() => {
     if (!embedUrl) return null;
     const url = new URL(embedUrl);
@@ -185,12 +235,12 @@ function LiveStreamWindow({
     } else {
       url.searchParams.delete('cc_load_policy');
     }
-    url.searchParams.set('mute', win.muted ? '1' : '0');
+    url.searchParams.set('mute', '1');
     return url.toString();
-  }, [embedUrl, win.captions, win.muted]);
+  }, [embedUrl, win.captions]);
 
-  const headerHeight = 32;
-  const controlsHeight = win.minimized ? 0 : 34;
+  const headerHeight = isMobile ? 38 : 32;
+  const controlsHeight = win.minimized ? 0 : (isMobile ? 38 : 34);
 
   return (
     <div
@@ -223,14 +273,16 @@ function LiveStreamWindow({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '6px',
-          padding: '0 8px',
-          cursor: 'grab',
+          padding: isMobile ? '0 10px' : '0 8px',
+          cursor: isInteracting ? 'grabbing' : 'grab',
+          touchAction: 'none',
           borderBottom: win.minimized ? 'none' : '1px solid var(--sov-border)',
           background: 'rgba(15, 23, 42, 0.14)',
           flexShrink: 0
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+          <GripHorizontal size={13} color="var(--sov-muted)" style={{ flexShrink: 0, opacity: 0.75 }} />
           <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 6px #ef4444', flexShrink: 0 }} />
           <span style={{ fontSize: '12px' }}>{win.channel.flag}</span>
           <span
@@ -308,10 +360,17 @@ function LiveStreamWindow({
               key={`${win.channel.id}-${win.captions ? 'cc1' : 'cc0'}-${reloadTick}`}
               ref={iframeRef}
               src={effectiveEmbedSrc}
+              onLoad={() => setTimeout(applyAudioState, 400)}
               title={`${win.channel.name} Live Stream`}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
-              style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+              style={{
+                width: '100%',
+                height: '100%',
+                border: 'none',
+                display: 'block',
+                pointerEvents: isInteracting || anyDragging ? 'none' : 'auto'
+              }}
             />
           )}
         </div>
@@ -326,11 +385,13 @@ function LiveStreamWindow({
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '6px',
-            padding: '0 20px 0 8px',
+            padding: isMobile ? '0 26px 0 8px' : '0 22px 0 8px',
             borderTop: '1px solid var(--sov-border)',
             background: 'var(--sov-card-bg)',
             flexShrink: 0,
-            position: 'relative'
+            position: 'relative',
+            overflowX: 'auto',
+            scrollbarWidth: 'none'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -459,15 +520,16 @@ function LiveStreamWindow({
               position: 'absolute',
               right: 0,
               bottom: 0,
-              width: '18px',
-              height: '18px',
+              width: isMobile ? '26px' : '20px',
+              height: isMobile ? '26px' : '20px',
               cursor: 'nwse-resize',
+              touchAction: 'none',
               display: 'flex',
               alignItems: 'flex-end',
               justifyContent: 'flex-end',
               padding: '3px',
               color: 'var(--sov-accent)',
-              fontSize: '10px',
+              fontSize: '11px',
               fontWeight: 900
             }}
           >
@@ -483,6 +545,7 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
   const [windows, setWindows] = useState([]);
   const [regionFilter, setRegionFilter] = useState('All');
   const [query, setQuery] = useState('');
+  const [anyDragging, setAnyDragging] = useState(false);
   const topZRef = useRef(9600);
 
   const bringToFront = useCallback((channelId) => {
@@ -756,6 +819,8 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
           win={win}
           otherWindows={windows.filter((o) => o.channel.id !== win.channel.id)}
           isMobile={isMobile}
+          anyDragging={anyDragging}
+          onDraggingChange={setAnyDragging}
           onFocus={bringToFront}
           onUpdate={updateWindow}
           onClose={closeWindow}

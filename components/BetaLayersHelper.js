@@ -8,27 +8,69 @@
 
 const betaSpriteCache = {};
 const vipAvatarImageCache = {};
+const avatarLoadQueue = [];
+let activeAvatarLoads = 0;
+const MAX_CONCURRENT_AVATAR_LOADS = 6;
+
+function processAvatarQueue() {
+  while (activeAvatarLoads < MAX_CONCURRENT_AVATAR_LOADS && avatarLoadQueue.length > 0) {
+    const task = avatarLoadQueue.shift();
+    if (!task) continue;
+    activeAvatarLoads += 1;
+    task(() => {
+      activeAvatarLoads = Math.max(0, activeAvatarLoads - 1);
+      processAvatarQueue();
+    });
+  }
+}
 
 export function getVipAvatarImage(avatarUrl, onLoad) {
   if (typeof window === 'undefined' || !avatarUrl) return null;
   let rec = vipAvatarImageCache[avatarUrl];
   if (!rec) {
-    rec = { img: new Image(), loaded: false, error: false, callbacks: new Set() };
+    rec = { img: new Image(), loaded: false, error: false, retries: 0, callbacks: new Set() };
     if (onLoad) rec.callbacks.add(onLoad);
-    rec.img.crossOrigin = 'anonymous';
-    rec.img.onload = () => {
-      rec.loaded = true;
-      rec.callbacks.forEach((cb) => {
-        try { cb(rec.img); } catch {}
-      });
-      rec.callbacks.clear();
-    };
-    rec.img.onerror = () => {
-      rec.error = true;
-      rec.callbacks.clear();
-    };
-    rec.img.src = avatarUrl;
     vipAvatarImageCache[avatarUrl] = rec;
+
+    const startAttempt = (done) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      let finished = false;
+      const finish = () => {
+        if (!finished) {
+          finished = true;
+          done();
+        }
+      };
+      img.onload = () => {
+        rec.img = img;
+        rec.loaded = true;
+        rec.callbacks.forEach((cb) => {
+          try { cb(rec.img); } catch {}
+        });
+        rec.callbacks.clear();
+        finish();
+      };
+      img.onerror = () => {
+        finish();
+        if (rec.retries < 2) {
+          rec.retries += 1;
+          const delayMs = rec.retries === 1 ? 1200 : 3000;
+          setTimeout(() => {
+            avatarLoadQueue.push(startAttempt);
+            processAvatarQueue();
+          }, delayMs);
+        } else {
+          rec.error = true;
+          rec.callbacks.clear();
+        }
+      };
+      const sep = avatarUrl.includes('?') ? '&' : '?';
+      img.src = rec.retries > 0 ? `${avatarUrl}${sep}_r=${rec.retries}` : avatarUrl;
+    };
+
+    avatarLoadQueue.push(startAttempt);
+    processAvatarQueue();
     return null;
   }
   if (rec.loaded) return rec.img;
@@ -104,100 +146,31 @@ export function drawShipSilhouette(ctx, color = '#38bdf8', vesselCategory = 'car
   ctx.save();
   ctx.scale(scale, scale);
 
-  // Subtle hydro-wake V behind moving/deployed hulls
+  // Clean, compact minimal top-down boat hull silhouette (color-coded by category)
   ctx.beginPath();
-  ctx.moveTo(-2.4, 9.8);
-  ctx.lineTo(0, 5.2);
-  ctx.lineTo(2.4, 9.8);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
-  ctx.lineWidth = 0.85;
-  ctx.stroke();
-
-  if (isCarrier) {
-    // Angled aircraft carrier flight deck silhouette pointing North (0 deg)
-    ctx.beginPath();
-    ctx.moveTo(0, -11.5);
-    ctx.lineTo(4.2, -7.8);
-    ctx.lineTo(5.6, 2.5);
-    ctx.lineTo(4.0, 9.8);
-    ctx.lineTo(-4.4, 9.8);
-    ctx.lineTo(-5.4, 1.5);
-    ctx.lineTo(-3.6, -7.8);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.lineWidth = 1.25;
-    ctx.strokeStyle = '#ffffff';
-    ctx.stroke();
-
-    // Angled landing strip centerline + starboard island
-    ctx.beginPath();
-    ctx.moveTo(-1.8, 7.5);
-    ctx.lineTo(1.1, -9.2);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
-    ctx.lineWidth = 0.9;
-    ctx.stroke();
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(2.1, -2.5, 2.2, 4.6);
-    ctx.restore();
-    return;
-  }
-
-  // Top-down ship hull silhouette pointing North (0 deg)
-  ctx.beginPath();
-  ctx.moveTo(0, -11.0);           // Bow tip
-  ctx.lineTo(3.5, -4.8);          // Forward flare
-  ctx.lineTo(4.1, 5.8);           // Parallel midbody
-  ctx.lineTo(2.7, 9.5);           // Stern quarter
-  ctx.lineTo(-2.7, 9.5);          // Transom stern
-  ctx.lineTo(-4.1, 5.8);
-  ctx.lineTo(-3.5, -4.8);
+  ctx.moveTo(0, -7.2);                    // Pointed bow
+  ctx.lineTo(isCarrier ? 3.2 : 2.5, -2.4); // Fore hull
+  ctx.lineTo(isCarrier ? 3.2 : 2.5, 4.2);  // Mid hull
+  ctx.lineTo(isCarrier ? 2.2 : 1.7, 6.2);  // Stern quarter
+  ctx.lineTo(isCarrier ? -2.2 : -1.7, 6.2); // Transom stern
+  ctx.lineTo(isCarrier ? -3.2 : -2.5, 4.2);
+  ctx.lineTo(isCarrier ? -3.2 : -2.5, -2.4);
   ctx.closePath();
 
   ctx.fillStyle = color;
   ctx.fill();
-  ctx.lineWidth = vesselCategory === 'warship' ? 1.25 : 1.05;
+  ctx.lineWidth = vesselCategory === 'warship' ? 1.05 : 0.9;
   ctx.strokeStyle = vesselCategory === 'warship' ? '#ffffff' : '#020617';
   ctx.stroke();
 
-  if (vesselCategory === 'warship') {
-    // Stealth superstructure + forward VLS/turret + aft helipad circle
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(-2.1, -1.8, 4.2, 4.4);
+  if (isCarrier) {
+    // Minimal clean centerline stripe so carriers stand out subtly from escorts
     ctx.beginPath();
-    ctx.arc(0, -5.8, 1.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(0, 5.8, 1.9, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-    ctx.lineWidth = 0.85;
+    ctx.moveTo(0, 4.5);
+    ctx.lineTo(0, -4.8);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 1.1;
     ctx.stroke();
-  } else if (vesselCategory === 'tanker') {
-    // Deck domes / manifold spine + aft bridge
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(-0.9, -5.2, 1.8, 8.2);
-    ctx.fillRect(-2.2, 4.6, 4.4, 2.8);
-    ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    for (const dy of [-4.0, -1.4, 1.2]) {
-      ctx.beginPath();
-      ctx.arc(0, dy, 1.35, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  } else if (vesselCategory === 'research') {
-    // Aft A-frame gantry / cable drum + bridge
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(-2.1, -4.0, 4.2, 3.2);
-    ctx.beginPath();
-    ctx.arc(0, 3.0, 2.1, 0, Math.PI * 2);
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.0;
-    ctx.stroke();
-  } else {
-    // Cargo hatches + bridge
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(-2.0, 3.8, 4.0, 2.8);
-    ctx.fillStyle = 'rgba(255,255,255,0.45)';
-    ctx.fillRect(-1.7, -3.5, 3.4, 5.6);
   }
   ctx.restore();
 }
@@ -337,7 +310,7 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   const cacheKey = `${kind}-${color}-${roundedHeading}-${isVipAc ? 'vip' : 'std'}-${isShip ? `${vesselCategory}-${isCarrier ? 'cv' : 'st'}` : ''}`;
   if (betaSpriteCache[cacheKey]) return betaSpriteCache[cacheKey];
 
-  const size = kind === 'wingbits_gps' ? 38 : (isVipAc || isCarrier) ? 38 : 32;
+  const size = kind === 'wingbits_gps' ? 38 : isVipAc ? 38 : isShip ? (isCarrier ? 26 : 22) : 32;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -364,7 +337,7 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   } else if (isShip) {
     ctx.translate(cx, cy);
     ctx.rotate(((roundedHeading || 0) * Math.PI) / 180);
-    drawShipSilhouette(ctx, color || '#38bdf8', vesselCategory, isCarrier ? 1.25 : vesselCategory === 'warship' ? 1.15 : 1.0, isCarrier);
+    drawShipSilhouette(ctx, color || '#38bdf8', vesselCategory, isCarrier ? 1.0 : vesselCategory === 'warship' ? 0.88 : 0.78, isCarrier);
   } else if (kind === 'fire') {
     ctx.beginPath();
     ctx.arc(cx, cy, 8.5, 0, Math.PI * 2);
@@ -465,12 +438,14 @@ export function buildBetaEventPayload(kind, item) {
     };
   }
   if (kind === 'aircraft') {
+    const flagStr = item.countryFlag ? `${item.countryFlag} ` : '';
+    const acName = item.specificAircraftName || item.aircraftType || 'ADS-B Aircraft';
     return {
       id: item.id,
-      title: `✈️ ${item.callsign} (${item.aircraftType || 'ADS-B'}) — ${item.roleLabel || 'Flight Track'}`,
+      title: `${flagStr}✈️ ${item.callsign} · ${acName}`,
       category: 'Surveillance',
       severity: item.subtype === 'vip_gov' || item.subtype === 'recon_isr' ? 3 : 2,
-      location: item.originCountry || `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`,
+      location: item.originCountry || (item.countryName ? `${flagStr}${item.countryName}` : `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`),
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'ADS-B Live Telemetry',
@@ -478,20 +453,27 @@ export function buildBetaEventPayload(kind, item) {
       timestamp: item.updatedAt || new Date().toISOString(),
       isBetaOverlay: true,
       details: {
-        domainPillar: 'Beta: Global Aircraft Telemetry',
+        domainPillar: item.operatorUnit ? `Beta Aircraft · ${item.operatorUnit}` : 'Beta: Global Aircraft Telemetry',
         source: item.source || 'ADS-B Feed',
-        summary: `ICAO Hex: ${item.hex || 'N/A'}${item.originCountry ? ` | Origin: ${item.originCountry}` : ''}${item.registration ? ` | Tail: ${item.registration}` : ''} | Type: ${item.aircraftType || 'Civil/Gov'} | Altitude: ${item.altFt != null ? `${item.altFt.toLocaleString()} ft` : 'N/A'} | Ground Speed: ${item.speedKt != null ? `${item.speedKt} kt` : 'N/A'} | Heading: ${item.heading ?? 0}°`
+        summary: [
+          `Aircraft: ${acName}${item.aircraftType ? ` (${item.aircraftType})` : ''}.`,
+          item.countryName ? `Nation / Flag: ${flagStr}${item.countryName}.` : '',
+          item.operatorUnit ? `Operator / Wing: ${item.operatorUnit}.` : '',
+          item.vipNote ? `Mission Profile: ${item.vipNote}` : '',
+          `ICAO Hex: ${item.hex || 'N/A'}${item.registration ? ` | Tail: ${item.registration}` : ''}${item.route ? ` | Route: ${item.route}` : ''} | Altitude: ${item.altFt != null ? `${item.altFt.toLocaleString()} ft` : 'N/A'} | Ground Speed: ${item.speedKt != null ? `${item.speedKt} kt` : 'N/A'} | Heading: ${item.heading ?? 0}°`
+        ].filter(Boolean).join(' ')
       }
     };
   }
   if (kind === 'ship') {
     const isWarship = item.vesselCategory === 'warship';
+    const flagStr = item.countryFlag ? `${item.countryFlag} ` : '';
     return {
       id: item.id,
-      title: `${isWarship ? '⚓' : '🚢'} ${item.name}`,
+      title: `${flagStr}${isWarship ? '⚓' : '🚢'} ${item.name}`,
       category: isWarship ? 'Conflict' : 'Economic',
       severity: isWarship ? 3 : 2,
-      location: item.theater || `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`,
+      location: item.countryName ? `${flagStr}${item.countryName}${item.theater ? ` · ${item.theater}` : ''}` : (item.theater || `${Number(item.lat).toFixed(2)}°, ${Number(item.lon).toFixed(2)}°`),
       lat: item.lat,
       lon: item.lon,
       source: item.source || 'Naval & AIS Tracker',
@@ -692,17 +674,19 @@ export function drawCanvasBetaLayers({
       ctx.save();
       ctx.translate(sx, sy);
       ctx.rotate(rad);
-      drawShipSilhouette(ctx, shipColor, vesselCategory, isCarrier ? 1.15 : vesselCategory === 'warship' ? 0.98 : 0.86, isCarrier);
+      drawShipSilhouette(ctx, shipColor, vesselCategory, isCarrier ? 0.92 : vesselCategory === 'warship' ? 0.80 : 0.72, isCarrier);
       ctx.restore();
 
+      const shipFlag = sh.countryFlag ? `${sh.countryFlag} ` : '';
       hitPoints.push({
         x: sx,
         y: sy,
-        r: isCarrier ? 13 : vesselCategory === 'warship' ? 11.5 : 9.5,
+        r: isCarrier ? 10 : vesselCategory === 'warship' ? 9 : 8,
         priority: isCarrier ? 16 : vesselCategory === 'warship' ? 15 : 13,
         tooltipType: 'generic',
-        title: `${vesselCategory === 'warship' ? '⚓' : '🚢'} ${sh.name}`,
+        title: `${shipFlag}${vesselCategory === 'warship' ? '⚓' : '🚢'} ${sh.name}`,
         details: {
+          ...(sh.countryName ? { Flag: `${shipFlag}${sh.countryName}` } : {}),
           Class: sh.categoryLabel || sh.vesselClass || 'Maritime Vessel',
           Theater: sh.theater || 'Maritime Corridor',
           ...(sh.speedKt != null ? { Speed: `${sh.speedKt} kt` } : {}),
@@ -739,17 +723,19 @@ export function drawCanvasBetaLayers({
       drawPlaneSilhouette(ctx, ac.color || '#22d3ee', planeScale);
       ctx.restore();
 
+      const acFlag = ac.countryFlag ? `${ac.countryFlag} ` : '';
       hitPoints.push({
         x: sx,
         y: sy,
         r: isVip ? 12 : 9.5,
         priority: isVip ? 17 : isMil ? 15 : 13,
         tooltipType: 'generic',
-        title: `✈️ ${ac.callsign} (${ac.aircraftType || 'ADS-B'})`,
+        title: `${acFlag}✈️ ${ac.callsign}${ac.specificAircraftName ? ` · ${ac.specificAircraftName}` : ac.aircraftType ? ` (${ac.aircraftType})` : ''}`,
         details: {
-          Role: ac.roleLabel || 'ADS-B Track',
+          ...(ac.countryName ? { Flag: `${acFlag}${ac.countryName}` } : {}),
+          ...(ac.operatorUnit ? { Operator: ac.operatorUnit } : { Role: ac.roleLabel || 'ADS-B Track' }),
+          ...(ac.vipNote ? { Mission: ac.vipNote } : {}),
           ...(ac.route ? { Route: ac.route } : {}),
-          ...(ac.originCountry ? { Country: ac.originCountry } : {}),
           Altitude: ac.altFt != null ? `${ac.altFt.toLocaleString()} ft` : 'N/A',
           Speed: ac.speedKt != null ? `${ac.speedKt} kt` : 'N/A'
         },
