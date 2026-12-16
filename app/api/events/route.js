@@ -356,11 +356,21 @@ export async function GET(request) {
         const cleanSummary = stripHtmlToCleanText(e.details?.summary || e.summary || e.description || '');
         const isPinned = e.details?.isPinned === true || e.details?.laws_disarmament === true;
         const isBackfilled = e.details?.backfilled === true;
+        const isVerifiedDisaster =
+          e.category === 'Disaster' ||
+          String(e.id || '').startsWith('usgs-') ||
+          String(e.id || '').startsWith('gdacs-') ||
+          String(e.id || '').startsWith('nhc-') ||
+          String(e.id || '').startsWith('disaster-ai-');
+        const isSocialOsint =
+          e.details?.sourceChannel === 'x_osint' ||
+          Boolean(e.details?.socialHandle) ||
+          /^@/.test(String(e.source || ''));
         const isManualEvt = String(e.id || '').startsWith('evt-') || isPinned || isBackfilled;
         const isEdited = e.edited === true || e.edited === 'true';
 
         const cls = classifyTechPolicySignal(cleanTitle, cleanSummary, e.details?.sid || '');
-        if (!isManualEvt && !isEdited && !cls.isRelevant) {
+        if (!isManualEvt && !isEdited && !isVerifiedDisaster && !isSocialOsint && !cls.isRelevant) {
           return null;
         }
 
@@ -368,7 +378,12 @@ export async function GET(request) {
         let lon = e.lon !== null && e.lon !== undefined ? parseFloat(e.lon) : null;
         let location = e.location || '';
 
-        if (!isEdited && !isPinned && !(isBackfilled && Number.isFinite(lat) && Number.isFinite(lon))) {
+        const hasTrustedTelemetryCoords =
+          Number.isFinite(lat) &&
+          Number.isFinite(lon) &&
+          (isEdited || isPinned || isBackfilled || isVerifiedDisaster || isSocialOsint);
+
+        if (!hasTrustedTelemetryCoords) {
           const geo = geocodeText(cleanTitle, cleanSummary, e.details?.sid || '');
           if (!geo.hasExplicitLocation || geo.lat === null || geo.lon === null) {
             return null;
@@ -383,9 +398,13 @@ export async function GET(request) {
         return {
           ...e,
           title: cleanTitle,
-          category: (isEdited || isPinned) ? (e.category || cls.category) : cls.category,
-          severity: (isEdited || isPinned) ? (e.severity || cls.severity) : cls.severity,
-          location,
+          category: isVerifiedDisaster
+            ? 'Disaster'
+            : (isEdited || isPinned || isSocialOsint)
+              ? (e.category || cls.category)
+              : cls.category,
+          severity: (isEdited || isPinned || isVerifiedDisaster || isSocialOsint) ? (e.severity || cls.severity) : cls.severity,
+          location: location || 'Global',
           lat,
           lon,
           details: {
