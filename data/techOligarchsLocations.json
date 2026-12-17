@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:31:04.837Z",
+  "updatedAt": "2026-12-17T07:37:59.891Z",
   "count": 25,
   "confirmedCount": 0,
   "verifiedTravelCount": 0,
@@ -32,8 +32,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.269Z",
-      "verifiedAt": "2026-12-17T07:31:01.269Z"
+      "reportedAt": "2026-12-17T07:37:56.675Z",
+      "verifiedAt": "2026-12-17T07:37:56.675Z"
     },
     {
       "id": "tech-amodei",
@@ -63,8 +63,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.270Z",
-      "verifiedAt": "2026-12-17T07:31:01.270Z"
+      "reportedAt": "2026-12-17T07:37:56.675Z",
+      "verifiedAt": "2026-12-17T07:37:56.675Z"
     },
     {
       "id": "tech-huang",
@@ -94,8 +94,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.270Z",
-      "verifiedAt": "2026-12-17T07:31:01.270Z"
+      "reportedAt": "2026-12-17T07:37:56.675Z",
+      "verifiedAt": "2026-12-17T07:37:56.675Z"
     },
     {
       "id": "tech-musk",
@@ -125,8 +125,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.271Z",
-      "verifiedAt": "2026-12-17T07:31:01.271Z"
+      "reportedAt": "2026-12-17T07:37:56.676Z",
+      "verifiedAt": "2026-12-17T07:37:56.676Z"
     },
     {
       "id": "tech-hassabis",
@@ -156,8 +156,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.271Z",
-      "verifiedAt": "2026-12-17T07:31:01.271Z"
+      "reportedAt": "2026-12-17T07:37:56.676Z",
+      "verifiedAt": "2026-12-17T07:37:56.676Z"
     },
     {
       "id": "tech-pichai",
@@ -187,8 +187,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.819Z",
-      "verifiedAt": "2026-12-17T07:31:01.819Z"
+      "reportedAt": "2026-12-17T07:37:57.111Z",
+      "verifiedAt": "2026-12-17T07:37:57.111Z"
     },
     {
       "id": "tech-nadella",
@@ -218,8 +218,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.868Z",
-      "verifiedAt": "2026-12-17T07:31:01.868Z"
+      "reportedAt": "2026-12-17T07:37:57.338Z",
+      "verifiedAt": "2026-12-17T07:37:57.338Z"
     },
     {
       "id": "tech-zuck",
@@ -249,8 +249,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:01.987Z",
-      "verifiedAt": "2026-12-17T07:31:01.987Z"
+      "reportedAt": "2026-12-17T07:37:57.348Z",
+      "verifiedAt": "2026-12-17T07:37:57.348Z"
     },
     {
       "id": "tech-cook",
@@ -280,8 +280,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:02.019Z",
-      "verifiedAt": "2026-12-17T07:31:02.019Z"
+      "reportedAt": "2026-12-17T07:37:57.362Z",
+      "verifiedAt": "2026-12-17T07:37:57.362Z"
     },
     {
       "id": "tech-bezos",
@@ -311,8 +311,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:02.168Z",
-      "verifiedAt": "2026-12-17T07:31:02.168Z"
+      "reportedAt": "2026-12-17T07:37:57.406Z",
+      "verifiedAt": "2026-12-17T07:37:57.406Z"
     },
     {
       "id": "tech-ellison",
@@ -342,8 +342,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:02.352Z",
-      "verifiedAt": "2026-12-17T07:31:02.352Z"
+      "reportedAt": "2026-12-17T07:37:57.677Z",
+      "verifiedAt": "2026-12-17T07:37:57.677Z"
     },
     {
       "id": "tech-karp",
@@ -373,8 +373,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:02.621Z",
-      "verifiedAt": "2026-12-17T07:31:02.621Z"
+      "reportedAt": "2026-12-17T07:37:57.934Z",
+      "verifiedAt": "2026-12-17T07:37:57.934Z"
     },
     {
       "id": "tech-thiel",
@@ -404,8 +404,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:02.653Z",
-      "verifiedAt": "2026-12-17T07:31:02.653Z"
+      "reportedAt": "2026-12-17T07:37:58.010Z",
+      "verifiedAt": "2026-12-17T07:37:58.010Z"
     },
     {
       "id": "tech-luckey",
@@ -435,8 +435,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:02.749Z",
-      "verifiedAt": "2026-12-17T07:31:02.749Z"
+      "reportedAt": "2026-12-17T07:37:58.026Z",
+      "verifiedAt": "2026-12-17T07:37:58.026Z"
     },
     {
       "id": "tech-mensch",
@@ -466,8 +466,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:02.886Z",
-      "verifiedAt": "2026-12-17T07:31:02.886Z"
+      "reportedAt": "2026-12-17T07:37:58.196Z",
+      "verifiedAt": "2026-12-17T07:37:58.196Z"
     },
     {
       "id": "tech-liang",
@@ -497,8 +497,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:03.054Z",
-      "verifiedAt": "2026-12-17T07:31:03.054Z"
+      "reportedAt": "2026-12-17T07:37:58.242Z",
+      "verifiedAt": "2026-12-17T07:37:58.242Z"
     },
     {
       "id": "tech-ma",
@@ -528,8 +528,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:03.254Z",
-      "verifiedAt": "2026-12-17T07:31:03.254Z"
+      "reportedAt": "2026-12-17T07:37:58.563Z",
+      "verifiedAt": "2026-12-17T07:37:58.563Z"
     },
     {
       "id": "tech-robinli",
@@ -559,8 +559,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:03.303Z",
-      "verifiedAt": "2026-12-17T07:31:03.303Z"
+      "reportedAt": "2026-12-17T07:37:58.563Z",
+      "verifiedAt": "2026-12-17T07:37:58.563Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -590,8 +590,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:03.385Z",
-      "verifiedAt": "2026-12-17T07:31:03.385Z"
+      "reportedAt": "2026-12-17T07:37:58.597Z",
+      "verifiedAt": "2026-12-17T07:37:58.597Z"
     },
     {
       "id": "tech-ccwei",
@@ -621,8 +621,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:03.554Z",
-      "verifiedAt": "2026-12-17T07:31:03.554Z"
+      "reportedAt": "2026-12-17T07:37:58.717Z",
+      "verifiedAt": "2026-12-17T07:37:58.717Z"
     },
     {
       "id": "tech-fouquet",
@@ -652,8 +652,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:03.705Z",
-      "verifiedAt": "2026-12-17T07:31:03.705Z"
+      "reportedAt": "2026-12-17T07:37:58.873Z",
+      "verifiedAt": "2026-12-17T07:37:58.873Z"
     },
     {
       "id": "tech-son",
@@ -683,8 +683,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:03.904Z",
-      "verifiedAt": "2026-12-17T07:31:03.904Z"
+      "reportedAt": "2026-12-17T07:37:59.102Z",
+      "verifiedAt": "2026-12-17T07:37:59.102Z"
     },
     {
       "id": "tech-ambani",
@@ -714,8 +714,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:04.037Z",
-      "verifiedAt": "2026-12-17T07:31:04.037Z"
+      "reportedAt": "2026-12-17T07:37:59.155Z",
+      "verifiedAt": "2026-12-17T07:37:59.155Z"
     },
     {
       "id": "tech-leejy",
@@ -745,8 +745,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:04.044Z",
-      "verifiedAt": "2026-12-17T07:31:04.044Z"
+      "reportedAt": "2026-12-17T07:37:59.242Z",
+      "verifiedAt": "2026-12-17T07:37:59.242Z"
     },
     {
       "id": "tech-durov",
@@ -776,8 +776,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-17T07:31:04.171Z",
-      "verifiedAt": "2026-12-17T07:31:04.171Z"
+      "reportedAt": "2026-12-17T07:37:59.242Z",
+      "verifiedAt": "2026-12-17T07:37:59.242Z"
     }
   ]
 }
