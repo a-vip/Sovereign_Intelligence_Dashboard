@@ -498,7 +498,8 @@ export default function EventDetailsWindow({
   };
 
   const regInfo = isRegulation ? cleanRegulationDisplay(event) : null;
-  const structuredRows = Array.isArray(event?.details?.structuredRows) && event.details.structuredRows.length > 0
+  const peopleIntel = event?.details?.peopleIntel || null;
+  const structuredRows = !peopleIntel && Array.isArray(event?.details?.structuredRows) && event.details.structuredRows.length > 0
     ? event.details.structuredRows
     : null;
   const summaryText = editDraft.summary
@@ -789,40 +790,96 @@ export default function EventDetailsWindow({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <img
                       src={event.avatarUrl}
-                      alt={event.vipName || event.title || 'Leader profile'}
+                      alt={event.vipName || event.title || 'Profile portrait'}
                       style={{
-                        width: '54px',
-                        height: '54px',
+                        width: '56px',
+                        height: '56px',
                         borderRadius: '50%',
                         objectFit: 'cover',
                         objectPosition: 'center 22%',
-                        border: '2px solid #f59e0b',
+                        border: `2px solid ${
+                          event.peopleKind === 'icc_warrant'
+                            ? '#dc2626'
+                            : event.peopleKind === 'oligarch'
+                              ? '#a855f7'
+                              : '#f59e0b'
+                        }`,
                         flexShrink: 0,
                         background: 'var(--sov-card-bg)'
                       }}
                     />
-                    <h2
-                      style={{
-                        margin: 0,
-                        fontSize: '16px',
-                        fontWeight: 700,
-                        lineHeight: 1.38,
-                        color: 'var(--sov-text)',
-                        fontFamily: 'var(--font-inter-fallback)'
-                      }}
-                    >
-                      {(event.countryCode || flagEmojiToIso2(event.title) || event.countryFlag) && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', verticalAlign: 'middle', marginRight: '7px', marginTop: '-2px' }}>
-                          <CountryFlag
-                            code={event.countryCode || flagEmojiToIso2(event.title)}
-                            emoji={event.countryFlag}
-                            country={event.countryName || event.location}
-                            size={18}
-                          />
-                        </span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0 }}>
+                      <h2
+                        style={{
+                          margin: 0,
+                          fontSize: '17.5px',
+                          fontWeight: 800,
+                          lineHeight: 1.25,
+                          color: 'var(--sov-text)',
+                          fontFamily: 'var(--font-inter-fallback)'
+                        }}
+                      >
+                        {event.peopleKind ? stripFlagEmojis(event.title || event.name) : (
+                          <>
+                            {(event.countryCode || flagEmojiToIso2(event.title) || event.countryFlag) && (
+                              <span style={{ display: 'inline-flex', alignItems: 'center', verticalAlign: 'middle', marginRight: '7px', marginTop: '-2px' }}>
+                                <CountryFlag
+                                  code={event.countryCode || flagEmojiToIso2(event.title)}
+                                  emoji={event.countryFlag}
+                                  country={event.countryName || event.location}
+                                  size={18}
+                                />
+                              </span>
+                            )}
+                            <span>{stripFlagEmojis(event.title || event.name)}</span>
+                          </>
+                        )}
+                      </h2>
+                      {event.isPeopleProfile && (
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            fontSize: '12.5px',
+                            fontWeight: event.peopleKind === 'icc_warrant' ? 700 : 600,
+                            lineHeight: 1.35,
+                            color: event.peopleKind === 'icc_warrant' ? '#ef4444' : 'var(--sov-muted)',
+                            flexWrap: 'wrap'
+                          }}
+                        >
+                          {event.peopleKind === 'oligarch' && event.companyDomain && (
+                            <img
+                              src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(event.companyDomain)}&sz=64`}
+                              alt={event.company || 'Company logo'}
+                              width={15}
+                              height={15}
+                              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                              style={{
+                                width: '15px',
+                                height: '15px',
+                                borderRadius: '3px',
+                                objectFit: 'contain',
+                                flexShrink: 0,
+                                background: '#ffffff'
+                              }}
+                            />
+                          )}
+                          {(event.peopleKind === 'vip' || event.peopleKind === 'icc_warrant') && (event.countryCode || event.countryName) && (
+                            <CountryFlag
+                              code={event.countryCode}
+                              country={event.countryName || event.location}
+                              size={14}
+                            />
+                          )}
+                          <span>
+                            {event.peopleKind === 'icc_warrant'
+                              ? (event.warrantStatusLine || 'Active Arrest Warrant Issued')
+                              : (event.personRole || event.vipRole)}
+                          </span>
+                        </div>
                       )}
-                      <span>{stripFlagEmojis(event.title || event.name)}</span>
-                    </h2>
+                    </div>
                   </div>
                 ) : (
                   <h2
@@ -855,6 +912,11 @@ export default function EventDetailsWindow({
                     <Building2 size={12} style={{ color: catColor }} />
                     <strong style={{ color: 'var(--sov-text)' }}>{dcOperator}</strong>
                     <span>· {[dcCity, dcCountry].filter(Boolean).join(', ')}</span>
+                  </div>
+                ) : event.isPeopleProfile ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
+                    <MapPin size={12} style={{ flexShrink: 0, color: 'var(--sov-accent)' }} />
+                    <span>{stripFlagEmojis(event.location || event.countryName || 'Global')}</span>
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--sov-muted)' }}>
@@ -1699,54 +1761,137 @@ export default function EventDetailsWindow({
             {/* STANDARD OSINT POLICY SIGNAL CARD */}
             {isOsintSignal && (
               <>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {(() => {
-                    let isDirectArticle = false;
-                    if (event.url) {
-                      try {
-                        const u = new URL(event.url);
-                        const p = u.pathname.replace(/\/+$/, '').toLowerCase();
-                        isDirectArticle =
-                          Boolean(p) &&
-                          p !== '/en' &&
-                          p !== '/eng' &&
-                          p !== '/pt-br' &&
-                          !u.hostname.includes('news.google.com') &&
-                          !event.url.includes('?ref=');
-                      } catch {}
-                    }
-                    const vStatus = isDirectArticle ? (event.details?.verificationStatus || 'active') : 'portal';
-                    const isVer = isDirectArticle && (vStatus === 'active' || vStatus === 'healed');
-                    return (
+                {!event.isPeopleProfile && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {(() => {
+                      let isDirectArticle = false;
+                      if (event.url) {
+                        try {
+                          const u = new URL(event.url);
+                          const p = u.pathname.replace(/\/+$/, '').toLowerCase();
+                          isDirectArticle =
+                            Boolean(p) &&
+                            p !== '/en' &&
+                            p !== '/eng' &&
+                            p !== '/pt-br' &&
+                            !u.hostname.includes('news.google.com') &&
+                            !event.url.includes('?ref=');
+                        } catch {}
+                      }
+                      const vStatus = isDirectArticle ? (event.details?.verificationStatus || 'active') : 'portal';
+                      const isVer = isDirectArticle && (vStatus === 'active' || vStatus === 'healed');
+                      return (
+                        <span
+                          style={{
+                            fontSize: '10.5px',
+                            fontFamily: 'var(--font-jetbrains-fallback)',
+                            fontWeight: 700,
+                            padding: '2px 7px',
+                            borderRadius: '4px',
+                            background: isVer ? 'rgba(16, 185, 129, 0.14)' : 'rgba(56, 189, 248, 0.12)',
+                            border: `1px solid ${isVer ? 'rgba(16, 185, 129, 0.35)' : 'rgba(56, 189, 248, 0.35)'}`,
+                            color: isVer ? 'var(--sov-emerald)' : 'var(--sov-sky)'
+                          }}
+                        >
+                          {isVer ? '✓ Verified Source' : 'Agency Portal'}
+                        </span>
+                      );
+                    })()}
+                    {adm && (
+                      <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, padding: '2px 7px', borderRadius: '4px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-accent)' }}>
+                        Admiralty {adm.grade}
+                      </span>
+                    )}
+                    {mit && (
+                      <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 600, padding: '2px 7px', borderRadius: '4px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)' }}>
+                        {mit.code}: {mit.shortLabel || mit.domain}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {peopleIntel ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      border: '1px solid var(--sov-border)',
+                      borderRadius: '10px',
+                      background: 'var(--sov-card-bg)',
+                      overflow: 'hidden'
+                    }}
+                  >
+                    <div style={{ padding: '12px 13px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, fontWeight: 500, color: 'var(--sov-text)' }}>
+                        {peopleIntel.lastSeenText}
+                      </p>
+                      {peopleIntel.nextScheduledText && (
+                        <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.45, fontWeight: 600, color: 'var(--sov-accent)' }}>
+                          {peopleIntel.nextScheduledText}
+                        </p>
+                      )}
+                    </div>
+
+                    <div
+                      style={{
+                        padding: '10px 13px',
+                        borderTop: '1px solid var(--sov-border)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '3px'
+                      }}
+                    >
+                      <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--sov-text)' }}>
+                        {peopleIntel.sourceType === 'Default' ? (
+                          <span style={{ color: 'var(--sov-muted)' }}>Default</span>
+                        ) : (
+                          <>
+                            <span style={{ color: peopleIntel.sourceType === 'Official' ? 'var(--sov-emerald)' : 'var(--sov-sky)' }}>
+                              {peopleIntel.sourceType}
+                            </span>
+                            <span style={{ color: 'var(--sov-muted)', fontWeight: 600 }}>
+                              {' '}· Confirmed {peopleIntel.confirmedAgo || 'recently'}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <p style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.5, color: 'var(--sov-muted)' }}>
+                        {peopleIntel.evidenceSummary}
+                      </p>
+                    </div>
+
+                    <div
+                      style={{
+                        padding: '8px 13px',
+                        borderTop: '1px solid var(--sov-border)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        fontSize: '11.5px',
+                        color: 'var(--sov-muted)'
+                      }}
+                    >
                       <span
                         style={{
-                          fontSize: '10.5px',
-                          fontFamily: 'var(--font-jetbrains-fallback)',
-                          fontWeight: 700,
-                          padding: '2px 7px',
-                          borderRadius: '4px',
-                          background: isVer ? 'rgba(16, 185, 129, 0.14)' : 'rgba(56, 189, 248, 0.12)',
-                          border: `1px solid ${isVer ? 'rgba(16, 185, 129, 0.35)' : 'rgba(56, 189, 248, 0.35)'}`,
-                          color: isVer ? 'var(--sov-emerald)' : 'var(--sov-sky)'
+                          width: '7px',
+                          height: '7px',
+                          borderRadius: '50%',
+                          flexShrink: 0,
+                          background:
+                            peopleIntel.confidence === 'High'
+                              ? '#10b981'
+                              : peopleIntel.confidence === 'Medium'
+                                ? '#f59e0b'
+                                : '#94a3b8'
                         }}
-                      >
-                        {isVer ? '✓ Verified Source' : 'Agency Portal'}
+                      />
+                      <span>
+                        <strong style={{ color: 'var(--sov-text)', fontWeight: 600 }}>{peopleIntel.confidence} confidence</strong>
+                        {' '}· Updated {peopleIntel.updatedAgo || 'recently'}
                       </span>
-                    );
-                  })()}
-                  {adm && (
-                    <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, padding: '2px 7px', borderRadius: '4px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-accent)' }}>
-                      Admiralty {adm.grade}
-                    </span>
-                  )}
-                  {mit && (
-                    <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 600, padding: '2px 7px', borderRadius: '4px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)' }}>
-                      {mit.code}: {mit.shortLabel || mit.domain}
-                    </span>
-                  )}
-                </div>
-
-                {structuredRows ? (
+                    </div>
+                  </div>
+                ) : structuredRows ? (
                   <div
                     style={{
                       display: 'flex',

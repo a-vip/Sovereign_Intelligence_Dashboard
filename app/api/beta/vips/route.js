@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { WORLD_LEADERS_ROSTER, formatTimeAgo } from '@/lib/vipRosters';
+import { WORLD_LEADERS_ROSTER, formatTimeAgo, formatRelativeLong } from '@/lib/vipRosters';
 import LOCAL_VIP_SNAPSHOT from '@/data/vipLocations.json';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +19,7 @@ export async function GET() {
     } else {
       try {
         const remoteRes = await fetch(REMOTE_SNAPSHOT_URL, {
-          headers: { 'User-Agent': 'SovereignObservatory/2.6' },
+          headers: { 'User-Agent': 'SovereignObservatory/2.8' },
           signal: AbortSignal.timeout(2500),
           cache: 'no-store'
         });
@@ -41,7 +41,12 @@ export async function GET() {
     const vips = WORLD_LEADERS_ROSTER.map((leader) => {
       const rec = byId.get(leader.id);
       const verifiedAt = rec?.verifiedAt || updatedIso;
-      const reportedAt = rec?.reportedAt || verifiedAt;
+      const confirmedAt = rec?.confirmedAt || (rec?.sourceType && rec.sourceType !== 'Default' ? rec.reportedAt : null);
+      const defaultDisplay = leader.seatVenue ? `${leader.seatVenue}, ${leader.capital}` : leader.capital;
+      const displayLocation = rec?.displayLocation || rec?.locationName || defaultDisplay;
+      const sourceType = rec?.sourceType || 'Default';
+      const confidence = rec?.confidence || (sourceType === 'Default' ? 'Low' : 'Medium');
+
       return {
         id: leader.id,
         name: leader.name,
@@ -50,21 +55,31 @@ export async function GET() {
         avatarUrl: `/api/beta/vip-avatar?slug=${encodeURIComponent(leader.wikiSlug)}`,
         role: leader.role,
         country: leader.country,
+        countryCode: rec?.countryCode || leader.countryCode,
+        seatVenue: leader.seatVenue,
+        venueName: rec?.venueName ?? (sourceType === 'Default' ? leader.seatVenue : null),
+        cityCountry: rec?.cityCountry || rec?.locationName || leader.capital,
+        displayLocation,
+        locationName: displayLocation,
+        locationPrecision: rec?.locationPrecision || (sourceType === 'Default' ? 'default' : 'city'),
         lat: Number.isFinite(Number(rec?.lat)) ? Number(rec.lat) : leader.lat,
         lon: Number.isFinite(Number(rec?.lon)) ? Number(rec.lon) : leader.lon,
-        locationName: rec?.locationName || leader.capital,
         locationMode: rec?.locationMode || 'official_seat_baseline',
-        status: rec?.status || 'Official Seat',
+        lastSeenText: rec?.lastSeenText || 'Unable to determine current location.',
+        nextScheduledText: rec?.nextScheduledText || null,
+        sourceType,
         sourceName: rec?.sourceName || new URL(leader.officialUrl).hostname.replace(/^www\./, ''),
         source: rec?.sourceName || 'Verified Tier-1 Sources + Official Registry',
         sourceUrl: rec?.sourceUrl || leader.officialUrl,
         headline: rec?.headline || null,
-        reportedAt,
+        evidenceSummary: rec?.evidenceSummary || 'No recent public confirmation',
+        confidence,
+        confirmedAt,
+        confirmedAgo: confirmedAt ? formatRelativeLong(confirmedAt) : null,
+        reportedAt: confirmedAt || verifiedAt,
         verifiedAt,
         updatedAt: verifiedAt,
-        updatedAgo: formatTimeAgo(verifiedAt),
-        reportedAgo: formatTimeAgo(reportedAt),
-        provenance: rec?.provenance || `Verified against official seat and Tier-1 news outlets (${formatTimeAgo(verifiedAt)}).`
+        updatedAgo: formatRelativeLong(verifiedAt)
       };
     });
 
@@ -74,8 +89,9 @@ export async function GET() {
       {
         success: true,
         beta: true,
-        source: 'Tier-1 Verified News & Official Seat Engine (6h Automated Workflow)',
+        source: 'Tier-1 Verified News & Official Seat Engine (4h Automated Workflow)',
         verifiedTravelCount,
+        confirmedCount: vips.filter((v) => v.sourceType !== 'Default').length,
         totalTracked: vips.length,
         updatedAt: updatedIso,
         updatedAgo: formatTimeAgo(updatedIso),

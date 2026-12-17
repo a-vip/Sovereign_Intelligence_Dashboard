@@ -416,11 +416,6 @@ export function buildBetaEventPayload(kind, item) {
   if (kind === 'vip' || kind === 'oligarch' || kind === 'icc_warrant') {
     const isOligarch = kind === 'oligarch';
     const isIcc = kind === 'icc_warrant';
-    const verifiedLine = item.updatedAgo
-      ? `${item.updatedAgo}${item.reportedAt ? ` (${String(item.reportedAt).slice(0, 10)})` : ''}`
-      : item.reportedAt
-        ? String(item.reportedAt).slice(0, 10)
-        : 'Current Watchlist';
     const primarySource = isIcc
       ? (item.sourceName || 'International Criminal Court (icc-cpi.int)')
       : (item.sourceName || item.source || 'Verified Tier-1 News Monitor');
@@ -428,34 +423,75 @@ export function buildBetaEventPayload(kind, item) {
       ? (item.sourceUrl || item.iccUrl || 'https://www.icc-cpi.int/cases')
       : (item.sourceUrl || `https://news.google.com/search?q=${encodeURIComponent(item.name || '')}`);
 
-    const structuredRows = isIcc
-      ? [
-          { label: 'Subject / Role', value: `${item.name || 'Subject'}${item.role ? ` · ${item.role}` : ''}` },
-          { label: 'Warrant Status', value: item.warrantStatus || 'ICC Arrest Warrant', accent: '#ef4444' },
-          { label: 'Case / Date', value: `${item.caseNumber || 'ICC'}${item.warrantDate ? ` (${item.warrantDate})` : ''}` },
-          item.situation ? { label: 'ICC Situation', value: item.situation } : null,
-          item.charges ? { label: 'Alleged Charges', value: item.charges } : null,
-          { label: 'Last Known Location', value: item.locationName || item.country || 'International' },
-          { label: 'Last Verified', value: verifiedLine },
-          item.headline ? { label: 'Evidence Headline', value: item.headline } : null
-        ].filter(Boolean)
-      : [
-          { label: isOligarch ? 'Principal / Executive' : 'Leader / Official', value: `${item.name || 'Principal'}${item.role ? ` · ${item.role}` : ''}` },
-          { label: 'Tracked Location', value: item.locationName || item.country || 'Global' },
-          item.status ? { label: 'Posture / Status', value: item.status, accent: '#f59e0b' } : null,
-          { label: 'Last Verified', value: verifiedLine },
-          item.provenance ? { label: 'Provenance', value: item.provenance } : null,
-          item.headline ? { label: 'Evidence Headline', value: item.headline } : null
-        ].filter(Boolean);
+    if (isIcc) {
+      const iccRows = [
+        { label: 'Subject / Role', value: `${item.name || 'Subject'}${item.role ? ` · ${item.role}` : ''}` },
+        { label: 'Case / Date', value: `${item.caseNumber || 'ICC'}${item.warrantDate ? ` (${item.warrantDate})` : ''}` },
+        item.situation ? { label: 'ICC Situation', value: item.situation } : null,
+        item.charges ? { label: 'Alleged Charges', value: item.charges } : null,
+        { label: 'Last Known Location', value: item.locationName || item.country || 'International' }
+      ].filter(Boolean);
 
-    const summaryText = structuredRows.map((r) => `${r.label}: ${r.value}`).join('\n');
+      return {
+        id: item.id,
+        title: item.name || 'ICC Subject',
+        isPeopleProfile: true,
+        peopleKind: 'icc_warrant',
+        personRole: item.role || '',
+        warrantStatusLine: item.warrantStatus || 'Active Arrest Warrant Issued',
+        countryCode: item.countryCode || null,
+        countryName: item.country || '',
+        category: 'Conflict',
+        severity: 5,
+        location: item.locationName || item.country || 'International',
+        lat: item.lat,
+        lon: item.lon,
+        avatarUrl: item.avatarUrl || null,
+        vipName: item.name,
+        vipRole: item.role,
+        source: primarySource,
+        url: resolvedUrl,
+        timestamp: item.verifiedAt || item.updatedAt || new Date().toISOString(),
+        isBetaOverlay: true,
+        details: {
+          domainPillar: `ICC Arrest Warrant · ${item.caseNumber || 'Rome Statute'}`,
+          source: primarySource,
+          structuredRows: iccRows,
+          summary: iccRows.map((r) => `${r.label}: ${r.value}`).join('\n')
+        }
+      };
+    }
+
+    const displayLocation = item.displayLocation || item.locationName || item.country || 'Global';
+    const lastSeenText = item.lastSeenText || 'Unable to determine current location.';
+    const nextScheduledText = item.nextScheduledText || null;
+    const sourceType = item.sourceType || 'Default';
+    const confirmedAgo = item.confirmedAgo || null;
+    const evidenceSummary = item.evidenceSummary || 'No recent public confirmation';
+    const confidence = item.confidence || (sourceType === 'Default' ? 'Low' : 'Medium');
+    const updatedAgo = item.updatedAgo || 'recently';
+
+    const summaryFallback = [
+      lastSeenText,
+      nextScheduledText,
+      sourceType === 'Default' ? 'Default' : `${sourceType} · Confirmed ${confirmedAgo || 'recently'}`,
+      evidenceSummary,
+      `${confidence} confidence · Updated ${updatedAgo}`
+    ].filter(Boolean).join('\n');
 
     return {
       id: item.id,
-      title: isIcc ? `⚖️ ${item.name} — ${item.warrantStatus || 'ICC Warrant'}` : `${item.name} — ${item.role}`,
-      category: isIcc ? 'Conflict' : isOligarch ? 'Economic' : 'Political',
-      severity: isIcc ? 5 : isOligarch ? 3 : item.locationMode === 'verified_travel' ? 3 : 2,
-      location: item.locationName || item.country || 'Global',
+      title: item.name || 'Principal',
+      isPeopleProfile: true,
+      peopleKind: kind,
+      personRole: item.role || '',
+      company: item.company || null,
+      companyDomain: item.companyDomain || null,
+      countryCode: item.countryCode || null,
+      countryName: item.country || '',
+      category: isOligarch ? 'Economic' : 'Political',
+      severity: isOligarch ? 3 : item.locationMode === 'verified_travel' ? 3 : 2,
+      location: displayLocation,
       lat: item.lat,
       lon: item.lon,
       avatarUrl: item.avatarUrl || null,
@@ -463,17 +499,25 @@ export function buildBetaEventPayload(kind, item) {
       vipRole: item.role,
       source: primarySource,
       url: resolvedUrl,
-      timestamp: item.verifiedAt || item.updatedAt || new Date().toISOString(),
+      timestamp: item.confirmedAt || item.verifiedAt || item.updatedAt || new Date().toISOString(),
       isBetaOverlay: true,
       details: {
-        domainPillar: isIcc
-          ? `Beta: ICC Arrest Warrants (${item.caseNumber || 'Rome Statute'})`
-          : isOligarch
-            ? 'Beta: Tech & AI Power Brokers'
-            : 'Beta: World Leaders / VIPs',
+        domainPillar: isOligarch ? 'Beta: Tech & AI Power Brokers' : 'Beta: World Leaders / VIPs',
         source: primarySource,
-        structuredRows,
-        summary: summaryText
+        peopleIntel: {
+          displayLocation,
+          venueName: item.venueName || null,
+          lastSeenText,
+          nextScheduledText,
+          sourceType,
+          confirmedAt: item.confirmedAt || null,
+          confirmedAgo,
+          evidenceSummary,
+          confidence,
+          verifiedAt: item.verifiedAt || item.updatedAt || new Date().toISOString(),
+          updatedAgo
+        },
+        summary: summaryFallback
       }
     };
   }

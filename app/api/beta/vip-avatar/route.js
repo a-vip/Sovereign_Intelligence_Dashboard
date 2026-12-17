@@ -3,23 +3,18 @@ import { ALL_VIP_SLUGS, ICC_WARRANT_SLUGS } from '@/lib/vipRosters';
 
 const ICC_SLUG_SET = new Set(ICC_WARRANT_SLUGS);
 
-function buildIccWarrantBadgeSvg(slug) {
-  const parts = String(slug || 'IC').replace(/[().]/g, '').split('_').filter(Boolean);
-  const initials = parts.length >= 2
-    ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
-    : String(parts[0] || 'IC').slice(0, 2).toUpperCase();
+function buildIccWarrantBadgeSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
   <defs>
-    <radialGradient id="iccBg" cx="50%" cy="40%" r="70%">
-      <stop offset="0%" stop-color="#3b0a14"/>
+    <radialGradient id="iccSilBg" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#1e293b"/>
       <stop offset="100%" stop-color="#0f172a"/>
     </radialGradient>
   </defs>
-  <rect width="240" height="240" fill="url(#iccBg)"/>
-  <circle cx="120" cy="120" r="108" fill="none" stroke="#dc2626" stroke-width="5" opacity="0.85"/>
-  <path d="M120 42 V92 M94 56 H146 M94 56 L82 82 H106 Z M146 56 L134 82 H158 Z" stroke="#fca5a5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
-  <text x="120" y="154" text-anchor="middle" fill="#ffffff" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="2">${initials}</text>
-  <text x="120" y="190" text-anchor="middle" fill="#f87171" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">ICC WARRANT</text>
+  <rect width="240" height="240" fill="url(#iccSilBg)"/>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#dc2626" stroke-width="5" opacity="0.82"/>
+  <circle cx="120" cy="92" r="38" fill="#64748b"/>
+  <path d="M52 212 C56 164 84 146 120 146 C156 146 184 164 188 212 Z" fill="#64748b"/>
 </svg>`;
 }
 
@@ -66,12 +61,14 @@ async function fetchWithRetry(url, options, maxAttempts = 3) {
   return lastRes;
 }
 
-// Verified, authentic portrait URLs for slugs whose English Wikipedia summary lacks an image
+// Verified, authentic portrait URLs (official ICC Flickr, Wikimedia Commons, Britannica)
 const DIRECT_PORTRAIT_URLS = {
   'C._C._Wei': 'https://commons.wikimedia.org/wiki/Special:FilePath/2026_C._C._Wei_(cropped).jpg?width=260',
   'Christophe_Fouquet': 'https://commons.wikimedia.org/wiki/Special:FilePath/Ursula_von_der_Leyen_%26_Christophe_Fouquet_-_2025.jpg?width=260',
   'David_Sanakoev': 'https://commons.wikimedia.org/wiki/Special:FilePath/David_Sanakoev_cropped.jpg?width=260',
-  'Joseph_Kony': 'https://cdn.britannica.com/09/232209-050-C8E833FE/Ugandan-rebel-Joseph-Kony-2006.jpg'
+  'Joseph_Kony': 'https://cdn.britannica.com/09/232209-050-C8E833FE/Ugandan-rebel-Joseph-Kony-2006.jpg',
+  'Ahmad_Harun': 'https://live.staticflickr.com/2551/3983446148_739cda7934_n.jpg',
+  'Khaled_Mohamed_Ali_El_Hishri': 'https://live.staticflickr.com/65535/54961619590_1c7d777ac6_n.jpg'
 };
 
 async function resolveWikipediaThumbUrl(slug, headers) {
@@ -194,6 +191,15 @@ export async function GET(request) {
 
     const negAt = negativeCache.get(slug);
     if (negAt && now - negAt < NEGATIVE_CACHE_TTL_MS) {
+      if (ICC_SLUG_SET.has(slug)) {
+        return new NextResponse(buildIccWarrantBadgeSvg(), {
+          status: 200,
+          headers: {
+            'Content-Type': 'image/svg+xml; charset=utf-8',
+            'Cache-Control': 'public, s-maxage=3600, max-age=3600'
+          }
+        });
+      }
       return NextResponse.json({ error: 'No portrait thumbnail available' }, {
         status: 404,
         headers: { 'Cache-Control': 'public, s-maxage=3600, max-age=3600' }
@@ -211,7 +217,7 @@ export async function GET(request) {
     const result = await pending;
     if (result.status !== 200) {
       if (ICC_SLUG_SET.has(slug)) {
-        const svg = buildIccWarrantBadgeSvg(slug);
+        const svg = buildIccWarrantBadgeSvg();
         return new NextResponse(svg, {
           status: 200,
           headers: {

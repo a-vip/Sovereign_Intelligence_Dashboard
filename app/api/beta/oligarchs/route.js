@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { TECH_OLIGARCHS_ROSTER, formatTimeAgo } from '@/lib/vipRosters';
+import { TECH_OLIGARCHS_ROSTER, formatTimeAgo, formatRelativeLong } from '@/lib/vipRosters';
 import LOCAL_OLIGARCH_SNAPSHOT from '@/data/techOligarchsLocations.json';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +19,7 @@ export async function GET() {
     } else {
       try {
         const remoteRes = await fetch(REMOTE_SNAPSHOT_URL, {
-          headers: { 'User-Agent': 'SovereignObservatory/2.6' },
+          headers: { 'User-Agent': 'SovereignObservatory/2.8' },
           signal: AbortSignal.timeout(2500),
           cache: 'no-store'
         });
@@ -41,7 +41,12 @@ export async function GET() {
     const oligarchs = TECH_OLIGARCHS_ROSTER.map((person) => {
       const rec = byId.get(person.id);
       const verifiedAt = rec?.verifiedAt || updatedIso;
-      const reportedAt = rec?.reportedAt || verifiedAt;
+      const confirmedAt = rec?.confirmedAt || (rec?.sourceType && rec.sourceType !== 'Default' ? rec.reportedAt : null);
+      const defaultDisplay = person.seatVenue ? `${person.seatVenue}, ${person.capital}` : person.capital;
+      const displayLocation = rec?.displayLocation || rec?.locationName || defaultDisplay;
+      const sourceType = rec?.sourceType || 'Default';
+      const confidence = rec?.confidence || (sourceType === 'Default' ? 'Low' : 'Medium');
+
       return {
         id: person.id,
         name: person.name,
@@ -49,22 +54,34 @@ export async function GET() {
         wikiSlug: person.wikiSlug,
         avatarUrl: `/api/beta/vip-avatar?slug=${encodeURIComponent(person.wikiSlug)}`,
         role: person.role,
+        company: rec?.company || person.company,
+        companyDomain: rec?.companyDomain || person.companyDomain,
         country: person.country,
+        countryCode: rec?.countryCode || person.countryCode,
+        seatVenue: person.seatVenue,
+        venueName: rec?.venueName ?? (sourceType === 'Default' ? person.seatVenue : null),
+        cityCountry: rec?.cityCountry || rec?.locationName || person.capital,
+        displayLocation,
+        locationName: displayLocation,
+        locationPrecision: rec?.locationPrecision || (sourceType === 'Default' ? 'default' : 'city'),
         lat: Number.isFinite(Number(rec?.lat)) ? Number(rec.lat) : person.lat,
         lon: Number.isFinite(Number(rec?.lon)) ? Number(rec.lon) : person.lon,
-        locationName: rec?.locationName || person.capital,
         locationMode: rec?.locationMode || 'official_seat_baseline',
-        status: rec?.status || 'Executive HQ',
+        lastSeenText: rec?.lastSeenText || 'Unable to determine current location.',
+        nextScheduledText: rec?.nextScheduledText || null,
+        sourceType,
         sourceName: rec?.sourceName || new URL(person.officialUrl).hostname.replace(/^www\./, ''),
         source: rec?.sourceName || 'Verified Tier-1 Tech & Business Press',
         sourceUrl: rec?.sourceUrl || person.officialUrl,
         headline: rec?.headline || null,
-        reportedAt,
+        evidenceSummary: rec?.evidenceSummary || 'No recent public confirmation',
+        confidence,
+        confirmedAt,
+        confirmedAgo: confirmedAt ? formatRelativeLong(confirmedAt) : null,
+        reportedAt: confirmedAt || verifiedAt,
         verifiedAt,
         updatedAt: verifiedAt,
-        updatedAgo: formatTimeAgo(verifiedAt),
-        reportedAgo: formatTimeAgo(reportedAt),
-        provenance: rec?.provenance || `Verified executive HQ / travel location (${formatTimeAgo(verifiedAt)}).`
+        updatedAgo: formatRelativeLong(verifiedAt)
       };
     });
 
@@ -74,8 +91,9 @@ export async function GET() {
       {
         success: true,
         beta: true,
-        source: 'Tier-1 Verified Tech & AI Press Engine (6h Automated Workflow)',
+        source: 'Tier-1 Verified Tech & AI Press Engine (4h Automated Workflow)',
         verifiedTravelCount,
+        confirmedCount: oligarchs.filter((v) => v.sourceType !== 'Default').length,
         totalTracked: oligarchs.length,
         updatedAt: updatedIso,
         updatedAgo: formatTimeAgo(updatedIso),

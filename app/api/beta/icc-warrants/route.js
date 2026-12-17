@@ -9,6 +9,20 @@ const REMOTE_ICC_URL =
 const CACHE_TTL_MS = 10 * 60 * 1000;
 let iccCache = { fetchedAt: 0, payload: null };
 
+function inferCountryCode(countryStr = '') {
+  const c = String(countryStr || '').toLowerCase();
+  if (c.includes('israel')) return 'il';
+  if (c.includes('russia')) return 'ru';
+  if (c.includes('afghanistan')) return 'af';
+  if (c.includes('sudan')) return 'sd';
+  if (c.includes('uganda')) return 'ug';
+  if (c.includes('myanmar')) return 'mm';
+  if (c.includes('philippines')) return 'ph';
+  if (c.includes('libya')) return 'ly';
+  if (c.includes('georgia')) return 'ge';
+  return null;
+}
+
 export async function GET() {
   try {
     const now = Date.now();
@@ -19,7 +33,7 @@ export async function GET() {
     } else {
       try {
         const res = await fetch(REMOTE_ICC_URL, {
-          headers: { 'User-Agent': 'SovereignObservatory/2.7 (+https://app.sovdash.com)' },
+          headers: { 'User-Agent': 'SovereignObservatory/2.8 (+https://app.sovdash.com)' },
           signal: AbortSignal.timeout(2800),
           cache: 'no-store'
         });
@@ -41,12 +55,12 @@ export async function GET() {
       const reportedAt = w.reportedAt || verifiedAt;
       return {
         ...w,
+        countryCode: w.countryCode || inferCountryCode(w.country),
         avatarUrl: `/api/beta/vip-avatar?slug=${encodeURIComponent(w.wikiSlug)}`,
         verifiedAt,
         updatedAt: verifiedAt,
         updatedAgo: formatTimeAgo(verifiedAt),
-        reportedAgo: formatTimeAgo(reportedAt),
-        provenance: `${w.warrantStatus} · ${w.caseNumber} (${w.warrantDate}). Verified ${formatTimeAgo(verifiedAt)} via ${w.sourceName || 'ICC'}.`
+        reportedAgo: formatTimeAgo(reportedAt)
       };
     });
 
