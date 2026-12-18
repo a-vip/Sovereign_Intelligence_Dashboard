@@ -1,10 +1,664 @@
 {
-  "updatedAt": "2026-12-18T20:31:43.271Z",
+  "updatedAt": "2026-12-18T23:54:26.653Z",
   "eventCount": 650,
   "rssCount": 220,
-  "d7Count": 561,
+  "d7Count": 583,
   "d21Count": 650,
   "events": [
+    {
+      "id": "10b408962f26af0ccf311fffc3bc5951",
+      "title": "Lula expected to name Audo Faleiro as Brazil's foreign minister, sources say",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y6poccci2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:50:12.000Z",
+      "original_post_time": "2026-12-18T23:50:12.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Brasília, Brazil",
+      "lat": -15.7975,
+      "lon": -47.8919,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihrxdch6zcadglwftkqobzoclysaaryq2xzw5m75ftwy663xlutdy@jpeg",
+          "caption": "Lula expected to name Audo Faleiro as Brazil's foreign minister, sources say"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4lm6kCh",
+        "sourceChannel": "x_osint",
+        "summary": "Brazilian President Luiz Inacio ​Lula da Silva is expected to name ‌ambassador Audo Faleiro as foreign minister for his next term starting in January, two people close ​to the matter told Reuters on ​Friday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihrxdch6zcadglwftkqobzoclysaaryq2xzw5m75ftwy663xlutdy@jpeg",
+            "caption": "Lula expected to name Audo Faleiro as Brazil's foreign minister, sources say"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "6ccee3ce4ff3fc69b8a24956641f31fb",
+      "title": "Russia says trading curbs will limit impact of US banks' share sales",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y6gphn2i2o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:45:11.000Z",
+      "original_post_time": "2026-12-18T23:45:11.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifjqph4hldashnrdml52dlncnudajo5a7oukorb5wabhr63y4jply@jpeg",
+          "caption": "Russia says trading curbs will limit impact of US banks' share sales"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4jP6L71",
+        "sourceChannel": "x_osint",
+        "summary": "Russian Central Bank Governor Elvira Nabiullina said on Friday that restrictions on trading shares held by foreign investors would prevent the sale of ​billions of dollars' worth of Russian equities by US banks from putting ‌pressure on the country's stock market.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifjqph4hldashnrdml52dlncnudajo5a7oukorb5wabhr63y4jply@jpeg",
+            "caption": "Russia says trading curbs will limit impact of US banks' share sales"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "003fabb60271300786c95075bcb8977f",
+      "title": "Brazil sees 2027 opening to trim costly floating-rate debt",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y65twlfv2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:40:14.000Z",
+      "original_post_time": "2026-12-18T23:40:14.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Brasília, Brazil",
+      "lat": -15.7975,
+      "lon": -47.8919,
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4D8UGkv",
+        "sourceChannel": "x_osint",
+        "summary": "Brazil's Treasury sees an opportunity in 2027 to reduce its heavy reliance on ‌floating-rate debt as maturing bonds offer opportunities to reshape its borrowing, though fiscal pressures could complicate the effort.",
+        "media": [],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "90800e5c165385e426d3fa3a77d8df74",
+      "title": "US making 'significant oversight changes' after aviation telecom outage",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y5uoy6ws2g",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:35:07.000Z",
+      "original_post_time": "2026-12-18T23:35:07.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiav4ecqbg3eaat4yjpvreucosnletlreimjstjxue7acaxc6f7rba@jpeg",
+          "caption": "US making 'significant oversight changes' after aviation telecom outage"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4u57hB6",
+        "sourceChannel": "x_osint",
+        "summary": "US Transportation Secretary Sean Duffy on Friday said the government is improving oversight after a ​telecom outage led to a nearly five-hour nationwide ground stop that caused ‌more than 18,000 canceled flights and disrupted 1.5 million passengers on November 13.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiav4ecqbg3eaat4yjpvreucosnletlreimjstjxue7acaxc6f7rba@jpeg",
+            "caption": "US making 'significant oversight changes' after aviation telecom outage"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "0ae075119f055e00e487800c8ede827b",
+      "title": "US agrees to extend Trump tariff refunds for smaller importers",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y5mkijmj24",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:30:34.000Z",
+      "original_post_time": "2026-12-18T23:30:34.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiedrlyuxab2tezbvisazzlnbmi36blc75abffy22nriemftkgtilm@jpeg",
+          "caption": "US agrees to extend Trump tariff refunds for smaller importers"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4jKMsYp",
+        "sourceChannel": "x_osint",
+        "summary": "The Trump administration agreed on Friday to begin processing potentially billions of dollars ​in refunds for smaller importers excluded from earlier reimbursements for tariff payments that the ‌US Supreme Court said were illegally collected.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiedrlyuxab2tezbvisazzlnbmi36blc75abffy22nriemftkgtilm@jpeg",
+            "caption": "US agrees to extend Trump tariff refunds for smaller importers"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "fa9b318b7cabc6e81a52ba81a63a1103",
+      "title": "US judge strikes down Trump policy of holding migrants at Guantanamo Bay",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y5ctpgwx2l",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:25:08.000Z",
+      "original_post_time": "2026-12-18T23:25:08.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibup46kmyw5z6cqhscq6xbgjd7ekerscyjnd2snasxndl2cxgbxra@jpeg",
+          "caption": "US judge strikes down Trump policy of holding migrants at Guantanamo Bay"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4AUf7jI",
+        "sourceChannel": "x_osint",
+        "summary": "A judge ruled on Friday that President Donald Trump's administration violated federal law by holding migrants designated for deportation at the US Navy ​base at Guantanamo Bay, Cuba.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibup46kmyw5z6cqhscq6xbgjd7ekerscyjnd2snasxndl2cxgbxra@jpeg",
+            "caption": "US judge strikes down Trump policy of holding migrants at Guantanamo Bay"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "dd030d3124e07d4a5355eecfb8aa50c8",
+      "title": "US retailers must identify origins of some beef under farm bill",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y4r4d6gh24",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:15:13.000Z",
+      "original_post_time": "2026-12-18T23:15:13.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibzd2s53nzobom25mbfqen6aolzadlhpqfdvlozfnhma6yuiebzpu@jpeg",
+          "caption": "US retailers must identify origins of some beef under farm bill"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3W3F41e",
+        "sourceChannel": "x_osint",
+        "summary": "US retailers will be required to identify the ​country of origin of some beef under a farm bill the Senate passed on Friday, though a group of ‌ranchers said lawmakers did not go far enough to inform consumers because most products will remain unlabeled.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibzd2s53nzobom25mbfqen6aolzadlhpqfdvlozfnhma6yuiebzpu@jpeg",
+            "caption": "US retailers must identify origins of some beef under farm bill"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "bfc5602f6333a22b79ea0451707c5afc",
+      "title": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4y4i43gk42q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T23:10:11.000Z",
+      "original_post_time": "2026-12-18T23:10:11.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Sanaa, Yemen",
+      "lat": 15.3694,
+      "lon": 44.191,
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4DseSOP",
+        "sourceChannel": "x_osint",
+        "summary": "Yemen's Iran-aligned Houthis said on Friday they had carried out attacks on oil and gas facilities and power ​stations across Saudi Arabia, including in Riyadh, Jazan and the oil-rich ‌Eastern Province.",
+        "media": [],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "5626207bf41182cc166b127fadf96a06",
+      "title": "US soldier convicted of wire fraud in case involving Polymarket bets on Maduro’s ouster in Venezuela",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4y3oenovq22",
+      "source": "@AP",
+      "timestamp": "2026-12-18T22:55:47.000Z",
+      "original_post_time": "2026-12-18T22:55:47.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifup6lire6i62khgtrlyve4l3xdwsjwvm5rklqrsoay46lfslrpii@jpeg",
+          "caption": "US soldier convicted of wire fraud in case involving Polymarket bets on Maduro’s ouster in Venezuela"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4ANxIho",
+        "sourceChannel": "x_osint",
+        "summary": "An Army soldier on the team that captured ex-Venezuelan President Nicolás Maduro has been convicted of wire fraud in a case involving accusations that he used inside knowledge to win $400,000 in Polymarket bets involving Maduro’s downfall.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifup6lire6i62khgtrlyve4l3xdwsjwvm5rklqrsoay46lfslrpii@jpeg",
+            "caption": "US soldier convicted of wire fraud in case involving Polymarket bets on Maduro’s ouster in Venezuela"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-c1ddfa2555298d78d509d847491fadc7",
+      "title": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal",
+      "url": "https://www.channelnewsasia.com/world/megaspeed-indonesia-us-blacklist-nvidia-6726436",
+      "source": "Channel NewsAsia Tech & Policy",
+      "timestamp": "2026-12-18T22:52:03.000Z",
+      "original_post_time": "2026-12-18T22:52:03.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "The move comes just weeks after the US added Megaspeed's Singapore, Malaysia and Thailand divisions to the Entity List, which effectively bars companies from receiving advanced US technology.",
+        "source": "Channel NewsAsia Tech & Policy",
+        "sid": "cna-asia",
+        "domainPillar": "Compute & Semiconductors",
+        "mitRisk": {
+          "code": "D6",
+          "id": "socioeconomic-environmental",
+          "label": "Socioeconomic & Environmental",
+          "shortLabel": "Socioecon & Energy",
+          "color": "#facc15",
+          "causalIntent": "Structural / Economic",
+          "timing": "Pre- & Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://dam.mediacorp.sg/image/upload/s--D9byvvD9--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2025-01-15t173151z_2_lynxmpel0e0q7_rtroptp_3_usa-china-biotechnology.jpg?itok=mlKou1On",
+            "caption": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://dam.mediacorp.sg/image/upload/s--D9byvvD9--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2025-01-15t173151z_2_lynxmpel0e0q7_rtroptp_3_usa-china-biotechnology.jpg?itok=mlKou1On",
+          "caption": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal"
+        }
+      ]
+    },
+    {
+      "id": "3fca259d75be77318152ab58d7f46b53",
+      "title": "❗Russian Pantsir-S1 air defense systems were seen firing missiles near the Kerch Bridge and Taman as drones approached the area.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n4y36hu5w22z",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-18T22:46:54.385Z",
+      "original_post_time": "2026-12-18T22:46:54.385Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "The bridge appears to be a target for a second consecutive night after reports of at least five hits on its railway arch yesterday. #Ukraine",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "50ad64ac567ea9779f2e2de31ec478e6",
+      "title": "🇺🇸 - CVN-73 at golden hour, seen from the door of an SH-60 Seahawk.",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9RME9OWW1GV01fZ2JmdjUwV1p0VF91YWNzV3lWMEl1d1JDY3YzNTVhaTF6cVZBRi1mT0pnY3RRM3U3N2xPYUhQbk5vZ0ZTVkpvY1pKYXp3SzcwT0dIV0R2eTZYSUtSbEE?oc=5",
+      "source": "@officialrnintel",
+      "timestamp": "2026-12-18T22:30:12.000Z",
+      "original_post_time": "2026-12-18T22:30:12.000Z",
+      "category": "Surveillance",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@officialrnintel",
+        "socialHandle": "@officialrnintel",
+        "sourceChannel": "x_osint",
+        "summary": "While the rest of the world's \"navies\" are regional hobbies, USS George Washington powers through Japanese waters, half a world away from home.",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
+      }
+    },
+    {
+      "id": "usgs-us7000u76p",
+      "title": "M5.6 Earthquake — 244 km N of Saipan, Northern Mariana Islands",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p",
+      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
+      "timestamp": "2026-12-18T22:28:12.078Z",
+      "original_post_time": "2026-12-18T22:28:12.078Z",
+      "category": "Disaster",
+      "severity": 3,
+      "location": "244 km N of Saipan, Northern Mariana Islands",
+      "lat": 17.4092,
+      "lon": 145.9585,
+      "details": {
+        "domainPillar": "Seismic & Geophysical Disaster",
+        "source": "US Geological Survey (earthquake.usgs.gov)",
+        "summary": "Magnitude 5.6 earthquake recorded 244 km N of Saipan, Northern Mariana Islands at 112.6 km depth. Alert level: GREEN."
+      }
+    },
+    {
+      "id": "35e94c42c994a4ea0ea45b6b27524077",
+      "title": "🦩❗One suspected Ukrainian FP-5 Flamingo cruise missile was detected again southwest of Perm.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n4xyx7eiac2z",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-18T22:07:03.118Z",
+      "original_post_time": "2026-12-18T22:07:03.118Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "A second missile may have been shot down near Votkinsk, but this interception remains unconfirmed. #Russia",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "9b79c1b4283143a572ddb3b09de1418e",
+      "title": "More explosions in Rostov, Russia. Multiple fires can be seen. #Russia",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n4xxvbgtxc2z",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-18T21:48:04.442Z",
+      "original_post_time": "2026-12-18T21:48:04.442Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidbsyyacatbzxam2tid2x2wgioxv667mptdk7hs6zpzxlcq5nfewm/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidbsyyacatbzxam2tid2x2wgioxv667mptdk7hs6zpzxlcq5nfewm/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "More explosions in Rostov, Russia. Multiple fires can be seen. #Russia Reported via @NOELreports in Moscow, Russia.",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidbsyyacatbzxam2tid2x2wgioxv667mptdk7hs6zpzxlcq5nfewm/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidbsyyacatbzxam2tid2x2wgioxv667mptdk7hs6zpzxlcq5nfewm/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "rss-f3c49104f2666facd5279fd3e642766c",
+      "title": "NIST advances deepfake detection initiative to strengthen forensic evidence",
+      "url": "https://www.biometricupdate.com/202612/nist-advances-deepfake-detection-initiative-to-strengthen-forensic-evidence",
+      "source": "Biometric Update & Digital ID",
+      "timestamp": "2026-12-18T21:36:32.000Z",
+      "original_post_time": "2026-12-18T21:36:32.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "Criminal justice systems around the world rely on the integrity of evidence, but advances in deepfake technology are making it increasingly difficult to establish the authenticity of digital records. The U.S. National Institute of Standards and Technology (NIST) is advancing a project called “ Guardians of Forensic Evidence ” to develop best practices for identifying deepfake…",
+        "source": "Biometric Update & Digital ID",
+        "sid": "biometricupdate",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D3",
+          "id": "misinformation",
+          "label": "Misinformation & Synthetic Media",
+          "shortLabel": "Synthetic / Disinfo",
+          "color": "#fb923c",
+          "causalIntent": "Intentional",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/18163511/deepfake-image-manipulation-scaled.png",
+            "caption": "NIST advances deepfake detection initiative to strengthen forensic evidence"
+          },
+          {
+            "type": "image",
+            "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/18163511/deepfake-image-manipulation-1024x378.png",
+            "caption": "Biometric Update & Digital ID"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/18163511/deepfake-image-manipulation-scaled.png",
+          "caption": "NIST advances deepfake detection initiative to strengthen forensic evidence"
+        },
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/18163511/deepfake-image-manipulation-1024x378.png",
+          "caption": "Biometric Update & Digital ID"
+        }
+      ]
+    },
+    {
+      "id": "b9afbd4f1f88eee378f766e01c619f37",
+      "title": "Something is on fire after explosions near Jask-e Kohneh, Iran.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SZ1NaZDFHd21HYXc5M0oxSlpaU2xMNUk5S09kd3lpYm4tNDNJenIzSjBubkRycXNJVi10RXVpWWtWQnNSNnFOMDN1eXFFamk4OWxzMlF1WGh4NDlLVzBvY1UydDVKZw?oc=5",
+      "source": "@Conflict_Radar",
+      "timestamp": "2026-12-18T21:27:54.000Z",
+      "original_post_time": "2026-12-18T21:27:54.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@Conflict_Radar",
+        "socialHandle": "@Conflict_Radar",
+        "sourceChannel": "x_osint",
+        "summary": "Something is on fire after explosions near Jask-e Kohneh, Iran. Reported via @Conflict_Radar in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "67efcbaa0d064eb4fafef7c14d31df0a",
+      "title": "‼️Explosions near Kaniv and power outages in the city are reported during a Russian ballistic missile attack on Cherkasy Oblast.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n4xwqmxjs22z",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-18T21:27:35.009Z",
+      "original_post_time": "2026-12-18T21:27:35.009Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "One impact is reported near the Kaniv hydroelectric plant, but it’s unclear whether the plant was hit. #Ukraine",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "ea8c064ea1aa5c224b5d34b4b1fca56a",
+      "title": "At a rescue center in Miami, injured pelicans, ibises and other seabirds can recover",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4xv7wk2fw2f",
+      "source": "@AP",
+      "timestamp": "2026-12-18T21:00:20.000Z",
+      "original_post_time": "2026-12-18T21:00:20.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Miami, USA",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicdpqar3kf5btf6vbb2fo4sm3sq5tj6xxcmxccvcolde6xjdpqrni@jpeg",
+          "caption": "At a rescue center in Miami, injured pelicans, ibises and other seabirds can recover"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4lfu0bw",
+        "sourceChannel": "x_osint",
+        "summary": "Each year, thousands of seabirds like pelicans and ibises get injured in the South Florida area. One of the biggest causes is overdevelopment.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicdpqar3kf5btf6vbb2fo4sm3sq5tj6xxcmxccvcolde6xjdpqrni@jpeg",
+            "caption": "At a rescue center in Miami, injured pelicans, ibises and other seabirds can recover"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "634fdc01b054374fc616a66bc9894a19",
+      "title": "Democratic Leader Jeffries unveils agenda for the first 100 hours of the new Congress",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4xv2qyekt2k",
+      "source": "@AP",
+      "timestamp": "2026-12-18T20:57:27.000Z",
+      "original_post_time": "2026-12-18T20:57:27.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibuofrcfpnaxljf4hntvrhycccafrvcb5huwkf5tudsbqphd3sq4m@jpeg",
+          "caption": "Democratic Leader Jeffries unveils agenda for the first 100 hours of the new Congress"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4u9MpJd",
+        "sourceChannel": "x_osint",
+        "summary": "House Democratic Leader Hakeem Jeffries unveiled the first 100 hours agenda for the new Congress. Among the first priorities: reversing the Republican cuts to the Medicaid health care program, ending the war in Iran and repealing President Donald Trump’s tariffs.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibuofrcfpnaxljf4hntvrhycccafrvcb5huwkf5tudsbqphd3sq4m@jpeg",
+            "caption": "Democratic Leader Jeffries unveils agenda for the first 100 hours of the new Congress"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-0e0621b8ee3c6f2aee71a05b77c3f23e",
+      "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+      "source": "TechCrunch AI",
+      "timestamp": "2026-12-18T20:48:26.000Z",
+      "original_post_time": "2026-12-18T20:48:26.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "details": {
+        "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.",
+        "source": "TechCrunch AI",
+        "sid": "techcrunch-ai",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Pre-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://techcrunch.com/wp-content/uploads/2026/11/antrhopic-openingday-getty.jpg?resize=1200,801",
+            "caption": "Anthropic wants to pace AI development. Wall Street is betting on acceleration. (TechCrunch AI)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://techcrunch.com/wp-content/uploads/2026/11/antrhopic-openingday-getty.jpg?resize=1200,801",
+          "caption": "Anthropic wants to pace AI development. Wall Street is betting on acceleration. (TechCrunch AI)"
+        }
+      ]
+    },
     {
       "id": "60fbc68fb3bd7c5830d048a3e65bfbef",
       "title": "Oklahoma’s Richard Glossip tells AP his case shows the risk of executing ‘somebody innocent’",
@@ -159,6 +813,18 @@
       "location": "Wellington, New Zealand",
       "lat": -41.2865,
       "lon": 174.7762,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2025/11/25170131/digital-id-in-pubs-scaled.jpg",
+          "caption": "New Zealand rolls out first accredited digital photo ID for age verification"
+        },
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2025/11/25170131/digital-id-in-pubs-1024x741.jpg",
+          "caption": "Biometric Update & Digital ID"
+        }
+      ],
       "details": {
         "summary": "New Zealand has rolled out the Kiwi Access Digital Credential, the first accredited digital photo ID in the country to meet the requirements of the government’s Digital Identity Services Trust Framework (DISTF). It is the third digital ID credential to be accredited overall and the second from the private sector. The New Zealand government updated its digital wallet…",
         "source": "Biometric Update & Digital ID",
@@ -185,19 +851,7 @@
             "caption": "Biometric Update & Digital ID"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2025/11/25170131/digital-id-in-pubs-scaled.jpg",
-          "caption": "New Zealand rolls out first accredited digital photo ID for age verification"
-        },
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2025/11/25170131/digital-id-in-pubs-1024x741.jpg",
-          "caption": "Biometric Update & Digital ID"
-        }
-      ]
+      }
     },
     {
       "id": "f16944270c137a3d8e79cfd6148e256c",
@@ -246,6 +900,13 @@
       "location": "Warsaw, Poland",
       "lat": 52.2297,
       "lon": 21.0122,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/18/energy.jpg",
+          "caption": "Polish energy giants hit by cyberattacks disrupting gas station sales"
+        }
+      ],
       "details": {
         "summary": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
         "source": "BleepingComputer Security",
@@ -265,26 +926,9 @@
             "type": "image",
             "url": "https://www.bleepstatic.com/content/hl-images/2026/12/18/energy.jpg",
             "caption": "Polish energy giants hit by cyberattacks disrupting gas station sales"
-          },
-          {
-            "type": "image",
-            "url": "https://www.bleepstatic.com/c/w/Secure-Dev-Toolkit_970.jpg",
-            "caption": "BleepingComputer Security"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/18/energy.jpg",
-          "caption": "Polish energy giants hit by cyberattacks disrupting gas station sales"
-        },
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/c/w/Secure-Dev-Toolkit_970.jpg",
-          "caption": "BleepingComputer Security"
-        }
-      ]
+      }
     },
     {
       "id": "ad50d535323e31bc665b1b7839ce4f53",
@@ -626,16 +1270,28 @@
       "location": "Kyiv, Ukraine",
       "lat": 50.4501,
       "lon": 30.5234,
-      "media": [],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
         "articleUrl": "https://kyivindependent.com/ukraine-war-latest-dobropillia-cleared-of-russian-troops-despite-being-outnumbered-4-to-1-ukraine-says/",
         "sourceChannel": "x_osint",
         "summary": "Key developments on Dec. 18: * Dobropillia cleared of Russian troops despite being outnumbered 4 to 1, Ukraine says * Putin increases size of Russian army for 5th time in 2026 * Ukraine strikes Ru...",
-        "media": [],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreid2jyarphp7rr6f7ysclxjhgxy7ddowafegm443imr36e5fctgita@jpeg",
+            "caption": "Ukraine war latest: Dobropillia cleared of Russian troops despite being outnumbered 4 to 1, Ukraine says"
+          }
+        ],
         "domainPillar": "Conflict Intelligence"
-      }
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreid2jyarphp7rr6f7ysclxjhgxy7ddowafegm443imr36e5fctgita@jpeg",
+          "caption": "Ukraine war latest: Dobropillia cleared of Russian troops despite being outnumbered 4 to 1, Ukraine says"
+        }
+      ]
     },
     {
       "id": "6f39fcd75468603cf32bea7c75b1fa73",
@@ -1035,7 +1691,6 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
-      "media": [],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -1854,6 +2509,13 @@
       "location": "Seoul, South Korea",
       "lat": 37.5665,
       "lon": 126.978,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://subtelforum.com/wp-content/uploads/2026/11/zayo-recovery-istock-1780299128.jpg",
+          "caption": "Hyundai Raises Saemangeum Data Center Plan to $7.39B (Submarine Telecoms Forum)"
+        }
+      ],
       "details": {
         "summary": "Hyundai Raises Saemangeum Data Center Plan to $7.39B SubTel Forum StaffDecember 18, 2026 Illustrative fiber-optic network connections. Image credit: iStock. Hyundai Motor Group has raised its planned investment in an artificial intelligence data center on South Korea’s west coast from 5.8 trillion won to about 10 trillion won ($7.39 billion). The group said on December [...]…",
         "source": "Submarine Telecoms Forum",
@@ -1875,14 +2537,7 @@
             "caption": "Hyundai Raises Saemangeum Data Center Plan to $7.39B (Submarine Telecoms Forum)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://subtelforum.com/wp-content/uploads/2026/11/zayo-recovery-istock-1780299128.jpg",
-          "caption": "Hyundai Raises Saemangeum Data Center Plan to $7.39B (Submarine Telecoms Forum)"
-        }
-      ]
+      }
     },
     {
       "id": "rss-6b7982fab677820b226635e75c65f89f",
@@ -2205,7 +2860,6 @@
       "location": "Moscow, Russia",
       "lat": 55.7558,
       "lon": 37.6173,
-      "media": [],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
@@ -2462,6 +3116,58 @@
       }
     },
     {
+      "id": "rss-56f29051b68d0c4881daf945e67950f7",
+      "title": "Internet Governance Forum closes with call for inclusive, accountable AI",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169032",
+      "source": "UN Global Tech & Peace",
+      "timestamp": "2026-12-18T12:00:00.000Z",
+      "original_post_time": "2026-12-18T12:00:00.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Nairobi, Kenya",
+      "lat": -1.2921,
+      "lon": 36.8219,
+      "details": {
+        "summary": "With artificial intelligence transforming the digital landscape while billions of people remain offline, the Internet Governance Forum concluded in Nairobi on Friday with calls for more inclusive, accountable and human-centred approaches to governing emerging technologies.",
+        "source": "UN Global Tech & Peace",
+        "sid": "un",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/18-12-2026-UN-DESA-Internet-Governance-04.jpg/image770x420cropped.jpg",
+            "caption": "Internet Governance Forum closes with call for inclusive, accountable AI"
+          },
+          {
+            "type": "image",
+            "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/18-12-2026-UN-DESA-Internet-Governance-03.jpg/image1170x530cropped.jpg",
+            "caption": "UN Global Tech & Peace"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/18-12-2026-UN-DESA-Internet-Governance-04.jpg/image770x420cropped.jpg",
+          "caption": "Internet Governance Forum closes with call for inclusive, accountable AI"
+        },
+        {
+          "type": "image",
+          "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/18-12-2026-UN-DESA-Internet-Governance-03.jpg/image1170x530cropped.jpg",
+          "caption": "UN Global Tech & Peace"
+        }
+      ]
+    },
+    {
       "id": "9c6bfdc4a7386f67849fc3feb5406878",
       "title": "BREAKING: Putin has signed a decree to raise the size of the Russian army to 2.5 million soldiers as doubles down on his war in Ukraine.",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBPbTB0REx3Um9uU292MXA3TldQX0hIRmM5bF9hZ1FMRjl1SlhfTHBPeWxHV1NYbzFJVlRkNlYtaHMxVEg4d2REY2FfQ09nRWk3YTFtbk5CVGJGMWxXc3U1ZjFR?oc=5",
@@ -2551,6 +3257,27 @@
         "socialHandle": "@WarMonitor3",
         "sourceChannel": "x_osint",
         "summary": "Ukrainian forces successfully hit the Crimean bridge overnight with 5 or 6 hits on the railway section significant damage has been caused to the bridge with local authorities already in a panic about supply. Reported via @WarMonitor3 in Kyiv, Ukraine.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "89589520a25b170d7c914f248654fad4",
+      "title": "High-resolution satellite imagery reveals only limited structural damage to the railway arch on the Crimean Bridge, and possibly a crater in the tracks, following last night's new Ukrainian combined drone attack.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE84STVfMGFhZ1JMbklZbmdhaFU5T0o2S1N3eWJueDV2YXFPZnIySlh4Rk1zdEROUVBWWTY2ZVRaVWZ2dk1SeFlOS0JjSzNscElfTFRaQnc5T0ZlQ29DbDRST3dEYw?oc=5",
+      "source": "@AMK_Mapping_",
+      "timestamp": "2026-12-18T11:01:45.000Z",
+      "original_post_time": "2026-12-18T11:01:45.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@AMK_Mapping_",
+        "socialHandle": "@AMK_Mapping_",
+        "sourceChannel": "x_osint",
+        "summary": "Railway traffic remains suspended for the time bei",
         "media": [],
         "domainPillar": "Conflict Intelligence"
       }
@@ -3028,6 +3755,18 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/bbe112ca-60cd-4a3b-8170-7ee5bdc35060_81dac537.jpg",
+          "caption": "From bullish bets to brutal losses: 5 figures that caught investors’ eyes"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/bbe112ca-60cd-4a3b-8170-7ee5bdc35060_81dac537.jpg?itok=0kmmYFE8&v=1797580085",
+          "caption": "From bullish bets to brutal losses: 5 figures that caught investors’ eyes (South China Morning Post Tech)"
+        }
+      ],
       "details": {
         "summary": "From expectations of a Hang Seng Index rally to record-low Chinese government bond yields and a sharp sell-off in Nvidia shares, financial markets delivered mixed signals as the year headed towards a close. Here are five figures that caught investors’ attention this week. Hang Seng Index’s upper target for 2027 Investors said they expected the Hang Seng Index to climb up to…",
         "source": "South China Morning Post Tech",
@@ -3054,19 +3793,7 @@
             "caption": "From bullish bets to brutal losses: 5 figures that caught investors’ eyes (South China Morning Post Tech)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/bbe112ca-60cd-4a3b-8170-7ee5bdc35060_81dac537.jpg",
-          "caption": "From bullish bets to brutal losses: 5 figures that caught investors’ eyes"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/bbe112ca-60cd-4a3b-8170-7ee5bdc35060_81dac537.jpg?itok=0kmmYFE8&v=1797580085",
-          "caption": "From bullish bets to brutal losses: 5 figures that caught investors’ eyes (South China Morning Post Tech)"
-        }
-      ]
+      }
     },
     {
       "id": "233d7c4c8e9a74bf59e835f932144766",
@@ -3115,6 +3842,18 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/4d778f87-4a0b-4375-b07e-fcdecc57bda1_51089161.jpg",
+          "caption": "China turns to AI to fight fraud, deep fakes as scammers exploit same tech"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/4d778f87-4a0b-4375-b07e-fcdecc57bda1_51089161.jpg?itok=rZp20LOx&v=1797572224",
+          "caption": "China turns to AI to fight fraud, deep fakes as scammers exploit same tech (South China Morning Post Tech)"
+        }
+      ],
       "details": {
         "summary": "China is stepping up its fight against rampant online scams by mobilising its mobile carriers and internet giants – and turning to artificial intelligence to combat the very technology that has fuelled the crisis. The Ministry of Industry and Information Technology (MIIT) on Thursday urged industry to accelerate its use of AI to choke off fraudulent communication channels at…",
         "source": "South China Morning Post Tech",
@@ -3141,19 +3880,7 @@
             "caption": "China turns to AI to fight fraud, deep fakes as scammers exploit same tech (South China Morning Post Tech)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/4d778f87-4a0b-4375-b07e-fcdecc57bda1_51089161.jpg",
-          "caption": "China turns to AI to fight fraud, deep fakes as scammers exploit same tech"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/4d778f87-4a0b-4375-b07e-fcdecc57bda1_51089161.jpg?itok=rZp20LOx&v=1797572224",
-          "caption": "China turns to AI to fight fraud, deep fakes as scammers exploit same tech (South China Morning Post Tech)"
-        }
-      ]
+      }
     },
     {
       "id": "rss-f661f49330075c28e2fd15e7011a248a",
@@ -3248,6 +3975,13 @@
       "location": "Shanghai, China",
       "lat": 31.2304,
       "lon": 121.4737,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/28901fed-05f3-48c9-91aa-294135525cde_ae5ab8f1.jpg?itok=3u05a55b&v=1797574781",
+          "caption": "Shanghai party chief urges breakthroughs in Hua Hong visit signalling tech push continuity (South China Morning Post Tech)"
+        }
+      ],
       "details": {
         "summary": "Shanghai’s new party chief has visited semiconductor foundry Hua Hong less than two weeks after taking office, signalling continuity in the city’s commitment to its technology sector despite a leadership reshuffle. Vice-Premier Zhang Guoqing, who took over as Shanghai Communist Party secretary on December 7 while retaining his State Council position overseeing industry and…",
         "source": "South China Morning Post Tech",
@@ -3269,14 +4003,7 @@
             "caption": "Shanghai party chief urges breakthroughs in Hua Hong visit signalling tech push continuity (South China Morning Post Tech)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/28901fed-05f3-48c9-91aa-294135525cde_ae5ab8f1.jpg?itok=3u05a55b&v=1797574781",
-          "caption": "Shanghai party chief urges breakthroughs in Hua Hong visit signalling tech push continuity (South China Morning Post Tech)"
-        }
-      ]
+      }
     },
     {
       "id": "31ed5bb8346097fb1cb4b446e65d8b7c",
@@ -3332,6 +4059,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/d30a222e-04c2-49e5-a0b5-3fdef387fe99_c0e213f6.jpg",
+          "caption": "Rift erupts in Washington over decision to spare China’s DeepSeek, CXMT from blacklist"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/d30a222e-04c2-49e5-a0b5-3fdef387fe99_c0e213f6.jpg?itok=DFOLprno&v=1797572660",
+          "caption": "Rift erupts in Washington over decision to spare China’s DeepSeek, CXMT from blacklist (South China Morning Post Tech)"
+        }
+      ],
       "details": {
         "summary": "The Trump administration’s trade team blocked plans to put Chinese memory chipmaker ChangXin Memory Technologies (CXMT) and artificial intelligence developer DeepSeek on a US export blacklist during trade talks with Beijing last year, Commerce Secretary Howard Lutnick told the Senate Banking Committee on Thursday. “It was rejected by the trade team because they were doing…",
         "source": "South China Morning Post Tech",
@@ -3358,19 +4097,7 @@
             "caption": "Rift erupts in Washington over decision to spare China’s DeepSeek, CXMT from blacklist (South China Morning Post Tech)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/d30a222e-04c2-49e5-a0b5-3fdef387fe99_c0e213f6.jpg",
-          "caption": "Rift erupts in Washington over decision to spare China’s DeepSeek, CXMT from blacklist"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/d30a222e-04c2-49e5-a0b5-3fdef387fe99_c0e213f6.jpg?itok=DFOLprno&v=1797572660",
-          "caption": "Rift erupts in Washington over decision to spare China’s DeepSeek, CXMT from blacklist (South China Morning Post Tech)"
-        }
-      ]
+      }
     },
     {
       "id": "8a86ae0f88b4b1c81b761528761d076c",
@@ -3419,6 +4146,18 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/c9e424c6-cfe9-4e62-9611-c85df5c429c6_e9a6e0e9.jpg",
+          "caption": "Alibaba’s HappyWan model powers AI revenue as Chinese tech giant surpasses growth target"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/c9e424c6-cfe9-4e62-9611-c85df5c429c6_e9a6e0e9.jpg?itok=Y6VzfYHm&v=1797571629",
+          "caption": "Alibaba’s HappyWan model powers AI revenue as Chinese tech giant surpasses growth target (South China Morning Post Tech)"
+        }
+      ],
       "details": {
         "summary": "Alibaba Group Holding’s annualised recurring revenue (ARR) from artificial intelligence models and application services has surpassed 30 billion yuan (US$4.47 billion), hitting its financial year target three months ahead of schedule on the back of its latest video generation model. The momentum was driven by the launch earlier this month of HappyWan, which was billed as the…",
         "source": "South China Morning Post Tech",
@@ -3445,19 +4184,7 @@
             "caption": "Alibaba’s HappyWan model powers AI revenue as Chinese tech giant surpasses growth target (South China Morning Post Tech)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/18/c9e424c6-cfe9-4e62-9611-c85df5c429c6_e9a6e0e9.jpg",
-          "caption": "Alibaba’s HappyWan model powers AI revenue as Chinese tech giant surpasses growth target"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/18/c9e424c6-cfe9-4e62-9611-c85df5c429c6_e9a6e0e9.jpg?itok=Y6VzfYHm&v=1797571629",
-          "caption": "Alibaba’s HappyWan model powers AI revenue as Chinese tech giant surpasses growth target (South China Morning Post Tech)"
-        }
-      ]
+      }
     },
     {
       "id": "11ddd092c57c9341c313b3336e057b1d",
@@ -3514,6 +4241,13 @@
       "location": "Canberra, Australia",
       "lat": -35.2809,
       "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aspistrategist.org.au/wp-content/uploads/2026/12/GettyImages-2307436621.jpg",
+          "caption": "Can’t say they weren’t warned: AI cyberattacks hit Australian companies (ASPI The Strategist (Australia))"
+        }
+      ],
       "details": {
         "summary": "The emergence of artificial intelligence as an offensive cyber capability should not have caught Australian industry by surprise. The development and adoption of AI-assisted offensive tooling have been publicly observable for several years, providing organisations...",
         "source": "ASPI The Strategist (Australia)",
@@ -3535,14 +4269,7 @@
             "caption": "Can’t say they weren’t warned: AI cyberattacks hit Australian companies (ASPI The Strategist (Australia))"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aspistrategist.org.au/wp-content/uploads/2026/12/GettyImages-2307436621.jpg",
-          "caption": "Can’t say they weren’t warned: AI cyberattacks hit Australian companies (ASPI The Strategist (Australia))"
-        }
-      ]
+      }
     },
     {
       "id": "11572464e8bc0f6a6546a431eb73e475",
@@ -3759,6 +4486,27 @@
             "caption": "Explosions heard near Crimean Bridge as Ukraine reportedly targets key crossing again"
           }
         ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "2fbff7466d3f45943274e7166448e6db",
+      "title": "In addition to the significant increase in forced mobilisation activities of the TCC in Kyiv, a large number of mobile TCC checkpoints were established along highways leading in and out of Odesa and Uzhhorod.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE41RE1QNU11QmNIR2djUXVDblRiUmtxYlZFYWJPY1AxOTlkUW1WRUNJM3BqbVBZMl91dmZqQ1V6N3JwZlVFbi1HRzJyUGFHeG1iaTFBY3lqaFRvSWNjbmVQNjllSQ?oc=5",
+      "source": "@AMK_Mapping_",
+      "timestamp": "2026-12-18T02:10:20.000Z",
+      "original_post_time": "2026-12-18T02:10:20.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@AMK_Mapping_",
+        "socialHandle": "@AMK_Mapping_",
+        "sourceChannel": "x_osint",
+        "summary": "These checkpoints, which conducted constant ve",
+        "media": [],
         "domainPillar": "Conflict Intelligence"
       }
     },
@@ -4054,7 +4802,6 @@
       "location": "Canberra, Australia",
       "lat": -35.2809,
       "lon": 149.13,
-      "media": [],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -11045,8 +11792,32 @@
           "color": "#facc15",
           "causalIntent": "Structural / Economic",
           "timing": "Pre- & Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://media.datacenterdynamics.com/media/images/IC3_Super_West_Macquarie_Park_Dat.2e16d0ba.fill-1200x630.jpg",
+            "caption": "Anthropic signs 15-year lease for Macaquire data center in Sydney, Australia (Data Center Dynamics)"
+          },
+          {
+            "type": "image",
+            "url": "https://media.datacenterdynamics.com/media/images/IC3_Super_West_Macquarie_Park_Data.2e16d0ba.fill-280x150.jpg",
+            "caption": "Anthropic signs 15-year lease for Macaquire data center in Sydney, Australia (Data Center Dynamics)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://media.datacenterdynamics.com/media/images/IC3_Super_West_Macquarie_Park_Dat.2e16d0ba.fill-1200x630.jpg",
+          "caption": "Anthropic signs 15-year lease for Macaquire data center in Sydney, Australia (Data Center Dynamics)"
+        },
+        {
+          "type": "image",
+          "url": "https://media.datacenterdynamics.com/media/images/IC3_Super_West_Macquarie_Park_Data.2e16d0ba.fill-280x150.jpg",
+          "caption": "Anthropic signs 15-year lease for Macaquire data center in Sydney, Australia (Data Center Dynamics)"
         }
-      }
+      ]
     },
     {
       "id": "rss-d8e79a7c1ce65c71619fa7cfa204cf0b",
@@ -11389,6 +12160,18 @@
       "location": "Hsinchu, Taiwan",
       "lat": 24.8138,
       "lon": 120.9675,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://media.datacenterdynamics.com/media/images/TSMC_Fab_5.2e16d0ba.fill-1200x630.jpg",
+          "caption": "TSMC to invest $22.6bn in chip manufacturing hub in Brazos County, Texas (Data Center Dynamics)"
+        },
+        {
+          "type": "image",
+          "url": "https://media.datacenterdynamics.com/media/images/TSMC_Fab_5.2e16d0ba.fill-280x150.jpg",
+          "caption": "TSMC to invest $22.6bn in chip manufacturing hub in Brazos County, Texas (Data Center Dynamics)"
+        }
+      ],
       "details": {
         "summary": "Company filed application last month",
         "source": "Data Center Dynamics",
@@ -11415,19 +12198,7 @@
             "caption": "TSMC to invest $22.6bn in chip manufacturing hub in Brazos County, Texas (Data Center Dynamics)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://media.datacenterdynamics.com/media/images/TSMC_Fab_5.2e16d0ba.fill-1200x630.jpg",
-          "caption": "TSMC to invest $22.6bn in chip manufacturing hub in Brazos County, Texas (Data Center Dynamics)"
-        },
-        {
-          "type": "image",
-          "url": "https://media.datacenterdynamics.com/media/images/TSMC_Fab_5.2e16d0ba.fill-280x150.jpg",
-          "caption": "TSMC to invest $22.6bn in chip manufacturing hub in Brazos County, Texas (Data Center Dynamics)"
-        }
-      ]
+      }
     },
     {
       "id": "cd417347f3cc413603b1e9ef4f247071",
@@ -11915,6 +12686,11 @@
       "media": [
         {
           "type": "image",
+          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/16/vmware.jpg",
+          "caption": "CISA warns of critical VMware vCenter Server flaw exploited in attacks"
+        },
+        {
+          "type": "image",
           "url": "https://www.bleepstatic.com/c/w/Secure-Dev-Toolkit_970.jpg",
           "caption": "BleepingComputer Security"
         }
@@ -11934,6 +12710,11 @@
           "timing": "Post-deployment"
         },
         "media": [
+          {
+            "type": "image",
+            "url": "https://www.bleepstatic.com/content/hl-images/2026/12/16/vmware.jpg",
+            "caption": "CISA warns of critical VMware vCenter Server flaw exploited in attacks"
+          },
           {
             "type": "image",
             "url": "https://www.bleepstatic.com/c/w/Secure-Dev-Toolkit_970.jpg",
@@ -16218,6 +16999,27 @@
       }
     },
     {
+      "id": "31c8e107c1ac5cab4fd782367865495a",
+      "title": "Stronger together! 🤝 At the National EOD Technology & Bombing Prevention Summit, CISA’s Office for Bombing Prevention Assoc.",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5lQ3BITnpqS1N0Qmx4X1F3YmxOX0ZJRWc2VklPRTBBZEVNVExUeEx5NktydWVUX0twQVJXd1Q0NnBlTUliemo1MkUxS0JxVVU2cmN5MnByNFpnTkVz?oc=5",
+      "source": "@CISAgov",
+      "timestamp": "2026-12-15T13:38:40.000Z",
+      "original_post_time": "2026-12-15T13:38:40.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@CISAgov",
+        "socialHandle": "@CISAgov",
+        "sourceChannel": "x_osint",
+        "summary": "Director Sean Haglund & Center for Cross-Sector Coordination CEO Dave Wulf highlighted standardizing public-private security",
+        "media": [],
+        "domainPillar": "Cyber & Espionage"
+      }
+    },
+    {
       "id": "rss-33be2611cf77117ea7fdbb64234c95d6",
       "title": "Oracle completes OpenAI's Abilene Stargate campus in Texas ahead of schedule",
       "url": "https://www.datacenterdynamics.com/en/news/oracle-completes-openais-abilene-stargate-campus-in-texas-ahead-of-schedule/",
@@ -19368,6 +20170,27 @@
       }
     },
     {
+      "id": "a00a9c7703596b6de581748afec9062b",
+      "title": "Massive explosion occurred earlier at a factory affiliated with the Namenska defense industry corporation in Barič, just to the southwest of the Serbian capital of Belgrade.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5ad3Yxb1REaVNOZUhBVUNBbWhyTW53U0prdXRkVjdVNmxwZ2VZVDBsSDR6dDdIcVFReVhyd1NnbkRaY0xfSk9BQ3VBT0JDSmItUVFmcTBwTUhabUZXYVZKeEtGQQ?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-12T04:18:31.000Z",
+      "original_post_time": "2026-12-12T04:18:31.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Belgrade, Serbia",
+      "lat": 44.7866,
+      "lon": 20.4489,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Massive explosion occurred earlier at a factory affiliated with the Namenska defense industry corporation in Barič, just to the southwest of the Serbian capital of Belgrade. Reported via @sentdefender in Belgrade, Serbia.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "e72db52127201aa5367d42ba09e9da2f",
       "title": "BREAKING: Several massive explosions near Belgrade, Serbia.",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5pWU1CeFd2LVEwdkQ2NmxhM0ZIQWFjbW1meWg2clotTEQ3WlMzVnlZUC1EaGhZX3dHOWo0cFVNMDRDN0hMQUUzWkJRVHBPaW0zSnhCQXNSUHhobE9IY0diWVZBN1g?oc=5",
@@ -21450,708 +22273,217 @@
         "source": "US Geological Survey (earthquake.usgs.gov)",
         "summary": "Magnitude 5.4 earthquake recorded 192 km NW of Tobelo, Indonesia at 10.0 km depth. Alert level: GREEN."
       }
-    },
-    {
-      "id": "usgs-us6000uf3p",
-      "title": "M5.3 Earthquake — 196 km NW of Tobelo, Indonesia",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf3p",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-12-02T15:59:37.568Z",
-      "original_post_time": "2026-12-02T15:59:37.568Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "196 km NW of Tobelo, Indonesia",
-      "lat": 2.9758,
-      "lon": 126.7499,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.3 earthquake recorded 196 km NW of Tobelo, Indonesia at 35.0 km depth. Alert level: Monitored."
-      }
-    },
-    {
-      "id": "rss-5ab87fbfce9cd7250016ec88540f1ea7",
-      "title": "Lawmakers Probe Data Security at ID Verification Firms",
-      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
-      "source": "Krebs on Security",
-      "timestamp": "2026-12-02T15:17:48.000Z",
-      "original_post_time": "2026-12-02T15:17:48.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png",
-          "caption": "Krebs on Security"
-        },
-        {
-          "type": "image",
-          "url": "https://krebsonsecurity.com/wp-content/uploads/2026/09/nexus-phegseth.png",
-          "caption": "Krebs on Security"
-        }
-      ],
-      "details": {
-        "summary": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk…",
-        "source": "Krebs on Security",
-        "sid": "krebs",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D2",
-          "id": "privacy-security",
-          "label": "Privacy & Security",
-          "shortLabel": "Privacy & Security",
-          "color": "#38bdf8",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png",
-            "caption": "Krebs on Security"
-          },
-          {
-            "type": "image",
-            "url": "https://krebsonsecurity.com/wp-content/uploads/2026/09/nexus-phegseth.png",
-            "caption": "Krebs on Security"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-40f5a79af7fc4543041f66cd626444e5",
-      "title": "Outsourced IT? Make Cyber Essentials easier",
-      "url": "https://www.ncsc.gov.uk/blogs/outsourced-it-make-cyber-essentials-easier",
-      "source": "UK NCSC Threat Advisories",
-      "timestamp": "2026-12-02T12:00:00.000Z",
-      "original_post_time": "2026-12-02T12:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.ncsc.gov.uk/sites/default/files/styles/large/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=yTAoQF2J",
-          "caption": "Outsourced IT? Make Cyber Essentials easier"
-        },
-        {
-          "type": "image",
-          "url": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=NraaefMo",
-          "caption": "Outsourced IT? Make Cyber Essentials easier (UK NCSC Threat Advisories)"
-        }
-      ],
-      "details": {
-        "summary": "A new NCSC assurance scheme helps organisations find managed IT services assessed for compatibility with Cyber Essentials.",
-        "source": "UK NCSC Threat Advisories",
-        "sid": "ncsc-uk",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.ncsc.gov.uk/sites/default/files/styles/large/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=yTAoQF2J",
-            "caption": "Outsourced IT? Make Cyber Essentials easier"
-          },
-          {
-            "type": "image",
-            "url": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=NraaefMo",
-            "caption": "Outsourced IT? Make Cyber Essentials easier (UK NCSC Threat Advisories)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-9efea486f38336994ba1f12b9fb6ca9f",
-      "title": "NCSC advises urgent action on migration to post-quantum cryptography",
-      "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
-      "source": "UK NCSC Threat Advisories",
-      "timestamp": "2026-12-02T12:00:00.000Z",
-      "original_post_time": "2026-12-02T12:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "details": {
-        "summary": "US advisory on migration to post-quantum cryptography highlights the importance of the NCSC's timelines for organisations to prepare their transition.",
-        "source": "UK NCSC Threat Advisories",
-        "sid": "ncsc-uk",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "usgs-us6000uezw",
-      "title": "M5.3 Earthquake — 71 km N of Isangel, Vanuatu",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uezw",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-12-02T06:02:43.034Z",
-      "original_post_time": "2026-12-02T06:02:43.034Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "71 km N of Isangel, Vanuatu",
-      "lat": -18.8952,
-      "lon": 169.3106,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.3 earthquake recorded 71 km N of Isangel, Vanuatu at 243.2 km depth. Alert level: Monitored."
-      }
-    },
-    {
-      "id": "rss-407cb3e178d9a3f9b7ee17e1dac57c10",
-      "title": "Australia shouldn’t let AI build its own successors",
-      "url": "https://www.aspistrategist.org.au/australia-shouldnt-let-ai-build-its-own-successors/",
-      "source": "ASPI The Strategist (Australia)",
-      "timestamp": "2026-12-02T04:31:29.000Z",
-      "original_post_time": "2026-12-02T04:31:29.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Canberra, Australia",
-      "lat": -35.2809,
-      "lon": 149.13,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Image-scaled.jpg",
-          "caption": "Australia shouldn’t let AI build its own successors (ASPI The Strategist (Australia))"
-        }
-      ],
-      "details": {
-        "summary": "Artificial intelligence companies say they might be able to fully automate research and development by next year, meaning machines would build the next generation of machines without human involvement. They also say they don’t know...",
-        "source": "ASPI The Strategist (Australia)",
-        "sid": "aspi-strategist",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Image-scaled.jpg",
-            "caption": "Australia shouldn’t let AI build its own successors (ASPI The Strategist (Australia))"
-          }
-        ]
-      }
-    },
-    {
-      "id": "dc9f899d76e018bdee2089daf2ae6205",
-      "title": "1/ 🚨NEW REPORT: In collaboration with @accessnow.org we uncovered a multi-year campaign using malware to selectively target members of Azerbaijani civil society. Read",
-      "url": "https://bsky.app/profile/citizenlab.ca/post/3n3mmfczbzc2k",
-      "source": "@citizenlab",
-      "timestamp": "2026-12-01T15:57:49.312Z",
-      "original_post_time": "2026-12-01T15:57:49.312Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Baku, Azerbaijan",
-      "lat": 40.4093,
-      "lon": 49.8471,
-      "details": {
-        "source": "@citizenlab",
-        "socialHandle": "@citizenlab",
-        "sourceChannel": "x_osint",
-        "summary": "In collaboration with Access Now, we uncovered a multi-year campaign that used custom Windows malware to target members of Azerbaijani civil society. We assess the campaign is most likely associated w...",
-        "media": [],
-        "domainPillar": "Cyber & Espionage"
-      },
-      "media": []
-    },
-    {
-      "id": "7458c624111acbcb1e827f517e795f31",
-      "title": "Protopterus: Surfacing Malware Targeting Azerbaijani Civil Society - The Citizen Lab",
-      "url": "https://bsky.app/profile/accessnow.org/post/3n3mmfczbzc2k",
-      "source": "@accessnow",
-      "timestamp": "2026-12-01T15:57:49.312Z",
-      "original_post_time": "2026-12-01T15:57:49.312Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Baku, Azerbaijan",
-      "lat": 40.4093,
-      "lon": 49.8471,
-      "details": {
-        "source": "@accessnow",
-        "socialHandle": "@accessnow",
-        "articleUrl": "https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/",
-        "sourceChannel": "x_osint",
-        "summary": "In collaboration with Access Now, we uncovered a multi-year campaign that used custom Windows malware to target members of Azerbaijani civil society. We assess the campaign is most likely associated w...",
-        "media": [],
-        "domainPillar": "Cyber & Espionage"
-      },
-      "media": []
-    },
-    {
-      "id": "fedreg-2026-24372",
-      "title": "Request for Information Regarding Information Technology Exams",
-      "url": "https://www.federalregister.gov/documents/2026/12/01/2026-24372/request-for-information-regarding-information-technology-exams",
-      "source": "US Federal Register (Federal Deposit Insurance Corporation)",
-      "timestamp": "2026-12-01T12:00:00.000Z",
-      "original_post_time": "2026-12-01T12:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "summary": "The FDIC recognizes and continues to take actions to respond to the rapidly evolving cyber and operational risk landscape for financial institutions. As part of the agency's ongoing work, this request for information and comment seeks public input on how IT examinations could more appropriately focus on significant technology- related risks, more effectively consider financial institutions' management of risks associated with emerging technologies, and support the ability of ",
-        "source": "US Federal Register (Federal Deposit Insurance Corporation)",
-        "sid": "federal-register",
-        "domainPillar": "Political Intelligence",
-        "governanceInstrument": "Notice",
-        "verificationStatus": "active"
-      }
-    },
-    {
-      "id": "rss-32da43201fa69ca1a8a570821fdf0e0a",
-      "title": "NCSC statement on recent post-quantum cryptography research",
-      "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
-      "source": "UK NCSC Threat Advisories",
-      "timestamp": "2026-12-01T12:00:00.000Z",
-      "original_post_time": "2026-12-01T12:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "details": {
-        "summary": "A statement from Ollie Whitehouse, Chief Technology Officer at the NCSC, on recent research into cryptography and explains why its advice to organisations preparing for the transition to post-quantum cryptography remains unchanged.",
-        "source": "UK NCSC Threat Advisories",
-        "sid": "ncsc-uk",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "2799c3cc8459cc49680fd373e9b4d849",
-      "title": "A new spyware threat is targeting Azerbaijani civil society.",
-      "url": "https://bsky.app/profile/accessnow.org/post/3n3lwq5iwtm2v",
-      "source": "@accessnow",
-      "timestamp": "2026-12-01T09:30:10.307Z",
-      "original_post_time": "2026-12-01T09:30:10.307Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Baku, Azerbaijan",
-      "lat": 40.4093,
-      "lon": 49.8471,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiabsimka26ofqniuzqnoqbcs5yfxijze3rkqdyolb2xtygzmw4zoy@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiabsimka26ofqniuzqnoqbcs5yfxijze3rkqdyolb2xtygzmw4zoy@jpeg",
-          "caption": "@accessnow (via @accessnow.org)"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiargbfwf7zoffdzodco2mrtov6ykwyhqirvdsnozbajimqtdzllw4@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiargbfwf7zoffdzodco2mrtov6ykwyhqirvdsnozbajimqtdzllw4@jpeg",
-          "caption": "@accessnow (via @accessnow.org)"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreihjvr5vjutblo5vzr3daeyhmewcihbbn5fm52p5rapwwmoxy4vici@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreihjvr5vjutblo5vzr3daeyhmewcihbbn5fm52p5rapwwmoxy4vici@jpeg",
-          "caption": "@accessnow (via @accessnow.org)"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreidncti6yvfc7x62bhyajb4ye6ek2cqz7fjfsls55p2tg26hcaxscm@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreidncti6yvfc7x62bhyajb4ye6ek2cqz7fjfsls55p2tg26hcaxscm@jpeg",
-          "caption": "@accessnow (via @accessnow.org)"
-        }
-      ],
-      "details": {
-        "source": "@accessnow",
-        "socialHandle": "@accessnow",
-        "sourceChannel": "x_osint",
-        "summary": "A new spyware threat is targeting Azerbaijani civil society. Our joint investigation uncovered Protopterus, previously unknown Windows malware used in attempts to compromise the devices of activists and family members of political prisoners. 1/2 🧵",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiabsimka26ofqniuzqnoqbcs5yfxijze3rkqdyolb2xtygzmw4zoy@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiabsimka26ofqniuzqnoqbcs5yfxijze3rkqdyolb2xtygzmw4zoy@jpeg",
-            "caption": "@accessnow (via @accessnow.org)"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiargbfwf7zoffdzodco2mrtov6ykwyhqirvdsnozbajimqtdzllw4@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreiargbfwf7zoffdzodco2mrtov6ykwyhqirvdsnozbajimqtdzllw4@jpeg",
-            "caption": "@accessnow (via @accessnow.org)"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreihjvr5vjutblo5vzr3daeyhmewcihbbn5fm52p5rapwwmoxy4vici@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreihjvr5vjutblo5vzr3daeyhmewcihbbn5fm52p5rapwwmoxy4vici@jpeg",
-            "caption": "@accessnow (via @accessnow.org)"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreidncti6yvfc7x62bhyajb4ye6ek2cqz7fjfsls55p2tg26hcaxscm@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gbsyu4upaze2bsig4e3u45kz/bafkreidncti6yvfc7x62bhyajb4ye6ek2cqz7fjfsls55p2tg26hcaxscm@jpeg",
-            "caption": "@accessnow (via @accessnow.org)"
-          }
-        ],
-        "domainPillar": "Cyber & Espionage"
-      }
-    },
-    {
-      "id": "rss-1438c837ced2bf5437b3fd3087514df5",
-      "title": "Protopterus: New Windows malware targets Azerbaijani civil society – technical report",
-      "url": "https://www.accessnow.org/publication/azerbaijan-malware-tech-report/",
-      "source": "Access Now Digital Rights",
-      "timestamp": "2026-12-01T09:00:00.000Z",
-      "original_post_time": "2026-12-01T09:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Baku, Azerbaijan",
-      "lat": 40.4093,
-      "lon": 49.8471,
-      "details": {
-        "summary": "Attackers used phishing to deliver novel Windows malware with spying capabilities to family members and colleagues of imprisoned Azerbaijani dissidents, according to a new investigation by Access Now, the Citizen Lab, and FixProject. The post Protopterus: New Windows malware targets Azerbaijani civil society – technical report appeared first on Access Now.",
-        "source": "Access Now Digital Rights",
-        "sid": "accessnow",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "rss-4460977b9200bdee64c02b9794faba6e",
-      "title": "Through the Windows darkly: new malware targets families and colleagues of Azerbaijani political prisoners",
-      "url": "https://www.accessnow.org/azerbaijan-malware/?pk_campaign=feed&pk_kwd=azerbaijan-malware",
-      "source": "Access Now Digital Rights",
-      "timestamp": "2026-12-01T09:00:00.000Z",
-      "original_post_time": "2026-12-01T09:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Baku, Azerbaijan",
-      "lat": 40.4093,
-      "lon": 49.8471,
-      "details": {
-        "summary": "Attackers used phishing to deliver novel Windows malware with spying capabilities to family members and colleagues of imprisoned Azerbaijani dissidents, according to a new investigation by Access Now, the Citizen Lab, and FixProject. The post Through the Windows darkly: new malware targets families and colleagues of Azerbaijani political prisoners appeared first on Access Now.",
-        "source": "Access Now Digital Rights",
-        "sid": "accessnow",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "rss-eb317cf2f14d01deddbe4af94d644c30",
-      "title": "Protopterus: new Windows malware targets families and colleagues of Azerbaijani political prisoners",
-      "url": "https://www.accessnow.org/press-release/protopterus-new-windows-malware-targets-azerbaijan/",
-      "source": "Access Now Digital Rights",
-      "timestamp": "2026-12-01T08:59:29.000Z",
-      "original_post_time": "2026-12-01T08:59:29.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Baku, Azerbaijan",
-      "lat": 40.4093,
-      "lon": 49.8471,
-      "details": {
-        "summary": "Access Now’s Digital Security Helpline, in collaboration with the Citizen Lab at the Munk School of Global Affairs & Public Policy at the University of Toronto (the Citizen Lab) and The post Protopterus: new Windows malware targets families and colleagues of Azerbaijani political prisoners appeared first on Access Now.",
-        "source": "Access Now Digital Rights",
-        "sid": "accessnow",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "rss-6f2d42decb68cb5b2d69a28bddae7cb0",
-      "title": "Four Things a Bill Prohibiting Weaponized Police Drones and Robots Must Do",
-      "url": "https://www.eff.org/deeplinks/2026/11/four-things-bill-prohibiting-weaponized-police-drones-and-robots-must-do",
-      "source": "EFF Digital Rights",
-      "timestamp": "2026-11-30T18:20:25.000Z",
-      "original_post_time": "2026-11-30T18:20:25.000Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "summary": "Recently, the issue of “killer robots” in warfare took center stage at the United Nations’ Conference on Certain Conventional Weapons. Experts warned that there are few regulations in place on autonomous weapon technology, which has advanced rapidly in the last few years. But this isn’t just an international issue. Across the United States, many lawmakers and city residents…",
-        "source": "EFF Digital Rights",
-        "sid": "eff",
-        "domainPillar": "Autonomous & Defense",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "rss-fc6918f80d90bba5240908b1086aef20",
-      "title": "Download our Teacher's Guide to Facial Recognition in Schools: UK Edition",
-      "url": "https://privacyinternational.org/report/5904/download-our-teachers-guide-facial-recognition-schools-uk-edition",
-      "source": "Privacy International",
-      "timestamp": "2026-11-30T15:59:03.000Z",
-      "original_post_time": "2026-11-30T15:59:03.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "details": {
-        "summary": "Privacy International reported in London, UK.",
-        "source": "Privacy International",
-        "sid": "privacyint",
-        "domainPillar": "Digital Rights & Surveillance",
-        "mitRisk": {
-          "code": "D2",
-          "id": "privacy-security",
-          "label": "Privacy & Security",
-          "shortLabel": "Privacy & Security",
-          "color": "#38bdf8",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "usgs-us6000uei4",
-      "title": "M6.8 Earthquake — 3 km S of Nueva Palestina, Mexico",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T13:35:59.722Z",
-      "original_post_time": "2026-11-30T13:35:59.722Z",
-      "category": "Disaster",
-      "severity": 5,
-      "location": "3 km S of Nueva Palestina, Mexico",
-      "lat": 16.4652,
-      "lon": -93.6344,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 6.8 earthquake recorded 3 km S of Nueva Palestina, Mexico at 127.0 km depth. Tsunami bulletin evaluated. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "fedreg-2026-24266",
-      "title": "Agency Information Collection Activities; Submission for OMB Review; American Time Use Survey (ATUS) Super Intelligence (SI) Questions",
-      "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24266/agency-information-collection-activities-submission-for-omb-review-comment-request-fraudgov-tip",
-      "source": "US Federal Register (Treasury Department)",
-      "timestamp": "2026-11-30T12:00:00.000Z",
-      "original_post_time": "2026-11-30T12:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "summary": "The Department of the Treasury will submit the following information collection request to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995, on or after the date of publication of this notice. The public is invited to submit comments on this request.",
-        "source": "US Federal Register (Treasury Department)",
-        "sid": "federal-register",
-        "domainPillar": "Political Intelligence",
-        "governanceInstrument": "Notice",
-        "verificationStatus": "active"
-      }
-    },
-    {
-      "id": "usgs-us6000uehk",
-      "title": "M5.3 Earthquake — northern Mid-Atlantic Ridge",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehk",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T10:33:59.358Z",
-      "original_post_time": "2026-11-30T10:33:59.358Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "northern Mid-Atlantic Ridge",
-      "lat": 23.9494,
-      "lon": -46.3293,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.3 earthquake recorded northern Mid-Atlantic Ridge at 10.0 km depth. Alert level: Monitored."
-      }
-    },
-    {
-      "id": "usgs-us6000ueg6",
-      "title": "M5.4 Earthquake — 287 km ESE of Attu Station, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg6",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T06:52:54.844Z",
-      "original_post_time": "2026-11-30T06:52:54.844Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "287 km ESE of Attu Station, Alaska",
-      "lat": 52.178,
-      "lon": 177.278,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.4 earthquake recorded 287 km ESE of Attu Station, Alaska at 10.0 km depth. Tsunami bulletin evaluated. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000uefc",
-      "title": "M5.3 Earthquake — 281 km ESE of Attu Station, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefc",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T05:21:59.417Z",
-      "original_post_time": "2026-11-30T05:21:59.417Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "281 km ESE of Attu Station, Alaska",
-      "lat": 51.6339,
-      "lon": 176.7996,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.3 earthquake recorded 281 km ESE of Attu Station, Alaska at 10.0 km depth. Tsunami bulletin evaluated. Alert level: Monitored."
-      }
-    },
-    {
-      "id": "usgs-us6000ueee",
-      "title": "M5.6 Earthquake — 287 km ESE of Attu Station, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueee",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T03:35:07.213Z",
-      "original_post_time": "2026-11-30T03:35:07.213Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "287 km ESE of Attu Station, Alaska",
-      "lat": 51.7667,
-      "lon": 177.0082,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.6 earthquake recorded 287 km ESE of Attu Station, Alaska at 10.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000ueea",
-      "title": "M5.4 Earthquake — 284 km ESE of Attu Station, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueea",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T03:18:11.468Z",
-      "original_post_time": "2026-11-30T03:18:11.468Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "284 km ESE of Attu Station, Alaska",
-      "lat": 51.5397,
-      "lon": 176.7658,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.4 earthquake recorded 284 km ESE of Attu Station, Alaska at 19.3 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000uee7",
-      "title": "M6.0 Earthquake — 287 km ESE of Attu Station, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T03:12:50.907Z",
-      "original_post_time": "2026-11-30T03:12:50.907Z",
-      "category": "Disaster",
-      "severity": 4,
-      "location": "287 km ESE of Attu Station, Alaska",
-      "lat": 51.9239,
-      "lon": 177.1265,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 6.0 earthquake recorded 287 km ESE of Attu Station, Alaska at 10.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000uee5",
-      "title": "M7.4 Earthquake — 295 km ESE of Attu Station, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-30T03:07:41.480Z",
-      "original_post_time": "2026-11-30T03:07:41.480Z",
-      "category": "Disaster",
-      "severity": 5,
-      "location": "295 km ESE of Attu Station, Alaska",
-      "lat": 51.7693,
-      "lon": 177.1494,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 7.4 earthquake recorded 295 km ESE of Attu Station, Alaska at 10.0 km depth. Tsunami bulletin evaluated. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000uea9",
-      "title": "M5.3 Earthquake — central Mid-Atlantic Ridge",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uea9",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-11-29T07:34:59.746Z",
-      "original_post_time": "2026-11-29T07:34:59.746Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "central Mid-Atlantic Ridge",
-      "lat": 8.2395,
-      "lon": -39.5199,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.3 earthquake recorded central Mid-Atlantic Ridge at 10.0 km depth. Alert level: Monitored."
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "f66a0a1a227edc420d79ddbb4ea7b625",
+      "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+      "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+      "source": "TechCrunch AI",
+      "sid": "techcrunch-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T23:43:27.000Z",
+      "summary": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him."
+    },
+    {
+      "id": "5ab4ef7b6b1f14ea1b1364cd74f1ecf2",
+      "title": "ChatGPT’s Skydive voice control is now on Windows",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+      "source": "The Verge AI",
+      "sid": "theverge-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T23:04:08.000Z",
+      "summary": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more affordable ChatGPT plans, at least temporarily; the feature initially launched for Pro plans (which start at […]"
+    },
+    {
+      "id": "c1ddfa2555298d78d509d847491fadc7",
+      "title": "US blacklists Megaspeed Indonesia, a cloud provider at centre of Nvidia scandal",
+      "url": "https://www.channelnewsasia.com/world/megaspeed-indonesia-us-blacklist-nvidia-6726436",
+      "source": "Channel NewsAsia Tech & Policy",
+      "sid": "cna-asia",
+      "location": "United States",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 3,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T22:52:03.000Z",
+      "summary": "The move comes just weeks after the US added Megaspeed's Singapore, Malaysia and Thailand divisions to the Entity List, which effectively bars companies from receiving advanced US technology."
+    },
+    {
+      "id": "bbbc4270718a907ce688912bdc3765b4",
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "source": "BleepingComputer Security",
+      "sid": "bleeping",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D2",
+        "id": "privacy-security",
+        "label": "Privacy & Security",
+        "shortLabel": "Privacy & Security",
+        "color": "#38bdf8",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T22:41:27.000Z",
+      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]"
+    },
+    {
+      "id": "d4585979f4441154bafb0d827fc20ee1",
+      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+      "source": "TechCrunch AI",
+      "sid": "techcrunch-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 2,
+      "domainPillar": "Digital Rights & Surveillance",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T22:19:44.000Z",
+      "summary": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing."
+    },
+    {
+      "id": "f3c49104f2666facd5279fd3e642766c",
+      "title": "NIST advances deepfake detection initiative to strengthen forensic evidence",
+      "url": "https://www.biometricupdate.com/202612/nist-advances-deepfake-detection-initiative-to-strengthen-forensic-evidence",
+      "source": "Biometric Update & Digital ID",
+      "sid": "biometricupdate",
+      "location": "Washington D.C., USA",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D3",
+        "id": "misinformation",
+        "label": "Misinformation & Synthetic Media",
+        "shortLabel": "Synthetic / Disinfo",
+        "color": "#fb923c",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T21:36:32.000Z",
+      "summary": "Criminal justice systems around the world rely on the integrity of evidence, but advances in deepfake technology are making it increasingly difficult to establish the authenticity of digital records. The U.S. National Institute of Standards and Technology (NIST) is advancing a project called “ Guardians of Forensic Evidence ” to develop best practices for identifying deepfake…"
+    },
+    {
+      "id": "7591065d716f6da9d6ba18c73af5816f",
+      "title": "Frontier AI Needs Independent Scrutiny from Both Inside and Out",
+      "url": "https://techpolicy.press/frontier-ai-needs-independent-scrutiny-from-both-inside-and-out",
+      "source": "TechPolicy.Press",
+      "sid": "techpolicy-press",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-18T21:00:03.000Z",
+      "summary": ""
+    },
+    {
+      "id": "0e0621b8ee3c6f2aee71a05b77c3f23e",
+      "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+      "source": "TechCrunch AI",
+      "sid": "techcrunch-ai",
+      "location": "New York, USA",
+      "latitude": 40.758,
+      "longitude": -73.9855,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Pre-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T20:48:26.000Z",
+      "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models."
+    },
     {
       "id": "07a2542dc8b8ad8ffbb23543ef1c7908",
       "title": "New Zealand rolls out first accredited digital photo ID for age verification",
@@ -22793,6 +23125,32 @@
       "isAcademic": false,
       "published_at": "2026-12-18T12:51:48.000Z",
       "summary": "Through various new AI platforms, doctors are flocking to coach chatbots to give expert-approved responses, read scans and help diagnose disease For roughly 20 hours a week, Jeffrey Huang steps away from caring for patients to train artificial intelligence models to interpret CT scans and MRIs like a radiologist. Shaping the technology from the inside has its draw. “I can at…"
+    },
+    {
+      "id": "56f29051b68d0c4881daf945e67950f7",
+      "title": "Internet Governance Forum closes with call for inclusive, accountable AI",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169032",
+      "source": "UN Global Tech & Peace",
+      "sid": "un",
+      "location": "Nairobi, Kenya",
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T12:00:00.000Z",
+      "summary": "With artificial intelligence transforming the digital landscape while billions of people remain offline, the Internet Governance Forum concluded in Nairobi on Friday with calls for more inclusive, accountable and human-centred approaches to governing emerging technologies."
     },
     {
       "id": "e821672f2b4f42df80e702830ec7812e",
@@ -27589,240 +27947,6 @@
       "isAcademic": false,
       "published_at": "2026-12-16T05:06:20.000Z",
       "summary": "The US president has chafed against global AI regulation but shown openness to a light-touch approach led by Washington and Beijing The future of AI safety will depend on Beijing’s actions, Donald Trump said, as he sat down to dinner with China’s leader Xi Jinping at the close of the G20 summit in Miami. “If they’re going to do guardrails, we’re going to do guardrails,” the US…"
-    },
-    {
-      "id": "5f5d7939d1b3b4f95193f99e84911963",
-      "title": "An Approach to Quantifying the Impact of Artificial Intelligence on the Sciences: Perspectives from Biomedicine",
-      "url": "https://arxiv.org/abs/2612.23016",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Pre-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.23016v1 Announce Type: new Abstract: Machine learning (ML) is ubiquitous in biomedical science, yet prior evidence on its implementation relies almost entirely on manual systematic reviews that do not scale beyond a few hundred papers. We present a literature-scale audit using an LLM-based pipeline to screen 27,200 open-access biomedical papers from…"
-    },
-    {
-      "id": "c51901ad94027ca497cc060b2140954f",
-      "title": "The Social Mind of LLMs: Psychometric and Decision Bias Profiling of Large Language Models",
-      "url": "https://arxiv.org/abs/2612.23021",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Hangzhou, China",
-      "latitude": 30.2741,
-      "longitude": 120.1551,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D1",
-        "id": "discrimination-toxicity",
-        "label": "Discrimination & Toxicity",
-        "shortLabel": "Bias & Toxicity",
-        "color": "#f472b6",
-        "causalIntent": "Unintentional / Structural",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.23021v1 Announce Type: new Abstract: As AI psychometrics expands, human psychological inventories are increasingly applied to Large Language Models (LLMs). This study examines whether explicit questionnaire scores in LLMs reflect human-like latent psychological structures and predict implicit decision biases. Three LLMs (Llama, GPT, and DeepSeek) were evaluated…"
-    },
-    {
-      "id": "d2731f2ebdb408f5373d1563e5c74b16",
-      "title": "Beyond Usefulness: A Child-Rights and AI-Governance Audit of AIEdTech Tools for Teachers",
-      "url": "https://arxiv.org/abs/2612.24037",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Pre-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.24037v1 Announce Type: new Abstract: This paper translates child-rights and AI-governance requirements into an operationalized audit framework for teacher-facing and teacher-mediated Generative AI integrated into Educational Technology (AIEdTech) for K-12 education. It demonstrates its analytical value through application of the framework to five commercial tools.…"
-    },
-    {
-      "id": "17c88e1b83b694ae55cffaeb60d8c59b",
-      "title": "The Politics of Verification in Frontier AI Governance",
-      "url": "https://arxiv.org/abs/2612.24531",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.24531v1 Announce Type: new Abstract: Verification is a key question in frontier AI governance: what technologies and mechanisms can be applied to check compliance with regulations or agreements on AI development and use? Recent research has focused primarily on technical aspects of this question. In this paper, we introduce a framework for understanding the politics…"
-    },
-    {
-      "id": "f42dfdbe3956c808164c7b1b112322bf",
-      "title": "Refusal Displacement: Open Questions in Measuring Cross-System AI Harm While Protecting Children's Privacy",
-      "url": "https://arxiv.org/abs/2612.24138",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Mixed",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.24138v1 Announce Type: cross Abstract: AI safety evaluations and child-safety regulations generally assess individual AI systems or providers. Yet harm could accumulate across a child's interactions with multiple AI systems without being apparent in any single provider's records. We use refusal displacement to describe a child responding to an AI system's safety…"
-    },
-    {
-      "id": "0a53e9633941cf5fb9014bed32743e44",
-      "title": "Moral Competence Before Moral Content: Why LLM Agents Lack the Prerequisites for Coherent Alignment",
-      "url": "https://arxiv.org/abs/2609.05036",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Pre-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2609.05036v2 Announce Type: replace-cross Abstract: AI alignment requires AI systems to adhere to human norms, values, or intentions. Under value pluralism there is no correct target, but a shared prerequisite is that the system's behavior expresses a coherent policy: a mapping from situations to verdicts that is invariant while a situation's morally relevant features…"
-    },
-    {
-      "id": "c55e3cb47926fdcd7b61c0ea30cdf682",
-      "title": "Forecasting AI Adoption Across U.S. States",
-      "url": "https://arxiv.org/abs/2612.23309",
-      "source": "arXiv Artificial Intelligence",
-      "sid": "arxiv-ai",
-      "location": "United States",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.23309v1 Announce Type: new Abstract: As Artificial Intelligence (AI) adoption expands across sectors, understanding where and how adoption occurs has become an important research and policy question. However, AI adoption forecasting remains largely underexplored, partly due to the limited availability of timely and geographically detailed adoption data. The United…"
-    },
-    {
-      "id": "c55fd225fe66ac7025b1cfe6e6417289",
-      "title": "Ambiguity-Aware AI Auditing: A Risk-Based Governance Framework for Psychiatric Decision Support",
-      "url": "https://arxiv.org/abs/2612.23553",
-      "source": "arXiv Artificial Intelligence",
-      "sid": "arxiv-ai",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Pre-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.23553v1 Announce Type: new Abstract: Artificial intelligence is increasingly used to support organizational decision making, creating new challenges for governance, accountability, and oversight. Existing evaluation approaches emphasize predictive accuracy but provide limited insight into ambiguity, uncertainty, and audit risk. This study proposes an ambiguity-aware…"
-    },
-    {
-      "id": "1805e0bd844016d8d1d091a627ebe57d",
-      "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
-      "url": "https://arxiv.org/abs/2612.23082",
-      "source": "arXiv Cryptography & Security",
-      "sid": "arxiv-cr",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2612.23082v1 Announce Type: new Abstract: Large language models (LLMs) are vulnerable to backdoor attacks that associate hidden triggers with attacker-specified behavior. Existing backdoor scanning and trigger inversion methods often require model internals, known targets, or exhaustive search over a vast discrete trigger space, limiting their applicability to API-only…"
     }
   ]
 }
