@@ -5,7 +5,7 @@ import LOCAL_ICC_SNAPSHOT from '@/data/iccWarrantsSnapshot.json';
 export const dynamic = 'force-dynamic';
 
 const REMOTE_ICC_URL =
-  'https://raw.githubusercontent.com/a-vip/sovdash-icc-warrants-engine/main/dist/icc-warrants.json';
+  'https://raw.githubusercontent.com/a-vip/sovdash-people-intel-engine/main/dist/icc-warrants.json';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 let iccCache = { fetchedAt: 0, payload: null };
 
@@ -68,7 +68,7 @@ export async function GET() {
       {
         success: true,
         beta: true,
-        engineRepo: snapshot?.engineRepo || 'https://github.com/a-vip/sovdash-icc-warrants-engine',
+        engineRepo: snapshot?.engineRepo || 'https://github.com/a-vip/sovdash-people-intel-engine',
         court: snapshot?.court || 'International Criminal Court (ICC)',
         count: warrants.length,
         updatedAt: updatedIso,

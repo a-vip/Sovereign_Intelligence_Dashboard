@@ -5,7 +5,7 @@ import LOCAL_VIP_SNAPSHOT from '@/data/vipLocations.json';
 export const dynamic = 'force-dynamic';
 
 const REMOTE_SNAPSHOT_URL =
-  'https://raw.githubusercontent.com/a-vip/Sovereign_Intelligence_Dashboard/main/data/vipLocations.json';
+  'https://raw.githubusercontent.com/a-vip/sovdash-people-intel-engine/main/dist/vips.json';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 let vipCache = { fetchedAt: 0, payload: null };
 

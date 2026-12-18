@@ -566,6 +566,7 @@ export default function InteractiveCanvasGlobe3D({
   internetCablesEnabled = false,
   gpsJammingEnabled = false,
   dataCentersEnabled = false,
+  dataCenterFilter = 'all',
   aiRegulationsEnabled = false,
   aiCaseLawEnabled = false,
   caseLawQuickFilter = 'all',
@@ -595,6 +596,10 @@ export default function InteractiveCanvasGlobe3D({
   const interactivePointsRef = useRef([]);
   const activeRef = useRef(active);
   activeRef.current = active;
+  const autoRotateRef = useRef(autoRotate);
+  autoRotateRef.current = autoRotate;
+  const showSatellitesRef = useRef(showSatellites);
+  showSatellitesRef.current = showSatellites;
   const isDraggingRef = useRef(false);
   const renderCanvasRef = useRef(null);
   const tooltipActiveRef = useRef(false);
@@ -773,6 +778,7 @@ export default function InteractiveCanvasGlobe3D({
     oilGasEnabled,
     gpsJammingEnabled,
     dataCentersEnabled,
+    dataCenterFilter,
     aiRegulationsEnabled,
     aiCaseLawEnabled,
     caseLawQuickFilter,
@@ -882,12 +888,13 @@ export default function InteractiveCanvasGlobe3D({
     };
   }, [focusCoordinate, active, animateTo, requestDraw]);
 
-  // Smooth live aircraft dead-reckoning animation tick (matching live satellite tracking motion)
+  // Smooth live aircraft dead-reckoning animation tick (skipped if spin or sat loop already renders)
   useEffect(() => {
     if (!active || !betaLayers?.enabled?.aircraft) return;
     const id = setInterval(() => {
+      if (document.hidden || autoRotateRef.current || showSatellitesRef.current) return;
       requestDraw();
-    }, 1200);
+    }, 1500);
     return () => clearInterval(id);
   }, [active, betaLayers?.enabled?.aircraft, requestDraw]);
 
@@ -923,6 +930,7 @@ export default function InteractiveCanvasGlobe3D({
       if (!activeRef.current) return;
       if (!document.hidden && now - lastDraw >= 42) { // ~24fps ultra-lean orbital motion
         lastDraw = now;
+        const alreadySpinning = autoRotateRef.current && !isDraggingRef.current && !animFrameRef.current;
         if (isTracked && selectedSatellite && !isDraggingRef.current && !animFrameRef.current) {
           const live = getLiveSatelliteCoords(selectedSatellite, Date.now());
           const mobileView = typeof window !== 'undefined' && window.innerWidth < 768;
@@ -933,7 +941,7 @@ export default function InteractiveCanvasGlobe3D({
           const tgtLat = Math.max(-74, Math.min(74, live.lat - (mobileView ? 14 / zoomNow : 0)));
           viewRef.current.lat += (tgtLat - viewRef.current.lat) * 0.18;
         }
-        if (typeof renderCanvasRef.current === 'function') renderCanvasRef.current();
+        if (!alreadySpinning && typeof renderCanvasRef.current === 'function') renderCanvasRef.current();
       }
       satLoopRef.current = requestAnimationFrame(step);
     };
@@ -956,14 +964,27 @@ export default function InteractiveCanvasGlobe3D({
       return;
     }
     let last = performance.now();
+    let lastRenderTs = 0;
+    let frameIntervalMs = 0;
     const tick = (now) => {
       if (!activeRef.current) return;
-      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
-      last = now;
+      const dt = Math.min(0.08, Math.max(0, (now - last) / 1000));
       if (!isDraggingRef.current && !animFrameRef.current && !document.hidden) {
-        viewRef.current.lon += dt * 4.2;
-        if (viewRef.current.lon > 180) viewRef.current.lon -= 360;
-        if (typeof renderCanvasRef.current === 'function') renderCanvasRef.current();
+        if (now - lastRenderTs >= frameIntervalMs) {
+          last = now;
+          lastRenderTs = now;
+          viewRef.current.lon += dt * 4.2;
+          if (viewRef.current.lon > 180) viewRef.current.lon -= 360;
+          if (typeof renderCanvasRef.current === 'function') {
+            const t0 = performance.now();
+            renderCanvasRef.current();
+            const renderMs = performance.now() - t0;
+            // Adaptive governor keeps stacked-layer spin smooth without starving input events
+            frameIntervalMs = renderMs > 18 ? 32 : renderMs > 11 ? 20 : 0;
+          }
+        }
+      } else {
+        last = now;
       }
       spinFrameRef.current = requestAnimationFrame(tick);
     };
@@ -1551,67 +1572,122 @@ export default function InteractiveCanvasGlobe3D({
         });
     }
 
-    // 8D. Data Centers & Frontier AI Compute Clusters (Zoom-Adaptive Density + Glowing Gold Diamonds)
+    // 8D. Data Centers & Frontier AI Compute Clusters (Screen-first culling, cached sprites, lazy hit-alloc)
     if (dataCentersEnabled && layerCache.dataCenters?.dataCenters) {
+      if (!InteractiveCanvasGlobe3D._dcSprites) {
+        const makeSprite = (drawFn, size) => {
+          const c = document.createElement('canvas');
+          c.width = size * 2;
+          c.height = size * 2;
+          const sc = c.getContext('2d');
+          sc.scale(2, 2);
+          drawFn(sc, size / 2);
+          return c;
+        };
+        InteractiveCanvasGlobe3D._dcSprites = {
+          frontier: makeSprite((sc, m) => {
+            const d = 6.2;
+            sc.beginPath();
+            sc.moveTo(m, m - d);
+            sc.lineTo(m + d, m);
+            sc.lineTo(m, m + d);
+            sc.lineTo(m - d, m);
+            sc.closePath();
+            sc.fillStyle = '#f59e0b';
+            sc.fill();
+            sc.lineWidth = 1.4;
+            sc.strokeStyle = '#ffffff';
+            sc.stroke();
+          }, 18),
+          coloc: makeSprite((sc, m) => {
+            sc.beginPath();
+            sc.arc(m, m, 3.2, 0, Math.PI * 2);
+            sc.fillStyle = '#0ea5e9';
+            sc.fill();
+            sc.lineWidth = 0.9;
+            sc.strokeStyle = '#0f172a';
+            sc.stroke();
+          }, 10)
+        };
+      }
+      const { frontier: frontierSprite, coloc: colocSprite } = InteractiveCanvasGlobe3D._dcSprites;
       const gridCounts = {};
-      const bucketDeg = 0.85 / Math.sqrt(Math.max(1, zoom));
-      const maxColoc = Math.round(650 * Math.min(3.4, zoom));
-      let count = 0;
+      const bucketDeg = 0.45 / Math.pow(Math.max(1, zoom), 1.15);
+      const maxPerCell = zoom >= 3.5 ? 99 : zoom >= 2.0 ? 4 : 2;
+      const maxColoc = Math.round(1400 * Math.min(3.0, zoom));
+      let colocDrawn = 0;
+      const frontierToDraw = [];
+
       for (const dc of layerCache.dataCenters.dataCenters) {
         if (typeof dc.lat !== 'number' || typeof dc.lon !== 'number') continue;
-        const isFrontier = Boolean(dc.isFrontierCluster || dc.status === 'planned');
-        if (!isFrontier) {
-          const gk = `${Math.round(dc.lat / bucketDeg)},${Math.round(dc.lon / bucketDeg)}`;
-          if ((gridCounts[gk] || 0) >= 2 || count >= maxColoc) continue;
-          gridCounts[gk] = (gridCounts[gk] || 0) + 1;
-        }
-        count++;
+        const isFrontier = Boolean(dc.isFrontierCluster || dc.status === 'frontier' || dc.status === 'planned');
+        if (dataCenterFilter === 'frontier' && !isFrontier) continue;
+        if (dataCenterFilter === 'colocation' && isFrontier) continue;
+
         const [sx, sy, z] = projLonLat(dc.lon, dc.lat);
         if (z < 0.04 || !onScreen(sx, sy)) continue;
+
         if (isFrontier) {
-          const d = zoom >= 2.2 ? 6.4 : 5.4;
-          ctx.beginPath();
-          ctx.moveTo(sx, sy - d);
-          ctx.lineTo(sx + d, sy);
-          ctx.lineTo(sx, sy + d);
-          ctx.lineTo(sx - d, sy);
-          ctx.closePath();
-          ctx.fillStyle = '#f59e0b';
-          ctx.fill();
-          ctx.lineWidth = 1.3;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-          if (zoom >= 2.0 && dc.name) {
-            ctx.font = '700 8.5px system-ui, -apple-system, sans-serif';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-            const shortName = dc.name.length > 26 ? `${dc.name.slice(0, 24)}…` : dc.name;
-            ctx.lineWidth = 2.4;
-            ctx.strokeStyle = palette.labelHalo;
-            ctx.strokeText(shortName, sx + d + 4, sy);
-            ctx.fillStyle = palette.isLight ? '#b45309' : '#fcd34d';
-            ctx.fillText(shortName, sx + d + 4, sy);
-          }
-        } else {
-          const r = zoom >= 2.8 ? 3.8 : 3.0;
-          ctx.beginPath();
-          ctx.arc(sx, sy, r, 0, Math.PI * 2);
-          ctx.fillStyle = '#0ea5e9';
-          ctx.fill();
-          ctx.lineWidth = 0.9;
-          ctx.strokeStyle = '#0f172a';
-          ctx.stroke();
+          frontierToDraw.push({ dc, sx, sy });
+          continue;
+        }
+        if (colocDrawn >= maxColoc) continue;
+        if (zoom < 3.5) {
+          const gk = `${Math.round(dc.lat / bucketDeg)},${Math.round(dc.lon / bucketDeg)}`;
+          const cur = gridCounts[gk] || 0;
+          if (cur >= maxPerCell) continue;
+          gridCounts[gk] = cur + 1;
+        }
+        colocDrawn++;
+        const drawSize = zoom >= 2.8 ? 9 : 7.5;
+        ctx.drawImage(colocSprite, sx - drawSize / 2, sy - drawSize / 2, drawSize, drawSize);
+        hitPoints.push({
+          x: sx,
+          y: sy,
+          r: 7.5,
+          priority: 4,
+          tooltipType: 'datacenter',
+          title: `🏢 ${dc.name}`,
+          getDetails: () => ({
+            Operator: dc.operator || 'Independent',
+            Country: dc.country || 'Global',
+            ...(dc.netCount ? { Networks: `${dc.netCount} ASNs` } : {}),
+            Status: String(dc.status || 'Active').toUpperCase()
+          }),
+          getPayload: () => ({ ...dc, isDataCenter: true, title: dc.name })
+        });
+      }
+
+      // Draw ALL visible Epoch AI Frontier AI clusters cleanly on top
+      for (const { dc, sx, sy } of frontierToDraw) {
+        const drawSize = zoom >= 2.2 ? 17 : 14;
+        ctx.drawImage(frontierSprite, sx - drawSize / 2, sy - drawSize / 2, drawSize, drawSize);
+        if (zoom >= 2.0 && dc.name) {
+          ctx.font = '700 8.5px system-ui, -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          const shortName = dc.name.length > 26 ? `${dc.name.slice(0, 24)}…` : dc.name;
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = palette.labelHalo;
+          ctx.strokeText(shortName, sx + 9, sy);
+          ctx.fillStyle = palette.isLight ? '#b45309' : '#fcd34d';
+          ctx.fillText(shortName, sx + 9, sy);
         }
         hitPoints.push({
-          x: sx, y: sy, r: isFrontier ? 10 : 7.5, priority: isFrontier ? 7 : 4, tooltipType: 'datacenter',
-          title: `${isFrontier ? '⚡ ' : '🏢 '}${dc.name}`,
-          details: {
+          x: sx,
+          y: sy,
+          r: 10,
+          priority: 7,
+          tooltipType: 'datacenter',
+          title: `⚡ ${dc.name}`,
+          getDetails: () => ({
             Operator: dc.operator || 'Independent',
             Country: dc.country || 'Global',
             ...(dc.powerMw ? { Power: `${dc.powerMw} MW` } : {}),
-            Status: String(dc.status || 'Active').toUpperCase()
-          },
-          payload: { ...dc, isDataCenter: true, title: dc.name }
+            ...(dc.h100Equivalents ? { Scale: `${(Number(dc.h100Equivalents) / 1000).toFixed(0)}k H100-eq` } : {}),
+            Status: 'FRONTIER AI (EPOCH)'
+          }),
+          getPayload: () => ({ ...dc, isDataCenter: true, title: dc.name })
         });
       }
     }
@@ -2156,6 +2232,7 @@ export default function InteractiveCanvasGlobe3D({
     internetCablesEnabled,
     gpsJammingEnabled,
     dataCentersEnabled,
+    dataCenterFilter,
     aiRegulationsEnabled,
     aiCaseLawEnabled,
     caseLawQuickFilter,
@@ -2397,7 +2474,7 @@ export default function InteractiveCanvasGlobe3D({
             content: hit.title,
             type: hit.tooltipType || 'generic',
             title: hit.title,
-            details: hit.details || null
+            details: typeof hit.getDetails === 'function' ? hit.getDetails() : (hit.details || null)
           });
         }
         return;
@@ -2471,10 +2548,11 @@ export default function InteractiveCanvasGlobe3D({
 
         const hit = pickPoint(mx, my, isTouch ? 11 : 2);
         if (hit) {
+          const payload = typeof hit.getPayload === 'function' ? hit.getPayload() : hit.payload;
           if (hit.isSatellite) {
-            if (callbacksRef.current.onSatelliteClick) callbacksRef.current.onSatelliteClick(hit.payload);
+            if (callbacksRef.current.onSatelliteClick) callbacksRef.current.onSatelliteClick(payload);
           } else if (callbacksRef.current.onPointClick) {
-            callbacksRef.current.onPointClick(hit.payload);
+            callbacksRef.current.onPointClick(payload);
           }
           return;
         }

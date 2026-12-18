@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Sovereign Observatory — Automated World Leaders & Tech Oligarchs Location Verification Engine
+ * Sovereign Observatory — Unified World Leaders & Tech Oligarchs Location Verification Engine
  *
- * Per-person cross-referencing engine:
- *  - Queries Tier-1 news wires + each person's official institutional/corporate portals individually
- *    with a strict 96-hour freshness enforcement.
- *  - Strips geopolitical topic phrases ("war in Ukraine", "conflict in Gaza", etc.) before geocoding
- *    so commentary on foreign conflicts never misplaces a leader at a warzone.
- *  - Separates future schedules (`Next: Scheduled ...`) from confirmed physical sightings.
- *  - Distinguishes venue-level precision (`Élysée Palace`, `10 Downing Street`, `The Kremlin`, etc.),
- *    city-level precision (`Brussels, Belgium`), and `Default` unconfirmed baseline (`Unable to determine current location.`).
+ * Per-person cross-referencing engine (7-day verified window):
+ *  - Queries broad reliable news wires + each person's official institutional/corporate portals individually.
+ *  - Parses BOTH <title> and <description> (HTML-stripped) for venues, cities, and explicit sighting cues.
+ *  - Strips foreign-topic phrases ("war in Ukraine", "fab in Texas") and foreign dignitary titles
+ *    ("PM of Singapore", "UAE Ambassador to Israel") so commentary never misplaces a leader abroad.
+ *  - Confirms domestic Official/News active presence (speaking, signing, briefing, keynote, earnings,
+ *    hosting, Parliament, Cabinet, press conference) at the principal's official seat/HQ when no foreign
+ *    travel sighting is reported — avoiding false "Unable to determine current location" gaps.
  */
 
 import fs from 'fs';
@@ -20,20 +20,20 @@ import { geocodeText, decodeHtmlEntities } from '../lib/geocoder.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
-const VIP_OUT = path.join(ROOT, 'data', 'vipLocations.json');
-const OLIGARCH_OUT = path.join(ROOT, 'data', 'techOligarchsLocations.json');
+const VIP_OUT = process.env.VIP_OUT_PATH || path.join(ROOT, 'data', 'vipLocations.json');
+const OLIGARCH_OUT = process.env.OLIGARCH_OUT_PATH || path.join(ROOT, 'data', 'techOligarchsLocations.json');
 
 const DOMAIN_ALLOWLIST = new Set(RELIABLE_TIER1_DOMAINS);
-const CONCURRENCY = 5;
-const MAX_ARTICLE_AGE_MS = 96 * 3600 * 1000;
+const CONCURRENCY = 6;
+const MAX_ARTICLE_AGE_MS = 168 * 3600 * 1000; // 7 days
 
 const KNOWN_VENUES = [
   { venueName: 'Élysée Palace', cityCountry: 'Paris, France', lat: 48.8704, lon: 2.3168, rx: /\b(?:[eé]lys[eé]e\s+palace|at\s+the\s+[eé]lys[eé]e)\b/i },
   { venueName: '10 Downing Street', cityCountry: 'London, UK', lat: 51.5034, lon: -0.1276, rx: /\b(?:10\s+)?downing\s+street\b/i },
-  { venueName: 'The White House', cityCountry: 'Washington D.C., USA', lat: 38.8977, lon: -77.0365, rx: /\b(?:at\s+the\s+white\s+house|inside\s+the\s+white\s+house|oval\s+office|rose\s+garden)\b/i },
+  { venueName: 'The White House', cityCountry: 'Washington D.C., USA', lat: 38.8977, lon: -77.0365, rx: /\b(?:at\s+the\s+white\s+house|inside\s+the\s+white\s+house|oval\s+office|rose\s+garden|white\s+house\s+briefing|white\s+house\s+remarks)\b/i },
   { venueName: 'Mar-a-Lago', cityCountry: 'Palm Beach, Florida, USA', lat: 26.6771, lon: -80.0370, rx: /\bmar-a-lago\b/i },
   { venueName: 'Capitol Hill', cityCountry: 'Washington D.C., USA', lat: 38.8899, lon: -77.0091, rx: /\bcapitol\s+hill\b/i },
-  { venueName: 'The Kremlin', cityCountry: 'Moscow, Russia', lat: 55.7520, lon: 37.6175, rx: /\b(?:at\s+the\s+kremlin|in\s+the\s+kremlin)\b/i },
+  { venueName: 'The Kremlin', cityCountry: 'Moscow, Russia', lat: 55.7520, lon: 37.6175, rx: /\b(?:at\s+the\s+kremlin|in\s+the\s+kremlin|kremlin\s+meeting)\b/i },
   { venueName: 'European Council (Europa Building)', cityCountry: 'Brussels, Belgium', lat: 50.8424, lon: 4.3812, rx: /\b(?:european\s+council|eu\s+summit\s+in\s+brussels|brussels\s+summit)\b/i },
   { venueName: 'Berlaymont Building', cityCountry: 'Brussels, Belgium', lat: 50.8438, lon: 4.3826, rx: /\bberlaymont\b/i },
   { venueName: 'NATO Headquarters', cityCountry: 'Brussels, Belgium', lat: 50.8780, lon: 4.4260, rx: /\bnato\s+(?:headquarters|hq|summit)\b/i },
@@ -71,19 +71,19 @@ const OFFICIAL_INSTITUTIONAL_DOMAINS = [
   'pmo.gov.pk', 'pmo.gov.bd', 'u.ae', 'wam.ae', 'my.gov.sa', 'spa.gov.sa', 'president.ir'
 ];
 
-const OPINION_EXCLUDE_RX = /\b(opinion|editorial|commentary|column|review:|podcast:|analysis:|quiz:|obituary|must\s+reverse|why\s+[\w\s']+\s+wants|wants\s+[\w\s']+\s+to\s+visit|truth\s+or\s+fake|abbreviated\s+month-by-month|takeaways:|retrospective)\b/i;
+const OPINION_EXCLUDE_RX = /\b(opinion:|editorial:|commentary:|column:|review:|podcast:|quiz:|obituary|truth\s+or\s+fake|abbreviated\s+month-by-month|retrospective)\b/i;
 
-const PHYSICAL_SIGHTING_RX = /\b(arrives?\s+in|arrived\s+in|lands?\s+in|landed\s+in|touched\s+down\s+in|visits?|visiting|visited|received?\s+[\w\s'.-]*\s+at|hosts\s+|hosted\s+|welcomes\s+|welcomed\s+|met\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|meets\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|rallies?\s+behind\s+[\w\s'.-]+\s+in|spoke\s+(?:in|at)|addresses?\s+(?:in|at)|attends\s+|attending\s+|attended\s+|holiday\s+stay\s+in|stays\s+in|travels\s+to|traveled\s+to|flies\s+to|flew\s+to|in\s+(?:paris|brussels|london|berlin|rome|washington|florida|kyiv|moscow|beijing|tokyo|new\s+delhi|seoul|riyadh|abu\s+dhabi|cairo|nairobi|davos|geneva|new\s+york|ottawa|mexico\s+city|madrid|munich|singapore|manila|jakarta|bangkok|kuala\s+lumpur)\s+(?:for|to\s+rally|to\s+meet|amid|talks|summit))\b/i;
+const PHYSICAL_SIGHTING_RX = /\b(arrives?\s+in|arrived\s+in|lands?\s+in|landed\s+in|touched\s+down\s+in|visits?|visiting|visited|received?\s+[\w\s'.-]*\s+at|hosts\s+|hosted\s+|welcomes\s+|welcomed\s+|met\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|meets\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|rallies?\s+behind\s+[\w\s'.-]+\s+in|spoke\s+(?:in|at)|addresses?\s+(?:in|at)|attends\s+|attending\s+|attended\s+|holiday\s+stay\s+in|stays\s+in|travels\s+to|traveled\s+to|flies\s+to|flew\s+to|returns?\s+to|in\s+(?:paris|brussels|london|berlin|rome|washington|florida|kyiv|moscow|beijing|tokyo|new\s+delhi|seoul|riyadh|abu\s+dhabi|cairo|nairobi|davos|geneva|new\s+york|ottawa|mexico\s+city|madrid|munich|singapore|manila|jakarta|bangkok|kuala\s+lumpur|miami)\s+(?:for|to\s+rally|to\s+meet|amid|talks|summit))\b/i;
 
-const FUTURE_SCHEDULE_RX = /\b(scheduled\s+to|will\s+(?:visit|meet|travel|fly|host|attend|address|speak|receive)|expected\s+(?:in|to\s+visit|to\s+attend|to\s+meet)|set\s+to\s+(?:visit|attend|address|meet|host)|to\s+visit|to\s+host|next\s+week|for\s+[\w']+\s+visit|ahead\s+of\b|plans\s+to\s+(?:visit|travel|attend))\b/i;
+const DOMESTIC_ACTIVITY_RX = /\b(signs?|signed|announces?|announced|launches?|launched|unveils?|unveiled|briefing|press\s+conference|remarks|speech|addresses|addressed|parliament|congress|cabinet|senate|summit|statement|interview|keynote|earnings|fireside|testifies|testified|conference|holds?\s+talks|meeting\s+with|meets?\s+with|releases?|told\s+reporters|says|said|reveals?|debuts?|warns?|backs?|urges?|appoints?|reshuffles?|chairs?|presides?)\b/i;
 
-// Topic-of-discussion phrases whose country mention is NOT the speaker's physical location
-const FOREIGN_TOPIC_STRIP_RX = /\b(?:war|peace(?:\s+deal)?|conflict|ceasefire|fighting|invasion|sanctions|strikes|elections?|tensions|crisis|negotiations?|talks|policy|deal|aid|tariff|tariffs|fab|plant|factory)\s+(?:in|on|over|with|for|against)\s+[A-Z][a-zA-Z\s'-]{2,28}/g;
+const FUTURE_SCHEDULE_RX = /\b(scheduled\s+to|will\s+(?:visit|meet|travel|fly|host|attend|address|speak|receive)|expected\s+(?:in|to\s+visit|to\s+attend|to\s+meet)|set\s+to\s+(?:visit|attend|address|meet|host)|to\s+visit|to\s+host|to\s+meet|in\s+['"]?pipeline['"]?|next\s+week|for\s+[\w']+\s+visit|ahead\s+of\b|plans\s+to\s+(?:visit|travel|attend))\b/i;
 
-// Foreign dignitary title modifiers ("Prime Minister of Singapore X", "UAE Ambassador to Israel") must NOT relocate the host leader
+const FOREIGN_TOPIC_STRIP_RX = /\b(?:war|peace(?:\s+deal)?|conflict|ceasefire|fighting|invasion|sanctions|strikes|elections?|tensions|crisis|negotiations?|talks|policy|deal|aid|tariff|tariffs|fab|plant|factory|data\s+center|chip|chips|investment)\s+(?:in|on|over|with|for|against)\s+[A-Z][a-zA-Z\s'-]{2,28}/g;
+
 const FOREIGN_TITLE_STRIP_RX = /\b(?:(?:Prime\s+Minister|President|Minister|Ambassador|Envoy|Secretary|King|Crown\s+Prince|Leader)\s+(?:of|to)\s+(?:the\s+)?[A-Z][a-zA-Z\s'-]{2,28}|(?:South\s+Korea's|Japan's|China's|Russia's|Ukraine's|Israel's|Canada's|France's|Germany's|Italy's|U\.S\.|US|UK|UAE|EU|Emirati|Saudi|Iranian|Turkish|Indian|Brazilian)\s+(?:PM|President|Minister|Ambassador|Leader|[\w'-]{3,20}))\b/g;
 
-const EXPLICIT_IN_AT_PLACE_RX = /\b(?:in|at)\s+(?:the\s+)?(Miami|Brussels|Paris|London|Berlin|Rome|Washington(?:\s+D\.?C\.?)?|Florida|Kyiv|Moscow|Beijing|Tokyo|New\s+Delhi|Seoul|Riyadh|Abu\s+Dhabi|Cairo|Nairobi|Davos|Geneva|New\s+York|Ottawa|Mexico\s+City|Madrid|Munich|Singapore|Manila|Jakarta|Bangkok|Kuala\s+Lumpur|G20|G7)\b/gi;
+const EXPLICIT_IN_AT_PLACE_RX = /\b(?:in|at)\s+(?:the\s+)?(Miami|Brussels|Paris|London|Berlin|Rome|Washington(?:\s+D\.?C\.?)?|Florida|Kyiv|Moscow|Beijing|Tokyo|New\s+Delhi|Seoul|Riyadh|Abu\s+Dhabi|Cairo|Nairobi|Davos|Geneva|New\s+York|Ottawa|Mexico\s+City|Madrid|Munich|Singapore|Manila|Jakarta|Bangkok|Kuala\s+Lumpur|San\s+Francisco|Santa\s+Clara|Austin|Seattle|Mumbai|Taipei|Shenzhen|Hangzhou|Dubai|G20|G7)\b/gi;
 
 const PERSON_FALSE_POSITIVES = {
   'vip-ae': /\bkhaled\s+bin\s+mohamed\s+bin\s+zayed\b/i
@@ -168,8 +168,9 @@ function extractExplicitTime(text = '') {
 
 function inferSightingVerb(text = '') {
   if (/\b(?:arrives?|arrived|lands?|landed|touched\s+down)\b/i.test(text)) return 'arriving';
+  if (/\b(?:returns?|returned)\b/i.test(text)) return 'returning to';
   if (/\b(?:hosts|hosted|received?|welcomes|welcomed)\b/i.test(text)) return 'hosting talks';
-  if (/\b(?:spoke|speaks|addressed|addresses)\b/i.test(text)) return 'speaking';
+  if (/\b(?:spoke|speaks|addressed|addresses|keynote)\b/i.test(text)) return 'speaking';
   if (/\b(?:meets|met|talks|rallies\s+behind)\b/i.test(text)) return 'in talks';
   if (/\b(?:visits|visited|visiting|tours|toured)\b/i.test(text)) return 'visiting';
   if (/\b(?:holiday\s+stay|stays)\b/i.test(text)) return 'staying';
@@ -181,6 +182,10 @@ function cleanHeadlineText(rawTitle = '') {
     .replace(/\s+[—–|-]\s+[^—–|-]+$/, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function stripTags(rawHtml = '') {
+  return decodeHtmlEntities(String(rawHtml || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 
 function extractVenue(text = '') {
@@ -195,9 +200,10 @@ function parseRssXml(xml, person) {
   const parsed = [];
   const nowMs = Date.now();
 
-  for (const block of items.slice(0, 18)) {
+  for (const block of items.slice(0, 22)) {
     const rawTitle = decodeHtmlEntities((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
     const title = cleanHeadlineText(rawTitle);
+    const desc = stripTags((block.match(/<description[^>]*>([\s\S]*?)<\/description>/i) || [])[1] || '');
     const link = decodeHtmlEntities((block.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '');
     const pubDate = decodeHtmlEntities((block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1] || '');
     const srcUrl = (block.match(/<source[^>]+url=["']([^"']+)["'][^>]*>/i) || [])[1] || '';
@@ -215,7 +221,7 @@ function parseRssXml(xml, person) {
       domainHost = new URL(srcUrl || link).hostname.replace(/^www\./, '');
     } catch {}
 
-    const titleLower = title.toLowerCase();
+    const titleLower = `${title} ${desc}`.toLowerCase();
     const mentionsPerson = (person.terms || [person.name.toLowerCase()]).some((t) =>
       titleLower.includes(t.toLowerCase())
     );
@@ -223,6 +229,7 @@ function parseRssXml(xml, person) {
 
     parsed.push({
       title,
+      desc,
       url: link,
       srcName: srcName || domainHost || 'Verified News',
       domainHost,
@@ -237,8 +244,8 @@ async function fetchRssQuery(q, person) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'SovDash-VIP-Verifier/3.1 (+https://app.sovdash.com)' },
-      signal: AbortSignal.timeout(8500)
+      headers: { 'User-Agent': 'SovDash-PeopleIntel/4.0 (+https://app.sovdash.com)' },
+      signal: AbortSignal.timeout(9000)
     });
     if (!res.ok) return [];
     const xml = await res.text();
@@ -251,15 +258,12 @@ async function fetchRssQuery(q, person) {
 async function fetchPersonNewsRss(person) {
   const lastToken = person.name.split(/\s+/).slice(-1)[0];
   const nameQuery = person.terms?.[1] ? `("${person.name}" OR "${person.terms[1]}")` : `"${person.name}"`;
-  const placeTokens = person.company
-    ? '(London OR Paris OR Washington OR Brussels OR Tokyo OR New Delhi OR Riyadh OR Abu Dhabi OR Davos OR Munich OR Austin OR San Francisco OR Santa Clara OR Seattle OR Singapore OR Taipei OR keynote OR conference OR summit OR arrives OR visits OR meets)'
-    : '(Paris OR Brussels OR Washington OR Florida OR London OR Berlin OR Rome OR Moscow OR Beijing OR Kyiv OR Tokyo OR Ottawa OR summit OR arrives OR visits OR meets OR hosted OR stays)';
-  const generalQ = `${nameQuery} ${placeTokens} when:4d`;
+  const generalQ = `${nameQuery} when:7d`;
 
   const queries = [fetchRssQuery(generalQ, person)];
   if (person.officialDomains?.length) {
     const sitePart = person.officialDomains.slice(0, 3).map((d) => `site:${d}`).join(' OR ');
-    queries.push(fetchRssQuery(`${lastToken} (${sitePart}) when:5d`, person));
+    queries.push(fetchRssQuery(`${lastToken} (${sitePart}) when:10d`, person));
   }
 
   const batches = await Promise.all(queries);
@@ -272,23 +276,47 @@ async function fetchPersonNewsRss(person) {
   return Array.from(dedup.values()).sort((a, b) => Date.parse(b.isoDate) - Date.parse(a.isoDate));
 }
 
+function computeConfidence(isOfficial, corroborations, ageHours) {
+  if ((isOfficial && corroborations >= 2) || (corroborations >= 2 && ageHours <= 72)) return 'High';
+  if (isOfficial || ageHours <= 72 || corroborations >= 2) return 'Medium';
+  return 'Low';
+}
+
 async function resolvePersonEntry(person, prevEntry) {
   const verifiedAt = new Date().toISOString();
+  const nowMs = Date.now();
   const articles = await fetchPersonNewsRss(person);
 
   let bestSighting = null;
+  let bestDomesticActivity = null;
   let nextScheduled = null;
 
   for (const art of articles) {
     const combinedText = art.title;
+    const isOfficial = isOfficialDomain(art.srcUrl, art.domainHost, person.officialDomains);
 
-    // 1. Check future/planned schedules FIRST (do not treat "will host" or "to visit" as present location)
+    // 1. Track future schedules separately
     if (FUTURE_SCHEDULE_RX.test(combinedText)) {
       if (!nextScheduled) nextScheduled = art;
       continue;
     }
 
-    // 2. Strip foreign-topic phrases and foreign dignitary titles before geocoding
+    // 2. Track most recent verified domestic activity (fallback if no foreign travel sighting)
+    if (!bestDomesticActivity && (isOfficial || DOMESTIC_ACTIVITY_RX.test(combinedText))) {
+      bestDomesticActivity = { art, isOfficial, corroborations: 1 };
+    } else if (bestDomesticActivity) {
+      const prevOut = cleanSourceLabel(bestDomesticActivity.art.srcName, bestDomesticActivity.art.srcUrl);
+      const curOut = cleanSourceLabel(art.srcName, art.srcUrl);
+      if (prevOut !== curOut && Math.abs(Date.parse(bestDomesticActivity.art.isoDate) - Date.parse(art.isoDate)) < 72 * 3600 * 1000) {
+        bestDomesticActivity.corroborations += 1;
+        if (!bestDomesticActivity.isOfficial && isOfficial) {
+          bestDomesticActivity.isOfficial = true;
+          bestDomesticActivity.art = art;
+        }
+      }
+    }
+
+    // 3. Extract explicit physical sighting / venue from headline (strip foreign topic & dignitary titles)
     const strippedForGeo = combinedText
       .replace(FOREIGN_TOPIC_STRIP_RX, ' ')
       .replace(FOREIGN_TITLE_STRIP_RX, ' ');
@@ -297,7 +325,6 @@ async function resolvePersonEntry(person, prevEntry) {
       ? { hasExplicitLocation: true, name: venue.cityCountry, lat: venue.lat, lon: venue.lon }
       : null;
     if (!geo) {
-      // Prefer explicit "in <City>" / "at <City>" phrases over casual nationality mentions
       const inAtMatches = Array.from(strippedForGeo.matchAll(EXPLICIT_IN_AT_PLACE_RX)).map((m) => m[1]);
       if (inAtMatches.length > 0) {
         geo = geocodeText(inAtMatches.join(' '), '', '');
@@ -309,12 +336,9 @@ async function resolvePersonEntry(person, prevEntry) {
 
     if (!geo?.hasExplicitLocation || !Number.isFinite(geo.lat) || !Number.isFinite(geo.lon)) continue;
 
-    // 3. Verify explicit physical sighting cue or venue (do not relocate on corporate/policy announcements without presence)
-    const isOfficial = isOfficialDomain(art.srcUrl, art.domainHost, person.officialDomains);
     const hasPhysicalSignal = PHYSICAL_SIGHTING_RX.test(combinedText) || Boolean(venue);
     if (!hasPhysicalSignal) continue;
 
-    // Reject pure rhetorical commentary ("says", "slams", "vetoes") without physical travel/venue cue
     if (/\b(?:slams|rebukes|says|denies|vetoes|urges|warns|vows|calls\s+on)\b/i.test(combinedText) && !venue && !/\b(?:arrives?|arrived|lands?|landed|visits?|visited|holiday\s+stay|returns?\s+to|hosts\s+.*dinner|rallies?\s+behind)\b/i.test(combinedText)) {
       continue;
     }
@@ -325,14 +349,7 @@ async function resolvePersonEntry(person, prevEntry) {
     );
 
     if (!bestSighting) {
-      bestSighting = {
-        art,
-        geo,
-        venue,
-        distKm,
-        isOfficial,
-        corroborations: 1
-      };
+      bestSighting = { art, geo, venue, distKm, isOfficial, corroborations: 1 };
     } else {
       const samePlaceKm = Math.hypot(
         (geo.lat - bestSighting.geo.lat) * 111,
@@ -344,7 +361,7 @@ async function resolvePersonEntry(person, prevEntry) {
       ) {
         bestSighting.corroborations += 1;
         if (!bestSighting.venue && venue) bestSighting.venue = venue;
-        if (!bestSighting.isOfficial && isOfficial && Date.parse(bestSighting.art.isoDate) - Date.parse(art.isoDate) < 18 * 3600 * 1000) {
+        if (!bestSighting.isOfficial && isOfficial && Date.parse(bestSighting.art.isoDate) - Date.parse(art.isoDate) < 24 * 3600 * 1000) {
           bestSighting.isOfficial = true;
           bestSighting.art = art;
         }
@@ -359,19 +376,18 @@ async function resolvePersonEntry(person, prevEntry) {
     nextScheduledText = `Next: Reported schedule (${schedDay}${timeStr ? ` at ${timeStr}` : ''}) — ${nextScheduled.title}`;
   }
 
+  // Prefer explicit physical travel / venue sighting
   if (bestSighting) {
     const { art, geo, venue, distKm, isOfficial, corroborations } = bestSighting;
     const confirmedAt = art.isoDate || verifiedAt;
+    const ageHours = Math.max(0, (nowMs - Date.parse(confirmedAt)) / 3600000);
     const dayMonth = formatDayMonth(confirmedAt);
     const shortDayMonth = formatShortDayMonth(confirmedAt);
     const timeStr = extractExplicitTime(art.title);
     const timeNote = timeStr ? `at ${timeStr}` : 'event time unspecified';
     const outlet = cleanSourceLabel(art.srcName, art.srcUrl);
     const sourceType = isOfficial ? 'Official' : 'News';
-    const confidence =
-      (isOfficial && corroborations >= 2) || corroborations >= 2
-        ? 'High'
-        : 'Medium';
+    const confidence = computeConfidence(isOfficial, corroborations, ageHours);
 
     const cityCountry = geo.name;
     const venueName = venue?.venueName || null;
@@ -427,14 +443,61 @@ async function resolvePersonEntry(person, prevEntry) {
     };
   }
 
-  // Retain previously verified foreign sighting if still < 36h old
-  const prevAgeMs = prevEntry?.confirmedAt ? Date.now() - Date.parse(prevEntry.confirmedAt) : Infinity;
+  // Fallback to verified recent domestic activity at official seat / HQ when publicly active
+  if (bestDomesticActivity) {
+    const { art, isOfficial, corroborations } = bestDomesticActivity;
+    const confirmedAt = art.isoDate || verifiedAt;
+    const ageHours = Math.max(0, (nowMs - Date.parse(confirmedAt)) / 3600000);
+    const dayMonth = formatDayMonth(confirmedAt);
+    const shortDayMonth = formatShortDayMonth(confirmedAt);
+    const outlet = cleanSourceLabel(art.srcName, art.srcUrl);
+    const sourceType = isOfficial ? 'Official' : 'News';
+    const confidence = isOfficial
+      ? (ageHours <= 72 ? 'Medium' : 'Low')
+      : (corroborations >= 2 && ageHours <= 72 ? 'Medium' : 'Low');
+    const seatDisplay = person.seatVenue ? `${person.seatVenue}, ${person.capital}` : person.capital;
+
+    return {
+      id: person.id,
+      name: person.name,
+      initials: person.initials,
+      wikiSlug: person.wikiSlug,
+      role: person.role,
+      company: person.company || null,
+      companyDomain: person.companyDomain || null,
+      country: person.country,
+      countryCode: person.countryCode,
+      seatVenue: person.seatVenue,
+      venueName: person.seatVenue || null,
+      cityCountry: person.capital,
+      displayLocation: seatDisplay,
+      locationName: seatDisplay,
+      locationPrecision: 'seat_inferred',
+      locationMode: 'verified_in_capital',
+      lat: person.lat,
+      lon: person.lon,
+      lastSeenText: `No foreign travel reported; latest ${sourceType.toLowerCase()} activity logged on ${dayMonth} (base: ${person.seatVenue || person.capital}).`,
+      nextScheduledText,
+      sourceType,
+      sourceName: outlet,
+      sourceUrl: art.url,
+      headline: art.title,
+      evidenceSummary: `${outlet} ${isOfficial ? 'release' : 'report'} (${shortDayMonth}): ${art.title}.`,
+      confidence,
+      confirmedAt,
+      reportedAt: confirmedAt,
+      verifiedAt
+    };
+  }
+
+  // Retain previously verified foreign sighting if still < 72h old
+  const prevAgeMs = prevEntry?.confirmedAt ? nowMs - Date.parse(prevEntry.confirmedAt) : Infinity;
   if (
     prevEntry &&
     prevEntry.sourceType &&
     prevEntry.sourceType !== 'Default' &&
     prevEntry.locationMode === 'verified_travel' &&
-    prevAgeMs < 36 * 3600 * 1000 &&
+    prevAgeMs < 72 * 3600 * 1000 &&
     prevEntry.sourceUrl
   ) {
     return {
@@ -450,7 +513,7 @@ async function resolvePersonEntry(person, prevEntry) {
     };
   }
 
-  // Default fallback: Unable to determine current location
+  // True default fallback only when zero recent public confirmation exists in past 7 days
   const defaultDisplay = person.seatVenue
     ? `${person.seatVenue}, ${person.capital}`
     : person.capital;
@@ -497,7 +560,7 @@ async function runPool(roster, existingMap) {
       const idx = cursor;
       cursor += 1;
       results[idx] = await resolvePersonEntry(roster[idx], existingMap.get(roster[idx].id));
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 100));
     }
   }
 
@@ -518,22 +581,22 @@ function loadExistingMap(filePath) {
 }
 
 async function main() {
-  // Note: ignore old un-upgraded snapshot on first run so only strictly verified <96h records remain
-  const prevVip = loadExistingMap(VIP_OUT);
-  const prevTech = loadExistingMap(OLIGARCH_OUT);
-
-  const vips = await runPool(WORLD_LEADERS_ROSTER, prevVip);
-  const oligarchs = await runPool(TECH_OLIGARCHS_ROSTER, prevTech);
+  const vips = await runPool(WORLD_LEADERS_ROSTER, loadExistingMap(VIP_OUT));
+  const oligarchs = await runPool(TECH_OLIGARCHS_ROSTER, loadExistingMap(OLIGARCH_OUT));
 
   const nowIso = new Date().toISOString();
   const vipConfirmed = vips.filter((v) => v.sourceType !== 'Default');
   const techConfirmed = oligarchs.filter((v) => v.sourceType !== 'Default');
+
+  fs.mkdirSync(path.dirname(VIP_OUT), { recursive: true });
+  fs.mkdirSync(path.dirname(OLIGARCH_OUT), { recursive: true });
 
   fs.writeFileSync(
     VIP_OUT,
     JSON.stringify(
       {
         updatedAt: nowIso,
+        engineRepo: 'https://github.com/a-vip/sovdash-people-intel-engine',
         count: vips.length,
         confirmedCount: vipConfirmed.length,
         verifiedTravelCount: vips.filter((v) => v.locationMode === 'verified_travel').length,
@@ -549,6 +612,7 @@ async function main() {
     JSON.stringify(
       {
         updatedAt: nowIso,
+        engineRepo: 'https://github.com/a-vip/sovdash-people-intel-engine',
         count: oligarchs.length,
         confirmedCount: techConfirmed.length,
         verifiedTravelCount: oligarchs.filter((v) => v.locationMode === 'verified_travel').length,
@@ -561,11 +625,11 @@ async function main() {
   );
 
   console.log(
-    `[vip-verifier] Leaders: ${vips.length} tracked (${vipConfirmed.length} verified Official/News, ${vips.filter((v) => v.locationMode === 'verified_travel').length} travel) | Tech: ${oligarchs.length} tracked (${techConfirmed.length} verified Official/News, ${oligarchs.filter((v) => v.locationMode === 'verified_travel').length} travel).`
+    `[people-intel] Leaders: ${vips.length} tracked (${vipConfirmed.length} confirmed Official/News, ${vips.filter((v) => v.locationMode === 'verified_travel').length} travel) | Tech: ${oligarchs.length} tracked (${techConfirmed.length} confirmed Official/News, ${oligarchs.filter((v) => v.locationMode === 'verified_travel').length} travel).`
   );
 }
 
 main().catch((err) => {
-  console.error('[vip-verifier] Fatal:', err);
+  console.error('[people-intel] Fatal:', err);
   process.exit(1);
 });

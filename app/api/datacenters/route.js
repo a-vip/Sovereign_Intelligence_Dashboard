@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server';
 import { saveDataCenters, getDataCenters, getFrontierClusters, initDb } from '@/lib/db';
+import { fetchEpochFrontierClusters } from '@/lib/epochSync';
 import { verifyAdmin } from '@/lib/adminAuth';
+import LOCAL_DC_SNAPSHOT from '@/data/dataCentersSnapshot.json';
+
+const REMOTE_DC_SNAPSHOT_URL =
+  'https://raw.githubusercontent.com/a-vip/Sovereign_Intelligence_Dashboard/main/data/dataCentersSnapshot.json';
+const DC_AGG_CACHE_TTL_MS = 60 * 60 * 1000;
+let DC_AGG_CACHE = { fetchedAt: 0, payload: null };
 
 const OPERATORS_LIST = [
   "Equinix", "Digital Realty", "CyrusOne", "CoreSite", "NTT", "KDDI", "Interxion", "Telehouse",
@@ -186,6 +193,36 @@ async function handleEnrichRequest(searchParams) {
   );
 }
 
+function mapEpochCluster(c) {
+  return {
+    id: c.id,
+    name: `${c.name}${c.powerMw ? ` (${c.powerMw} MW)` : ''}`,
+    address: c.address || '',
+    city: c.address || c.country || 'Undisclosed',
+    country: c.country || 'Global',
+    lat: c.lat,
+    lon: c.lon,
+    operator: c.owner || 'Undisclosed',
+    users: c.users || '',
+    project: c.project || '',
+    energyCompanies: c.energyCompanies || '',
+    constructionCompanies: c.constructionCompanies || '',
+    investors: c.investors || '',
+    calculationsSheet: c.calculationsSheet || '',
+    status: 'frontier',
+    isFrontierCluster: true,
+    powerMw: c.powerMw,
+    h100Equivalents: c.h100Equivalents,
+    capexBillions: c.capexBillions,
+    chipTypes: c.chipTypes || '',
+    jurisdictionSlug: c.jurisdictionSlug,
+    facilityPurpose: buildFacilityPurpose(c.owner, c.name, true, c.chipTypes, 0, 0),
+    dataProfile: buildDataProfile(true, 0, 0),
+    website: c.sourceUrl || 'https://epoch.ai/data/ai-data-centers',
+    dataSource: 'Epoch AI (CC-BY)'
+  };
+}
+
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -193,64 +230,122 @@ export async function GET(request) {
       return await handleEnrichRequest(searchParams);
     }
 
-    await initDb();
-    const [dataCenters, frontierClusters] = await Promise.all([
-      getDataCenters(),
-      getFrontierClusters(200).catch(() => [])
+    const now = Date.now();
+    if (DC_AGG_CACHE.payload && now - DC_AGG_CACHE.fetchedAt < DC_AGG_CACHE_TTL_MS) {
+      return NextResponse.json(DC_AGG_CACHE.payload, {
+        headers: {
+          'Cache-Control': 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=600'
+        }
+      });
+    }
+
+    // Primary: fast, zero-rate-limit snapshot (updated daily by GitHub Action from Epoch AI + CAIDA PeeringDB + ATLAS)
+    let snapshot =
+      Array.isArray(LOCAL_DC_SNAPSHOT?.dataCenters) && LOCAL_DC_SNAPSHOT.dataCenters.length > 0
+        ? LOCAL_DC_SNAPSHOT
+        : null;
+
+    // Refresh from raw GitHub if newer snapshot has been pushed since last Vercel build
+    try {
+      const remoteRes = await fetch(REMOTE_DC_SNAPSHOT_URL, {
+        headers: { 'User-Agent': 'SovereignObservatory/2.8 (+https://app.sovdash.com)' },
+        signal: AbortSignal.timeout(3500),
+        cache: 'no-store'
+      });
+      if (remoteRes.ok) {
+        const remoteJson = await remoteRes.json();
+        if (Array.isArray(remoteJson?.dataCenters) && remoteJson.dataCenters.length > 0) {
+          snapshot = remoteJson;
+        }
+      }
+    } catch {
+      // Silently stay on bundled LOCAL_DC_SNAPSHOT
+    }
+
+    if (snapshot) {
+      DC_AGG_CACHE = { fetchedAt: now, payload: snapshot };
+      return NextResponse.json(snapshot, {
+        headers: {
+          'Cache-Control': 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=600'
+        }
+      });
+    }
+
+    // Secondary fallback (only if snapshot file is somehow missing): live Epoch AI + ATLAS (never PeeringDB anonymous API)
+    const [epochRes, atlasRes] = await Promise.allSettled([
+      fetchEpochFrontierClusters(500),
+      fetch('https://raw.githubusercontent.com/Ringmast4r/Global-Data-Center-Map/main/datacenters.geojson', {
+        headers: { 'User-Agent': 'SovereignObservatory/2.8 (+https://app.sovdash.com)' },
+        signal: AbortSignal.timeout(10000),
+        cache: 'no-store'
+      }).then((r) => (r.ok ? r.json() : null))
     ]);
 
-    const mappedClusters = (frontierClusters || [])
-      .filter((c) => typeof c.lat === 'number' && typeof c.lon === 'number' && !isNaN(c.lat) && !isNaN(c.lon))
-      .map((c) => ({
-        id: c.id,
-        name: `${c.name}${c.powerMw ? ` (${c.powerMw} MW)` : ''}`,
-        address: c.address || '',
-        city: c.address || c.country || 'Undisclosed',
-        country: c.country || 'Global',
-        lat: c.lat,
-        lon: c.lon,
-        operator: c.owner || 'Undisclosed',
-        status: 'planned',
-        isFrontierCluster: true,
-        powerMw: c.powerMw,
-        h100Equivalents: c.h100Equivalents,
-        capexBillions: c.capexBillions,
-        chipTypes: c.chipTypes,
-        jurisdictionSlug: c.jurisdictionSlug,
-        facilityPurpose: buildFacilityPurpose(c.owner, c.name, true, c.chipTypes, 0, 0),
-        dataProfile: buildDataProfile(true, 0, 0),
-        website: c.sourceUrl || 'https://epoch.ai/data/data-centers'
-      }));
+    const frontierList =
+      epochRes.status === 'fulfilled' && Array.isArray(epochRes.value)
+        ? epochRes.value
+            .filter((c) => typeof c.lat === 'number' && typeof c.lon === 'number' && !isNaN(c.lat) && !isNaN(c.lon))
+            .map(mapEpochCluster)
+        : [];
 
-    const sanitizedColoc = (dataCenters || []).map((dc) => {
-      const loc = sanitizeDcLocation(dc.city, dc.country, Number(dc.lat), Number(dc.lon));
-      return {
-        ...dc,
-        city: loc.city,
-        country: loc.country,
-        facilityPurpose: dc.facilityPurpose || buildFacilityPurpose(dc.operator, dc.name, false, null, 0, 0),
-        dataProfile: dc.dataProfile || buildDataProfile(false, 0, 0)
-      };
-    });
+    const seenNameCoord = new Set();
+    const atlasList = [];
+    if (atlasRes.status === 'fulfilled' && Array.isArray(atlasRes.value?.features)) {
+      const features = atlasRes.value.features;
+      for (let idx = 0; idx < features.length; idx++) {
+        const ft = features[idx];
+        const coords = ft?.geometry?.coordinates;
+        if (!coords) continue;
+        const lon = parseFloat(coords[0]);
+        const lat = parseFloat(coords[1]);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) continue;
+        const props = ft.properties || {};
+        const name = String(props.name || `Data Center ${idx}`).trim();
+        const nk = `${name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24)}|${lat.toFixed(2)},${lon.toFixed(2)}`;
+        if (seenNameCoord.has(nk)) continue;
+        seenNameCoord.add(nk);
+        const loc = sanitizeDcLocation(props.city || props.state || '', props.country || 'Global', lat, lon);
+        atlasList.push({
+          id: `atlas-${idx}`,
+          name,
+          city: loc.city,
+          country: loc.country,
+          lat: Number(lat.toFixed(4)),
+          lon: Number(lon.toFixed(4)),
+          operator: deduceOperator(name, props.company || props.operator),
+          status: 'active',
+          dataSource: 'ATLAS Global DC Map'
+        });
+      }
+    }
 
-    const combined = [...mappedClusters, ...sanitizedColoc];
-
-    return NextResponse.json({
+    const combined = [...frontierList, ...atlasList];
+    const fallbackPayload = {
       metadata: {
         total: combined.length,
-        frontierClusters: mappedClusters.length,
-        colocationFacilities: sanitizedColoc.length,
+        frontierClusters: frontierList.length,
+        peeringDbFacilities: 0,
+        atlasUniqueFacilities: atlasList.length,
+        colocationFacilities: atlasList.length,
+        sources: ['Epoch AI (CC-BY)', 'ATLAS Global DC Map'],
         timestamp: new Date().toISOString()
       },
       dataCenters: combined
-    }, {
+    };
+    if (combined.length > 0) {
+      DC_AGG_CACHE = { fetchedAt: now, payload: fallbackPayload };
+    }
+    return NextResponse.json(fallbackPayload, {
       headers: {
-        'Cache-Control': 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=300'
+        'Cache-Control': 'public, max-age=300, s-maxage=600, stale-while-revalidate=300'
       }
     });
   } catch (err) {
-    console.error("GET /api/datacenters error:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    console.error('GET /api/datacenters error:', err);
+    return NextResponse.json(
+      { metadata: { total: 0, frontierClusters: 0, colocationFacilities: 0, sources: [] }, dataCenters: [], error: err.message },
+      { status: 500 }
+    );
   }
 }
 

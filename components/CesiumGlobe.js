@@ -654,6 +654,8 @@ export default function CesiumGlobe({
   globe3dEnabled = true,
   gpsJammingEnabled = false,
   dataCentersEnabled = false,
+  dataCenterFilter = 'all',
+  onDataCenterFilterChange = null,
   aiRegulationsEnabled = false,
   aiCaseLawEnabled = false,
   onOpenCaseLawWidget = null,
@@ -683,6 +685,7 @@ export default function CesiumGlobe({
   const rainViewerLayerRef = useRef(null);
   const gpsJammingEntitiesRef = useRef([]);
   const dataCenterEntitiesRef = useRef([]);
+  const [dcCounts, setDcCounts] = useState({ all: 0, frontier: 0, colocation: 0 });
   const aiRegulationsEntitiesRef = useRef([]);
   const aiCaseLawEntitiesRef = useRef([]);
   const threatDataSourceRef = useRef(null);
@@ -3900,34 +3903,49 @@ export default function CesiumGlobe({
       if (!data || !data.dataCenters) return;
       clearDataCenters();
 
+      let frontierCount = 0;
+      let colocCount = 0;
+      for (const dc of data.dataCenters) {
+        if (typeof dc.lat !== 'number' || typeof dc.lon !== 'number') continue;
+        const isF = Boolean(dc.isFrontierCluster || dc.status === 'frontier' || dc.status === 'planned');
+        if (isF) frontierCount++;
+        else colocCount++;
+      }
+      setDcCounts({ all: frontierCount + colocCount, frontier: frontierCount, colocation: colocCount });
+
       // Always render all Epoch AI Frontier Clusters + spatially stratified colocation hubs globally
       const gridCounts = {};
       const selectedDcs = [];
+      let colocAdded = 0;
       for (const dc of data.dataCenters) {
         if (typeof dc.lat !== 'number' || typeof dc.lon !== 'number') continue;
-        if (dc.isFrontierCluster) {
+        const isF = Boolean(dc.isFrontierCluster || dc.status === 'frontier' || dc.status === 'planned');
+        if (dataCenterFilter === 'frontier' && !isF) continue;
+        if (dataCenterFilter === 'colocation' && isF) continue;
+        if (isF) {
           selectedDcs.push(dc);
           continue;
         }
-        const gk = `${Math.round(dc.lat / 0.65)},${Math.round(dc.lon / 0.65)}`;
-        if ((gridCounts[gk] || 0) < 2 && selectedDcs.length < 750) {
+        const gk = `${Math.round(dc.lat / 0.45)},${Math.round(dc.lon / 0.45)}`;
+        if ((gridCounts[gk] || 0) < 3 && colocAdded < 1800) {
           gridCounts[gk] = (gridCounts[gk] || 0) + 1;
+          colocAdded++;
           selectedDcs.push(dc);
         }
       }
 
+      const frontierCanvas = createCircleCanvas('#f59e0b', 10, '#ffffff', 1.8);
+      const colocCanvas = createCircleCanvas('#0ea5e9', 6.5, '#ffffff', 1.1);
       const newEntities = [];
       selectedDcs.forEach(dc => {
-        const isFrontier = Boolean(dc.isFrontierCluster || dc.status === 'planned');
-        const fillHex = isFrontier ? '#f59e0b' : '#0ea5e9';
-        const dotSize = isFrontier ? 10 : 6.5;
+        const isFrontier = Boolean(dc.isFrontierCluster || dc.status === 'frontier' || dc.status === 'planned');
 
         try {
           const entity = viewer.entities.add({
             name: dc.name,
             position: Cesium.Cartesian3.fromDegrees(dc.lon, dc.lat, targetHeight),
             billboard: {
-              image: createCircleCanvas(fillHex, dotSize, '#ffffff', isFrontier ? 1.8 : 1.2),
+              image: isFrontier ? frontierCanvas : colocCanvas,
               scaleByDistance: new Cesium.NearFarScalar(1.2e6, 1.0, 1.4e7, 0.65),
               heightReference: targetHeightRef,
               disableDepthTestDistance: targetDisableDepthTest,
@@ -3972,7 +3990,7 @@ export default function CesiumGlobe({
     return () => {
       clearDataCenters();
     };
-  }, [dataCentersEnabled, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle]);
+  }, [dataCentersEnabled, dataCenterFilter, scriptsLoaded, mapError, viewerReady, mapMode, mapStyle]);
 
   // E3.5 Global AI Regulations Map Layer Ingestion & Point Plotting
   useEffect(() => {
@@ -4774,8 +4792,10 @@ export default function CesiumGlobe({
     let acTimer = null;
     if (en.aircraft) {
       acTimer = setInterval(() => {
-        try { if (!viewer.isDestroyed()) viewer.scene.requestRender(); } catch {}
-      }, 1500);
+        try {
+          if (!document.hidden && !viewer.isDestroyed()) viewer.scene.requestRender();
+        } catch {}
+      }, 2500);
     }
 
     return () => {
@@ -4981,6 +5001,7 @@ export default function CesiumGlobe({
         internetCablesEnabled={internetCablesEnabled}
         gpsJammingEnabled={gpsJammingEnabled}
         dataCentersEnabled={dataCentersEnabled}
+        dataCenterFilter={dataCenterFilter}
         aiRegulationsEnabled={aiRegulationsEnabled}
         aiCaseLawEnabled={aiCaseLawEnabled}
         caseLawQuickFilter={caseLawQuickFilter}
@@ -5026,6 +5047,7 @@ export default function CesiumGlobe({
         internetCablesEnabled={internetCablesEnabled}
         gpsJammingEnabled={gpsJammingEnabled}
         dataCentersEnabled={dataCentersEnabled}
+        dataCenterFilter={dataCenterFilter}
         aiRegulationsEnabled={aiRegulationsEnabled}
         aiCaseLawEnabled={aiCaseLawEnabled}
         caseLawQuickFilter={caseLawQuickFilter}
@@ -5162,8 +5184,8 @@ export default function CesiumGlobe({
         </div>
       )}
 
-      {/* Aircraft & Maritime Color Legend Key (Visible only when Aircraft or Ships Beta layers are enabled) */}
-      {(betaLayers?.enabled?.aircraft || betaLayers?.enabled?.ships) && (
+      {/* Aircraft, Maritime & Data Centers Color Legend Key */}
+      {(betaLayers?.enabled?.aircraft || betaLayers?.enabled?.ships || dataCentersEnabled) && (
         <div
           style={{
             position: 'absolute',
@@ -5188,7 +5210,39 @@ export default function CesiumGlobe({
           {betaLayers?.enabled?.aircraft && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontWeight: 800, color: 'var(--sov-muted)' }}>✈️ AIR:</span>
-              <span style={{ color: '#fbbf24', fontWeight: 800 }}>● VIP / Gov (Larger)</span>
+              {typeof betaLayers?.onAircraftFilterChange === 'function' && (
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '1px', borderRadius: '5px', border: '1px solid var(--sov-border)', background: 'rgba(15,23,42,0.18)' }}>
+                  {[
+                    { id: 'all', label: 'All' },
+                    { id: 'military', label: 'Military' },
+                    { id: 'civil', label: 'Civil' }
+                  ].map((opt) => {
+                    const active = (betaLayers.aircraftFilter || 'all') === opt.id;
+                    const countVal = betaLayers.aircraftCounts?.[opt.id];
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => betaLayers.onAircraftFilterChange(opt.id)}
+                        style={{
+                          padding: '2px 6px',
+                          fontSize: '8.5px',
+                          fontWeight: active ? 800 : 600,
+                          fontFamily: 'var(--font-jetbrains-fallback)',
+                          borderRadius: '4px',
+                          border: 'none',
+                          cursor: 'pointer',
+                          background: active ? (opt.id === 'military' ? '#ef4444' : '#0284c7') : 'transparent',
+                          color: active ? '#ffffff' : 'var(--sov-muted)'
+                        }}
+                      >
+                        {opt.label}{countVal != null ? ` ${countVal}` : ''}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <span style={{ color: '#fbbf24', fontWeight: 800 }}>● VIP / Gov</span>
               <span style={{ color: '#ef4444', fontWeight: 700 }}>● Military</span>
               <span style={{ color: '#10b981', fontWeight: 700 }}>● Executive</span>
               <span style={{ color: '#a855f7', fontWeight: 700 }}>● Cargo</span>
@@ -5203,6 +5257,53 @@ export default function CesiumGlobe({
               <span style={{ color: '#22d3ee', fontWeight: 700 }}>● Cargo</span>
               <span style={{ color: '#a855f7', fontWeight: 700 }}>● Cable / Research</span>
               <span style={{ color: '#38bdf8', fontWeight: 700 }}>● Patrol</span>
+            </div>
+          )}
+          {dataCentersEnabled && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 800, color: 'var(--sov-muted)' }}>🏢 DATA CENTERS:</span>
+              {typeof onDataCenterFilterChange === 'function' && (
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', padding: '1px', borderRadius: '5px', border: '1px solid var(--sov-border)', background: 'rgba(15,23,42,0.18)' }}>
+                  {[
+                    { id: 'all', label: 'All' },
+                    { id: 'frontier', label: 'Frontier AI' },
+                    { id: 'colocation', label: 'Coloc/IXP' }
+                  ].map((opt) => {
+                    const active = dataCenterFilter === opt.id;
+                    const countVal = dcCounts[opt.id] > 0
+                      ? dcCounts[opt.id]
+                      : (GLOBE_LAYER_CACHE.dataCenters?.dataCenters
+                          ? (opt.id === 'all'
+                              ? GLOBE_LAYER_CACHE.dataCenters.dataCenters.length
+                              : opt.id === 'frontier'
+                                ? GLOBE_LAYER_CACHE.dataCenters.metadata?.frontierClusters
+                                : GLOBE_LAYER_CACHE.dataCenters.metadata?.colocationFacilities)
+                          : null);
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => onDataCenterFilterChange(opt.id)}
+                        style={{
+                          padding: '2px 6px',
+                          fontSize: '8.5px',
+                          fontWeight: active ? 800 : 600,
+                          fontFamily: 'var(--font-jetbrains-fallback)',
+                          borderRadius: '4px',
+                          border: 'none',
+                          cursor: 'pointer',
+                          background: active ? (opt.id === 'frontier' ? '#f59e0b' : '#0284c7') : 'transparent',
+                          color: active ? '#ffffff' : 'var(--sov-muted)'
+                        }}
+                      >
+                        {opt.label}{countVal != null ? ` ${countVal.toLocaleString()}` : ''}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              <span style={{ color: '#f59e0b', fontWeight: 800 }}>◆ Frontier AI (Epoch)</span>
+              <span style={{ color: '#0ea5e9', fontWeight: 700 }}>● Colocation / IXP</span>
             </div>
           )}
         </div>

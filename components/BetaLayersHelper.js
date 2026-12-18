@@ -411,6 +411,11 @@ export function createBetaBillboardCanvas(kind, color = '#00f0ff', headingDeg = 
   return canvas;
 }
 
+export function isMilitaryOrVipAircraft(ac) {
+  const st = String(ac?.subtype || '').toLowerCase();
+  return st === 'vip_gov' || st === 'military' || st === 'recon_isr';
+}
+
 export function buildBetaEventPayload(kind, item) {
   if (!item) return null;
   if (kind === 'vip' || kind === 'oligarch' || kind === 'icc_warrant') {
@@ -523,6 +528,14 @@ export function buildBetaEventPayload(kind, item) {
   }
   if (kind === 'aircraft') {
     const acName = item.specificAircraftName || item.aircraftType || 'ADS-B Aircraft';
+    const telemetryLine = [
+      item.altFt != null ? `Alt ${Number(item.altFt).toLocaleString()} ft` : null,
+      item.speedKt != null ? `Speed ${item.speedKt} kt` : null,
+      `Heading ${item.heading ?? 0}°`
+    ].filter(Boolean).join(' · ');
+    const acSourceUrl =
+      item.sourceUrl ||
+      (item.hex ? `https://globe.adsb.lol/?icao=${encodeURIComponent(String(item.hex).toLowerCase())}` : 'https://globe.adsb.lol/');
     const structuredRows = [
       { label: 'Aircraft', value: `${acName}${item.aircraftType ? ` (${item.aircraftType})` : ''}` },
       item.operatorUnit ? { label: 'Operator / Wing', value: item.operatorUnit } : null,
@@ -756,24 +769,31 @@ export function drawCanvasBetaLayers({
         priority: 9,
         tooltipType: 'gps',
         title: `📡 Wingbits GNSS Interference: ${cell.region || 'Zone'}`,
-        details: {
+        getDetails: () => ({
           Degradation: `${cell.degradedPct || 0}%`,
           Affected: `${cell.badAircraft || 0} / ${cell.totalAircraft || 0} aircraft`
-        },
-        payload: buildBetaEventPayload('wingbits_gps', cell)
+        }),
+        getPayload: () => buildBetaEventPayload('wingbits_gps', cell)
       });
     }
   }
 
-  // 1B. Authoritative Global Military Bases
+  // 1B. Authoritative Global Military Bases (cached offscreen sprites)
   if (en.militaryBases && Array.isArray(betaLayers.militaryBases)) {
+    const baseSize = zoom >= 2.2 ? 22 : 19;
+    const baseHalf = baseSize / 2;
     for (const base of betaLayers.militaryBases) {
       const [sx, sy, vis] = projectPoint(Number(base.lon), Number(base.lat));
       if (!vis) continue;
-      ctx.save();
-      ctx.translate(sx, sy);
-      drawMilitaryBaseShape(ctx, base.color || '#ef4444', zoom >= 2.2 ? 1.0 : 0.85);
-      ctx.restore();
+      const sprite = createBetaBillboardCanvas('military_base', base.color || '#ef4444');
+      if (sprite) {
+        ctx.drawImage(sprite, sx - baseHalf, sy - baseHalf, baseSize, baseSize);
+      } else {
+        ctx.save();
+        ctx.translate(sx, sy);
+        drawMilitaryBaseShape(ctx, base.color || '#ef4444', zoom >= 2.2 ? 1.0 : 0.85);
+        ctx.restore();
+      }
 
       hitPoints.push({
         x: sx,
@@ -782,34 +802,33 @@ export function drawCanvasBetaLayers({
         priority: 12,
         tooltipType: 'generic',
         title: `🛡️ ${base.name}`,
-        details: {
+        getDetails: () => ({
           Branch: base.branch || 'Military Base',
           Status: base.status || 'Active',
           Host: base.country || 'International',
-          Operator: base.operatorCountry || base.country || 'National Forces',
-          Source: base.source || 'Defense Registry'
-        },
-        payload: buildBetaEventPayload('military_base', base)
+          Operator: base.operatorCountry || base.country || 'National Forces'
+        }),
+        getPayload: () => buildBetaEventPayload('military_base', base)
       });
     }
   }
 
-  // 2. NASA FIRMS Worldwide Active Fires
+  // 2. NASA FIRMS Worldwide Active Fires (cached offscreen sprite)
   if (en.fires && Array.isArray(betaLayers.fires)) {
+    const fireSprite = createBetaBillboardCanvas('fire', '#f97316');
+    const fireSize = 18;
+    const fireHalf = fireSize / 2;
     for (const f of betaLayers.fires) {
       const [sx, sy, vis] = projectPoint(Number(f.lon), Number(f.lat));
       if (!vis) continue;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 5.4, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.28)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(sx, sy, 3.1, 0, Math.PI * 2);
-      ctx.fillStyle = '#f97316';
-      ctx.fill();
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = '#fef08a';
-      ctx.stroke();
+      if (fireSprite) {
+        ctx.drawImage(fireSprite, sx - fireHalf, sy - fireHalf, fireSize, fireSize);
+      } else {
+        ctx.beginPath();
+        ctx.arc(sx, sy, 3.1, 0, Math.PI * 2);
+        ctx.fillStyle = '#f97316';
+        ctx.fill();
+      }
 
       hitPoints.push({
         x: sx,
@@ -818,32 +837,26 @@ export function drawCanvasBetaLayers({
         priority: 12,
         tooltipType: 'generic',
         title: `🔥 ${f.title || 'Active Fire'}`,
-        details: {
-          Source: f.source || 'NASA FIRMS',
+        getDetails: () => ({
           Date: String(f.date || '').slice(0, 10) || 'Recent',
           ...(f.frp ? { 'Radiative Power': `${f.frp} MW` } : {})
-        },
-        payload: buildBetaEventPayload('fire', f)
+        }),
+        getPayload: () => buildBetaEventPayload('fire', f)
       });
     }
   }
 
-  // 3. Cloudflare Radar / IODA Outages
+  // 3. Cloudflare Radar / IODA Outages (cached offscreen sprite)
   if (en.outages && Array.isArray(betaLayers.outages)) {
+    const outageSprite = createBetaBillboardCanvas('outage', '#f43f5e');
+    const outSize = 24;
+    const outHalf = outSize / 2;
     for (const o of betaLayers.outages) {
       const [sx, sy, vis] = projectPoint(Number(o.lon), Number(o.lat));
       if (!vis) continue;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 7.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(244, 63, 94, 0.28)';
-      ctx.fill();
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = '#f43f5e';
-      ctx.stroke();
-      ctx.font = '10px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('⚡', sx, sy + 0.5);
+      if (outageSprite) {
+        ctx.drawImage(outageSprite, sx - outHalf, sy - outHalf, outSize, outSize);
+      }
 
       hitPoints.push({
         x: sx,
@@ -852,16 +865,16 @@ export function drawCanvasBetaLayers({
         priority: 13,
         tooltipType: 'generic',
         title: `⚡ ${o.title}`,
-        details: {
+        getDetails: () => ({
           Region: o.country || 'Network',
           Source: o.source || 'Cloudflare Radar / IODA'
-        },
-        payload: buildBetaEventPayload('outage', o)
+        }),
+        getPayload: () => buildBetaEventPayload('outage', o)
       });
     }
   }
 
-  // 4. Individual Naval Warships & Carriers + Color-Coded Oil Tankers, Cargo, Research & Patrol Ships
+  // 4. Individual Naval Warships & Carriers + Color-Coded Tankers/Cargo/Research (cached offscreen sprites)
   if (en.ships && Array.isArray(betaLayers.ships)) {
     for (const sh of betaLayers.ships) {
       const [sx, sy, vis] = projectPoint(Number(sh.lon), Number(sh.lat));
@@ -869,12 +882,15 @@ export function drawCanvasBetaLayers({
       const vesselCategory = sh.vesselCategory || (sh.subtype === 'ais_vessel' ? 'cargo' : 'warship');
       const isCarrier = Boolean(sh.isCarrier);
       const shipColor = sh.color || (vesselCategory === 'warship' ? '#ef4444' : vesselCategory === 'tanker' ? '#f59e0b' : '#22d3ee');
-      const rad = ((Number(sh.heading) || 0) * Math.PI) / 180;
-      ctx.save();
-      ctx.translate(sx, sy);
-      ctx.rotate(rad);
-      drawShipSilhouette(ctx, shipColor, vesselCategory, isCarrier ? 0.92 : vesselCategory === 'warship' ? 0.80 : 0.72, isCarrier);
-      ctx.restore();
+      const sprite = createBetaBillboardCanvas('ship', shipColor, Number(sh.heading) || 0, {
+        vesselCategory,
+        isCarrier
+      });
+      if (sprite) {
+        const sSize = isCarrier ? 24 : vesselCategory === 'warship' ? 20 : 18;
+        const sHalf = sSize / 2;
+        ctx.drawImage(sprite, sx - sHalf, sy - sHalf, sSize, sSize);
+      }
 
       const shipFlag = sh.countryFlag ? `${sh.countryFlag} ` : '';
       hitPoints.push({
@@ -884,43 +900,33 @@ export function drawCanvasBetaLayers({
         priority: isCarrier ? 16 : vesselCategory === 'warship' ? 15 : 13,
         tooltipType: 'generic',
         title: `${shipFlag}${vesselCategory === 'warship' ? '⚓' : '🚢'} ${sh.name}`,
-        details: {
-          ...(sh.countryName ? { Flag: `${shipFlag}${sh.countryName}` } : {}),
+        getDetails: () => ({
           Class: sh.categoryLabel || sh.vesselClass || 'Maritime Vessel',
           Theater: sh.theater || 'Maritime Corridor',
-          ...(sh.speedKt != null ? { Speed: `${sh.speedKt} kt` } : {}),
-          Source: sh.source || 'Naval & AIS Tracker'
-        },
-        payload: buildBetaEventPayload('ship', sh)
+          ...(sh.speedKt != null ? { Speed: `${sh.speedKt} kt` } : {})
+        }),
+        getPayload: () => buildBetaEventPayload('ship', sh)
       });
     }
   }
 
-  // 5. Global Military, VIP & Civil Aircraft (Live Dead-Reckoned Positions + Silhouettes)
+  // 5. Global Military, VIP & Civil Aircraft (Live Dead-Reckoned Positions + Quantized Cached Sprites!)
   if (en.aircraft && Array.isArray(betaLayers.aircraft)) {
     const nowMs = Date.now();
     for (const ac of betaLayers.aircraft) {
       const livePos = propagateAircraftPosition(ac, nowMs);
       const [sx, sy, vis] = projectPoint(livePos.lon, livePos.lat);
       if (!vis) continue;
-      const rad = ((Number(ac.heading) || 0) * Math.PI) / 180;
       const isVip = ac.subtype === 'vip_gov';
-      const isMil = ac.subtype === 'military';
-      const planeScale = isVip ? 1.18 : isMil ? 0.88 : 0.72;
-      ctx.save();
-      if (isVip) {
-        ctx.beginPath();
-        ctx.arc(sx, sy, 12.5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
-        ctx.fill();
-        ctx.lineWidth = 1.2;
-        ctx.strokeStyle = '#fbbf24';
-        ctx.stroke();
+      const isMil = ac.subtype === 'military' || ac.subtype === 'recon_isr';
+      const sprite = createBetaBillboardCanvas('aircraft', ac.color || '#22d3ee', Number(ac.heading) || 0, {
+        isVipAircraft: isVip
+      });
+      if (sprite) {
+        const aSize = isVip ? 32 : isMil ? 24 : 19;
+        const aHalf = aSize / 2;
+        ctx.drawImage(sprite, sx - aHalf, sy - aHalf, aSize, aSize);
       }
-      ctx.translate(sx, sy);
-      ctx.rotate(rad);
-      drawPlaneSilhouette(ctx, ac.color || '#22d3ee', planeScale);
-      ctx.restore();
 
       const acFlag = ac.countryFlag ? `${ac.countryFlag} ` : '';
       hitPoints.push({
@@ -930,15 +936,14 @@ export function drawCanvasBetaLayers({
         priority: isVip ? 17 : isMil ? 15 : 13,
         tooltipType: 'generic',
         title: `${acFlag}✈️ ${ac.callsign}${ac.specificAircraftName ? ` · ${ac.specificAircraftName}` : ac.aircraftType ? ` (${ac.aircraftType})` : ''}`,
-        details: {
-          ...(ac.countryName ? { Flag: `${acFlag}${ac.countryName}` } : {}),
+        getDetails: () => ({
           ...(ac.operatorUnit ? { Operator: ac.operatorUnit } : { Role: ac.roleLabel || 'ADS-B Track' }),
           ...(ac.vipNote ? { Mission: ac.vipNote } : {}),
           ...(ac.route ? { Route: ac.route } : {}),
-          Altitude: ac.altFt != null ? `${ac.altFt.toLocaleString()} ft` : 'N/A',
+          Altitude: ac.altFt != null ? `${Number(ac.altFt).toLocaleString()} ft` : 'N/A',
           Speed: ac.speedKt != null ? `${ac.speedKt} kt` : 'N/A'
-        },
-        payload: buildBetaEventPayload('aircraft', { ...ac, lat: livePos.lat, lon: livePos.lon })
+        }),
+        getPayload: () => buildBetaEventPayload('aircraft', { ...ac, lat: livePos.lat, lon: livePos.lon })
       });
     }
   }
@@ -1035,7 +1040,7 @@ export function drawCanvasBetaLayers({
         priority,
         tooltipType: 'generic',
         title: kind === 'icc_warrant' ? `⚖️ ${item.name} (${item.caseNumber})` : `${item.name}`,
-        details:
+        getDetails: () =>
           kind === 'icc_warrant'
             ? {
                 Warrant: item.warrantStatus,
@@ -1045,11 +1050,11 @@ export function drawCanvasBetaLayers({
               }
             : {
                 [kind === 'oligarch' ? 'Organization' : 'Role']: item.role,
-                Location: item.locationName,
-                Verified: item.updatedAgo || 'Recent',
-                Source: item.sourceName || item.source
+                Location: item.displayLocation || item.locationName,
+                Confidence: item.confidence || 'Low',
+                Updated: item.updatedAgo || 'Recent'
               },
-        payload: buildBetaEventPayload(kind, item)
+        getPayload: () => buildBetaEventPayload(kind, item)
       });
     }
   }

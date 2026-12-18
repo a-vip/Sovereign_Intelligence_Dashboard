@@ -1,0 +1,37 @@
+name: Sync Global Data Centers Snapshot (Epoch AI + CAIDA PeeringDB + ATLAS)
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-datacenters:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync Epoch AI, CAIDA PeeringDB & ATLAS data centers
+        run: node scripts/sync-datacenters.mjs
+
+      - name: Commit updated data center snapshot
+        run: |
+          git config user.name "sovdash-dc-bot"
+          git config user.email "bot@sovdash.com"
+          git add data/dataCentersSnapshot.json
+          if git diff --cached --quiet; then
+            echo "Data centers snapshot unchanged."
+          else
+            git commit -m "chore(datacenters): daily Epoch AI + CAIDA PeeringDB + ATLAS sync"
+            git pull --rebase origin main || true
+            git push
+          fi

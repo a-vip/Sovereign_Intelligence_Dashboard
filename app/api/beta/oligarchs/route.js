@@ -5,7 +5,7 @@ import LOCAL_OLIGARCH_SNAPSHOT from '@/data/techOligarchsLocations.json';
 export const dynamic = 'force-dynamic';
 
 const REMOTE_SNAPSHOT_URL =
-  'https://raw.githubusercontent.com/a-vip/Sovereign_Intelligence_Dashboard/main/data/techOligarchsLocations.json';
+  'https://raw.githubusercontent.com/a-vip/sovdash-people-intel-engine/main/dist/oligarchs.json';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 let oligarchCache = { fetchedAt: 0, payload: null };
 

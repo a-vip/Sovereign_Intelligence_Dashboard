@@ -211,7 +211,7 @@ export default function EventDetailsWindow({
   const [caseCitationCopied, setCaseCitationCopied] = useState(false);
 
   useEffect(() => {
-    if (!isDataCenter || event?.isFrontierCluster) {
+    if (!isDataCenter || event?.isFrontierCluster || (event?.peeringDbUrl && event?.address)) {
       setDcEnrich({ loading: false, data: null });
       return;
     }
@@ -236,7 +236,7 @@ export default function EventDetailsWindow({
         if (!ctrl.signal.aborted) setDcEnrich({ loading: false, data: null });
       });
     return () => ctrl.abort();
-  }, [isDataCenter, event?.isFrontierCluster, event?.title, event?.name, event?.lat, event?.lon, event?.operator, event?.country]);
+  }, [isDataCenter, event?.isFrontierCluster, event?.peeringDbUrl, event?.address, event?.title, event?.name, event?.lat, event?.lon, event?.operator, event?.country]);
 
   const [showProvenance, setShowProvenance] = useState(false);
   const [showMedia, setShowMedia] = useState(false);
@@ -979,13 +979,42 @@ export default function EventDetailsWindow({
                       }
                       color="var(--sov-emerald)"
                     />
+                    {event.users && <InfoCell label="AI LABS / USERS" value={event.users} color="var(--sov-text)" />}
+                    {event.energyCompanies && <InfoCell label="ENERGY PARTNERS" value={event.energyCompanies} color="var(--sov-amber)" />}
+                    {(event.project || event.investors) && (
+                      <InfoCell label="PROJECT / INVESTORS" value={event.project || event.investors} color="var(--sov-sky)" />
+                    )}
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
                     <InfoCell label="OPERATOR / OWNER" value={dcOperator} color="var(--sov-text)" />
                     <InfoCell label="FACILITY STATUS" value={String(event.status || 'Active').toUpperCase()} color="var(--sov-emerald)" />
-                    <InfoCell label="CONNECTED NETWORKS" value={dcResolved ? `${dcResolved.netCount} ASNs` : dcEnrich.loading ? 'Resolving…' : 'Carrier Hub'} color="var(--sov-sky)" />
-                    <InfoCell label="IXs & FIBER CARRIERS" value={dcResolved ? `${dcResolved.ixCount} IXs · ${dcResolved.carrierCount} Carriers` : dcEnrich.loading ? 'Resolving…' : 'Interconnect'} color="var(--sov-accent)" />
+                    <InfoCell
+                      label="CONNECTED NETWORKS"
+                      value={
+                        dcResolved
+                          ? `${dcResolved.netCount} ASNs`
+                          : event.netCount != null
+                            ? `${event.netCount} ASNs`
+                            : dcEnrich.loading
+                              ? 'Resolving…'
+                              : 'Carrier Hub'
+                      }
+                      color="var(--sov-sky)"
+                    />
+                    <InfoCell
+                      label="IXs & FIBER CARRIERS"
+                      value={
+                        dcResolved
+                          ? `${dcResolved.ixCount} IXs · ${dcResolved.carrierCount} Carriers`
+                          : (event.ixCount != null || event.carrierCount != null)
+                            ? `${event.ixCount || 0} IXs · ${event.carrierCount || 0} Carriers`
+                            : dcEnrich.loading
+                              ? 'Resolving…'
+                              : 'Interconnect'
+                      }
+                      color="var(--sov-accent)"
+                    />
                   </div>
                 )}
 
@@ -1014,9 +1043,9 @@ export default function EventDetailsWindow({
                 </div>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '2px' }}>
-                  {(dcWebsite || dcResolved?.peeringDbUrl) && (
+                  {(dcWebsite || dcResolved?.peeringDbUrl || event.peeringDbUrl) && (
                     <a
-                      href={dcWebsite || dcResolved.peeringDbUrl}
+                      href={dcWebsite || dcResolved?.peeringDbUrl || event.peeringDbUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
@@ -1039,9 +1068,32 @@ export default function EventDetailsWindow({
                       <ExternalLink size={12} />
                     </a>
                   )}
-                  {dcWebsite && dcResolved?.peeringDbUrl && (
+                  {event.isFrontierCluster && event.calculationsSheet && (
                     <a
-                      href={dcResolved.peeringDbUrl}
+                      href={event.calculationsSheet}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        padding: '8px 11px',
+                        borderRadius: '7px',
+                        border: '1px solid var(--sov-border)',
+                        background: 'var(--sov-card-bg)',
+                        color: 'var(--sov-text)',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <span>Epoch Calc Sheet</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+                  {dcWebsite && (dcResolved?.peeringDbUrl || event.peeringDbUrl) && (
+                    <a
+                      href={dcResolved?.peeringDbUrl || event.peeringDbUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{

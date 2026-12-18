@@ -10,6 +10,7 @@ import { getJurisdictionBySlug, resolveJurisdictionForLocation } from '@/lib/jur
 import { normalizeSignalId } from '@/lib/provenance';
 import { REGION_AND_BLOC_FILTERS, matchesRegionOrBloc } from '@/lib/regionBlocs';
 import { stripHtmlToCleanText } from '@/lib/textClean';
+import { isMilitaryOrVipAircraft } from './BetaLayersHelper';
 
 const CesiumGlobe = dynamic(() => import('./CesiumGlobe'), { ssr: false });
 const MarketQuotesBox = dynamic(() => import('./MarketQuotesBox'), { ssr: false });
@@ -1081,6 +1082,7 @@ export default function LiveMap({
   const [dayNightEnabled, setDayNightEnabled] = useState(false);
   const [gpsJammingEnabled, setGpsJammingEnabled] = useState(false);
   const [dataCentersEnabled, setDataCentersEnabled] = useState(false);
+  const [dcFilter, setDcFilter] = useState('all'); // 'all' | 'frontier' | 'colocation'
   const [aiRegulationsEnabled, setAiRegulationsEnabled] = useState(false);
   const [aiCaseLawEnabled, setAiCaseLawEnabled] = useState(false);
   const [censorshipEnabled, setCensorshipEnabled] = useState(false);
@@ -1091,11 +1093,12 @@ export default function LiveMap({
   const [isEthicsLayersExpanded, setIsEthicsLayersExpanded] = useState(true);
 
   // Beta Overlays (lazy-fetched ONLY when toggled ON)
-  const [isBetaOverlaysExpanded, setIsBetaOverlaysExpanded] = useState(false);
+  const [isBetaOverlaysExpanded, setIsBetaOverlaysExpanded] = useState(true);
   const [betaVipsEnabled, setBetaVipsEnabled] = useState(false);
   const [betaOligarchsEnabled, setBetaOligarchsEnabled] = useState(false);
   const [betaIccWarrantsEnabled, setBetaIccWarrantsEnabled] = useState(false);
   const [betaAircraftEnabled, setBetaAircraftEnabled] = useState(false);
+  const [betaAircraftFilter, setBetaAircraftFilter] = useState('all'); // 'all' | 'military' | 'civil'
   const [betaShipsEnabled, setBetaShipsEnabled] = useState(false);
   const [betaFiresEnabled, setBetaFiresEnabled] = useState(false);
   const [betaMilitaryBasesEnabled, setBetaMilitaryBasesEnabled] = useState(false);
@@ -1226,8 +1229,28 @@ export default function LiveMap({
       .catch(() => {});
   }, [betaRainViewerEnabled, betaData.rainViewer?.tileUrlTemplate]);
 
+  const aircraftCounts = useMemo(() => {
+    const list = Array.isArray(betaData.aircraft) ? betaData.aircraft : [];
+    let military = 0;
+    for (let i = 0; i < list.length; i += 1) {
+      if (isMilitaryOrVipAircraft(list[i])) military += 1;
+    }
+    return { all: list.length, military, civil: list.length - military };
+  }, [betaData.aircraft]);
+
+  const filteredBetaAircraft = useMemo(() => {
+    const list = Array.isArray(betaData.aircraft) ? betaData.aircraft : [];
+    if (betaAircraftFilter === 'military') return list.filter((ac) => isMilitaryOrVipAircraft(ac));
+    if (betaAircraftFilter === 'civil') return list.filter((ac) => !isMilitaryOrVipAircraft(ac));
+    return list;
+  }, [betaData.aircraft, betaAircraftFilter]);
+
   const betaLayersProp = useMemo(() => ({
     ...betaData,
+    aircraft: filteredBetaAircraft,
+    aircraftFilter: betaAircraftFilter,
+    onAircraftFilterChange: setBetaAircraftFilter,
+    aircraftCounts,
     rainViewerEnabled: betaRainViewerEnabled,
     enabled: {
       vips: betaVipsEnabled,
@@ -1240,7 +1263,7 @@ export default function LiveMap({
       outages: betaOutagesEnabled,
       wingbitsGps: betaWingbitsGpsEnabled
     }
-  }), [betaData, betaRainViewerEnabled, betaVipsEnabled, betaOligarchsEnabled, betaIccWarrantsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaMilitaryBasesEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
+  }), [betaData, filteredBetaAircraft, betaAircraftFilter, aircraftCounts, betaRainViewerEnabled, betaVipsEnabled, betaOligarchsEnabled, betaIccWarrantsEnabled, betaAircraftEnabled, betaShipsEnabled, betaFiresEnabled, betaMilitaryBasesEnabled, betaOutagesEnabled, betaWingbitsGpsEnabled]);
 
   const [temporalReplayActive, setTemporalReplayActive] = useState(false);
   const [temporalMonthIdx, setTemporalMonthIdx] = useState(MONTHS_2020_2026.length - 2);
@@ -3499,6 +3522,8 @@ export default function LiveMap({
           dayNightEnabled={dayNightEnabled}
           gpsJammingEnabled={gpsJammingEnabled}
           dataCentersEnabled={dataCentersEnabled}
+          dataCenterFilter={dcFilter}
+          onDataCenterFilterChange={setDcFilter}
           aiRegulationsEnabled={aiRegulationsEnabled}
           aiCaseLawEnabled={aiCaseLawEnabled}
           onOpenCaseLawWidget={() => setShowAiCaseLaw(true)}
@@ -4069,6 +4094,45 @@ export default function LiveMap({
                       transition: 'all 0.2s ease'
                     }} />
                   </div>
+                  {dataCentersEnabled && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        display: 'flex',
+                        gap: '4px',
+                        padding: '2px 4px 5px 22px',
+                        flexWrap: 'wrap'
+                      }}
+                    >
+                      {[
+                        { id: 'all', label: 'All' },
+                        { id: 'frontier', label: '⚡ Frontier AI' },
+                        { id: 'colocation', label: '🏢 Coloc/IXP' }
+                      ].map((opt) => {
+                        const active = dcFilter === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setDcFilter(opt.id)}
+                            style={{
+                              padding: '2px 7px',
+                              fontSize: '9px',
+                              fontWeight: active ? 800 : 600,
+                              fontFamily: 'var(--font-jetbrains-fallback)',
+                              borderRadius: '4px',
+                              border: `1px solid ${active ? (opt.id === 'frontier' ? '#f59e0b' : '#0ea5e9') : 'rgba(148,163,184,0.3)'}`,
+                              background: active ? (opt.id === 'frontier' ? 'rgba(245,158,11,0.2)' : 'rgba(14,165,233,0.2)') : 'transparent',
+                              color: active ? (opt.id === 'frontier' ? '#f59e0b' : '#0ea5e9') : 'var(--sov-muted)',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {/* AI Regulation Option */}
                   <div 
@@ -4401,41 +4465,76 @@ export default function LiveMap({
                         { label: 'VIPs / World Leaders', icon: '👤', on: betaVipsEnabled, toggle: () => setBetaVipsEnabled(!betaVipsEnabled), color: '#f59e0b', count: betaData.vips.length },
                         { label: 'Tech & AI Oligarchs', icon: '💼', on: betaOligarchsEnabled, toggle: () => setBetaOligarchsEnabled(!betaOligarchsEnabled), color: '#a855f7', count: betaData.oligarchs.length },
                         { label: 'ICC Arrest Warrants', icon: '⚖️', on: betaIccWarrantsEnabled, toggle: () => setBetaIccWarrantsEnabled(!betaIccWarrantsEnabled), color: '#dc2626', count: betaData.iccWarrants.length },
-                        { label: 'Global Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: betaData.aircraft.length },
+                        { label: 'Global Aircraft (ADS-B)', icon: '✈️', on: betaAircraftEnabled, toggle: () => setBetaAircraftEnabled(!betaAircraftEnabled), color: '#22d3ee', count: aircraftCounts[betaAircraftFilter] ?? betaData.aircraft.length, isAircraftRow: true },
                         { label: 'Naval & Ships (USNI/AIS)', icon: '⚓', on: betaShipsEnabled, toggle: () => setBetaShipsEnabled(!betaShipsEnabled), color: '#38bdf8', count: betaData.ships.length },
                         { label: 'RainViewer Radar', icon: '🌧️', on: betaRainViewerEnabled, toggle: () => setBetaRainViewerEnabled(!betaRainViewerEnabled), color: '#38bdf8', count: 0 },
                         { label: 'Radar Outages (CF/IODA)', icon: '⚡', on: betaOutagesEnabled, toggle: () => setBetaOutagesEnabled(!betaOutagesEnabled), color: '#f43f5e', count: betaData.outages.length },
                         { label: 'Wingbits GNSS Interf.', icon: '📡', on: betaWingbitsGpsEnabled, toggle: () => setBetaWingbitsGpsEnabled(!betaWingbitsGpsEnabled), color: '#ef4444', count: betaData.wingbitsGps.length }
                       ].map((row) => (
-                        <div
-                          key={row.label}
-                          onClick={row.toggle}
-                          style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            padding: '3px 4px',
-                            cursor: 'pointer',
-                            borderRadius: '4px',
-                            userSelect: 'none'
-                          }}
-                        >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '10.5px', color: row.on ? 'var(--sov-text)' : 'var(--sov-muted)' }}>
-                            <span style={{ width: '14px', textAlign: 'center', fontSize: '11px', opacity: row.on ? 1 : 0.45 }}>{row.icon}</span>
-                            <span style={{ fontWeight: '500', fontFamily: 'var(--font-main)' }}>{row.label}</span>
+                        <div key={row.label} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                          <div
+                            onClick={row.toggle}
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              padding: '3px 4px',
+                              cursor: 'pointer',
+                              borderRadius: '4px',
+                              userSelect: 'none'
+                            }}
+                          >
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '10.5px', color: row.on ? 'var(--sov-text)' : 'var(--sov-muted)' }}>
+                              <span style={{ width: '14px', textAlign: 'center', fontSize: '11px', opacity: row.on ? 1 : 0.45 }}>{row.icon}</span>
+                              <span style={{ fontWeight: '500', fontFamily: 'var(--font-main)' }}>{row.label}</span>
+                            </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                              {row.on && row.count > 0 && (
+                                <span style={{ fontSize: '8.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: row.color, fontWeight: 700 }}>{row.count}</span>
+                              )}
+                              <div style={{
+                                width: '6px',
+                                height: '6px',
+                                borderRadius: '50%',
+                                background: row.on ? row.color : '#334155',
+                                boxShadow: row.on ? `0 0 6px ${row.color}` : 'none'
+                              }} />
+                            </div>
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            {row.on && row.count > 0 && (
-                              <span style={{ fontSize: '8.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: row.color, fontWeight: 700 }}>{row.count}</span>
-                            )}
-                            <div style={{
-                              width: '6px',
-                              height: '6px',
-                              borderRadius: '50%',
-                              background: row.on ? row.color : '#334155',
-                              boxShadow: row.on ? `0 0 6px ${row.color}` : 'none'
-                            }} />
-                          </div>
+                          {row.isAircraftRow && betaAircraftEnabled && (
+                            <div style={{ display: 'flex', gap: '3px', padding: '1px 4px 4px 25px' }}>
+                              {[
+                                { id: 'all', label: `All (${aircraftCounts.all})` },
+                                { id: 'military', label: `Military (${aircraftCounts.military})` },
+                                { id: 'civil', label: `Civil (${aircraftCounts.civil})` }
+                              ].map((opt) => {
+                                const isSel = betaAircraftFilter === opt.id;
+                                return (
+                                  <button
+                                    key={opt.id}
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setBetaAircraftFilter(opt.id);
+                                    }}
+                                    style={{
+                                      padding: '2px 6px',
+                                      fontSize: '8.5px',
+                                      fontWeight: isSel ? 800 : 600,
+                                      fontFamily: 'var(--font-jetbrains-fallback)',
+                                      borderRadius: '4px',
+                                      cursor: 'pointer',
+                                      border: `1px solid ${isSel ? (opt.id === 'military' ? '#ef4444' : '#22d3ee') : 'var(--sov-border)'}`,
+                                      background: isSel ? (opt.id === 'military' ? 'rgba(239,68,68,0.18)' : 'rgba(34,211,238,0.18)') : 'transparent',
+                                      color: isSel ? (opt.id === 'military' ? '#ef4444' : '#22d3ee') : 'var(--sov-muted)'
+                                    }}
+                                  >
+                                    {opt.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>

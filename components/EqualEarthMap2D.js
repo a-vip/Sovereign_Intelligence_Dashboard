@@ -461,6 +461,7 @@ export default function EqualEarthMap2D({
   internetCablesEnabled = false,
   gpsJammingEnabled = false,
   dataCentersEnabled = false,
+  dataCenterFilter = 'all',
   aiRegulationsEnabled = false,
   aiCaseLawEnabled = false,
   caseLawQuickFilter = 'all',
@@ -637,6 +638,7 @@ export default function EqualEarthMap2D({
     oilGasEnabled,
     gpsJammingEnabled,
     dataCentersEnabled,
+    dataCenterFilter,
     aiRegulationsEnabled,
     aiCaseLawEnabled,
     caseLawQuickFilter,
@@ -1237,64 +1239,123 @@ export default function EqualEarthMap2D({
       });
     }
 
-    // 6E. Data Centers & Frontier AI Compute Clusters
+    // 6E. Data Centers & Frontier AI Compute Clusters (Cached sprites, screen-first culling, lazy hit-alloc)
     if (dataCentersEnabled && layerCache.dataCenters?.dataCenters) {
+      if (!EqualEarthMap2D._dcSprites) {
+        const makeSprite = (drawFn, size) => {
+          const c = document.createElement('canvas');
+          c.width = size * 2;
+          c.height = size * 2;
+          const sc = c.getContext('2d');
+          sc.scale(2, 2);
+          drawFn(sc, size / 2);
+          return c;
+        };
+        EqualEarthMap2D._dcSprites = {
+          frontier: makeSprite((sc, m) => {
+            const d = 6.2;
+            sc.beginPath();
+            sc.moveTo(m, m - d);
+            sc.lineTo(m + d, m);
+            sc.lineTo(m, m + d);
+            sc.lineTo(m - d, m);
+            sc.closePath();
+            sc.fillStyle = '#f59e0b';
+            sc.fill();
+            sc.lineWidth = 1.4;
+            sc.strokeStyle = '#ffffff';
+            sc.stroke();
+          }, 18),
+          coloc: makeSprite((sc, m) => {
+            sc.beginPath();
+            sc.arc(m, m, 3.2, 0, Math.PI * 2);
+            sc.fillStyle = '#0ea5e9';
+            sc.fill();
+            sc.lineWidth = 0.9;
+            sc.strokeStyle = '#0f172a';
+            sc.stroke();
+          }, 10)
+        };
+      }
+      const { frontier: frontierSprite, coloc: colocSprite } = EqualEarthMap2D._dcSprites;
       const gridCounts = {};
-      const selected = [];
+      const bucketDeg = 0.45 / Math.max(1, zoom || 1);
+      const maxPerCell = (zoom || 1) >= 3.0 ? 99 : 3;
+      const maxColoc = 2600;
+      let colocDrawn = 0;
+      const frontierToDraw = [];
+
       for (const dc of layerCache.dataCenters.dataCenters) {
         if (typeof dc.lat !== 'number' || typeof dc.lon !== 'number') continue;
-        if (dc.isFrontierCluster) {
-          selected.push(dc);
+        const isFrontier = Boolean(dc.isFrontierCluster || dc.status === 'frontier' || dc.status === 'planned');
+        if (dataCenterFilter === 'frontier' && !isFrontier) continue;
+        if (dataCenterFilter === 'colocation' && isFrontier) continue;
+
+        const [sx, sy] = lonLatToScreen(dc.lon, dc.lat);
+        if (sx < -20 || sy < -20 || sx > width + 20 || sy > height + 20) continue;
+
+        if (isFrontier) {
+          frontierToDraw.push({ dc, sx, sy });
           continue;
         }
-        const gk = `${Math.round(dc.lat / 0.65)},${Math.round(dc.lon / 0.65)}`;
-        if ((gridCounts[gk] || 0) < 2 && selected.length < 750) {
-          gridCounts[gk] = (gridCounts[gk] || 0) + 1;
-          selected.push(dc);
+        if (colocDrawn >= maxColoc) continue;
+        if ((zoom || 1) < 3.0) {
+          const gk = `${Math.round(dc.lat / bucketDeg)},${Math.round(dc.lon / bucketDeg)}`;
+          const cur = gridCounts[gk] || 0;
+          if (cur >= maxPerCell) continue;
+          gridCounts[gk] = cur + 1;
         }
-      }
-
-      selected.forEach((dc) => {
-        const isFrontier = Boolean(dc.isFrontierCluster || dc.status === 'planned');
-        const [sx, sy] = lonLatToScreen(dc.lon, dc.lat);
-        const r = isFrontier ? 6.0 : 3.8;
-        ctx.beginPath();
-        if (isFrontier) {
-          ctx.moveTo(sx, sy - r - 1);
-          ctx.lineTo(sx + r + 1, sy);
-          ctx.lineTo(sx, sy + r + 1);
-          ctx.lineTo(sx - r - 1, sy);
-          ctx.closePath();
-        } else {
-          ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        }
-        ctx.fillStyle = isFrontier ? '#f59e0b' : '#0ea5e9';
-        ctx.fill();
-        ctx.lineWidth = isFrontier ? 1.5 : 1.0;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
-
-        const cleanLoc = [dc.city && !/^unknown$/i.test(dc.city) ? dc.city : '', dc.country || ''].filter(Boolean).join(', ');
+        colocDrawn++;
+        const drawSize = 8;
+        ctx.drawImage(colocSprite, sx - drawSize / 2, sy - drawSize / 2, drawSize, drawSize);
         hitPoints.push({
           x: sx,
           y: sy,
-          r: r + 4,
-          priority: isFrontier ? 6 : 4,
+          r: 7.5,
+          priority: 4,
           tooltipType: 'datacenter',
           title: `🏢 ${dc.name}`,
-          details: {
-            Operator: dc.operator || 'Independent',
-            Location: cleanLoc || dc.country || 'Global',
-            Status: String(dc.status || 'active').toUpperCase()
+          getDetails: () => {
+            const cleanLoc = [dc.city && !/^unknown$/i.test(dc.city) ? dc.city : '', dc.country || ''].filter(Boolean).join(', ');
+            return {
+              Operator: dc.operator || 'Independent',
+              Location: cleanLoc || dc.country || 'Global',
+              ...(dc.netCount ? { Networks: `${dc.netCount} ASNs` } : {}),
+              Status: String(dc.status || 'active').toUpperCase()
+            };
           },
-          payload: {
-            ...dc,
-            isDataCenter: true,
-            title: dc.name,
-            location: cleanLoc || dc.country || 'Global'
+          getPayload: () => {
+            const cleanLoc = [dc.city && !/^unknown$/i.test(dc.city) ? dc.city : '', dc.country || ''].filter(Boolean).join(', ');
+            return { ...dc, isDataCenter: true, title: dc.name, location: cleanLoc || dc.country || 'Global' };
           }
         });
-      });
+      }
+
+      for (const { dc, sx, sy } of frontierToDraw) {
+        const drawSize = 15;
+        ctx.drawImage(frontierSprite, sx - drawSize / 2, sy - drawSize / 2, drawSize, drawSize);
+        hitPoints.push({
+          x: sx,
+          y: sy,
+          r: 10,
+          priority: 6,
+          tooltipType: 'datacenter',
+          title: `⚡ ${dc.name}`,
+          getDetails: () => {
+            const cleanLoc = [dc.city && !/^unknown$/i.test(dc.city) ? dc.city : '', dc.country || ''].filter(Boolean).join(', ');
+            return {
+              Operator: dc.operator || 'Independent',
+              Location: cleanLoc || dc.country || 'Global',
+              ...(dc.powerMw ? { Power: `${dc.powerMw} MW` } : {}),
+              Status: 'FRONTIER AI (EPOCH)'
+            };
+          },
+          getPayload: () => {
+            const cleanLoc = [dc.city && !/^unknown$/i.test(dc.city) ? dc.city : '', dc.country || ''].filter(Boolean).join(', ');
+            return { ...dc, isDataCenter: true, title: dc.name, location: cleanLoc || dc.country || 'Global' };
+          }
+        });
+      }
     }
 
     // 6F. Global AI Regulations
@@ -1727,6 +1788,7 @@ export default function EqualEarthMap2D({
     internetCablesEnabled,
     gpsJammingEnabled,
     dataCentersEnabled,
+    dataCenterFilter,
     aiRegulationsEnabled,
     aiCaseLawEnabled,
     caseLawQuickFilter,
@@ -1902,7 +1964,7 @@ export default function EqualEarthMap2D({
             content: item.title,
             type: item.tooltipType || 'generic',
             title: item.title,
-            details: item.details || null
+            details: typeof item.getDetails === 'function' ? item.getDetails() : (item.details || null)
           });
         }
         return;
@@ -1943,13 +2005,15 @@ export default function EqualEarthMap2D({
       const hit = findHitAt(sx, sy);
       if (hit) {
         if (hit.type === 'point') {
+          const payload = typeof hit.item.getPayload === 'function' ? hit.item.getPayload() : hit.item.payload;
           if (hit.item.isSatellite && callbacksRef.current.onSatelliteClick) {
-            callbacksRef.current.onSatelliteClick(hit.item.payload);
-          } else if (hit.item.payload && callbacksRef.current.onPointClick) {
-            callbacksRef.current.onPointClick(hit.item.payload);
+            callbacksRef.current.onSatelliteClick(payload);
+          } else if (payload && callbacksRef.current.onPointClick) {
+            callbacksRef.current.onPointClick(payload);
           }
-        } else if (hit.type === 'segment' && hit.item.payload && callbacksRef.current.onPointClick) {
-          callbacksRef.current.onPointClick(hit.item.payload);
+        } else if (hit.type === 'segment' && (hit.item.payload || hit.item.getPayload) && callbacksRef.current.onPointClick) {
+          const payload = typeof hit.item.getPayload === 'function' ? hit.item.getPayload() : hit.item.payload;
+          callbacksRef.current.onPointClick(payload);
         }
         return;
       }
@@ -2031,8 +2095,9 @@ export default function EqualEarthMap2D({
         const sy = e.changedTouches[0].clientY - rect.top;
         const hit = findHitAt(sx, sy);
         if (hit?.type === 'point') {
-          if (hit.item.isSatellite && callbacksRef.current.onSatelliteClick) callbacksRef.current.onSatelliteClick(hit.item.payload);
-          else if (hit.item.payload && callbacksRef.current.onPointClick) callbacksRef.current.onPointClick(hit.item.payload);
+          const payload = typeof hit.item.getPayload === 'function' ? hit.item.getPayload() : hit.item.payload;
+          if (hit.item.isSatellite && callbacksRef.current.onSatelliteClick) callbacksRef.current.onSatelliteClick(payload);
+          else if (payload && callbacksRef.current.onPointClick) callbacksRef.current.onPointClick(payload);
         } else {
           const geoPt = screenToLonLat(sx, sy);
           if (geoPt && PREPARED_COUNTRIES_CACHE && callbacksRef.current.onCountrySelect) {
