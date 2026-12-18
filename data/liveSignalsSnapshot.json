@@ -1,10 +1,536 @@
 {
-  "updatedAt": "2026-12-17T23:37:44.273Z",
-  "eventCount": 639,
+  "updatedAt": "2026-12-18T02:45:11.736Z",
+  "eventCount": 650,
   "rssCount": 220,
-  "d7Count": 435,
-  "d21Count": 516,
+  "d7Count": 454,
+  "d21Count": 537,
   "events": [
+    {
+      "id": "c18a5a20e3a509f9ed79dc302d736685",
+      "title": "Italy moves closer to softening 'exit tax' on wealthy moving abroad",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4vxqps74e2s",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T02:40:12.000Z",
+      "original_post_time": "2026-12-18T02:40:12.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Rome, Italy",
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreid6evvquuxv5gffszamuueagrlt2vlx65pm5o4t7mszuqmk6ssk4a@jpeg",
+          "caption": "Italy moves closer to softening 'exit tax' on wealthy moving abroad"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4jU6Tkn",
+        "sourceChannel": "x_osint",
+        "summary": "Italy's ruling parties have reached a broad agreement to narrow the scope ‌of a disputed \"exit tax\" on wealthy individuals leaving the country, lawmakers said on Thursday, as parliament finalises last-minute changes to the 2027 budget.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreid6evvquuxv5gffszamuueagrlt2vlx65pm5o4t7mszuqmk6ssk4a@jpeg",
+            "caption": "Italy moves closer to softening 'exit tax' on wealthy moving abroad"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "1ec98e88899770186a5376ab571c5b05",
+      "title": "FIFA announces Netflix wins US broadcast rights to the 2030 and 2034 men's World Cups",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4vx6yaaxe2i",
+      "source": "@AP",
+      "timestamp": "2026-12-18T02:30:16.000Z",
+      "original_post_time": "2026-12-18T02:30:16.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihikp5ascf7osgb7l2mc3idk52mpurpc5vxluwxd7tzwptu5y3aga@jpeg",
+          "caption": "FIFA announces Netflix wins US broadcast rights to the 2030 and 2034 men's World Cups"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4u4teAh",
+        "sourceChannel": "x_osint",
+        "summary": "FIFA has announced that Netflix won the U.S. rights to stream the 2030 and 2034 men’s World Cups. The news broke last Friday during the Women's World Cup draw.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihikp5ascf7osgb7l2mc3idk52mpurpc5vxluwxd7tzwptu5y3aga@jpeg",
+            "caption": "FIFA announces Netflix wins US broadcast rights to the 2030 and 2034 men's World Cups"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "274197ebd4fe12323d0129784e2d6c4b",
+      "title": "Court orders home release for teen girl charged in New York subway killing",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4vwmu6atm2o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T02:20:08.000Z",
+      "original_post_time": "2026-12-18T02:20:08.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicm6hmhe56ak3ujguyqccmi4xq3clfps2m755mjq4wrbu3j52a46e@jpeg",
+          "caption": "Court orders home release for teen girl charged in New York subway killing"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4ARLpvF",
+        "sourceChannel": "x_osint",
+        "summary": "A New York court on Thursday ordered the release of a 15-year-old suspect accused of helping to instigate a subway confrontation ​that led to the fatal beating of a Chinese chef, a ‌killing that prompted increased security on the city's transit system and calls for tougher laws around prosecuting minors.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicm6hmhe56ak3ujguyqccmi4xq3clfps2m755mjq4wrbu3j52a46e@jpeg",
+            "caption": "Court orders home release for teen girl charged in New York subway killing"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "52bca77d17dc2f415425e8a6b6369197",
+      "title": "Explosions heard near Crimean Bridge as Ukraine reportedly targets key crossing again",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4vw6nav4k2p",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-18T02:12:11.850Z",
+      "original_post_time": "2026-12-18T02:12:11.850Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihk7m7tu7jve26reewyyo66bvejfk2n3bdddh76shrkd47rxh5xee@jpeg",
+          "caption": "Explosions heard near Crimean Bridge as Ukraine reportedly targets key crossing again"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/explosions-heard-near-crimean-bridge-as-ukraine-reportedly-targets-key-crossing-again/",
+        "sourceChannel": "x_osint",
+        "summary": "Ukrainian forces reportedly targeted the Crimean Bridge in an attack overnight on Dec. 18, Telegram monitoring channels reported, just weeks after a strike collapsed an entire section of the key Russi...",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihk7m7tu7jve26reewyyo66bvejfk2n3bdddh76shrkd47rxh5xee@jpeg",
+            "caption": "Explosions heard near Crimean Bridge as Ukraine reportedly targets key crossing again"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "c9febe1775cb707f4d633d8722963928",
+      "title": "Novo gets US approval for next-gen obesity drug in race with Lilly",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4vw2wqpdg2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T02:10:07.000Z",
+      "original_post_time": "2026-12-18T02:10:07.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreif4cagrqwiqojygwhvmcjm7x5wicpudln72xl6yezuil3nmjotiwu@jpeg",
+          "caption": "Novo gets US approval for next-gen obesity drug in race with Lilly"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4AtvKSk",
+        "sourceChannel": "x_osint",
+        "summary": "The US FDA ​on Thursday approved Novo Nordisk's next-generation obesity treatment, marking the first authorization of an amylin-based weight-loss drug ‌and giving the Danish drugmaker a critical boost in its effort to reclaim market share lost to rival Eli Lilly.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreif4cagrqwiqojygwhvmcjm7x5wicpudln72xl6yezuil3nmjotiwu@jpeg",
+            "caption": "Novo gets US approval for next-gen obesity drug in race with Lilly"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "77617eb0fd2a47167ea020de017af4e4",
+      "title": "Cuba bolsters defenses as US military surveillance intensifies",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4vvkcxvxs2h",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T02:00:49.000Z",
+      "original_post_time": "2026-12-18T02:00:49.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Havana, Cuba",
+      "lat": 23.1136,
+      "lon": -82.3666,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiczwegirbj5yfly7v5z4w3swhtdp23h4arwsbcdnzetm7toxbrdl4@jpeg",
+          "caption": "Cuba bolsters defenses as US military surveillance intensifies"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4jUXARo",
+        "sourceChannel": "x_osint",
+        "summary": "Cuba said on Thursday it had updated its defense plans and stepped up military preparations as tensions with the US worsen, ​warning it is preparing for possible airstrikes or other attacks.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiczwegirbj5yfly7v5z4w3swhtdp23h4arwsbcdnzetm7toxbrdl4@jpeg",
+            "caption": "Cuba bolsters defenses as US military surveillance intensifies"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "69de806074fcd9e0951f2a71febe5a10",
+      "title": "AP source: 2 LaGuardia controllers were suspended, not fired, for leaving early before crash",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4vvabljbd2i",
+      "source": "@AP",
+      "timestamp": "2026-12-18T01:55:12.000Z",
+      "original_post_time": "2026-12-18T01:55:12.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreighqnlofh4niimctl5xo23luyqyq6swhvytentajgvp4d34firsim@jpeg",
+          "caption": "AP source: 2 LaGuardia controllers were suspended, not fired, for leaving early before crash"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4BKW5wu",
+        "sourceChannel": "x_osint",
+        "summary": "Two air traffic controllers were suspended and not fired for leaving the tower at New York’s LaGuardia Airport an hour early on the night of a fatal jet crash.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreighqnlofh4niimctl5xo23luyqyq6swhvytentajgvp4d34firsim@jpeg",
+            "caption": "AP source: 2 LaGuardia controllers were suspended, not fired, for leaving early before crash"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f083636766e7f3a836454449606f9fdd",
+      "title": "EXCLUSIVE: US Energy Dept proposes phasing out nuclear worker radiation protection rule",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4vuxcrg622h",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T01:50:11.000Z",
+      "original_post_time": "2026-12-18T01:50:11.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia6hiuqe3w4ac3qfxfp4tdi6c5hnfdmtkwvk6oymawsdozyec5olq@jpeg",
+          "caption": "EXCLUSIVE: US Energy Dept proposes phasing out nuclear worker radiation protection rule"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3VZAG34",
+        "sourceChannel": "x_osint",
+        "summary": "The US Department of Energy proposed on Thursday to phase out a rule meant to ‌protect workers in nuclear energy and nuclear weapons programs from radiation, the latest step by the Trump administration to boost nuclear power by easing regulations.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia6hiuqe3w4ac3qfxfp4tdi6c5hnfdmtkwvk6oymawsdozyec5olq@jpeg",
+            "caption": "EXCLUSIVE: US Energy Dept proposes phasing out nuclear worker radiation protection rule"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f9b686f9f15e871d96db7c95f70dd3d6",
+      "title": "Bank of Japan to raise rates to 31-year high, signal more hikes",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4vufgyagm24",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T01:40:12.000Z",
+      "original_post_time": "2026-12-18T01:40:12.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Tokyo, Japan",
+      "lat": 35.6895,
+      "lon": 139.6917,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifd6vk7phnj22ya6rwycrdtmiu7ye24iws4puunqryqzhibjxdcje@jpeg",
+          "caption": "Bank of Japan to raise rates to 31-year high, signal more hikes"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4BGnAXY",
+        "sourceChannel": "x_osint",
+        "summary": "The Bank of Japan is ​set to raise interest rates to a 31-year high on Friday and stress its resolve to continue pushing up borrowing costs, as ‌the yen's renewed slide puts it under pressure to keep pace with its US counterpart's hawkish shift.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifd6vk7phnj22ya6rwycrdtmiu7ye24iws4puunqryqzhibjxdcje@jpeg",
+            "caption": "Bank of Japan to raise rates to 31-year high, signal more hikes"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "75bfd53b3ac4e0547c278ee4e1e243e3",
+      "title": "A day of Republican defiance exposes the limits of Trump's power",
+      "url": "https://bsky.app/profile/reuters.com/post/3n4vttxtd6424",
+      "source": "@Reuters",
+      "timestamp": "2026-12-18T01:30:26.000Z",
+      "original_post_time": "2026-12-18T01:30:26.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiexwivojpfet23hrvou6hi3w5diqsaqemfopiaymcyyboletd7h3i@jpeg",
+          "caption": "A day of Republican defiance exposes the limits of Trump's power"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4knoPFr",
+        "sourceChannel": "x_osint",
+        "summary": "President Donald Trump spent years bending Republicans to his will. But two rebukes on Capitol Hill on Thursday laid bare his weakening grip on the party and the limits of his power with two years left in ​office.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiexwivojpfet23hrvou6hi3w5diqsaqemfopiaymcyyboletd7h3i@jpeg",
+            "caption": "A day of Republican defiance exposes the limits of Trump's power"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "ea567fc9964328e3873eb104c7706593",
+      "title": "Russia overspends on military by 54% in 2026, Reuters reports",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4vswxtmvc2m",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-18T01:14:13.296Z",
+      "original_post_time": "2026-12-18T01:14:13.296Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicgf426kx7c7yrqm2cqdizxz3dg2ehdmt7sxntedhri7lk7cho2wm@jpeg",
+          "caption": "Russia overspends on military by 54% in 2026, Reuters reports"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/russia-overspends-on-military-by-54-in-2026-reuters-reports/",
+        "sourceChannel": "x_osint",
+        "summary": "Russia is spending about 54% more than originally budgeted on its military in 2026, Reuters calculated based on figures Russian Defense Minister Andrei Belousov shared on Dec. 17.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicgf426kx7c7yrqm2cqdizxz3dg2ehdmt7sxntedhri7lk7cho2wm@jpeg",
+            "caption": "Russia overspends on military by 54% in 2026, Reuters reports"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "79aa8a7a794009374bfd43b5dea41169",
+      "title": "Russian agents targeting Finnish government employees in phishing campaign, intelligence service says",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4vphqkey22m",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-18T00:12:01.110Z",
+      "original_post_time": "2026-12-18T00:12:01.110Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibymc3n6prxiuvp2ae7jom233j7xalcfhxfaedj2xto5enjctyjsq@jpeg",
+          "caption": "Russian agents targeting Finnish government employees in phishing campaign, intelligence service says"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/russian-agents-targeting-finnish-government-employees-in-phishing-campaign-intelligence-service-says/",
+        "sourceChannel": "x_osint",
+        "summary": "Russia has focused the attacks on people working on foreign and security policy in the central government and private sector employees of defense companies.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibymc3n6prxiuvp2ae7jom233j7xalcfhxfaedj2xto5enjctyjsq@jpeg",
+            "caption": "Russian agents targeting Finnish government employees in phishing campaign, intelligence service says"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "111b9b181ffa0c5050595f019072f224",
+      "title": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting",
+      "url": "https://bsky.app/profile/apnews.com/post/3n4vp46yq3p2h",
+      "source": "@AP",
+      "timestamp": "2026-12-18T00:05:33.000Z",
+      "original_post_time": "2026-12-18T00:05:33.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Canberra, Australia",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4u0nbNb",
+        "sourceChannel": "x_osint",
+        "summary": "A major independent inquiry into antisemitism in Australia has said in its final report that there was no intelligence failure among the country’s security and law enforcement agencies that could have prevented the deadly 2025 shooting at a Hanukkah celebration at Sydney’s Bondi Beach.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+            "caption": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f7903ccc635f68a7e799125455b4c4f3",
+      "title": "In #Yemen, the UN warns that one million people in Ta’iz city are effectively trapped in a war zone and cut off from life-saving supplies.",
+      "url": "https://bsky.app/profile/unocha.org/post/3n4vol5ulqr2g",
+      "source": "@UNOCHA",
+      "timestamp": "2026-12-17T23:56:01.984Z",
+      "original_post_time": "2026-12-17T23:56:01.984Z",
+      "category": "Humanitarian",
+      "severity": 3,
+      "location": "Sanaa, Yemen",
+      "lat": 15.3694,
+      "lon": 44.191,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vo3sufoyxt7t4lrif7gdwy53/bafkreibht56ey5jbq5wqzk6z6c3yuo4bfqrxiz4ajs7r6s5ggyg67px4de@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vo3sufoyxt7t4lrif7gdwy53/bafkreibht56ey5jbq5wqzk6z6c3yuo4bfqrxiz4ajs7r6s5ggyg67px4de@jpeg",
+          "caption": "@UNOCHA (via @unocha.org)"
+        }
+      ],
+      "details": {
+        "source": "@UNOCHA",
+        "socialHandle": "@UNOCHA",
+        "sourceChannel": "x_osint",
+        "summary": "Only about one per cent of the supplies needed over the next three months have reached Ta’iz governorate. Read",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vo3sufoyxt7t4lrif7gdwy53/bafkreibht56ey5jbq5wqzk6z6c3yuo4bfqrxiz4ajs7r6s5ggyg67px4de@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vo3sufoyxt7t4lrif7gdwy53/bafkreibht56ey5jbq5wqzk6z6c3yuo4bfqrxiz4ajs7r6s5ggyg67px4de@jpeg",
+            "caption": "@UNOCHA (via @unocha.org)"
+          }
+        ],
+        "domainPillar": "Humanitarian Intelligence"
+      }
+    },
+    {
+      "id": "2bf1cd306c17157ed3be411fbab701fe",
+      "title": "Dozens of data brokers broke California’s privacy law",
+      "url": "https://bsky.app/profile/eff.org/post/3n4vofmj4wk25",
+      "source": "@EFF",
+      "timestamp": "2026-12-17T23:52:56.025Z",
+      "original_post_time": "2026-12-17T23:52:56.025Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "Sacramento, California, USA",
+      "lat": 38.5816,
+      "lon": -121.4944,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lr36xv2l64jwtnyoaqem6z2z/bafkreih2skthctspu42owae3cazc2ek3nrkavuyeihlbtwdhjeli6hc4j4@jpeg",
+          "caption": "Dozens of data brokers broke California’s privacy law"
+        }
+      ],
+      "details": {
+        "source": "@EFF",
+        "socialHandle": "@EFF",
+        "articleUrl": "https://calmatters.org/economy/technology/2026/12/dozens-of-data-brokers-broke-californias-privacy-law/",
+        "sourceChannel": "x_osint",
+        "summary": "California's DROP tool makes it easy to remove your information from all data brokers at once. But many brokers missed the response deadline.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lr36xv2l64jwtnyoaqem6z2z/bafkreih2skthctspu42owae3cazc2ek3nrkavuyeihlbtwdhjeli6hc4j4@jpeg",
+            "caption": "Dozens of data brokers broke California’s privacy law"
+          }
+        ],
+        "domainPillar": "Surveillance Intelligence"
+      }
+    },
     {
       "id": "rss-092fb89b9810d0e6fdfc2baefc920d39",
       "title": "Can Australia’s digital ID rollout help businesses hold less customer data?",
@@ -17,6 +543,18 @@
       "location": "Canberra, Australia",
       "lat": -35.2809,
       "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2024/11/06145952/australia-myid.png",
+          "caption": "Can Australia’s digital ID rollout help businesses hold less customer data?"
+        },
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2024/11/06145952/australia-myid-1024x576.png",
+          "caption": "Biometric Update & Digital ID"
+        }
+      ],
       "details": {
         "summary": "A wave of cyberattacks targeting Australian retailers, energy providers and other businesses has renewed concerns about the volume of personal information held by private sector organizations. Woolworths reported that 14 million customer records were compromised in two cyberattacks within several days, while a separate incident at Australia Post affected the personal…",
         "source": "Biometric Update & Digital ID",
@@ -43,19 +581,7 @@
             "caption": "Biometric Update & Digital ID"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2024/11/06145952/australia-myid.png",
-          "caption": "Can Australia’s digital ID rollout help businesses hold less customer data?"
-        },
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2024/11/06145952/australia-myid-1024x576.png",
-          "caption": "Biometric Update & Digital ID"
-        }
-      ]
+      }
     },
     {
       "id": "rss-46ed9989dc61faed0897a4c9d0ea528f",
@@ -69,6 +595,18 @@
       "location": "Ottawa, Canada",
       "lat": 45.4215,
       "lon": -75.6972,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2458fe-1797544190.jpg?resize=1920%2C1440",
+          "caption": "Canada’s Prime Minister Mark Carney urges preparedness for AI cyberattacks"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2458fe-1797544190.jpg?resize=1920%2C1080",
+          "caption": "Canada’s Prime Minister Mark Carney urges preparedness for AI cyberattacks"
+        }
+      ],
       "details": {
         "summary": "In an onstage interview, the Canadian leader warned it was possible to see 'urban centres and others being shut off'.",
         "source": "Al Jazeera Tech Wire",
@@ -95,19 +633,7 @@
             "caption": "Canada’s Prime Minister Mark Carney urges preparedness for AI cyberattacks"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2458fe-1797544190.jpg?resize=1920%2C1440",
-          "caption": "Canada’s Prime Minister Mark Carney urges preparedness for AI cyberattacks"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2458fe-1797544190.jpg?resize=1920%2C1080",
-          "caption": "Canada’s Prime Minister Mark Carney urges preparedness for AI cyberattacks"
-        }
-      ]
+      }
     },
     {
       "id": "fda85e3913688a478f1579b797cfffc5",
@@ -378,6 +904,27 @@
       }
     },
     {
+      "id": "c74b17825aa49bf38c680ab8b303e669",
+      "title": "Cruise missile and UAV attacks in the Kharkiv region killed 5 people and injured 41 others, including three children.",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwclowUlZtaTBKM1BTX2JYUjRFaEhSdzBMcFBONkFTQXpGbldETUlmc2VmeXJVSkd2Q1FiTFY0RkJFTVByVFR1NGE5RmNOaTNEdUZpUTAyNFhsTkFJOFZB?oc=5",
+      "source": "@CITeam_en",
+      "timestamp": "2026-12-17T22:46:07.000Z",
+      "original_post_time": "2026-12-17T22:46:07.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kharkiv, Ukraine",
+      "lat": 49.9935,
+      "lon": 36.2304,
+      "details": {
+        "source": "@CITeam_en",
+        "socialHandle": "@CITeam_en",
+        "sourceChannel": "x_osint",
+        "summary": "Over the past 24 hours, reports emerged of at least 28 civilians killed and 97 injured. Full regional breakdown for Dec. 15-16 👇",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "d9c12d46419c57cf2f9c03f14d0e4842",
       "title": "Kremlin propaganda 101. Germany’s AfD co-leader Alice Weidel claims Zelensky lacks a mandate to negotiate for Ukraine because elections were postponed.",
       "url": "https://bsky.app/profile/noelreports.com/post/3n4vicwftwk2z",
@@ -521,6 +1068,18 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&strip=all&crop=0,10.737892056687,100,78.524215886627",
+          "caption": "Congress found a guy they’re madder at than Jensen Huang"
+        },
+        {
+          "type": "image",
+          "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&strip=all&crop=0,0.0062492188476426,100,99.987501562305",
+          "caption": "Congress found a guy they’re madder at than Jensen Huang"
+        }
+      ],
       "details": {
         "summary": "Commerce Secretary Howard Lutnick confronted a skeptical - and often openly contemptuous - bipartisan panel of senators with \"LFG\" energy. But over three hours, his attempt to redirect blame for the suspected smuggling of advanced Nvidia chips into China mostly fell flat. Senators on both sides of the aisle questioned his fitness for the job, […]",
         "source": "The Verge AI",
@@ -547,19 +1106,7 @@
             "caption": "Congress found a guy they’re madder at than Jensen Huang"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&strip=all&crop=0,10.737892056687,100,78.524215886627",
-          "caption": "Congress found a guy they’re madder at than Jensen Huang"
-        },
-        {
-          "type": "image",
-          "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&strip=all&crop=0,0.0062492188476426,100,99.987501562305",
-          "caption": "Congress found a guy they’re madder at than Jensen Huang"
-        }
-      ]
+      }
     },
     {
       "id": "524746529794f53bb1a61888eaa4421b",
@@ -741,6 +1288,18 @@
       "location": "New Delhi, India",
       "lat": 28.6139,
       "lon": 77.209,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/labels-vs-Openai-featured.png",
+          "caption": "Music Labels Challenge OpenAI’s Use Of Copyrighted Material For Training"
+        },
+        {
+          "type": "image",
+          "url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/labels-vs-Openai-social-.png",
+          "caption": "Music Labels Challenge OpenAI’s Use Of Copyrighted Material For Training (Inc42 India AI & Compute Wire)"
+        }
+      ],
       "details": {
         "summary": "Multiple Indian music labels, including T Series, Warner Music India, Universal Music India and Sony Music Entertainment India, have reportedly…",
         "source": "Inc42 India AI & Compute Wire",
@@ -767,19 +1326,7 @@
             "caption": "Music Labels Challenge OpenAI’s Use Of Copyrighted Material For Training (Inc42 India AI & Compute Wire)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/labels-vs-Openai-featured.png",
-          "caption": "Music Labels Challenge OpenAI’s Use Of Copyrighted Material For Training"
-        },
-        {
-          "type": "image",
-          "url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/labels-vs-Openai-social-.png",
-          "caption": "Music Labels Challenge OpenAI’s Use Of Copyrighted Material For Training (Inc42 India AI & Compute Wire)"
-        }
-      ]
+      }
     },
     {
       "id": "rss-b5d6ee56def78c21a0d186e11156562c",
@@ -793,6 +1340,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2431855b880-1797534085.jpg?resize=1920%2C1440",
+          "caption": "‘You’re hurting your country’: Lutnick grilled over Nvidia scandal"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2431855b880-1797534085.jpg?resize=1920%2C1080",
+          "caption": "‘You’re hurting your country’: Lutnick grilled over Nvidia scandal"
+        }
+      ],
       "details": {
         "summary": "The hours-long hearing amounted to a contentious back-and-forth between lawmakers and the US Commerce secretary.",
         "source": "Al Jazeera Tech Wire",
@@ -819,19 +1378,7 @@
             "caption": "‘You’re hurting your country’: Lutnick grilled over Nvidia scandal"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2431855b880-1797534085.jpg?resize=1920%2C1440",
-          "caption": "‘You’re hurting your country’: Lutnick grilled over Nvidia scandal"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2431855b880-1797534085.jpg?resize=1920%2C1080",
-          "caption": "‘You’re hurting your country’: Lutnick grilled over Nvidia scandal"
-        }
-      ]
+      }
     },
     {
       "id": "eae1f937c08444d2b38b4aa0b2525bfb",
@@ -971,6 +1518,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg",
+          "caption": "US bill would require identity checks to download certain AI models"
+        },
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv-1024x683.jpg",
+          "caption": "Biometric Update & Digital ID"
+        }
+      ],
       "details": {
         "summary": "A bipartisan House bill would require online platforms such as Hugging Face and GitHub to collect and retain personal information identifying people who upload or download certain AI models, extending identity verification requirements into the distribution of certain publicly available AI models. The legislation has prompted two advocacy campaigns opposing what digital rights…",
         "source": "Biometric Update & Digital ID",
@@ -997,19 +1556,7 @@
             "caption": "Biometric Update & Digital ID"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv.jpg",
-          "caption": "US bill would require identity checks to download certain AI models"
-        },
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/17151933/github-sign-in-idv-1024x683.jpg",
-          "caption": "Biometric Update & Digital ID"
-        }
-      ]
+      }
     },
     {
       "id": "e8722c0ca2029b502f26b66b063bd75c",
@@ -1687,6 +2234,27 @@
       }
     },
     {
+      "id": "9d2db009bbbf4f09be423ffc4141f630",
+      "title": "🔴🇮🇷🇺🇸NOW: According to Tasnim News Agency, the IRGC Navy is planning harsher action against \"offending vessels\", from now on targeting without restriction any vessel within effective weapons range in the Strait of Hormuz.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBKZU5hV1U2dTRXS0xpWHp1YUVVV29GWkRjUEFzVWdVd1czS3JXZTFhTG9WaGYxVURwQ1J5MHkwNlBJellkQnNSSHpJQWhLTlhNVFVmamwxVDkyNDlTS09wXzIwQQ?oc=5",
+      "source": "@BeamTracker_",
+      "timestamp": "2026-12-17T17:57:28.000Z",
+      "original_post_time": "2026-12-17T17:57:28.000Z",
+      "category": "Surveillance",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@BeamTracker_",
+        "socialHandle": "@BeamTracker_",
+        "sourceChannel": "x_osint",
+        "summary": "This is very interesting mews, s",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
+      }
+    },
+    {
       "id": "rss-27a5f09a279cee2b5f420c19f43bb6fd",
       "title": "Canada’s Alberta province says citizen data stolen during cyberattack",
       "url": "https://therecord.media/canada-alberta-cyberattack-data",
@@ -2316,6 +2884,27 @@
             "caption": "Lutnick says indictment of Alice Huang ‘very soon’ amid Nvidia chip scandal"
           }
         ]
+      }
+    },
+    {
+      "id": "2c89a82aff12e3766976eccc301fbc33",
+      "title": "10, Iran hit at least ten tankers in the past 48 hours.",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1MdzJUMjhaV0lPNnM4TmlYLUp6Tlk3ZF94SEs3S2Z2QVhKcnFiQ0JBeEM4V3BxWGhFczRPWjJjN09tWmhmWHRmdHZrZllrX0REV0VyX0VMSDl5YVQyazhsSA?oc=5",
+      "source": "@MenchOsint",
+      "timestamp": "2026-12-17T15:30:08.000Z",
+      "original_post_time": "2026-12-17T15:30:08.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@MenchOsint",
+        "socialHandle": "@MenchOsint",
+        "sourceChannel": "x_osint",
+        "summary": "Yemen hit 1 tanker. But don't worry, CENTCOM will soon post that they control the Strait of Hormuz.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -3044,6 +3633,18 @@
       "location": "Canberra, Australia",
       "lat": -35.2809,
       "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=e7ce37df31caa34e784d836d5864d2fb",
+          "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
+        },
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=e088131b2587021991d9a6cea0de11a4",
+          "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
+        }
+      ],
       "details": {
         "summary": "It’s harder than ever to stop running through scenarios. I don’t want to read the next chapter of this narrative Ever since the researchers at Anthropic warned a few months back that artificial intelligence could kill all humans within a decade, I’ve probably been somewhat more anxious than usual. And that was before the unprecedented AI-generated attacks on Australian retail…",
         "source": "The Guardian AI & Society",
@@ -3070,19 +3671,7 @@
             "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=e7ce37df31caa34e784d836d5864d2fb",
-          "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=e088131b2587021991d9a6cea0de11a4",
-          "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
-        }
-      ]
+      }
     },
     {
       "id": "881cdf167d2b20bef3cd5ac3b64878e2",
@@ -3839,6 +4428,18 @@
       "location": "Washington D.C., USA",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.nist.gov/sites/default/files/styles/social/public/images/2026/12/16/cropped_cctv.png?itok=YJMA0mYR",
+          "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence"
+        },
+        {
+          "type": "image",
+          "url": "https://www.nist.gov/themes/custom/nist_www/img/homepage/nist_mark.png",
+          "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence (US NIST / CAISI Standards & AI)"
+        }
+      ],
       "details": {
         "summary": "NIST is asking forensic examiners to share their methods for spotting deepfaked images, videos and audio.",
         "source": "US NIST / CAISI Standards & AI",
@@ -3865,19 +4466,7 @@
             "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence (US NIST / CAISI Standards & AI)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.nist.gov/sites/default/files/styles/social/public/images/2026/12/16/cropped_cctv.png?itok=YJMA0mYR",
-          "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence"
-        },
-        {
-          "type": "image",
-          "url": "https://www.nist.gov/themes/custom/nist_www/img/homepage/nist_mark.png",
-          "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence (US NIST / CAISI Standards & AI)"
-        }
-      ]
+      }
     },
     {
       "id": "rss-96f02348b07eae23242681ad7665ebdf",
@@ -4469,6 +5058,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "b888d46aaf21c43b2a11307b0dd3011f",
+      "title": "U.S. soldiers fired missiles at civilian facilities in Iran from Bahrain, then moved into commercial hotels, using civilians as human shields to avoid retaliation.",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1GMGJFQVZJVGY0WWdGOTlPb0doSUpUakxXRDMzdXVSSmlUa1Ywd3VmdjJ5M1ItMzhGM09LOXYyb2Y1d3Rnd1p6cEJqakdaM1Vxa0JDSEt0YXIzdHlsWk5mTg?oc=5",
+      "source": "@MenchOsint",
+      "timestamp": "2026-12-17T07:09:35.000Z",
+      "original_post_time": "2026-12-17T07:09:35.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@MenchOsint",
+        "socialHandle": "@MenchOsint",
+        "sourceChannel": "x_osint",
+        "summary": "U.S. soldiers fired missiles at civilian facilities in Iran from Bahrain, then moved into commercial hotels, using civilians as human shields to avoid retaliation. Reported via @MenchOsint in United States.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -13416,6 +14026,27 @@
       }
     },
     {
+      "id": "245f5ebd9ac9531d6b7df3738bc698f3",
+      "title": "Germany may be preparing to donate its surplus Mk 88A Sea Lynx maritime strike helicopters to Ukraine - Commander of the German Navy's Marineflieger Units have reportedly been delivered to the UK to begin training Ukrainian pilots.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9xamZ5UGVoaG9BYlU2S3VDT2FMRXljQWNNLTMyUVd0bHB3MjdBQVBKZWJvVEF6cy14VWdqRzlBZ2FLZ0JXYjlaeTVxV1hBMm9SdjBHRUlSN3ctWEJ0Z2RkSUQxUTU3dw?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2026-12-14T14:55:49.000Z",
+      "original_post_time": "2026-12-14T14:55:49.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Berlin, Germany",
+      "lat": 52.52,
+      "lon": 13.405,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "Germany may be preparing to donate its surplus Mk 88A Sea Lynx maritime strike helicopters to Ukraine - Commander of the German Navy's Marineflieger Units have reportedly been delivered to the UK to begin training Ukrainian pilots. Reported via @Osinttechnical in Berlin, Germany.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "cb619faa6b68cd79715203ff159f0416",
       "title": "🔴🇮🇷🇺🇸NOW: Initial reports of an explosion heard on Qeshm Island, Hormozgan Province of southern Iran.",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9SbWZ2eXFPY3pYbDRmTDNiSkt6c2pacUhEc0RFNXJ3MVJOUTVBS2R0QWpxbnBJWFZjUXN3ZGJDSjVqdFhyN2ZuNXdVTEREYkc4aGhTR2RCeU5YYzRVQ3hRa1FlUQ?oc=5",
@@ -15256,6 +15887,27 @@
       }
     },
     {
+      "id": "5ab8553be41245c4a22006d3f97e4964",
+      "title": "BREAKING: Thai prime minister Anutin wins parliamentary no-confidence vote Read more",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5fcmdfSG8wRWJCYVhvdTVQYkp6dm9FSGFna3hQMy00VVNJeS1hc3JBcGNBejRLeUhWaFVfVGNIS0dldDhlY3VVOExjY0FSVlNuNUF0bjRsemFvRUZ5?oc=5",
+      "source": "@AJENews",
+      "timestamp": "2026-12-11T03:39:45.000Z",
+      "original_post_time": "2026-12-11T03:39:45.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Bangkok, Thailand",
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "details": {
+        "source": "@AJENews",
+        "socialHandle": "@AJENews",
+        "sourceChannel": "x_osint",
+        "summary": "BREAKING: Thai prime minister Anutin wins parliamentary no-confidence vote Read more Reported via @AJENews in Bangkok, Thailand.",
+        "media": [],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
       "id": "63d110b74eb1aa5bb3e093469b8dd07e",
       "title": "Still can't wrap my head around the fact that we witnessed such a phenomenon as Ukrainian farmers/Romani people on tractors capturing Russian military equipment during the actual full-scale war, and that it's a part of history now. Surreal.",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE15S0RBV2o3LTUtMDBBUkhsQUJ0eXBrd0NDUWdROHpEVFliSDRQYjRKODdsX2pGWWJ4QTRxckY2VHF3UFp6bXlCb1h4UFZhcnoxUVRsSlVibWo5SWVVVTZlM3VJZw?oc=5",
@@ -16689,6 +17341,13 @@
       "location": "Brussels, Belgium",
       "lat": 50.8503,
       "lon": 4.3517,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.sanity.io/images/3tzzh18d/production/7e73ded5ef3275586e4320faad0eb5ba0fe50656-1200x675.png",
+          "caption": "Grok is a Make-or-Break Test for the EU’s Digital Services Act (TechPolicy.Press)"
+        }
+      ],
       "details": {
         "summary": "TechPolicy.Press reported in Brussels, Belgium.",
         "source": "TechPolicy.Press",
@@ -16710,14 +17369,7 @@
             "caption": "Grok is a Make-or-Break Test for the EU’s Digital Services Act (TechPolicy.Press)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.sanity.io/images/3tzzh18d/production/7e73ded5ef3275586e4320faad0eb5ba0fe50656-1200x675.png",
-          "caption": "Grok is a Make-or-Break Test for the EU’s Digital Services Act (TechPolicy.Press)"
-        }
-      ]
+      }
     },
     {
       "id": "usgs-us6000ufap",
@@ -16798,8 +17450,22 @@
           "color": "#facc15",
           "causalIntent": "Structural / Economic",
           "timing": "Pre- & Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.sanity.io/images/3tzzh18d/production/e18128f1dc4538ed5a7de61787b0c0acb54b886d-1200x675.png",
+            "caption": "EU's AI Data Center Boom Threatens Climate Targets As Energy Demand Soars (TechPolicy.Press)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.sanity.io/images/3tzzh18d/production/e18128f1dc4538ed5a7de61787b0c0acb54b886d-1200x675.png",
+          "caption": "EU's AI Data Center Boom Threatens Climate Targets As Energy Demand Soars (TechPolicy.Press)"
         }
-      }
+      ]
     },
     {
       "id": "usgs-us6000uf91",
@@ -16880,8 +17546,32 @@
           "color": "#38bdf8",
           "causalIntent": "Intentional",
           "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png",
+            "caption": "Krebs on Security"
+          },
+          {
+            "type": "image",
+            "url": "https://krebsonsecurity.com/wp-content/uploads/2026/09/nexus-phegseth.png",
+            "caption": "Krebs on Security"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png",
+          "caption": "Krebs on Security"
+        },
+        {
+          "type": "image",
+          "url": "https://krebsonsecurity.com/wp-content/uploads/2026/09/nexus-phegseth.png",
+          "caption": "Krebs on Security"
         }
-      }
+      ]
     },
     {
       "id": "rss-40f5a79af7fc4543041f66cd626444e5",
@@ -16908,8 +17598,32 @@
           "color": "#10b981",
           "causalIntent": "Safety & Governance",
           "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.ncsc.gov.uk/sites/default/files/styles/large/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=yTAoQF2J",
+            "caption": "Outsourced IT? Make Cyber Essentials easier"
+          },
+          {
+            "type": "image",
+            "url": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=NraaefMo",
+            "caption": "Outsourced IT? Make Cyber Essentials easier (UK NCSC Threat Advisories)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.ncsc.gov.uk/sites/default/files/styles/large/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=yTAoQF2J",
+          "caption": "Outsourced IT? Make Cyber Essentials easier"
+        },
+        {
+          "type": "image",
+          "url": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-12/scheme%20blog%20-%202-12-26%202232347718.jpg?itok=NraaefMo",
+          "caption": "Outsourced IT? Make Cyber Essentials easier (UK NCSC Threat Advisories)"
         }
-      }
+      ]
     },
     {
       "id": "rss-9efea486f38336994ba1f12b9fb6ca9f",
@@ -16982,8 +17696,22 @@
           "color": "#10b981",
           "causalIntent": "Safety & Governance",
           "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Image-scaled.jpg",
+            "caption": "Australia shouldn’t let AI build its own successors (ASPI The Strategist (Australia))"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Image-scaled.jpg",
+          "caption": "Australia shouldn’t let AI build its own successors (ASPI The Strategist (Australia))"
         }
-      }
+      ]
     },
     {
       "id": "dc9f899d76e018bdee2089daf2ae6205",
@@ -20080,199 +20808,53 @@
         "source": "US Geological Survey (earthquake.usgs.gov)",
         "summary": "Magnitude 6.6 earthquake recorded 13 km WSW of Río Grande, Panama at 10.0 km depth. Tsunami bulletin evaluated. Alert level: YELLOW."
       }
-    },
-    {
-      "id": "usgs-us6000u18x",
-      "title": "M5.8 Earthquake — 4 km W of Flores, Panama",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18x",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-10-09T18:37:45.872Z",
-      "original_post_time": "2026-10-09T18:37:45.872Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "4 km W of Flores, Panama",
-      "lat": 7.4835,
-      "lon": -80.451,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.8 earthquake recorded 4 km W of Flores, Panama at 10.0 km depth. Alert level: YELLOW."
-      }
-    },
-    {
-      "id": "usgs-us6000u18k",
-      "title": "M7.7 Earthquake — 15 km WSW of Pitaloza Arriba, Panama",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-10-09T17:56:05.534Z",
-      "original_post_time": "2026-10-09T17:56:05.534Z",
-      "category": "Disaster",
-      "severity": 5,
-      "location": "15 km WSW of Pitaloza Arriba, Panama",
-      "lat": 7.5803,
-      "lon": -80.7906,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 7.7 earthquake recorded 15 km WSW of Pitaloza Arriba, Panama at 10.0 km depth. Alert level: ORANGE."
-      }
-    },
-    {
-      "id": "usgs-us6000u0xi",
-      "title": "M6.3 Earthquake — 117 km NE of Norsup, Vanuatu",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u0xi",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-10-08T09:00:08.819Z",
-      "original_post_time": "2026-10-08T09:00:08.819Z",
-      "category": "Disaster",
-      "severity": 4,
-      "location": "117 km NE of Norsup, Vanuatu",
-      "lat": -15.4277,
-      "lon": 168.2737,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 6.3 earthquake recorded 117 km NE of Norsup, Vanuatu at 19.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000u0hy",
-      "title": "M5.8 Earthquake — 262 km SSW of Severo-Kuril’sk, Russia",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u0hy",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-10-06T16:48:22.323Z",
-      "original_post_time": "2026-10-06T16:48:22.323Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "262 km SSW of Severo-Kuril’sk, Russia",
-      "lat": 48.4528,
-      "lon": 154.9103,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.8 earthquake recorded 262 km SSW of Severo-Kuril’sk, Russia at 29.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000tzer",
-      "title": "M5.7 Earthquake — 36 km WSW of Tambolaka, Indonesia",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tzer",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-10-03T22:55:52.174Z",
-      "original_post_time": "2026-10-03T22:55:52.174Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "36 km WSW of Tambolaka, Indonesia",
-      "lat": -9.5389,
-      "lon": 118.926,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.7 earthquake recorded 36 km WSW of Tambolaka, Indonesia at 17.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000tz62",
-      "title": "M5.7 Earthquake — 152 km SE of Vilyuchinsk, Russia",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tz62",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-10-02T16:34:39.331Z",
-      "original_post_time": "2026-10-02T16:34:39.331Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "152 km SE of Vilyuchinsk, Russia",
-      "lat": 51.798,
-      "lon": 159.6705,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.7 earthquake recorded 152 km SE of Vilyuchinsk, Russia at 17.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "rss-feaf7b636465527867f0c4a39d6afdcd",
-      "title": "Government leaders call for treaty negotiations on autonomous weapons to begin in November",
-      "url": "https://futureoflife.org/ai-policy/government-leaders-call-for-treaty-negotiations-on-autonomous-weapons-to-begin-in-november/",
-      "source": "Future of Life Institute",
-      "timestamp": "2026-09-28T13:34:15.000Z",
-      "original_post_time": "2026-09-28T13:34:15.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "New York, USA",
-      "lat": 40.758,
-      "lon": -73.9855,
-      "details": {
-        "summary": "At a New York forum cosponsored by six governments, OHCHR, the ICRC, The Elders and FLI, ministers and UN officials called on states to begin negotiating a legally binding instrument on autonomous weapons at the CCW Review Conference in November.",
-        "source": "Future of Life Institute",
-        "sid": "fli",
-        "domainPillar": "Autonomous & Defense",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "usgs-us6000txpi",
-      "title": "M6.7 Earthquake — 74 km ENE of Tadine, New Caledonia",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000txpi",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-09-25T21:23:03.906Z",
-      "original_post_time": "2026-09-25T21:23:03.906Z",
-      "category": "Disaster",
-      "severity": 4,
-      "location": "74 km ENE of Tadine, New Caledonia",
-      "lat": -21.3128,
-      "lon": 168.5544,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 6.7 earthquake recorded 74 km ENE of Tadine, New Caledonia at 10.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us6000tx3m",
-      "title": "M5.7 Earthquake — 194 km SSE of Mata-Utu, Wallis and Futuna",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tx3m",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-09-23T14:41:02.868Z",
-      "original_post_time": "2026-09-23T14:41:02.868Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "194 km SSE of Mata-Utu, Wallis and Futuna",
-      "lat": -14.7945,
-      "lon": -175.2655,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.7 earthquake recorded 194 km SSE of Mata-Utu, Wallis and Futuna at 10.0 km depth. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "usgs-us7000tiqc",
-      "title": "M6.4 Earthquake — 50 km NNE of Kainantu, Papua New Guinea",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tiqc",
-      "source": "USGS Earthquake Hazards (90-Day Backfill)",
-      "timestamp": "2026-09-20T09:17:36.531Z",
-      "original_post_time": "2026-09-20T09:17:36.531Z",
-      "category": "Disaster",
-      "severity": 4,
-      "location": "50 km NNE of Kainantu, Papua New Guinea",
-      "lat": -5.8986,
-      "lon": 146.1073,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 6.4 earthquake recorded 50 km NNE of Kainantu, Papua New Guinea at 113.0 km depth. Alert level: GREEN."
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "9a38f7538f226857cfecdaa26eb1f9c6",
+      "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+      "source": "The Verge AI",
+      "sid": "theverge-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-18T02:01:55.000Z",
+      "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of building new infrastructure. The Louisiana Public Service Commission (LPSC) approved Entergy's […]"
+    },
+    {
+      "id": "2309022eed4584236ff90f260d5fd1c0",
+      "title": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SNFhmRmpLZFVEZEZ4YWJCQk5TVFJiUmU1dDRNSnNFMDJQWTNvZzUtWTQ1cWtRS0NNZGw5cWktVEZfQWJWVjlCMHROSGVvalE2MDM4M21GZWhaZWM?oc=5",
+      "source": "BBC",
+      "sid": "tier1-gnews",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": null,
+      "isAcademic": false,
+      "published_at": "2026-12-18T00:32:48.000Z",
+      "summary": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking BBC"
+    },
     {
       "id": "092fb89b9810d0e6fdfc2baefc920d39",
       "title": "Can Australia’s digital ID rollout help businesses hold less customer data?",
@@ -25900,58 +26482,6 @@
       "isAcademic": false,
       "published_at": "2026-12-15T11:11:55.000Z",
       "summary": "Exclusive: Nobel prize winner raises issue amid growing concerns over technology’s use in cyber-attacks and biological weapons UK politics live – latest updates Business live – latest updates Demis Hassabis, the Nobel prize-winning co-founder of Google DeepMind, has privately urged Downing Street to increase the use of AI in Britain’s defence. Amid rising concern over the…"
-    },
-    {
-      "id": "f1d159b4ea30b51a89a4c9a0a907c4ca",
-      "title": "Nvidia halts shipments of 4 AI chip models to China amid US export scrutiny: sources",
-      "url": "https://www.scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources",
-      "source": "South China Morning Post Tech",
-      "sid": "scmp-tech",
-      "location": "Beijing, China",
-      "latitude": 39.9042,
-      "longitude": 116.4074,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 3,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D6",
-        "id": "socioeconomic-environmental",
-        "label": "Socioeconomic & Environmental",
-        "shortLabel": "Socioecon & Energy",
-        "color": "#facc15",
-        "causalIntent": "Structural / Economic",
-        "timing": "Pre- & Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-15T11:00:09.000Z",
-      "summary": "Nvidia has halted shipments of at least four artificial intelligence chip models to Chinese clients, according to two people familiar with the matter, marking a major retreat in its China business as Washington intensifies scrutiny of the company’s export control compliance. The suspension covered the L20, RTX Pro 5000, RTX Pro 5500 and RTX Pro 6000D processors, the sources…"
-    },
-    {
-      "id": "db9115961bf9603fc54541570e500c78",
-      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
-      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
-      "source": "The Hacker News",
-      "sid": "thn",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 4,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-15T09:27:30.000Z",
-      "summary": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed…"
     }
   ]
 }
