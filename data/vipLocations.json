@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T05:29:01.204Z",
+  "updatedAt": "2026-12-18T15:03:33.888Z",
   "count": 39,
-  "confirmedCount": 11,
+  "confirmedCount": 10,
   "verifiedTravelCount": 7,
   "items": [
     {
@@ -32,8 +32,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:52.614Z",
-      "verifiedAt": "2026-12-18T05:28:52.614Z"
+      "reportedAt": "2026-12-18T15:03:25.188Z",
+      "verifiedAt": "2026-12-18T15:03:25.188Z"
     },
     {
       "id": "vip-uk",
@@ -63,8 +63,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:52.670Z",
-      "verifiedAt": "2026-12-18T05:28:52.670Z"
+      "reportedAt": "2026-12-18T15:03:25.230Z",
+      "verifiedAt": "2026-12-18T15:03:25.230Z"
     },
     {
       "id": "vip-fr",
@@ -95,7 +95,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T11:24:50.000Z",
       "reportedAt": "2026-12-16T11:24:50.000Z",
-      "verifiedAt": "2026-12-18T05:28:52.672Z"
+      "verifiedAt": "2026-12-18T15:03:25.231Z"
     },
     {
       "id": "vip-de",
@@ -125,8 +125,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:52.674Z",
-      "verifiedAt": "2026-12-18T05:28:52.674Z"
+      "reportedAt": "2026-12-18T15:03:25.232Z",
+      "verifiedAt": "2026-12-18T15:03:25.232Z"
     },
     {
       "id": "vip-it",
@@ -156,8 +156,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:52.676Z",
-      "verifiedAt": "2026-12-18T05:28:52.676Z"
+      "reportedAt": "2026-12-18T15:03:25.233Z",
+      "verifiedAt": "2026-12-18T15:03:25.233Z"
     },
     {
       "id": "vip-eu",
@@ -170,25 +170,25 @@
       "country": "European Union",
       "countryCode": "eu",
       "seatVenue": "Berlaymont Building",
-      "venueName": "European Council (Europa Building)",
+      "venueName": "Berlaymont Building",
       "cityCountry": "Brussels, Belgium",
-      "displayLocation": "European Council (Europa Building), Brussels, Belgium",
-      "locationName": "European Council (Europa Building), Brussels, Belgium",
-      "locationPrecision": "venue",
-      "locationMode": "verified_in_capital",
-      "lat": 50.8424,
-      "lon": 4.3812,
-      "lastSeenText": "Last seen at European Council (Europa Building) on 17 December; event time unspecified.",
+      "displayLocation": "Berlaymont Building, Brussels, Belgium",
+      "locationName": "Berlaymont Building, Brussels, Belgium",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
+      "lat": 50.8438,
+      "lon": 4.3826,
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": "Next: Reported schedule (16 December) — President von der Leyen and Commissioner Kos to visit Serbia following explosion in Barič",
-      "sourceType": "Official",
-      "sourceName": "EEAS",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQOGxwT2RZS01sem0wQ2dpRnRZc3RUeTluRW9OWGItS2J1V1RVVmdlbWl6ZFZzMFVfZXU4eEpqZGJCZ2xETktSR1VpM2xkaERzUzctd3NhMFJTRW9XRS1SdVhmTFRtUExaVDkzLTVGLTI1RTNwbmpxeThBbjItelZIR0Y0YmZoY2lvQzBlTlpnNllreEhGNjFJX0xqZTZ1TU9iZ3pSc0tsT01ydE9OOHBhZFFFQUQ0aEhkZGI4bnUzd3RZWHJ4R0V6U1ZSa3BvV3BZWnBrZVEzYVFMb0FtdHZFQg?oc=5",
-      "headline": "Statement by President von der Leyen with President Costa and Taoiseach Martin following the European Council meeting of December 2026",
-      "evidenceSummary": "EEAS release (17 Dec): Statement by President von der Leyen with President Costa and Taoiseach Martin following the European Council meeting of December 2026.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-17T15:07:55.000Z",
-      "reportedAt": "2026-12-17T15:07:55.000Z",
-      "verifiedAt": "2026-12-18T05:28:53.435Z"
+      "sourceType": "Default",
+      "sourceName": "ec.europa.eu",
+      "sourceUrl": "https://ec.europa.eu/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2026-12-18T15:03:26.036Z",
+      "verifiedAt": "2026-12-18T15:03:26.036Z"
     },
     {
       "id": "vip-un",
@@ -218,8 +218,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:53.466Z",
-      "verifiedAt": "2026-12-18T05:28:53.466Z"
+      "reportedAt": "2026-12-18T15:03:26.062Z",
+      "verifiedAt": "2026-12-18T15:03:26.062Z"
     },
     {
       "id": "vip-ru",
@@ -249,8 +249,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:53.480Z",
-      "verifiedAt": "2026-12-18T05:28:53.480Z"
+      "reportedAt": "2026-12-18T15:03:26.103Z",
+      "verifiedAt": "2026-12-18T15:03:26.103Z"
     },
     {
       "id": "vip-cn",
@@ -281,7 +281,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T06:06:00.000Z",
       "reportedAt": "2026-12-16T06:06:00.000Z",
-      "verifiedAt": "2026-12-18T05:28:53.500Z"
+      "verifiedAt": "2026-12-18T15:03:26.134Z"
     },
     {
       "id": "vip-in",
@@ -309,10 +309,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUzBqZUJVdi1Mamo2UjIyWXRPWmV6Z0RrWlZHQXd1YzhoTVRGa1FsQnNJSktpeW1TZDZJS0QxaTlFZTdDeVRremZTV3NvLWc0a2dzQ1l1SmpoXy1DclNGWnBpTGJ3UjJQa0tseHlRbW1BU0pkTDVjQXBGTkotNDF1Q2tYQmp4OUdDZjBieFQxeUNsYmRTMEtFaEFOZw?oc=5",
       "headline": "India PM Modi meets Ukraine's Zelenskiy in Brussels",
       "evidenceSummary": "Reuters report (17 Dec): India PM Modi meets Ukraine's Zelenskiy in Brussels.",
-      "confidence": "High",
+      "confidence": "Medium",
       "confirmedAt": "2026-12-17T13:28:12.000Z",
       "reportedAt": "2026-12-17T13:28:12.000Z",
-      "verifiedAt": "2026-12-18T05:28:53.542Z"
+      "verifiedAt": "2026-12-18T15:03:26.192Z"
     },
     {
       "id": "vip-jp",
@@ -343,7 +343,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T10:53:00.000Z",
       "reportedAt": "2026-12-16T10:53:00.000Z",
-      "verifiedAt": "2026-12-18T05:28:54.123Z"
+      "verifiedAt": "2026-12-18T15:03:26.792Z"
     },
     {
       "id": "vip-kr",
@@ -373,8 +373,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:54.147Z",
-      "verifiedAt": "2026-12-18T05:28:54.147Z"
+      "reportedAt": "2026-12-18T15:03:26.811Z",
+      "verifiedAt": "2026-12-18T15:03:26.811Z"
     },
     {
       "id": "vip-ca",
@@ -405,7 +405,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-14T22:45:00.000Z",
       "reportedAt": "2026-12-14T22:45:00.000Z",
-      "verifiedAt": "2026-12-18T05:28:54.207Z"
+      "verifiedAt": "2026-12-18T15:03:26.836Z"
     },
     {
       "id": "vip-au",
@@ -435,8 +435,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:54.212Z",
-      "verifiedAt": "2026-12-18T05:28:54.212Z"
+      "reportedAt": "2026-12-18T15:03:26.885Z",
+      "verifiedAt": "2026-12-18T15:03:26.885Z"
     },
     {
       "id": "vip-ua",
@@ -467,7 +467,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T11:24:50.000Z",
       "reportedAt": "2026-12-16T11:24:50.000Z",
-      "verifiedAt": "2026-12-18T05:28:54.285Z"
+      "verifiedAt": "2026-12-18T15:03:26.955Z"
     },
     {
       "id": "vip-il",
@@ -481,24 +481,24 @@
       "countryCode": "il",
       "seatVenue": "Prime Minister’s Office",
       "venueName": null,
-      "cityCountry": "Tel Aviv, Israel",
-      "displayLocation": "Tel Aviv, Israel",
-      "locationName": "Tel Aviv, Israel",
+      "cityCountry": "Miami, USA",
+      "displayLocation": "Miami, USA",
+      "locationName": "Miami, USA",
       "locationPrecision": "city",
       "locationMode": "verified_travel",
-      "lat": 32.0853,
-      "lon": 34.7915,
-      "lastSeenText": "Last seen in talks in Tel Aviv, Israel on 17 December; city-level location (event time unspecified).",
-      "nextScheduledText": "Next: Reported schedule (13 December) — Trump will host new Israeli PM Eisenkot for talks in Florida, officials say",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "lastSeenText": "Last seen visiting in Miami, USA on 18 December; city-level location (event time unspecified).",
+      "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "The Times of Israel",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeUk4cmpJdDR3OC1mb3QtZEtiMEdPWWU5aUhZdUQ4RVduNGVYV0lDdHNnV2R3SXd4UFJYdG1WRVZBME1tTHM1a01HenpCU0hTNjhicE9LV1QzcEZGVVVSLUpGMEJWRVRiTzcyOUxUTkgyY0JVUXpzME9wX3pqN2VPQkY3b3lZbTdvamg5QkQtU0JxRzlkN3FiTEFqMjhWT3hfVEhGdkljSQ?oc=5",
-      "headline": "Eisenkot meets with visiting US CENTCOM chief in Jerusalem",
-      "evidenceSummary": "The Times of Israel report (17 Dec): Eisenkot meets with visiting US CENTCOM chief in Jerusalem.",
+      "sourceName": "Bloomberg",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNVFFQUdfNjh3bmhlRjRQZkNhZmVjQmR5RGI5ZWxockh4OFMwR3dYZWJlOUtnUnFwTzh3Z3BBZkMxUzZOWnhQMlpRalE0dlNoOFhWWkgxS3U5YkF2MGx3ZlBVbHVUbnUtTk9ySVlFSmhOdXZKVUh1Vm1EcG0zLXVQeGNDR3M1ZWlYV1N0cERRLUFaWnBpOVRaUg?oc=5",
+      "headline": "Watch Israel’s New FM Visits UAE, Eisenkot to Meet Trump in Florida, BOJ Hikes to 31-Year High",
+      "evidenceSummary": "Bloomberg report (18 Dec): Watch Israel’s New FM Visits UAE, Eisenkot to Meet Trump in Florida, BOJ Hikes to 31-Year High.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-17T20:05:48.000Z",
-      "reportedAt": "2026-12-17T20:05:48.000Z",
-      "verifiedAt": "2026-12-18T05:28:54.766Z"
+      "confirmedAt": "2026-12-18T08:04:17.000Z",
+      "reportedAt": "2026-12-18T08:04:17.000Z",
+      "verifiedAt": "2026-12-18T15:03:27.447Z"
     },
     {
       "id": "vip-sa",
@@ -528,8 +528,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:54.874Z",
-      "verifiedAt": "2026-12-18T05:28:54.874Z"
+      "reportedAt": "2026-12-18T15:03:27.454Z",
+      "verifiedAt": "2026-12-18T15:03:27.454Z"
     },
     {
       "id": "vip-ae",
@@ -560,7 +560,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T09:28:17.000Z",
       "reportedAt": "2026-12-16T09:28:17.000Z",
-      "verifiedAt": "2026-12-18T05:28:54.938Z"
+      "verifiedAt": "2026-12-18T15:03:27.509Z"
     },
     {
       "id": "vip-ir",
@@ -590,8 +590,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:54.976Z",
-      "verifiedAt": "2026-12-18T05:28:54.976Z"
+      "reportedAt": "2026-12-18T15:03:27.710Z",
+      "verifiedAt": "2026-12-18T15:03:27.710Z"
     },
     {
       "id": "vip-tr",
@@ -621,8 +621,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:55.088Z",
-      "verifiedAt": "2026-12-18T05:28:55.088Z"
+      "reportedAt": "2026-12-18T15:03:27.759Z",
+      "verifiedAt": "2026-12-18T15:03:27.759Z"
     },
     {
       "id": "vip-br",
@@ -652,8 +652,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:55.479Z",
-      "verifiedAt": "2026-12-18T05:28:55.479Z"
+      "reportedAt": "2026-12-18T15:03:28.087Z",
+      "verifiedAt": "2026-12-18T15:03:28.087Z"
     },
     {
       "id": "vip-mx",
@@ -683,8 +683,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:55.511Z",
-      "verifiedAt": "2026-12-18T05:28:55.511Z"
+      "reportedAt": "2026-12-18T15:03:28.092Z",
+      "verifiedAt": "2026-12-18T15:03:28.092Z"
     },
     {
       "id": "vip-ar",
@@ -714,8 +714,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:55.591Z",
-      "verifiedAt": "2026-12-18T05:28:55.591Z"
+      "reportedAt": "2026-12-18T15:03:28.193Z",
+      "verifiedAt": "2026-12-18T15:03:28.193Z"
     },
     {
       "id": "vip-cl",
@@ -745,8 +745,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:55.697Z",
-      "verifiedAt": "2026-12-18T05:28:55.697Z"
+      "reportedAt": "2026-12-18T15:03:28.392Z",
+      "verifiedAt": "2026-12-18T15:03:28.392Z"
     },
     {
       "id": "vip-co",
@@ -776,8 +776,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:55.700Z",
-      "verifiedAt": "2026-12-18T05:28:55.700Z"
+      "reportedAt": "2026-12-18T15:03:28.404Z",
+      "verifiedAt": "2026-12-18T15:03:28.404Z"
     },
     {
       "id": "vip-za",
@@ -807,8 +807,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.164Z",
-      "verifiedAt": "2026-12-18T05:28:56.164Z"
+      "reportedAt": "2026-12-18T15:03:28.871Z",
+      "verifiedAt": "2026-12-18T15:03:28.871Z"
     },
     {
       "id": "vip-ng",
@@ -838,8 +838,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.199Z",
-      "verifiedAt": "2026-12-18T05:28:56.199Z"
+      "reportedAt": "2026-12-18T15:03:28.886Z",
+      "verifiedAt": "2026-12-18T15:03:28.886Z"
     },
     {
       "id": "vip-eg",
@@ -870,7 +870,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-14T18:46:00.000Z",
       "reportedAt": "2026-12-14T18:46:00.000Z",
-      "verifiedAt": "2026-12-18T05:28:56.278Z"
+      "verifiedAt": "2026-12-18T15:03:28.916Z"
     },
     {
       "id": "vip-ke",
@@ -900,8 +900,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.411Z",
-      "verifiedAt": "2026-12-18T05:28:56.411Z"
+      "reportedAt": "2026-12-18T15:03:29.095Z",
+      "verifiedAt": "2026-12-18T15:03:29.095Z"
     },
     {
       "id": "vip-et",
@@ -931,8 +931,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.422Z",
-      "verifiedAt": "2026-12-18T05:28:56.422Z"
+      "reportedAt": "2026-12-18T15:03:29.115Z",
+      "verifiedAt": "2026-12-18T15:03:29.115Z"
     },
     {
       "id": "vip-rw",
@@ -962,8 +962,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.813Z",
-      "verifiedAt": "2026-12-18T05:28:56.813Z"
+      "reportedAt": "2026-12-18T15:03:29.535Z",
+      "verifiedAt": "2026-12-18T15:03:29.535Z"
     },
     {
       "id": "vip-id",
@@ -993,8 +993,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.873Z",
-      "verifiedAt": "2026-12-18T05:28:56.873Z"
+      "reportedAt": "2026-12-18T15:03:29.565Z",
+      "verifiedAt": "2026-12-18T15:03:29.565Z"
     },
     {
       "id": "vip-vn",
@@ -1024,8 +1024,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.885Z",
-      "verifiedAt": "2026-12-18T05:28:56.885Z"
+      "reportedAt": "2026-12-18T15:03:29.606Z",
+      "verifiedAt": "2026-12-18T15:03:29.606Z"
     },
     {
       "id": "vip-my",
@@ -1055,8 +1055,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:56.909Z",
-      "verifiedAt": "2026-12-18T05:28:56.909Z"
+      "reportedAt": "2026-12-18T15:03:29.632Z",
+      "verifiedAt": "2026-12-18T15:03:29.632Z"
     },
     {
       "id": "vip-sg",
@@ -1077,17 +1077,17 @@
       "locationMode": "verified_travel",
       "lat": 45.4215,
       "lon": -75.6972,
-      "lastSeenText": "Last seen hosting talks in Ottawa, Canada on 17 December; city-level location (event time unspecified).",
+      "lastSeenText": "Last seen hosting talks in Ottawa, Canada on 18 December; city-level location (event time unspecified).",
       "nextScheduledText": "Next: Reported schedule (16 December) — PM Lawrence Wong to Visit Canada (Dec 2026)",
       "sourceType": "Official",
       "sourceName": "Prime Minister's Office Singapore",
       "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbHpWOVZYd1FCUmtZU2xWd1NfSUIzZzMzZlU2aGtvODJWeW1EQmYtUlp0ZXR6bFRITko0QWVxOUxweWdRaXFkRkU4Q3ROWUpkMzR3Vmc4ZVdUcHlXM0tDMU9MSUJNQmVsZWstX05ib2piaVhPNE1QU3R1ZlN0c3g5RUlqU3l6TjFoSWpRYkF1LTFjN2xjVmkwNE5POHlEMHpyMGstLVVDRXIwVldRU0E?oc=5",
       "headline": "PM Lawrence Wong at the Official Dinner Hosted by Canada PM Mark Carney (Dec 2026)",
-      "evidenceSummary": "Prime Minister's Office Singapore release (17 Dec): PM Lawrence Wong at the Official Dinner Hosted by Canada PM Mark Carney (Dec 2026).",
+      "evidenceSummary": "Prime Minister's Office Singapore release (18 Dec): PM Lawrence Wong at the Official Dinner Hosted by Canada PM Mark Carney (Dec 2026).",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-17T02:21:41.000Z",
-      "reportedAt": "2026-12-17T02:21:41.000Z",
-      "verifiedAt": "2026-12-18T05:28:57.040Z"
+      "confirmedAt": "2026-12-18T00:46:56.000Z",
+      "reportedAt": "2026-12-18T00:46:56.000Z",
+      "verifiedAt": "2026-12-18T15:03:29.768Z"
     },
     {
       "id": "vip-ph",
@@ -1117,8 +1117,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:57.403Z",
-      "verifiedAt": "2026-12-18T05:28:57.403Z"
+      "reportedAt": "2026-12-18T15:03:30.126Z",
+      "verifiedAt": "2026-12-18T15:03:30.126Z"
     },
     {
       "id": "vip-th",
@@ -1148,8 +1148,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:57.484Z",
-      "verifiedAt": "2026-12-18T05:28:57.484Z"
+      "reportedAt": "2026-12-18T15:03:30.142Z",
+      "verifiedAt": "2026-12-18T15:03:30.142Z"
     },
     {
       "id": "vip-pk",
@@ -1179,8 +1179,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:57.575Z",
-      "verifiedAt": "2026-12-18T05:28:57.575Z"
+      "reportedAt": "2026-12-18T15:03:30.238Z",
+      "verifiedAt": "2026-12-18T15:03:30.238Z"
     },
     {
       "id": "vip-bd",
@@ -1210,8 +1210,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T05:28:57.596Z",
-      "verifiedAt": "2026-12-18T05:28:57.596Z"
+      "reportedAt": "2026-12-18T15:03:30.267Z",
+      "verifiedAt": "2026-12-18T15:03:30.267Z"
     }
   ]
 }
