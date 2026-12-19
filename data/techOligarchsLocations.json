@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T14:15:13.396Z",
+  "updatedAt": "2026-12-19T19:51:32.440Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 14,
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: OpenAI HQ).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 19 December (base: OpenAI HQ).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "OpenAI Developer Community",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOeldySkQ2dWp0RmZMclRadmc0T1FHMUMxaTloTzQ0c1ZmNzZyT0E1QUhRVnhOemtDVTRSdFNiOEtPWjBla0FrMTZPUzRRZWNkc2hoWUdqRVE5MzFGdmFZcGtKSml4TWY0c0s4Vjd3dHRaajluY19TQ0h5OWduSDZCSm10NW85Z1gwT1RrdFZaODRPbXdzYnVjMFBGSjdpSnpvQnFLQ3dDci1OZndiWGRpbVozQTFrdzdENi1hNmVuZnZvdmJScGlTTVVLVUNvQjdPVlZTQ2Z2V0lGVGx1TE9XOEFn?oc=5",
-      "headline": "Sam Altman advocates aviation-style safety culture. Why doesn't ChatGPT follow its basic engineering principles?",
-      "evidenceSummary": "OpenAI Developer Community release (17 Dec): Sam Altman advocates aviation-style safety culture. Why doesn't ChatGPT follow its basic engineering principles?.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUkpKa0puNGhuc1JPOTRJUDRlUzdNR1Uzb0R0RmJIeTJLQmNTVkIwNUdfR2FSekJISjQtVDFBMnNJcW5CMUgzRW4tWVg2Wi04TFEyZXB0TXhwMElhODZSWXBuMVg1UjdPRGhVWmdmNEtnNkYyMlppd0FqZmFCRE1SUHVXUXpUVUhhTFNCQ2FtbkcyYkp3SUE2by1UbXdFUHhlWXpwUlg1RnpiVXNGUG5jNUNFUGkwdUFWRUpobTF3TndYNTVtblJ0bWw4eW94UQ?oc=5",
+      "headline": "An Open Letter to Sam Altman and OpenAI: Making ChatGPT Plus Sustainable for Professional Users",
+      "evidenceSummary": "OpenAI Developer Community release (19 Dec): An Open Letter to Sam Altman and OpenAI: Making ChatGPT Plus Sustainable for Professional Users.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-17T12:36:22.000Z",
-      "reportedAt": "2026-12-17T12:36:22.000Z",
-      "verifiedAt": "2026-12-19T14:15:11.541Z"
+      "confirmedAt": "2026-12-19T18:22:29.000Z",
+      "reportedAt": "2026-12-19T18:22:29.000Z",
+      "verifiedAt": "2026-12-19T19:51:30.399Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T10:09:00.000Z",
       "reportedAt": "2026-12-18T10:09:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:11.542Z"
+      "verifiedAt": "2026-12-19T19:51:30.400Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T06:51:16.000Z",
       "reportedAt": "2026-12-17T06:51:16.000Z",
-      "verifiedAt": "2026-12-19T14:15:11.542Z"
+      "verifiedAt": "2026-12-19T19:51:30.400Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T16:00:08.000Z",
       "reportedAt": "2026-12-18T16:00:08.000Z",
-      "verifiedAt": "2026-12-19T14:15:11.542Z"
+      "verifiedAt": "2026-12-19T19:51:30.401Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:11.543Z",
-      "verifiedAt": "2026-12-19T14:15:11.543Z"
+      "reportedAt": "2026-12-19T19:51:30.401Z",
+      "verifiedAt": "2026-12-19T19:51:30.401Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:11.543Z",
-      "verifiedAt": "2026-12-19T14:15:11.543Z"
+      "reportedAt": "2026-12-19T19:51:30.401Z",
+      "verifiedAt": "2026-12-19T19:51:30.401Z"
     },
     {
       "id": "tech-nadella",
@@ -219,8 +219,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:11.953Z",
-      "verifiedAt": "2026-12-19T14:15:11.953Z"
+      "reportedAt": "2026-12-19T19:51:30.820Z",
+      "verifiedAt": "2026-12-19T19:51:30.820Z"
     },
     {
       "id": "tech-zuck",
@@ -245,13 +245,13 @@
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "The Independent",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZW9yT1l2cVRwZkNwZFZoblAwWmVoN1JNbWg1cjd2V2NwTTE1YS1seC14ZzEtWVpVNER6MG81ZGptc3dsWkduVTlqZUEySDBVV2lTaENHQzJiZTZWZGdiblpWQ0Vrc3lBek5jY2d1UjhhU211OWJIcFV6OVpqMUhhRVdYZnJRMmo3YXdoaVRBczlUNHhaQkpr?oc=5",
-      "headline": "Mark Zuckerberg announces the birth of his son and shares baby’s name",
-      "evidenceSummary": "The Independent report (18 Dec): Mark Zuckerberg announces the birth of his son and shares baby’s name.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcEhHRTFFb0UzM2lUZjZmT01ZbGRtSDBwVzNMWDVYOGdxRXo1N0VhTmNsMFBsOGp6U2h0WXdudnBCaS15cW1FdmF5VjV2VDZ4R2dDQTJNa1RzSVdwV2tIVHV4OWtublZVbk02RXBGRFMyUmpvZlc0R2w3c3NoSFV4WjczODF2X3MxVkE5cWlHVmIyRVdJdld2ODJn?oc=5",
+      "headline": "Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person",
+      "evidenceSummary": "The Independent report (18 Dec): Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-18T10:38:00.000Z",
-      "reportedAt": "2026-12-18T10:38:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:11.981Z"
+      "confirmedAt": "2026-12-18T10:05:00.000Z",
+      "reportedAt": "2026-12-18T10:05:00.000Z",
+      "verifiedAt": "2026-12-19T19:51:30.916Z"
     },
     {
       "id": "tech-cook",
@@ -282,7 +282,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T12:45:00.000Z",
       "reportedAt": "2026-12-15T12:45:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:11.988Z"
+      "verifiedAt": "2026-12-19T19:51:30.920Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.023Z",
-      "verifiedAt": "2026-12-19T14:15:12.023Z"
+      "reportedAt": "2026-12-19T19:51:30.939Z",
+      "verifiedAt": "2026-12-19T19:51:30.939Z"
     },
     {
       "id": "tech-ellison",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T17:12:31.000Z",
       "reportedAt": "2026-12-15T17:12:31.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.029Z"
+      "verifiedAt": "2026-12-19T19:51:30.945Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T22:29:13.000Z",
       "reportedAt": "2026-12-15T22:29:13.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.039Z"
+      "verifiedAt": "2026-12-19T19:51:31.016Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.300Z",
-      "verifiedAt": "2026-12-19T14:15:12.300Z"
+      "reportedAt": "2026-12-19T19:51:31.259Z",
+      "verifiedAt": "2026-12-19T19:51:31.259Z"
     },
     {
       "id": "tech-luckey",
@@ -427,17 +427,17 @@
       "locationMode": "verified_in_capital",
       "lat": 33.6846,
       "lon": -117.8867,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 13 December (base: Anduril Costa Mesa HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 16 December (base: Anduril Costa Mesa HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWUY2bnRqc01BcmVtNmttWTY1QTZIbHR5aHhVb1otNTFRRlU0a2xXU2FWYUpJWHRaUHhJWE42eW1OVHF3MWRaNEtiOFJpQW9Td1BOWk9Db1JVR2FUNlkwdERUQkJTMkZwcVV5RnFLS0RKZ3JEdTlzem9MUzNHNV9GMGhqZ2lLZm1uX2pDUnFwdm9LMTQ4dlpaVHhybTFubHdiSll4ZVlraEJGU09N?oc=5",
-      "headline": "Palmer Luckey says he's selling 'Oculus Manor' and shares the 10 house rules his employees lived by",
-      "evidenceSummary": "Business Insider report (13 Dec): Palmer Luckey says he's selling 'Oculus Manor' and shares the 10 house rules his employees lived by.",
+      "sourceName": "Bloomberg",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTGt6Rk8wUlpEejQzV2l3eWRzR2JpNEhyRkN5YkMtd0Y1elJEQy1wWFFDdzFHUWVyOWdiN1hab09LQTdqNFI2bkR0VGx2YXI5UjM1OHZoU0xfaE1td2hXSHVkcGJGODBxazhYM0JFTmRJTFZJdUJudWdRRkNjZGZzeFVQSzk4RDlBY3RpMzFJc1pEYW1uSmNENGQyc2ZoNTZBdFYtdVNQUQ?oc=5",
+      "headline": "Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China",
+      "evidenceSummary": "Bloomberg report (16 Dec): Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-13T17:31:00.000Z",
-      "reportedAt": "2026-12-13T17:31:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.400Z"
+      "confirmedAt": "2026-12-16T00:00:00.000Z",
+      "reportedAt": "2026-12-16T00:00:00.000Z",
+      "verifiedAt": "2026-12-19T19:51:31.385Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T18:27:54.000Z",
       "reportedAt": "2026-12-17T18:27:54.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.428Z"
+      "verifiedAt": "2026-12-19T19:51:31.449Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T08:03:00.000Z",
       "reportedAt": "2026-12-15T08:03:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.446Z"
+      "verifiedAt": "2026-12-19T19:51:31.452Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.467Z",
-      "verifiedAt": "2026-12-19T14:15:12.467Z"
+      "reportedAt": "2026-12-19T19:51:31.488Z",
+      "verifiedAt": "2026-12-19T19:51:31.488Z"
     },
     {
       "id": "tech-robinli",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.0569,
       "lon": 116.3075,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 19 December (base: Baidu Campus).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 18 December (base: Baidu Campus).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzWEpHblZGekVtS0ZoeTlXa0luNS1CTHVHRHBBMjBlVTZGelhRVjZVWHNSNERHRXN6UnR4RkFtX1Fmd1l2blNDTWtIMTFUd2lCbUxJSGNGNVVWT3Vrd001dTNEbm45Uk0?oc=5",
-      "headline": "Snow and You_Baiduwiki",
-      "evidenceSummary": "百度百科 release (19 Dec): Snow and You_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sR2hwZVdMVEF2VENHbGhwdnYzREtKMXRHNVhSaE9waUhtcEhibzZPT0dkZEJUWjZ6VHY3d01mMjBkaG9uSHhOY1NnOUpST0prN0FfRVBuSDdtdUZh?oc=5",
+      "headline": "Li Jia（comedian）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (18 Dec): Li Jia（comedian）_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-19T09:24:56.000Z",
-      "reportedAt": "2026-12-19T09:24:56.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.498Z"
+      "confirmedAt": "2026-12-18T15:33:00.000Z",
+      "reportedAt": "2026-12-18T15:33:00.000Z",
+      "verifiedAt": "2026-12-19T19:51:31.501Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.719Z",
-      "verifiedAt": "2026-12-19T14:15:12.719Z"
+      "reportedAt": "2026-12-19T19:51:31.694Z",
+      "verifiedAt": "2026-12-19T19:51:31.694Z"
     },
     {
       "id": "tech-ccwei",
@@ -623,7 +623,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T02:33:33.000Z",
       "reportedAt": "2026-12-17T02:33:33.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.790Z"
+      "verifiedAt": "2026-12-19T19:51:31.802Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T05:15:00.000Z",
       "reportedAt": "2026-12-16T05:15:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:12.852Z"
+      "verifiedAt": "2026-12-19T19:51:31.869Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.900Z",
-      "verifiedAt": "2026-12-19T14:15:12.900Z"
+      "reportedAt": "2026-12-19T19:51:31.872Z",
+      "verifiedAt": "2026-12-19T19:51:31.872Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.973Z",
-      "verifiedAt": "2026-12-19T14:15:12.973Z"
+      "reportedAt": "2026-12-19T19:51:31.932Z",
+      "verifiedAt": "2026-12-19T19:51:31.932Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.989Z",
-      "verifiedAt": "2026-12-19T14:15:12.989Z"
+      "reportedAt": "2026-12-19T19:51:31.981Z",
+      "verifiedAt": "2026-12-19T19:51:31.981Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:12.993Z",
-      "verifiedAt": "2026-12-19T14:15:12.993Z"
+      "reportedAt": "2026-12-19T19:51:31.982Z",
+      "verifiedAt": "2026-12-19T19:51:31.982Z"
     }
   ]
 }

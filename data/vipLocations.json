@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-19T14:15:13.396Z",
+  "updatedAt": "2026-12-19T19:51:32.440Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 31,
-  "verifiedTravelCount": 7,
+  "verifiedTravelCount": 8,
   "items": [
     {
       "id": "vip-us",
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T21:55:53.000Z",
       "reportedAt": "2026-12-18T21:55:53.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.069Z"
+      "verifiedAt": "2026-12-19T19:51:26.656Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T22:38:11.000Z",
       "reportedAt": "2026-12-15T22:38:11.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.124Z"
+      "verifiedAt": "2026-12-19T19:51:26.706Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T11:24:50.000Z",
       "reportedAt": "2026-12-16T11:24:50.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.126Z"
+      "verifiedAt": "2026-12-19T19:51:26.709Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T15:11:00.000Z",
       "reportedAt": "2026-12-15T15:11:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.128Z"
+      "verifiedAt": "2026-12-19T19:51:26.711Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T14:11:23.000Z",
       "reportedAt": "2026-12-18T14:11:23.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.130Z"
+      "verifiedAt": "2026-12-19T19:51:26.712Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T15:07:55.000Z",
       "reportedAt": "2026-12-17T15:07:55.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.132Z"
+      "verifiedAt": "2026-12-19T19:51:26.714Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T05:00:00.000Z",
       "reportedAt": "2026-12-16T05:00:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.677Z"
+      "verifiedAt": "2026-12-19T19:51:27.336Z"
     },
     {
       "id": "vip-ru",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T05:22:16.000Z",
       "reportedAt": "2026-12-19T05:22:16.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.692Z"
+      "verifiedAt": "2026-12-19T19:51:27.362Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "High",
       "confirmedAt": "2026-12-18T14:21:22.000Z",
       "reportedAt": "2026-12-18T14:21:22.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.709Z"
+      "verifiedAt": "2026-12-19T19:51:27.368Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T13:28:12.000Z",
       "reportedAt": "2026-12-17T13:28:12.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.735Z"
+      "verifiedAt": "2026-12-19T19:51:27.376Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T10:53:00.000Z",
       "reportedAt": "2026-12-16T10:53:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:08.762Z"
+      "verifiedAt": "2026-12-19T19:51:27.383Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:08.817Z",
-      "verifiedAt": "2026-12-19T14:15:08.817Z"
+      "reportedAt": "2026-12-19T19:51:27.399Z",
+      "verifiedAt": "2026-12-19T19:51:27.399Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-14T22:45:00.000Z",
       "reportedAt": "2026-12-14T22:45:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.126Z"
+      "verifiedAt": "2026-12-19T19:51:27.901Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T23:32:36.000Z",
       "reportedAt": "2026-12-16T23:32:36.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.217Z"
+      "verifiedAt": "2026-12-19T19:51:27.915Z"
     },
     {
       "id": "vip-ua",
@@ -450,25 +450,25 @@
       "country": "Ukraine",
       "countryCode": "ua",
       "seatVenue": "Bankova Street (Presidential Office)",
-      "venueName": null,
-      "cityCountry": "Beijing, China",
-      "displayLocation": "Beijing, China",
-      "locationName": "Beijing, China",
-      "locationPrecision": "city",
-      "locationMode": "verified_travel",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "lastSeenText": "Last seen in Beijing, China on 12 December; city-level location (event time unspecified).",
+      "venueName": "Bankova Street (Presidential Office)",
+      "cityCountry": "Kyiv, Ukraine",
+      "displayLocation": "Bankova Street (Presidential Office), Kyiv, Ukraine",
+      "locationName": "Bankova Street (Presidential Office), Kyiv, Ukraine",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
+      "lat": 50.4443,
+      "lon": 30.529,
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 16 December (base: Bankova Street (Presidential Office)).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Офіційне інтернет-представництво Президента України",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVjZzektENXc2bmFIaVN0QktLaGFUNnppdDlyZFRfOS1ibWp6cXU4OEFUSXNvTjdZSlRhM081S3dJOU0wQTJmQjNZSDF6d0llTjNka1diVlhsQVhnLXkzb19LVTlnS1E5RE9Kblp3SDB4Vnk5aGZZNDlHcHM5UGhMVWgtNzFTWUx0T1VOaHkwOW9PbzRtQVBTRGw2b05IX0dhTXBMT2t3?oc=5",
-      "headline": "Volodymyr Zelenskyy and Donald Tusk Discussed His Visit to China and European Issues - Офіційне інтернет-представництво Президента України",
-      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (12 Dec): Volodymyr Zelenskyy and Donald Tusk Discussed His Visit to China and European Issues - Офіційне інтернет-представництво Президента України.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPU1JQU1pQdDEzLTgzck11eDh0UmYtYnh4Y1BkRDR4aWhkWE5Fb0R2MF9DNWxwa3d5cGdzNlA5Y2J5ZEFXWXpfV2lubWw0bnFBejJYMTg2VGoxTTB4UUItTE5rMFFMSHN0ckhPbTNEWlh4aS1RNDBGZDctOG03ajBfcTZuTUNRTjl4TkxJRmJQRUxjSFBuSEJ4TjhuVmNyVWlHbkZaMVl3?oc=5",
+      "headline": "Volodymyr Zelenskyy and Mark Rutte Discussed Support for the Defense of Ukraine’s Skies and Additional Contributions to the PURL Program — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
+      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (16 Dec): Volodymyr Zelenskyy and Mark Rutte Discussed Support for the Defense of Ukraine’s Skies and Additional Contributions to the PURL Program — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-12T15:34:00.000Z",
-      "reportedAt": "2026-12-12T15:34:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.246Z"
+      "confirmedAt": "2026-12-16T23:09:00.000Z",
+      "reportedAt": "2026-12-16T23:09:00.000Z",
+      "verifiedAt": "2026-12-19T19:51:27.931Z"
     },
     {
       "id": "vip-il",
@@ -490,7 +490,7 @@
       "lat": 31.7784,
       "lon": 35.2034,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: Prime Minister’s Office).",
-      "nextScheduledText": "Next: Reported schedule (17 December) — Israeli PM Eisenkot to meet Trump on December 22, his office says",
+      "nextScheduledText": "Next: Reported schedule (14 December) — Trump to meet Israel's Prime Minister Gadi Eisenkot",
       "sourceType": "Official",
       "sourceName": "GOV.IL",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9uTUc4cFl0WmV3LVA0X0gwMGt2VE5xRXMyUGxDdGtSVGJLeThkakdnYjV6ZW1Qdy1DLXI2QUNtVl9sZkVBSEFqWDZiLWJ5TXlqRXpuNU13V2JNZEg5YUlPdDE1UDVBdw?oc=5",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T08:00:00.000Z",
       "reportedAt": "2026-12-17T08:00:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.256Z"
+      "verifiedAt": "2026-12-19T19:51:27.942Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T09:10:23.000Z",
       "reportedAt": "2026-12-18T09:10:23.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.272Z"
+      "verifiedAt": "2026-12-19T19:51:27.971Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T17:38:09.000Z",
       "reportedAt": "2026-12-17T17:38:09.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.319Z"
+      "verifiedAt": "2026-12-19T19:51:27.993Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T11:35:39.000Z",
       "reportedAt": "2026-12-15T11:35:39.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.620Z"
+      "verifiedAt": "2026-12-19T19:51:28.447Z"
     },
     {
       "id": "vip-tr",
@@ -605,25 +605,25 @@
       "country": "Türkiye",
       "countryCode": "tr",
       "seatVenue": "Presidential Complex (Beştepe)",
-      "venueName": "Presidential Complex (Beştepe)",
-      "cityCountry": "Ankara, Türkiye",
-      "displayLocation": "Presidential Complex (Beştepe), Ankara, Türkiye",
-      "locationName": "Presidential Complex (Beştepe), Ankara, Türkiye",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
-      "lat": 39.931,
-      "lon": 32.7995,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 14 December (base: Presidential Complex (Beştepe)).",
+      "venueName": null,
+      "cityCountry": "Istanbul, Turkey",
+      "displayLocation": "Istanbul, Turkey",
+      "locationName": "Istanbul, Turkey",
+      "locationPrecision": "city",
+      "locationMode": "verified_travel",
+      "lat": 41.0082,
+      "lon": 28.9784,
+      "lastSeenText": "Last seen in talks in Istanbul, Turkey on 13 December; city-level location (event time unspecified).",
       "nextScheduledText": "Next: Reported schedule (17 December) — Erdoğan set to visit İzmir, announce investment plans",
       "sourceType": "News",
-      "sourceName": "The Hill",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaG10VGc0cTduRlU3YkcxVHMzbVVGWmpiU0xRZUpGb2s5ZXhCSGRRT1BGcGRuaFFXRk40V1VzYjR1WDFuQ1VsSE5XQ3RkcjVOeTB1OXlGaEc5SXdwbmdaQzFWZUp2QTNzM2NoQlNObVI5TWRjbFZEMG5ZY09HdzJfai10eVQ0bGdtMERqdWFVRXlsck5nSWVJMmFWMkxta2c4eFU3ODVUNXlmRFg4WmEwS3V3VEtjSHYw0gG-AUFVX3lxTFA3VURLRmlxeWx3TGxHOHcyQm9FTTl2c3U3R2JtZUNPY0N1WnZmaXZwQkZvWEVwV1IyRWxpSng0WDFuNnFaWTdaV0ZUTkUwSFg4bEgxUjlkdE83dXdYcXF4WDRUY1BSeHJNRU5ybm5kZ1A1MGFKNXlyVEFFUF9heE9jQnpTRzFQRTFTcy0yeGVZOGJPWENHUDhxVjV0bUR4NFlVamRHV0gzNk1BZjZfVlNyU09uNkY1V01ldzZ1RXc?oc=5",
-      "headline": "Trump meets with Erdoğan, Lâm, Modi on sidelines of G20",
-      "evidenceSummary": "The Hill report (14 Dec): Trump meets with Erdoğan, Lâm, Modi on sidelines of G20.",
+      "sourceName": "Hürriyet Daily News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaldkN29YVmpNejVjY3Y2LXlLX05HejlBd0ZUc2RKUXRXTUpBUnlFTHRDMkJkV0pweW5zODA4QXZ0dWRGS3RvZEZIa0hfTjZETWtPVlRvX3hadjU4NVp5T0poaDVyems4RUYzR1d4YllkMHdqTmY0Z2hnVmZQM01pcHhhVWkzc01kR1hkMWRzYzdSR1E?oc=5",
+      "headline": "Erdoğan meets Saudi defense minister in Istanbul",
+      "evidenceSummary": "Hürriyet Daily News report (13 Dec): Erdoğan meets Saudi defense minister in Istanbul.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-14T18:51:00.000Z",
-      "reportedAt": "2026-12-14T18:51:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.712Z"
+      "confirmedAt": "2026-12-13T04:01:38.000Z",
+      "reportedAt": "2026-12-13T04:01:38.000Z",
+      "verifiedAt": "2026-12-19T19:51:28.456Z"
     },
     {
       "id": "vip-br",
@@ -654,7 +654,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T02:56:00.000Z",
       "reportedAt": "2026-12-16T02:56:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.728Z"
+      "verifiedAt": "2026-12-19T19:51:28.491Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-13T18:56:47.000Z",
       "reportedAt": "2026-12-13T18:56:47.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.736Z"
+      "verifiedAt": "2026-12-19T19:51:28.496Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T21:45:43.000Z",
       "reportedAt": "2026-12-16T21:45:43.000Z",
-      "verifiedAt": "2026-12-19T14:15:09.748Z"
+      "verifiedAt": "2026-12-19T19:51:28.509Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:09.776Z",
-      "verifiedAt": "2026-12-19T14:15:09.776Z"
+      "reportedAt": "2026-12-19T19:51:28.523Z",
+      "verifiedAt": "2026-12-19T19:51:28.523Z"
     },
     {
       "id": "vip-co",
@@ -778,7 +778,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T10:08:40.000Z",
       "reportedAt": "2026-12-15T10:08:40.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.053Z"
+      "verifiedAt": "2026-12-19T19:51:28.858Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T12:00:00.000Z",
       "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.055Z"
+      "verifiedAt": "2026-12-19T19:51:28.926Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T10:43:27.000Z",
       "reportedAt": "2026-12-19T10:43:27.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.143Z"
+      "verifiedAt": "2026-12-19T19:51:28.933Z"
     },
     {
       "id": "vip-eg",
@@ -853,25 +853,25 @@
       "country": "Egypt",
       "countryCode": "eg",
       "seatVenue": "Al-Ittihadiya Palace",
-      "venueName": "Al-Ittihadiya Palace",
-      "cityCountry": "Cairo, Egypt",
-      "displayLocation": "Al-Ittihadiya Palace, Cairo, Egypt",
-      "locationName": "Al-Ittihadiya Palace, Cairo, Egypt",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
-      "lat": 30.0444,
-      "lon": 31.2357,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: Al-Ittihadiya Palace).",
+      "venueName": null,
+      "cityCountry": "Miami, USA",
+      "displayLocation": "Miami, USA",
+      "locationName": "Miami, USA",
+      "locationPrecision": "city",
+      "locationMode": "verified_travel",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "lastSeenText": "Last seen arriving in Miami, USA on 14 December; city-level location (event time unspecified).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "الموقع الرسمي لرئاسة الجمهورية",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPUFNLQVNuYm9ja2UzUTNRU29hNkFtdzFEWDBQaGxWcjZqVE9uSmp2UmcxLUdtMHYySTVSLTJrMW5ReXZJTVR3Sm9raUs5Rzc5ZWJaY01OS3pfaDhXQzhLaUtWb3BIejhUM09qazFJLVdwSFNqOU1SSkdINVpJZ2I2QVlaOGR5bGVCekVVNVoxYXlxQnRkZWtnT3FmUDEyMVlSc2lhanZFdHZ3bHFxTEtHejlNUWFoOHZIWnlWZEMxVEJNNFUwOE55TTFyZlJfRkNGVUhSVjJJcWlLanBfVFJVRmFKNjVhZmpmNkVEZzRBNGhkZ3JzWmNFYjQ4bXRKc3JkdHc?oc=5",
-      "headline": "President El-Sisi Inquires About the Health of Captain El-Khatib",
-      "evidenceSummary": "الموقع الرسمي لرئاسة الجمهورية release (17 Dec): President El-Sisi Inquires About the Health of Captain El-Khatib.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOc2cxY2R1RlRjWDVRN04xQkRmalZybjNVdkViYjNlWElyRXREaGxNWjlaQlNlcE5qWU5FRHRzN2c3RmZOMHpUVVlUdmFuM1VPTjdtcFctWG1pS054RF9pYlhndnFWOU5hT2hWaEt5Q1Bnc1lEdzdGeDF5UnhBNFpJSml0SWlvUnd4UlItR25rRGxub2dzVG9IRnBGMFJHSk5pUHBRYVA2b2Z4Rkp5T2NWQjZDNHhhQk9kaGxuR2Y0R1NycUFGMm1rV1pDbExsdm5hWTBBQ0JkTFF1TDh0ZDJvMERVQS05dHQyRjd2X0xaY3lIRGVVQW02NHZZUnZ6RHpZQXc?oc=5",
+      "headline": "President El-Sisi Arrives in Miami to Participate in the G20 Summit",
+      "evidenceSummary": "الموقع الرسمي لرئاسة الجمهورية release (14 Dec): President El-Sisi Arrives in Miami to Participate in the G20 Summit.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-17T07:52:00.000Z",
-      "reportedAt": "2026-12-17T07:52:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.171Z"
+      "confirmedAt": "2026-12-14T03:05:00.000Z",
+      "reportedAt": "2026-12-14T03:05:00.000Z",
+      "verifiedAt": "2026-12-19T19:51:29.019Z"
     },
     {
       "id": "vip-ke",
@@ -902,7 +902,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T13:35:19.000Z",
       "reportedAt": "2026-12-15T13:35:19.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.198Z"
+      "verifiedAt": "2026-12-19T19:51:29.033Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T04:20:09.000Z",
       "reportedAt": "2026-12-16T04:20:09.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.211Z"
+      "verifiedAt": "2026-12-19T19:51:29.037Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T01:53:52.000Z",
       "reportedAt": "2026-12-18T01:53:52.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.493Z"
+      "verifiedAt": "2026-12-19T19:51:29.358Z"
     },
     {
       "id": "vip-id",
@@ -994,8 +994,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:10.542Z",
-      "verifiedAt": "2026-12-19T14:15:10.542Z"
+      "reportedAt": "2026-12-19T19:51:29.407Z",
+      "verifiedAt": "2026-12-19T19:51:29.407Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:10.630Z",
-      "verifiedAt": "2026-12-19T14:15:10.630Z"
+      "reportedAt": "2026-12-19T19:51:29.435Z",
+      "verifiedAt": "2026-12-19T19:51:29.435Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:10.633Z",
-      "verifiedAt": "2026-12-19T14:15:10.633Z"
+      "reportedAt": "2026-12-19T19:51:29.486Z",
+      "verifiedAt": "2026-12-19T19:51:29.486Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T00:46:56.000Z",
       "reportedAt": "2026-12-18T00:46:56.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.638Z"
+      "verifiedAt": "2026-12-19T19:51:29.518Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:10.653Z",
-      "verifiedAt": "2026-12-19T14:15:10.653Z"
+      "reportedAt": "2026-12-19T19:51:29.520Z",
+      "verifiedAt": "2026-12-19T19:51:29.520Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T22:09:00.000Z",
       "reportedAt": "2026-12-18T22:09:00.000Z",
-      "verifiedAt": "2026-12-19T14:15:10.961Z"
+      "verifiedAt": "2026-12-19T19:51:29.844Z"
     },
     {
       "id": "vip-pk",
@@ -1180,8 +1180,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:10.980Z",
-      "verifiedAt": "2026-12-19T14:15:10.980Z"
+      "reportedAt": "2026-12-19T19:51:29.855Z",
+      "verifiedAt": "2026-12-19T19:51:29.855Z"
     },
     {
       "id": "vip-bd",
@@ -1203,7 +1203,7 @@
       "lat": 23.8103,
       "lon": 90.4125,
       "lastSeenText": "Unable to determine current location.",
-      "nextScheduledText": "Next: Reported schedule (17 December) — Tarique Rahman's Visit To India In 'Pipeline', Says Bangladesh Minister",
+      "nextScheduledText": null,
       "sourceType": "Default",
       "sourceName": "pmo.gov.bd",
       "sourceUrl": "https://pmo.gov.bd/",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T14:15:10.994Z",
-      "verifiedAt": "2026-12-19T14:15:10.994Z"
+      "reportedAt": "2026-12-19T19:51:29.906Z",
+      "verifiedAt": "2026-12-19T19:51:29.906Z"
     }
   ]
 }
