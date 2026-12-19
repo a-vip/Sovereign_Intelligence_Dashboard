@@ -1,5 +1,6 @@
 {
-  "updatedAt": "2026-12-18T20:34:14.419Z",
+  "updatedAt": "2026-12-19T05:18:54.882Z",
+  "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 14,
   "verifiedTravelCount": 0,
@@ -25,15 +26,15 @@
       "lon": -122.4194,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: OpenAI HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "openai.com",
-      "sourceUrl": "https://openai.com/news/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:11.559Z",
-      "verifiedAt": "2026-12-18T20:34:11.559Z"
+      "sourceType": "Official",
+      "sourceName": "OpenAI Developer Community",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOeldySkQ2dWp0RmZMclRadmc0T1FHMUMxaTloTzQ0c1ZmNzZyT0E1QUhRVnhOemtDVTRSdFNiOEtPWjBla0FrMTZPUzRRZWNkc2hoWUdqRVE5MzFGdmFZcGtKSml4TWY0c0s4Vjd3dHRaajluY19TQ0h5OWduSDZCSm10NW85Z1gwT1RrdFZaODRPbXdzYnVjMFBGSjdpSnpvQnFLQ3dDci1OZndiWGRpbVozQTFrdzdENi1hNmVuZnZvdmJScGlTTVVLVUNvQjdPVlZTQ2Z2V0lGVGx1TE9XOEFn?oc=5",
+      "headline": "Sam Altman advocates aviation-style safety culture. Why doesn't ChatGPT follow its basic engineering principles?",
+      "evidenceSummary": "OpenAI Developer Community release (17 Dec): Sam Altman advocates aviation-style safety culture. Why doesn't ChatGPT follow its basic engineering principles?.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-17T12:36:22.000Z",
+      "reportedAt": "2026-12-17T12:36:22.000Z",
+      "verifiedAt": "2026-12-19T05:18:52.961Z"
     },
     {
       "id": "tech-amodei",
@@ -62,9 +63,9 @@
       "headline": "Anthropic CEO Dario Amodei warns rogue AI could take over the internet as early as 2027",
       "evidenceSummary": "Axios report (15 Dec): Anthropic CEO Dario Amodei warns rogue AI could take over the internet as early as 2027.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:11.560Z",
-      "verifiedAt": "2026-12-18T20:34:11.560Z"
+      "confirmedAt": "2026-12-15T14:00:55.000Z",
+      "reportedAt": "2026-12-15T14:00:55.000Z",
+      "verifiedAt": "2026-12-19T05:18:52.962Z"
     },
     {
       "id": "tech-huang",
@@ -87,15 +88,15 @@
       "lon": -122.0375,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: NVIDIA Voyager Campus).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "nvidianews.nvidia.com",
-      "sourceUrl": "https://nvidianews.nvidia.com/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:11.560Z",
-      "verifiedAt": "2026-12-18T20:34:11.560Z"
+      "sourceType": "Official",
+      "sourceName": "NVIDIA Newsroom",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQS1hDZUpabjBkak15UEJfMFozMEIwd2FKc3hxRDh4MkV5X3ZUZTdTcjVCMGJubmc5ODRxTDV4NGM1TklRQzhGaHFUaVN0R0Zzd1hCemswRzBZTFNheXlZSk1scDU4X0prVVp1NFFfdl9IMTNOOTlsY29sdFBZZUpPaVd4RQ?oc=5",
+      "headline": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
+      "evidenceSummary": "NVIDIA Newsroom release (17 Dec): NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-17T06:51:16.000Z",
+      "reportedAt": "2026-12-17T06:51:16.000Z",
+      "verifiedAt": "2026-12-19T05:18:52.962Z"
     },
     {
       "id": "tech-musk",
@@ -118,15 +119,15 @@
       "lon": -97.7431,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "x.ai",
-      "sourceUrl": "https://x.ai/news",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:11.561Z",
-      "verifiedAt": "2026-12-18T20:34:11.561Z"
+      "sourceType": "News",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVW9XdEtDbVpMTFNwVHRRUFJSNFZURkRYbmx3dHpfZDJ3UXdiX2M4T0xMQ244cmM2S0lEMktuXzJ2RU44d1Z2XzdENEl1ZWM3b1dDRVZrNGhXR0hJUE5janBPQmFBUDdQbnkzVDAwTjAwbU1XTTI3UUxJT3lxWDNkdksteF9palAyaXR4aDVJaTlmZnhkTVgxa0EzR3BfTVZoNHA5MXJaMGFtQTFwM18wcTFJV3dOOGZXUzQ0TUdLYw?oc=5",
+      "headline": "Elon Musk says SpaceX and he will donate incremental shares monthly",
+      "evidenceSummary": "Reuters report (18 Dec): Elon Musk says SpaceX and he will donate incremental shares monthly.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-18T02:38:00.000Z",
+      "reportedAt": "2026-12-18T02:38:00.000Z",
+      "verifiedAt": "2026-12-19T05:18:52.962Z"
     },
     {
       "id": "tech-hassabis",
@@ -156,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:11.561Z",
-      "verifiedAt": "2026-12-18T20:34:11.561Z"
+      "reportedAt": "2026-12-19T05:18:52.962Z",
+      "verifiedAt": "2026-12-19T05:18:52.962Z"
     },
     {
       "id": "tech-pichai",
@@ -187,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.097Z",
-      "verifiedAt": "2026-12-18T20:34:12.097Z"
+      "reportedAt": "2026-12-19T05:18:52.962Z",
+      "verifiedAt": "2026-12-19T05:18:52.962Z"
     },
     {
       "id": "tech-nadella",
@@ -218,8 +219,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.127Z",
-      "verifiedAt": "2026-12-18T20:34:12.127Z"
+      "reportedAt": "2026-12-19T05:18:53.357Z",
+      "verifiedAt": "2026-12-19T05:18:53.357Z"
     },
     {
       "id": "tech-zuck",
@@ -242,15 +243,15 @@
       "lon": -122.1484,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "about.fb.com",
-      "sourceUrl": "https://about.fb.com/news/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.160Z",
-      "verifiedAt": "2026-12-18T20:34:12.160Z"
+      "sourceType": "News",
+      "sourceName": "The Independent",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcEhHRTFFb0UzM2lUZjZmT01ZbGRtSDBwVzNMWDVYOGdxRXo1N0VhTmNsMFBsOGp6U2h0WXdudnBCaS15cW1FdmF5VjV2VDZ4R2dDQTJNa1RzSVdwV2tIVHV4OWtublZVbk02RXBGRFMyUmpvZlc0R2w3c3NoSFV4WjczODF2X3MxVkE5cWlHVmIyRVdJdld2ODJn?oc=5",
+      "headline": "Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person",
+      "evidenceSummary": "The Independent report (18 Dec): Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-18T10:05:00.000Z",
+      "reportedAt": "2026-12-18T10:05:00.000Z",
+      "verifiedAt": "2026-12-19T05:18:53.451Z"
     },
     {
       "id": "tech-cook",
@@ -279,9 +280,9 @@
       "headline": "‘Hundred-year flood’: Tim Cook said he has never seen a price shock like this — Elon Musk agrees. Protect your wealth",
       "evidenceSummary": "Yahoo Finance report (15 Dec): ‘Hundred-year flood’: Tim Cook said he has never seen a price shock like this — Elon Musk agrees. Protect your wealth.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.216Z",
-      "verifiedAt": "2026-12-18T20:34:12.216Z"
+      "confirmedAt": "2026-12-15T12:45:00.000Z",
+      "reportedAt": "2026-12-15T12:45:00.000Z",
+      "verifiedAt": "2026-12-19T05:18:53.457Z"
     },
     {
       "id": "tech-bezos",
@@ -311,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.260Z",
-      "verifiedAt": "2026-12-18T20:34:12.260Z"
+      "reportedAt": "2026-12-19T05:18:53.483Z",
+      "verifiedAt": "2026-12-19T05:18:53.483Z"
     },
     {
       "id": "tech-ellison",
@@ -341,9 +342,9 @@
       "headline": "Billionaire Larry Ellison Back In Top 10 Richest As Oracle Rallies Post-Earnings",
       "evidenceSummary": "Forbes report (15 Dec): Billionaire Larry Ellison Back In Top 10 Richest As Oracle Rallies Post-Earnings.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.651Z",
-      "verifiedAt": "2026-12-18T20:34:12.651Z"
+      "confirmedAt": "2026-12-15T17:12:31.000Z",
+      "reportedAt": "2026-12-15T17:12:31.000Z",
+      "verifiedAt": "2026-12-19T05:18:53.491Z"
     },
     {
       "id": "tech-karp",
@@ -366,15 +367,15 @@
       "lon": -104.9903,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 15 December (base: Palantir HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "palantir.com",
-      "sourceUrl": "https://www.palantir.com/newsroom/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "Official",
+      "sourceName": "Palantir Investor",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOY05ZcVcxZ3lpOWVDZzhlWTBaYUJGSHBQX0lhTDVGc1JzS3pYMkd6ck5jbmpldXFIZm1oaEY5c1B2d2p0T21xcGJReTgxVlc5dGJaVTN4OXdwaDZuVE9sd3NtMnpCdG5sWWx3SExfLUhKRFdnbmZqS25fbDV4WGx6VVZvX1BoU3JzMzdtXzAzV3JWR0c0U3FJLVpremxqVXNOSmlOTVhFTUZWVFNBVnlCbDZjYjJCbmtlSWlpMzBadThjb1BPYjNHcEh3S3d1eFdoS2lvMDB5WEJfSG4yTUpsSWNwTjdUYkJOSDBDOGhjRGNRU3d2bzRJ?oc=5",
+      "headline": "Palantir IR",
+      "evidenceSummary": "Palantir Investor release (15 Dec): Palantir IR.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.659Z",
-      "verifiedAt": "2026-12-18T20:34:12.659Z"
+      "confirmedAt": "2026-12-15T22:29:13.000Z",
+      "reportedAt": "2026-12-15T22:29:13.000Z",
+      "verifiedAt": "2026-12-19T05:18:53.499Z"
     },
     {
       "id": "tech-thiel",
@@ -404,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.739Z",
-      "verifiedAt": "2026-12-18T20:34:12.739Z"
+      "reportedAt": "2026-12-19T05:18:53.734Z",
+      "verifiedAt": "2026-12-19T05:18:53.734Z"
     },
     {
       "id": "tech-luckey",
@@ -428,15 +429,15 @@
       "lon": -117.8867,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 16 December (base: Anduril Costa Mesa HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "anduril.com",
-      "sourceUrl": "https://www.anduril.com/newsroom",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "News",
+      "sourceName": "Bloomberg",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTGt6Rk8wUlpEejQzV2l3eWRzR2JpNEhyRkN5YkMtd0Y1elJEQy1wWFFDdzFHUWVyOWdiN1hab09LQTdqNFI2bkR0VGx2YXI5UjM1OHZoU0xfaE1td2hXSHVkcGJGODBxazhYM0JFTmRJTFZJdUJudWdRRkNjZGZzeFVQSzk4RDlBY3RpMzFJc1pEYW1uSmNENGQyc2ZoNTZBdFYtdVNQUQ?oc=5",
+      "headline": "Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China",
+      "evidenceSummary": "Bloomberg report (16 Dec): Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.796Z",
-      "verifiedAt": "2026-12-18T20:34:12.796Z"
+      "confirmedAt": "2026-12-16T00:00:00.000Z",
+      "reportedAt": "2026-12-16T00:00:00.000Z",
+      "verifiedAt": "2026-12-19T05:18:53.932Z"
     },
     {
       "id": "tech-mensch",
@@ -459,15 +460,15 @@
       "lon": 2.3522,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: Mistral AI HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "mistral.ai",
-      "sourceUrl": "https://mistral.ai/news/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:12.850Z",
-      "verifiedAt": "2026-12-18T20:34:12.850Z"
+      "sourceType": "Official",
+      "sourceName": "Mistral AI",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1YWDhqNkZNZzBMMUJmMWNER25Ma2lZXzVnUzB1TnpIV0FZNENwNjNHdEJPYUQzcDRWS3RxRXdfWHZHVktLcjI1THZ3?oc=5",
+      "headline": "Mistral 5. Nano and Flash",
+      "evidenceSummary": "Mistral AI release (17 Dec): Mistral 5. Nano and Flash.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-17T18:27:54.000Z",
+      "reportedAt": "2026-12-17T18:27:54.000Z",
+      "verifiedAt": "2026-12-19T05:18:53.951Z"
     },
     {
       "id": "tech-liang",
@@ -496,9 +497,9 @@
       "headline": "China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips",
       "evidenceSummary": "WSJ report (15 Dec): China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.180Z",
-      "verifiedAt": "2026-12-18T20:34:13.180Z"
+      "confirmedAt": "2026-12-15T08:03:00.000Z",
+      "reportedAt": "2026-12-15T08:03:00.000Z",
+      "verifiedAt": "2026-12-19T05:18:53.957Z"
     },
     {
       "id": "tech-ma",
@@ -528,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.188Z",
-      "verifiedAt": "2026-12-18T20:34:13.188Z"
+      "reportedAt": "2026-12-19T05:18:53.986Z",
+      "verifiedAt": "2026-12-19T05:18:53.986Z"
     },
     {
       "id": "tech-robinli",
@@ -552,15 +553,15 @@
       "lon": 116.3075,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 18 December (base: Baidu Campus).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "ir.baidu.com",
-      "sourceUrl": "https://ir.baidu.com/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.217Z",
-      "verifiedAt": "2026-12-18T20:34:13.217Z"
+      "sourceType": "Official",
+      "sourceName": "百度百科",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sR2hwZVdMVEF2VENHbGhwdnYzREtKMXRHNVhSaE9waUhtcEhibzZPT0dkZEJUWjZ6VHY3d01mMjBkaG9uSHhOY1NnOUpST0prN0FfRVBuSDdtdUZh?oc=5",
+      "headline": "Li Jia（comedian）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (18 Dec): Li Jia（comedian）_Baiduwiki.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-18T15:33:00.000Z",
+      "reportedAt": "2026-12-18T15:33:00.000Z",
+      "verifiedAt": "2026-12-19T05:18:54.006Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -590,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.309Z",
-      "verifiedAt": "2026-12-18T20:34:13.309Z"
+      "reportedAt": "2026-12-19T05:18:54.128Z",
+      "verifiedAt": "2026-12-19T05:18:54.128Z"
     },
     {
       "id": "tech-ccwei",
@@ -614,15 +615,15 @@
       "lon": 121.0102,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: TSMC Fab 12 HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "pr.tsmc.com",
-      "sourceUrl": "https://pr.tsmc.com/english/latest-news",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.356Z",
-      "verifiedAt": "2026-12-18T20:34:13.356Z"
+      "sourceType": "Official",
+      "sourceName": "TSMC",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPU09lMnZOTGY1VkdNdVFCZGRvZmQyZzNqRHVicGZ5akpXcTRKbi1MMTNTN3pXQ2VPa0xuVDV6N05neVVXTmQ4RnJ2R0pzX041UnBLVFh6VUlyM21uZXpaWUMxRTNJZXZkcEcwYzdBNEsxeHNqTmhCM0VxVmlUYmFUNHdJdE1iOXRfNm9JU0FBMzRTdmNTb251clRjNWhSRUJUVUF1M0hVT2FhUDhmUU9udndPYVNNNTBxNEtJakhpWDk4Rkd1WlRYTlVGdXdZMHNKd3RLSGlvZVZRTDk5OS0xV3dGd0xCODFyTngzZ041aGs1Q3JacEFlazA2dkxCNVdtVmxKeXVnMDN2ODJUaUh4ZGY4UzZSWUNiU2JuNmIwYmFTcW03NnJSU2RUZVhWb3psSTRoOWREX3c4RF9wVGZhbDZn?oc=5",
+      "headline": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
+      "evidenceSummary": "TSMC release (17 Dec): TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-17T02:33:33.000Z",
+      "reportedAt": "2026-12-17T02:33:33.000Z",
+      "verifiedAt": "2026-12-19T05:18:54.257Z"
     },
     {
       "id": "tech-fouquet",
@@ -645,15 +646,15 @@
       "lon": 5.4125,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 16 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "asml.com",
-      "sourceUrl": "https://www.asml.com/en/news",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "News",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWTRGZENIaWNBQzRvWUtUUVcxcWN5WWJyUmdVTkI3RUNkMTJycGNERzRJOHQ3R0dUSUcyeHZsNGk2T3Y2d19xaU15TlVCTGpzdmo3aEFyV3llRDZJYi11ZUVOZFk4SjZkUzJhWUtXcVc5bGhyaTdpdEFYdkxIZTNKRmFZWDNraGswbUxQb3A4SXpHUHY0UW1uWFpR?oc=5",
+      "headline": "ASML Holding (ENXTAM:ASML) Back In The Spotlight As Fair Value Debate Heats Up",
+      "evidenceSummary": "Yahoo Finance report (16 Dec): ASML Holding (ENXTAM:ASML) Back In The Spotlight As Fair Value Debate Heats Up.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.676Z",
-      "verifiedAt": "2026-12-18T20:34:13.676Z"
+      "confirmedAt": "2026-12-16T05:15:00.000Z",
+      "reportedAt": "2026-12-16T05:15:00.000Z",
+      "verifiedAt": "2026-12-19T05:18:54.357Z"
     },
     {
       "id": "tech-son",
@@ -683,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.702Z",
-      "verifiedAt": "2026-12-18T20:34:13.702Z"
+      "reportedAt": "2026-12-19T05:18:54.406Z",
+      "verifiedAt": "2026-12-19T05:18:54.406Z"
     },
     {
       "id": "tech-ambani",
@@ -714,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.841Z",
-      "verifiedAt": "2026-12-18T20:34:13.841Z"
+      "reportedAt": "2026-12-19T05:18:54.418Z",
+      "verifiedAt": "2026-12-19T05:18:54.418Z"
     },
     {
       "id": "tech-leejy",
@@ -745,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.859Z",
-      "verifiedAt": "2026-12-18T20:34:13.859Z"
+      "reportedAt": "2026-12-19T05:18:54.454Z",
+      "verifiedAt": "2026-12-19T05:18:54.454Z"
     },
     {
       "id": "tech-durov",
@@ -776,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-18T20:34:13.870Z",
-      "verifiedAt": "2026-12-18T20:34:13.870Z"
+      "reportedAt": "2026-12-19T05:18:54.534Z",
+      "verifiedAt": "2026-12-19T05:18:54.534Z"
     }
   ]
 }
