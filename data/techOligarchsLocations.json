@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:18:54.882Z",
+  "updatedAt": "2026-12-19T14:15:13.396Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 14,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T12:36:22.000Z",
       "reportedAt": "2026-12-17T12:36:22.000Z",
-      "verifiedAt": "2026-12-19T05:18:52.961Z"
+      "verifiedAt": "2026-12-19T14:15:11.541Z"
     },
     {
       "id": "tech-amodei",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7905,
       "lon": -122.4005,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 15 December (base: Anthropic HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Axios",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5SelBLa21PTXhsdHN3SUROTkFWY3QtTW5sQkp6cEs2RnRmREk0ZDJLRTI1ZU95WXM5NUVfbVBfVVhBbXRtM211MER0S1RLbG9LY3lQLXQwYnhCaGhyeWU4VHA5cUNucFBSYUNvMGNXdmNPcHJfa1B6RzJlTQ?oc=5",
-      "headline": "Anthropic CEO Dario Amodei warns rogue AI could take over the internet as early as 2027",
-      "evidenceSummary": "Axios report (15 Dec): Anthropic CEO Dario Amodei warns rogue AI could take over the internet as early as 2027.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-15T14:00:55.000Z",
-      "reportedAt": "2026-12-15T14:00:55.000Z",
-      "verifiedAt": "2026-12-19T05:18:52.962Z"
+      "sourceName": "Business Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQjRvZTRMUDhPdXhwZkF0Q05QLUN4eHdDV0pfaFliWmt0QWhGTDZ3dHFRUk9keWZJT3RlVXFseDBzcHFzbEM0Q1kzTnkzYS1FU0hnQ0hqaXVnSGJNR3dzQlhOaVNQem9aTFZLNFU3bE9sWjV5cWtCZ2syNzdIbjhGQVdnaUh4MXVOR3RBd3pNSVJIYnd6c3M5OXdIM24zOVVRbk1EUnV0TXE2RkFVRGdHMjFXclgwQQ?oc=5",
+      "headline": "Anthropic CEO Dario Amodei says he thinks of Claude as a golden retriever",
+      "evidenceSummary": "Business Insider report (18 Dec): Anthropic CEO Dario Amodei says he thinks of Claude as a golden retriever.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-18T10:09:00.000Z",
+      "reportedAt": "2026-12-18T10:09:00.000Z",
+      "verifiedAt": "2026-12-19T14:15:11.542Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T06:51:16.000Z",
       "reportedAt": "2026-12-17T06:51:16.000Z",
-      "verifiedAt": "2026-12-19T05:18:52.962Z"
+      "verifiedAt": "2026-12-19T14:15:11.542Z"
     },
     {
       "id": "tech-musk",
@@ -120,14 +120,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVW9XdEtDbVpMTFNwVHRRUFJSNFZURkRYbmx3dHpfZDJ3UXdiX2M4T0xMQ244cmM2S0lEMktuXzJ2RU44d1Z2XzdENEl1ZWM3b1dDRVZrNGhXR0hJUE5janBPQmFBUDdQbnkzVDAwTjAwbU1XTTI3UUxJT3lxWDNkdksteF9palAyaXR4aDVJaTlmZnhkTVgxa0EzR3BfTVZoNHA5MXJaMGFtQTFwM18wcTFJV3dOOGZXUzQ0TUdLYw?oc=5",
-      "headline": "Elon Musk says SpaceX and he will donate incremental shares monthly",
-      "evidenceSummary": "Reuters report (18 Dec): Elon Musk says SpaceX and he will donate incremental shares monthly.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR1h6VDRvVk82R1duS1VFcWYtNHk4eTFRVFdGM3BOaWIyUUZ3bm4xa3dpcUpFMGVrdzUxbGxsMkU3dnJTOXJmWjZ0TUtjU0paZGN4V2VjM2UxT2FRQXVwR1FtcnRibVI4Zk5sMHRmbnYzem9iejBQRmNvcnp2dkVDak85MTdoc2tzS3B0SDRGZFZwazlJ?oc=5",
+      "headline": "Elon Musk Says ‘Yeah, That's Real’ After Texts Resurface Showing Bill Gates Held a $500 Million Bet Against Tesla While Pitching Him on Philanthropy",
+      "evidenceSummary": "Yahoo Finance report (18 Dec): Elon Musk Says ‘Yeah, That's Real’ After Texts Resurface Showing Bill Gates Held a $500 Million Bet Against Tesla While Pitching Him on Philanthropy.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-18T02:38:00.000Z",
-      "reportedAt": "2026-12-18T02:38:00.000Z",
-      "verifiedAt": "2026-12-19T05:18:52.962Z"
+      "confirmedAt": "2026-12-18T16:00:08.000Z",
+      "reportedAt": "2026-12-18T16:00:08.000Z",
+      "verifiedAt": "2026-12-19T14:15:11.542Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:52.962Z",
-      "verifiedAt": "2026-12-19T05:18:52.962Z"
+      "reportedAt": "2026-12-19T14:15:11.543Z",
+      "verifiedAt": "2026-12-19T14:15:11.543Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:52.962Z",
-      "verifiedAt": "2026-12-19T05:18:52.962Z"
+      "reportedAt": "2026-12-19T14:15:11.543Z",
+      "verifiedAt": "2026-12-19T14:15:11.543Z"
     },
     {
       "id": "tech-nadella",
@@ -219,8 +219,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:53.357Z",
-      "verifiedAt": "2026-12-19T05:18:53.357Z"
+      "reportedAt": "2026-12-19T14:15:11.953Z",
+      "verifiedAt": "2026-12-19T14:15:11.953Z"
     },
     {
       "id": "tech-zuck",
@@ -245,13 +245,13 @@
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "The Independent",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcEhHRTFFb0UzM2lUZjZmT01ZbGRtSDBwVzNMWDVYOGdxRXo1N0VhTmNsMFBsOGp6U2h0WXdudnBCaS15cW1FdmF5VjV2VDZ4R2dDQTJNa1RzSVdwV2tIVHV4OWtublZVbk02RXBGRFMyUmpvZlc0R2w3c3NoSFV4WjczODF2X3MxVkE5cWlHVmIyRVdJdld2ODJn?oc=5",
-      "headline": "Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person",
-      "evidenceSummary": "The Independent report (18 Dec): Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZW9yT1l2cVRwZkNwZFZoblAwWmVoN1JNbWg1cjd2V2NwTTE1YS1seC14ZzEtWVpVNER6MG81ZGptc3dsWkduVTlqZUEySDBVV2lTaENHQzJiZTZWZGdiblpWQ0Vrc3lBek5jY2d1UjhhU211OWJIcFV6OVpqMUhhRVdYZnJRMmo3YXdoaVRBczlUNHhaQkpr?oc=5",
+      "headline": "Mark Zuckerberg announces the birth of his son and shares baby’s name",
+      "evidenceSummary": "The Independent report (18 Dec): Mark Zuckerberg announces the birth of his son and shares baby’s name.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-18T10:05:00.000Z",
-      "reportedAt": "2026-12-18T10:05:00.000Z",
-      "verifiedAt": "2026-12-19T05:18:53.451Z"
+      "confirmedAt": "2026-12-18T10:38:00.000Z",
+      "reportedAt": "2026-12-18T10:38:00.000Z",
+      "verifiedAt": "2026-12-19T14:15:11.981Z"
     },
     {
       "id": "tech-cook",
@@ -282,7 +282,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T12:45:00.000Z",
       "reportedAt": "2026-12-15T12:45:00.000Z",
-      "verifiedAt": "2026-12-19T05:18:53.457Z"
+      "verifiedAt": "2026-12-19T14:15:11.988Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:53.483Z",
-      "verifiedAt": "2026-12-19T05:18:53.483Z"
+      "reportedAt": "2026-12-19T14:15:12.023Z",
+      "verifiedAt": "2026-12-19T14:15:12.023Z"
     },
     {
       "id": "tech-ellison",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T17:12:31.000Z",
       "reportedAt": "2026-12-15T17:12:31.000Z",
-      "verifiedAt": "2026-12-19T05:18:53.491Z"
+      "verifiedAt": "2026-12-19T14:15:12.029Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T22:29:13.000Z",
       "reportedAt": "2026-12-15T22:29:13.000Z",
-      "verifiedAt": "2026-12-19T05:18:53.499Z"
+      "verifiedAt": "2026-12-19T14:15:12.039Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:53.734Z",
-      "verifiedAt": "2026-12-19T05:18:53.734Z"
+      "reportedAt": "2026-12-19T14:15:12.300Z",
+      "verifiedAt": "2026-12-19T14:15:12.300Z"
     },
     {
       "id": "tech-luckey",
@@ -427,17 +427,17 @@
       "locationMode": "verified_in_capital",
       "lat": 33.6846,
       "lon": -117.8867,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 16 December (base: Anduril Costa Mesa HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 13 December (base: Anduril Costa Mesa HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTGt6Rk8wUlpEejQzV2l3eWRzR2JpNEhyRkN5YkMtd0Y1elJEQy1wWFFDdzFHUWVyOWdiN1hab09LQTdqNFI2bkR0VGx2YXI5UjM1OHZoU0xfaE1td2hXSHVkcGJGODBxazhYM0JFTmRJTFZJdUJudWdRRkNjZGZzeFVQSzk4RDlBY3RpMzFJc1pEYW1uSmNENGQyc2ZoNTZBdFYtdVNQUQ?oc=5",
-      "headline": "Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China",
-      "evidenceSummary": "Bloomberg report (16 Dec): Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China.",
+      "sourceName": "Business Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWUY2bnRqc01BcmVtNmttWTY1QTZIbHR5aHhVb1otNTFRRlU0a2xXU2FWYUpJWHRaUHhJWE42eW1OVHF3MWRaNEtiOFJpQW9Td1BOWk9Db1JVR2FUNlkwdERUQkJTMkZwcVV5RnFLS0RKZ3JEdTlzem9MUzNHNV9GMGhqZ2lLZm1uX2pDUnFwdm9LMTQ4dlpaVHhybTFubHdiSll4ZVlraEJGU09N?oc=5",
+      "headline": "Palmer Luckey says he's selling 'Oculus Manor' and shares the 10 house rules his employees lived by",
+      "evidenceSummary": "Business Insider report (13 Dec): Palmer Luckey says he's selling 'Oculus Manor' and shares the 10 house rules his employees lived by.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-16T00:00:00.000Z",
-      "reportedAt": "2026-12-16T00:00:00.000Z",
-      "verifiedAt": "2026-12-19T05:18:53.932Z"
+      "confirmedAt": "2026-12-13T17:31:00.000Z",
+      "reportedAt": "2026-12-13T17:31:00.000Z",
+      "verifiedAt": "2026-12-19T14:15:12.400Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T18:27:54.000Z",
       "reportedAt": "2026-12-17T18:27:54.000Z",
-      "verifiedAt": "2026-12-19T05:18:53.951Z"
+      "verifiedAt": "2026-12-19T14:15:12.428Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T08:03:00.000Z",
       "reportedAt": "2026-12-15T08:03:00.000Z",
-      "verifiedAt": "2026-12-19T05:18:53.957Z"
+      "verifiedAt": "2026-12-19T14:15:12.446Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:53.986Z",
-      "verifiedAt": "2026-12-19T05:18:53.986Z"
+      "reportedAt": "2026-12-19T14:15:12.467Z",
+      "verifiedAt": "2026-12-19T14:15:12.467Z"
     },
     {
       "id": "tech-robinli",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.0569,
       "lon": 116.3075,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 18 December (base: Baidu Campus).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 19 December (base: Baidu Campus).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sR2hwZVdMVEF2VENHbGhwdnYzREtKMXRHNVhSaE9waUhtcEhibzZPT0dkZEJUWjZ6VHY3d01mMjBkaG9uSHhOY1NnOUpST0prN0FfRVBuSDdtdUZh?oc=5",
-      "headline": "Li Jia（comedian）_Baiduwiki",
-      "evidenceSummary": "百度百科 release (18 Dec): Li Jia（comedian）_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzWEpHblZGekVtS0ZoeTlXa0luNS1CTHVHRHBBMjBlVTZGelhRVjZVWHNSNERHRXN6UnR4RkFtX1Fmd1l2blNDTWtIMTFUd2lCbUxJSGNGNVVWT3Vrd001dTNEbm45Uk0?oc=5",
+      "headline": "Snow and You_Baiduwiki",
+      "evidenceSummary": "百度百科 release (19 Dec): Snow and You_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-18T15:33:00.000Z",
-      "reportedAt": "2026-12-18T15:33:00.000Z",
-      "verifiedAt": "2026-12-19T05:18:54.006Z"
+      "confirmedAt": "2026-12-19T09:24:56.000Z",
+      "reportedAt": "2026-12-19T09:24:56.000Z",
+      "verifiedAt": "2026-12-19T14:15:12.498Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:54.128Z",
-      "verifiedAt": "2026-12-19T05:18:54.128Z"
+      "reportedAt": "2026-12-19T14:15:12.719Z",
+      "verifiedAt": "2026-12-19T14:15:12.719Z"
     },
     {
       "id": "tech-ccwei",
@@ -623,7 +623,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T02:33:33.000Z",
       "reportedAt": "2026-12-17T02:33:33.000Z",
-      "verifiedAt": "2026-12-19T05:18:54.257Z"
+      "verifiedAt": "2026-12-19T14:15:12.790Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T05:15:00.000Z",
       "reportedAt": "2026-12-16T05:15:00.000Z",
-      "verifiedAt": "2026-12-19T05:18:54.357Z"
+      "verifiedAt": "2026-12-19T14:15:12.852Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:54.406Z",
-      "verifiedAt": "2026-12-19T05:18:54.406Z"
+      "reportedAt": "2026-12-19T14:15:12.900Z",
+      "verifiedAt": "2026-12-19T14:15:12.900Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:54.418Z",
-      "verifiedAt": "2026-12-19T05:18:54.418Z"
+      "reportedAt": "2026-12-19T14:15:12.973Z",
+      "verifiedAt": "2026-12-19T14:15:12.973Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:54.454Z",
-      "verifiedAt": "2026-12-19T05:18:54.454Z"
+      "reportedAt": "2026-12-19T14:15:12.989Z",
+      "verifiedAt": "2026-12-19T14:15:12.989Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T05:18:54.534Z",
-      "verifiedAt": "2026-12-19T05:18:54.534Z"
+      "reportedAt": "2026-12-19T14:15:12.993Z",
+      "verifiedAt": "2026-12-19T14:15:12.993Z"
     }
   ]
 }
