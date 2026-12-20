@@ -1,10 +1,259 @@
 {
-  "updatedAt": "2026-12-19T23:00:26.734Z",
+  "updatedAt": "2026-12-20T01:55:05.649Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "a823d89dfaab23330097c1ec69ac5327",
+      "title": "Australia’s Home Affairs hit by cyber attack on online services",
+      "url": "https://bsky.app/profile/reuters.com/post/3n52vv27gul2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-20T01:50:08.000Z",
+      "original_post_time": "2026-12-20T01:50:08.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "Canberra, Australia",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaff7kpvcejmdszroljtl3m7dmxqptxdzf3ljknblgapdjynm365a@jpeg",
+          "caption": "Australia’s Home Affairs hit by cyber attack on online services"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/49so4VB",
+        "sourceChannel": "x_osint",
+        "summary": "Australia’s Department of Home Affairs said on Sunday it was ​responding to a cyberattack that ‌had hit some \"non-core\" online services, the latest in a wave of cyber incidents ​in Australia.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaff7kpvcejmdszroljtl3m7dmxqptxdzf3ljknblgapdjynm365a@jpeg",
+            "caption": "Australia’s Home Affairs hit by cyber attack on online services"
+          }
+        ],
+        "domainPillar": "Cyber & Espionage"
+      }
+    },
+    {
+      "id": "81f4c1c8f8004d9273bcfd34e736a3b9",
+      "title": "Saquon Barkley ruled out after leaving Seahawks game with stinger",
+      "url": "https://bsky.app/profile/reuters.com/post/3n52t4ceumi2g",
+      "source": "@Reuters",
+      "timestamp": "2026-12-20T01:00:30.000Z",
+      "original_post_time": "2026-12-20T01:00:30.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Seattle, USA",
+      "lat": 47.6205,
+      "lon": -122.3212,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidk6zschlrxzhqim2m4pdkaloxfsvtgrmdt4vnytl4fe2xv5c6ray@jpeg",
+          "caption": "Saquon Barkley ruled out after leaving Seahawks game with stinger"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4gljI6j",
+        "sourceChannel": "x_osint",
+        "summary": "Philadelphia Eagles running back Saquon Barkley has been ruled ​out for the rest ‌of Saturday's game against the Seattle Seahawks in Philadelphia with ​a stinger, his third ​of the season.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidk6zschlrxzhqim2m4pdkaloxfsvtgrmdt4vnytl4fe2xv5c6ray@jpeg",
+            "caption": "Saquon Barkley ruled out after leaving Seahawks game with stinger"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "usgs-us7000u7ci",
+      "title": "M5.8 Earthquake — South Sandwich Islands region",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ci",
+      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
+      "timestamp": "2026-12-20T01:00:18.662Z",
+      "original_post_time": "2026-12-20T01:00:18.662Z",
+      "category": "Disaster",
+      "severity": 3,
+      "location": "South Sandwich Islands region",
+      "lat": -60.9289,
+      "lon": -23.2279,
+      "details": {
+        "domainPillar": "Seismic & Geophysical Disaster",
+        "source": "US Geological Survey (earthquake.usgs.gov)",
+        "summary": "Magnitude 5.8 earthquake recorded South Sandwich Islands region at 10.0 km depth. Alert level: GREEN."
+      }
+    },
+    {
+      "id": "ae97c5ca76fa9a205fc3574a03f1feaf",
+      "title": "Amid a miracle and tragedy, survivors of Venezuela’s massive earthquakes dug for each other",
+      "url": "https://bsky.app/profile/apnews.com/post/3n52t3sznhw2d",
+      "source": "@AP",
+      "timestamp": "2026-12-20T01:00:14.000Z",
+      "original_post_time": "2026-12-20T01:00:14.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Caracas, Venezuela",
+      "lat": 10.4806,
+      "lon": -66.9036,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicg5lgnr2igkfrphigcfaglnquptktnfrzntnjptsts6hlkhudn2a@jpeg",
+          "caption": "Amid a miracle and tragedy, survivors of Venezuela’s massive earthquakes dug for each other"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4a7ve1C",
+        "sourceChannel": "x_osint",
+        "summary": "Venezuela's powerful back-to-back June earthquakes toppled public-housing towers by the country's Caribbean coast.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicg5lgnr2igkfrphigcfaglnquptktnfrzntnjptsts6hlkhudn2a@jpeg",
+            "caption": "Amid a miracle and tragedy, survivors of Venezuela’s massive earthquakes dug for each other"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "7479901dda0b7935557561ae70f67867",
+      "title": "Manning and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round",
+      "url": "https://bsky.app/profile/apnews.com/post/3n52ryixydb22",
+      "source": "@AP",
+      "timestamp": "2026-12-20T00:40:29.000Z",
+      "original_post_time": "2026-12-20T00:40:29.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Austin, Texas, USA",
+      "lat": 30.2672,
+      "lon": -97.7431,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicejjzi23f6q3zzw64hsifxywpcv6ymuztm6nkxq3yjvwimp54prm@jpeg",
+          "caption": "Manning and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4BHPRx4",
+        "sourceChannel": "x_osint",
+        "summary": "Arch Manning passes for three touchdowns to Ryan Wingo to lead Texas to a 44-18 win over Boise State in the first round of the College Football Playoff.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicejjzi23f6q3zzw64hsifxywpcv6ymuztm6nkxq3yjvwimp54prm@jpeg",
+            "caption": "Manning and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "1db933ab5e5328615d7cca04e3677ea4",
+      "title": "Explosions reported near Crimean Bridge amid suspected renewed attack",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n52qrzq5f22w",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-20T00:18:58.712Z",
+      "original_post_time": "2026-12-20T00:18:58.712Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Sevastopol, Crimea",
+      "lat": 44.6166,
+      "lon": 33.5254,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiaeyh6ts5pf2oddxibpdlsunfo5mmpp3krwyjc3sqwzvo3hekkuxu@jpeg",
+          "caption": "Explosions reported near Crimean Bridge amid suspected renewed attack"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/explosions-reported-near-crimean-bridge-amid-suspected-renewed-attack/",
+        "sourceChannel": "x_osint",
+        "summary": "Russia may be preparing to repurpose part of the bridge's railway section as a bypass for road traffic following damage sustained in November, ASTRA reported, citing satellite imagery published by an...",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiaeyh6ts5pf2oddxibpdlsunfo5mmpp3krwyjc3sqwzvo3hekkuxu@jpeg",
+            "caption": "Explosions reported near Crimean Bridge amid suspected renewed attack"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "bc875f5fbbb7a55d2a65536c4d4c0354",
+      "title": "It weighs less than a nickel. A shrew is the first new US land mammal discovered in more than 80 years",
+      "url": "https://bsky.app/profile/apnews.com/post/3n52pqko4jj2i",
+      "source": "@AP",
+      "timestamp": "2026-12-20T00:00:15.000Z",
+      "original_post_time": "2026-12-20T00:00:15.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreib3uazanyvefze7vx7f3i65lu7c45wykeb33w2fufcl35fozkrmwi@jpeg",
+          "caption": "It weighs less than a nickel. A shrew is the first new US land mammal discovered in more than 80 years"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/3XEetID",
+        "sourceChannel": "x_osint",
+        "summary": "Researchers at the University of Colorado Boulder have identified a new species of shrew that weighs less than a nickel and inhabits a Colorado mountain range.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreib3uazanyvefze7vx7f3i65lu7c45wykeb33w2fufcl35fozkrmwi@jpeg",
+            "caption": "It weighs less than a nickel. A shrew is the first new US land mammal discovered in more than 80 years"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "109f0952e95e2d98f848696aa1e501c6",
+      "title": "❗🔱 Local Russian military channels say Ukraine has launched Neptune cruise missiles during a third night of attacks near the Kerch Bridge in occupied Crimea.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n52noqwfjs2z",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-19T23:23:27.596Z",
+      "original_post_time": "2026-12-19T23:23:27.596Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "One channel claims Russian forces downed over 200 drones, but direct hits on the bridge remain unconfirmed. #Ukraine",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
     {
       "id": "b209657fe58e7d53978f9c48dcf96751",
       "title": "❗An impact has been reported near the Zaliv shipyard in occupied Kerch, Crimea, following earlier reports of explosions near the Kerch Bridge. #Ukraine",
@@ -169,6 +418,27 @@
       }
     },
     {
+      "id": "7ca04d2886e62c6b23c49442a71436fe",
+      "title": "Ukrainian forces are mounting a major raid on the Crimean Bridge again tonight, with numerous explosions and air defense engagements spotted.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE81NUdNTE5PdGJhbFVRNnVqNXVMT2VIN3BaNWZBMTJUeEdwaG5Zd2RJZmhhUmlSbGMzYXBZNTNLX01OVUhtemZyRzVWQXdfa2UzNWttaHZaMVc5QnRmMDFkVW9kQnhyZw?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2026-12-19T22:31:24.000Z",
+      "original_post_time": "2026-12-19T22:31:24.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "Jet drones are reportedly taking part in the attack as Ukraine attempts to cut the remaining rail link.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "6f516d3fc52f1e5df304b0c3f0ebfbf7",
       "title": "Iconic 1998 Michael Jordan patch card sells for record $5.55M",
       "url": "https://bsky.app/profile/reuters.com/post/3n52kgh7v7x2p",
@@ -236,6 +506,13 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://dam.mediacorp.sg/image/upload/s--vX_uxGCb--/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/12/17/chinese-honeypot-honey-trap-women-spy-jensen-huang-scandal-gfx-cna.PNG?itok=eed8pLfG",
+          "caption": "Why the ‘honey trap’ label cuts deeper for women of Chinese descent"
+        }
+      ],
       "details": {
         "summary": "In the wake of Nvidia chief Jensen Huang’s affair, six women tell CNA how ‘honey trap’ jokes reinforce longstanding racial and gender stereotypes, with consequences that extend well beyond social media.",
         "source": "Channel NewsAsia Tech & Policy",
@@ -257,14 +534,7 @@
             "caption": "Why the ‘honey trap’ label cuts deeper for women of Chinese descent"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://dam.mediacorp.sg/image/upload/s--vX_uxGCb--/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/12/17/chinese-honeypot-honey-trap-women-spy-jensen-huang-scandal-gfx-cna.PNG?itok=eed8pLfG",
-          "caption": "Why the ‘honey trap’ label cuts deeper for women of Chinese descent"
-        }
-      ]
+      }
     },
     {
       "id": "e025222a2b55899c6350b1277cec0f70",
@@ -613,6 +883,13 @@
       "location": "Berlin, Germany",
       "lat": 52.52,
       "lon": 13.405,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2025/04/09174405/FRT-match.png",
+          "caption": "Germany opens door to foreign facial recognition providers under intelligence reforms"
+        }
+      ],
       "details": {
         "summary": "Germany’s intelligence agencies could gain access to foreign commercial facial recognition capabilities of the kind offered by Clearview AI and PimEyes under newly approved legislation that explicitly permits biometric searches through providers outside the European Union, despite European restrictions on how facial recognition databases are built. The legislation, which…",
         "source": "Biometric Update & Digital ID",
@@ -634,14 +911,7 @@
             "caption": "Germany opens door to foreign facial recognition providers under intelligence reforms"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2025/04/09174405/FRT-match.png",
-          "caption": "Germany opens door to foreign facial recognition providers under intelligence reforms"
-        }
-      ]
+      }
     },
     {
       "id": "a592e1a34cfd57649feb38582440fdb9",
@@ -786,6 +1056,18 @@
       "location": "Madrid, Spain",
       "lat": 40.4168,
       "lon": -3.7038,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b26be42dbf5-1797701186.jpg?resize=1920%2C1440",
+          "caption": "Spain’s rail operator hit by cyberattack, compromising personal data"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b26be42dbf5-1797701186.jpg?resize=1920%2C1080",
+          "caption": "Spain’s rail operator hit by cyberattack, compromising personal data"
+        }
+      ],
       "details": {
         "summary": "Renfe hasn't confirmed how many customers have been affected but has asked website users to take precautions.",
         "source": "Al Jazeera Tech Wire",
@@ -812,19 +1094,7 @@
             "caption": "Spain’s rail operator hit by cyberattack, compromising personal data"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b26be42dbf5-1797701186.jpg?resize=1920%2C1440",
-          "caption": "Spain’s rail operator hit by cyberattack, compromising personal data"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b26be42dbf5-1797701186.jpg?resize=1920%2C1080",
-          "caption": "Spain’s rail operator hit by cyberattack, compromising personal data"
-        }
-      ]
+      }
     },
     {
       "id": "019498875dfce1c0d29ded06837f2677",
@@ -894,16 +1164,28 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
-      "media": [],
       "details": {
         "source": "@EFF",
         "socialHandle": "@EFF",
         "articleUrl": "https://www.eff.org/deeplinks/2026/12/cfc-back-year",
         "sourceChannel": "x_osint",
         "summary": "In a surprise twist, the Combined Federal Campaign has returned for 2026. If you're a U.S. govenrment employee, make your pledge today.",
-        "media": [],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lr36xv2l64jwtnyoaqem6z2z/bafkreidkojjbopmcqncs2powes24c3655ekpoumjbaheecsady7qzdg57q@jpeg",
+            "caption": "The U.S. Combined Federal Campaign Is Back"
+          }
+        ],
         "domainPillar": "Digital Rights & Surveillance"
-      }
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lr36xv2l64jwtnyoaqem6z2z/bafkreidkojjbopmcqncs2powes24c3655ekpoumjbaheecsady7qzdg57q@jpeg",
+          "caption": "The U.S. Combined Federal Campaign Is Back"
+        }
+      ]
     },
     {
       "id": "9570685073b28a56b652932d234c8f42",
@@ -6148,6 +6430,27 @@
       }
     },
     {
+      "id": "2cf250e545d4947d0209d3d225ce8b33",
+      "title": "Iran’s Persian Gulf Strait Authority: ‘On the eve of the Gregorian New Year, vessels that illegally passed the Strait of Hormuz over the past five months may be eligible for special consideration in the review and remission process,...",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5PeDJGSkNxNUs5dEJwMjNKV2pPOHVpYk9aaGNnaFowVE1RMFhjQU1OSktIczQ5S2Y2RXJ5THlMY1BaWVVxQTVhVGRpVVlBM0l3dXdPWE1FQ2laWnloSFhfQUtFZVI?oc=5",
+      "source": "@Worldsource24",
+      "timestamp": "2026-12-18T16:04:57.000Z",
+      "original_post_time": "2026-12-18T16:04:57.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@Worldsource24",
+        "socialHandle": "@Worldsource24",
+        "sourceChannel": "x_osint",
+        "summary": "ovided they take remedial act",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "a773abe07ee2b7a7db1b9bb1ad9ffe6c",
       "title": "Ukraine strikes Russian military airfield in Bryansk Oblast, troop concentrations in occupied territories, General Staff says",
       "url": "https://bsky.app/profile/kyivindependent.com/post/3n4xe7owjlk2h",
@@ -7768,6 +8071,27 @@
             "caption": "Ukraine unlocks all 6 EU membership clusters, as focus shifts to rule of law reforms"
           }
         ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "71121a6bc75e97d3c39b58830d42ed49",
+      "title": "Situation on the Stepnohirsk direction, Zaporizhzhia Oblast: Over the last few weeks, Russian forces intensified their assault operations towards Stepnohirsk and the surrounding areas, regaining the tactical-level initiative in this...",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9BOHBKOFFYWko3eTRvbjN5dFpieXA4TXYwZTZscTR5WERTbmdOZlF6VW9GaWdBQUtMNTlVTzFSMm9uVHVYWU5ENG5EV2ZxejFYNUxXRkR5YWZGWXBEMFdmRGk2Yw?oc=5",
+      "source": "@AMK_Mapping_",
+      "timestamp": "2026-12-18T09:01:29.000Z",
+      "original_post_time": "2026-12-18T09:01:29.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Dnipro, Ukraine",
+      "lat": 48.4647,
+      "lon": 35.0462,
+      "details": {
+        "source": "@AMK_Mapping_",
+        "socialHandle": "@AMK_Mapping_",
+        "sourceChannel": "x_osint",
+        "summary": "ctor. In the west, Russian forc",
+        "media": [],
         "domainPillar": "Conflict Intelligence"
       }
     },
@@ -17422,7 +17746,6 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
-      "media": [],
       "details": {
         "source": "@EFF",
         "socialHandle": "@EFF",
@@ -22193,450 +22516,6 @@
         "domainPillar": "Seismic & Geophysical Disaster",
         "source": "US Geological Survey (earthquake.usgs.gov)",
         "summary": "Magnitude 5.3 earthquake recorded 52 km ENE of Ossora, Russia at 10.0 km depth. Alert level: Monitored."
-      }
-    },
-    {
-      "id": "62de1167121b62da5fde0b2690dce3a0",
-      "title": "Iranian Foreign Ministry spokesperson Esmaeil Baqaei rejected US media reports claiming that Tehran turned down an American offer to send medicine to Iran, calling the reports a \"shameful lie\"",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Dc04tRllUTlhxcjNDME9BMTNjNkhQNzVvTHVPUEVZWTkybWlBaEJWZXVNZkJsUWFhZ1BGR1BJSTVXX29nZW9WNk1mY3F0bDNMM0pfYXhZbGE5ekwxUXMzM3U1b1BOUQ?oc=5",
-      "source": "@Conflict_Radar",
-      "timestamp": "2026-12-15T05:42:40.000Z",
-      "original_post_time": "2026-12-15T05:42:40.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Tehran, Iran",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "details": {
-        "source": "@Conflict_Radar",
-        "socialHandle": "@Conflict_Radar",
-        "sourceChannel": "x_osint",
-        "summary": "Iranian Foreign Ministry spokesperson Esmaeil Baqaei rejected US media reports claiming that Tehran turned down an American offer to send medicine to Iran, calling the reports a \"shameful lie\" Reported via @Conflict_Radar in Tehran, Iran.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "d7cb88246d409a4e195cf3cee8bd355a",
-      "title": "A tanker slated to deliver Russian diesel to the US under the Trump administration’s sanctions waiver has completed its diversion to Brazil after US buyers refused to purchase the Russian fuel - Reuters.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hc3VrY2R1TDhVQXNEdmlOZmJBU0tFN0NzLXJoMC1NRHFpMTI0aVl0Um1TWngzeGN3dWQtMWlTSU9JZkhXbEFESGFLM0ltMXA1QzRPeDNWRWVLS2FVVmVqeE5aeEZhQQ?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-15T02:42:49.000Z",
-      "original_post_time": "2026-12-15T02:42:49.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "A tanker slated to deliver Russian diesel to the US under the Trump administration’s sanctions waiver has completed its diversion to Brazil after US buyers refused to purchase the Russian fuel - Reuters. Reported via @Osinttechnical in Moscow, Russia.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-d67deb3199c8e6a5c7eb4bee30b9c53e",
-      "title": "Nvidia CEO Jensen Huang skips Trump’s Mar-a-Lago G20 dinner amid China export scrutiny",
-      "url": "https://www.scmp.com/tech/big-tech/article/3378085/nvidia-ceo-jensen-huang-skips-trumps-mar-lago-g20-dinner-amid-china-export-scrutiny",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-15T02:39:52.000Z",
-      "original_post_time": "2026-12-15T02:39:52.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/15/11bff859-1ee8-4b32-afa9-d0355790203f_7bdf43ab.jpg",
-          "caption": "Nvidia CEO Jensen Huang skips Trump’s Mar-a-Lago G20 dinner amid China export scrutiny"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/15/11bff859-1ee8-4b32-afa9-d0355790203f_7bdf43ab.jpg?itok=iLBhqGlN&v=1797302278",
-          "caption": "Nvidia CEO Jensen Huang skips Trump’s Mar-a-Lago G20 dinner amid China export scrutiny (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "Nvidia CEO Jensen Huang is skipping a Group of 20 (G20) dinner hosted by US President Donald Trump in Florida, opting to remain in California as the chipmaker faces intensifying congressional scrutiny over export controls to China. Huang was invited but “regretfully could not attend”, a source familiar with the matter told the South China Morning Post. The Nvidia chief was…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/15/11bff859-1ee8-4b32-afa9-d0355790203f_7bdf43ab.jpg",
-            "caption": "Nvidia CEO Jensen Huang skips Trump’s Mar-a-Lago G20 dinner amid China export scrutiny"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/15/11bff859-1ee8-4b32-afa9-d0355790203f_7bdf43ab.jpg?itok=iLBhqGlN&v=1797302278",
-            "caption": "Nvidia CEO Jensen Huang skips Trump’s Mar-a-Lago G20 dinner amid China export scrutiny (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "d34db65b05ca8b477b7fc5318e69c5e5",
-      "title": "The mobile fire groups hit in Zaporizhzhia City were seemingly protecting the bridges across the Dnieper River.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5IX0FwYzdIbmRhMG1iTENZaVN3TTdsSmlvdFBtTG8tTWNqR0ZXUG5BcHROWlU1MjBSYlE3bFBsZmJxOU9VUWlKTFpPR1NsX3QyVTJvNWZ2ZmlaaHdGM3gyRTRrSQ?oc=5",
-      "source": "@AMK_Mapping_",
-      "timestamp": "2026-12-15T02:05:05.000Z",
-      "original_post_time": "2026-12-15T02:05:05.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Dnipro, Ukraine",
-      "lat": 48.4647,
-      "lon": 35.0462,
-      "details": {
-        "source": "@AMK_Mapping_",
-        "socialHandle": "@AMK_Mapping_",
-        "sourceChannel": "x_osint",
-        "summary": "The mobile fire groups hit in Zaporizhzhia City were seemingly protecting the bridges across the Dnieper River. Reported via @AMK_Mapping_ in Dnipro, Ukraine.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-0d57ddc4c909d6c21d382946d95ece28",
-      "title": "Huawei’s surge in Ascend AI chips to fuel long-term shift towards domestic suppliers: Nomura",
-      "url": "https://www.scmp.com/tech/tech-war/article/3378018/huaweis-surge-ascend-ai-chips-fuel-long-term-shift-towards-domestic-suppliers-nomura",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-15T02:00:13.000Z",
-      "original_post_time": "2026-12-15T02:00:13.000Z",
-      "category": "Economic",
-      "severity": 2,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/14/bac60a3f-f10a-4c32-81d8-c520a8aa1e8b_3e0122fb.jpg",
-          "caption": "Huawei’s surge in Ascend AI chips to fuel long-term shift towards domestic suppliers: Nomura"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/14/bac60a3f-f10a-4c32-81d8-c520a8aa1e8b_3e0122fb.jpg?itok=dCsHCeWt&v=1797241798",
-          "caption": "Huawei’s surge in Ascend AI chips to fuel long-term shift towards domestic suppliers: Nomura (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "As Huawei Technologies rapidly scales up production of its Ascend artificial intelligence chips, Chinese tech companies are set to shift more spending towards domestic suppliers, fuelling long-term growth across the local chip supply chain, Japanese investment bank Nomura says. Domestic AI leaders were expanding chip supply faster than the market anticipated, Bing Duan, an…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/14/bac60a3f-f10a-4c32-81d8-c520a8aa1e8b_3e0122fb.jpg",
-            "caption": "Huawei’s surge in Ascend AI chips to fuel long-term shift towards domestic suppliers: Nomura"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/14/bac60a3f-f10a-4c32-81d8-c520a8aa1e8b_3e0122fb.jpg?itok=dCsHCeWt&v=1797241798",
-            "caption": "Huawei’s surge in Ascend AI chips to fuel long-term shift towards domestic suppliers: Nomura (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "a5605fdfea0dabe2788918193f228a95",
-      "title": "3 sorties of PLA aircraft, 7 PLAN vessels and 1 official ship operating around Taiwan detected up until 6 a.m.",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5xRXRRUDZkQzNoWU5oa3VIQXE5SWgtOW5yQzN5ZTdEemJlUUpMYkliVTFCZVlVdWQteWFHalVPVUg1X3Z2Y1NhQXlXZG9VTUJESWU0Nnp3Z3BQUmVoa29pX2doX3ZLLXU4TW5V?oc=5",
-      "source": "@MoNDefense",
-      "timestamp": "2026-12-15T01:00:02.000Z",
-      "original_post_time": "2026-12-15T01:00:02.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Taipei, Taiwan",
-      "lat": 25.033,
-      "lon": 121.5654,
-      "details": {
-        "source": "@MoNDefense",
-        "socialHandle": "@MoNDefense",
-        "sourceChannel": "x_osint",
-        "summary": "3 sorties of PLA aircraft, 7 PLAN vessels and 1 official ship operating around Taiwan detected up until 6 a.m. (UTC+8) today. 1 out of 3 sorties entered Taiwan’s southwestern part ADIZ. #ROCArmedForces have monitored the situation and responded.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-ace995a9ee4de670a160688601fba1e0",
-      "title": "Kazakhstan-linked hackers used AI to steal Tajik government documents, researchers say",
-      "url": "https://www.reuters.com/legal/government/kazakhstan-linked-hackers-used-ai-steal-tajik-government-documents-researchers-2026-11-11/",
-      "source": "AI Incident Database (AIID)",
-      "timestamp": "2026-12-15T00:00:00.000Z",
-      "original_post_time": "2026-12-15T00:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Astana, Kazakhstan",
-      "lat": 51.1694,
-      "lon": 71.4491,
-      "details": {
-        "summary": "WASHINGTON, Nov 11 (Reuters) - A hacking group tied to Kazakhstan recently used AI to steal more than 2,000 national security-related documents from neighboring ​Tajikistan, a cybersecurity company said in a report it published on Wednesday... (",
-        "source": "AI Incident Database (AIID)",
-        "sid": "aiid",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "rss-a54055e1f40795517cf3208c95ae501c",
-      "title": "CloudSek аз рабуда шудани ҳуҷҷатҳои ҳарбӣ ва амниятии Тоҷикистон дар як ҳамлаи интернетӣ хабар дод",
-      "url": "https://www.ozodi.org/a/duzdii-hujjathoi-harbi-va-amniyatii-tojikiston-dar-yak-hamlai-rakhnagaroni-interneti/33895371.html",
-      "source": "AI Incident Database (AIID)",
-      "timestamp": "2026-12-15T00:00:00.000Z",
-      "original_post_time": "2026-12-15T00:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Hangzhou, China",
-      "lat": 30.2741,
-      "lon": 120.1551,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://gdb.rferl.org/245F4CE9-0C36-4D92-A455-8B048FCEEB77.jpg",
-          "caption": "CloudSek аз рабуда шудани ҳуҷҷатҳои ҳарбӣ ва амниятии Тоҷикистон дар як ҳамлаи интернетӣ хабар дод (AI Incident Database (AIID))"
-        },
-        {
-          "type": "image",
-          "url": "https://www.ozodi.org/Content/responsive/img/player-spinner.png",
-          "caption": "AI Incident Database (AIID)"
-        }
-      ],
-      "details": {
-        "summary": "Ширкати амнияти сайберӣ ё кибернетикии CloudSek дар гузорише рӯзи 11-уми ноябр хабар дод. ки гурӯҳи ҳакерии Silent Lynx чанде пеш бо истифода аз ҳуши маснуии чинии DeepSeek зиёда аз 2 ҳазор ҳуҷҷати вобаста ба амнияти миллиро аз Идораи Роҳи... (",
-        "source": "AI Incident Database (AIID)",
-        "sid": "aiid",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://gdb.rferl.org/245F4CE9-0C36-4D92-A455-8B048FCEEB77.jpg",
-            "caption": "CloudSek аз рабуда шудани ҳуҷҷатҳои ҳарбӣ ва амниятии Тоҷикистон дар як ҳамлаи интернетӣ хабар дод (AI Incident Database (AIID))"
-          },
-          {
-            "type": "image",
-            "url": "https://www.ozodi.org/Content/responsive/img/player-spinner.png",
-            "caption": "AI Incident Database (AIID)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-ed9c667fe52a01c431cac5cdd119ce79",
-      "title": "Kazakhstan-linked hackers used AI agent to spy on Central Asian governments",
-      "url": "https://therecord.media/kazakhstan-hackers-central-asia",
-      "source": "AI Incident Database (AIID)",
-      "timestamp": "2026-12-15T00:00:00.000Z",
-      "original_post_time": "2026-12-15T00:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Astana, Kazakhstan",
-      "lat": 51.1694,
-      "lon": 71.4491,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/Central_Asia_7feabe2c24.jpg",
-          "caption": "Kazakhstan-linked hackers used AI agent to spy on Central Asian governments (AI Incident Database (AIID))"
-        },
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/large_Central_Asia_7feabe2c24.jpg",
-          "caption": "AI Incident Database (AIID)"
-        }
-      ],
-      "details": {
-        "summary": "Suspected Kazakhstan-linked hackers used an artificial intelligence agent to help spy on Central Asian governments, steal sensitive documents and infiltrate critical infrastructure networks, according to new research. Singapore-based cyber... (",
-        "source": "AI Incident Database (AIID)",
-        "sid": "aiid",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cms.therecord.media/uploads/Central_Asia_7feabe2c24.jpg",
-            "caption": "Kazakhstan-linked hackers used AI agent to spy on Central Asian governments (AI Incident Database (AIID))"
-          },
-          {
-            "type": "image",
-            "url": "https://cms.therecord.media/uploads/large_Central_Asia_7feabe2c24.jpg",
-            "caption": "AI Incident Database (AIID)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-83e867d8db7eb7f1b7be8094945a99e4",
-      "title": "Kazakhstan-Linked Hackers Used AI to Steal Tajik Defense Documents, Researchers Say",
-      "url": "https://timesca.com/kazakhstan-linked-hackers-ai-tajikistan-security-documents/",
-      "source": "AI Incident Database (AIID)",
-      "timestamp": "2026-12-15T00:00:00.000Z",
-      "original_post_time": "2026-12-15T00:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Astana, Kazakhstan",
-      "lat": 51.1694,
-      "lon": 71.4491,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://timesca.com/wp-content/uploads/2026/11/photo_2026-11-12_16-17-39.jpg",
-          "caption": "Kazakhstan-Linked Hackers Used AI to Steal Tajik Defense Documents, Researchers Say (AI Incident Database (AIID))"
-        },
-        {
-          "type": "image",
-          "url": "https://timesca.com/wp-content/uploads/2024/07/Hamburger-button-01.webp",
-          "caption": "AI Incident Database (AIID)"
-        },
-        {
-          "type": "image",
-          "url": "https://timesca.com/wp-content/uploads/2024/07/Icon.png",
-          "caption": "AI Incident Database (AIID)"
-        }
-      ],
-      "details": {
-        "summary": "Hackers used AI to steal more than 2,000 documents that passed through Tajikistan’s Defense Ministry, according to cybersecurity firm CloudSEK. The company traced the theft to Silent Lynx, a group researchers have linked to Kazakhstan. The... (",
-        "source": "AI Incident Database (AIID)",
-        "sid": "aiid",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://timesca.com/wp-content/uploads/2026/11/photo_2026-11-12_16-17-39.jpg",
-            "caption": "Kazakhstan-Linked Hackers Used AI to Steal Tajik Defense Documents, Researchers Say (AI Incident Database (AIID))"
-          },
-          {
-            "type": "image",
-            "url": "https://timesca.com/wp-content/uploads/2024/07/Hamburger-button-01.webp",
-            "caption": "AI Incident Database (AIID)"
-          },
-          {
-            "type": "image",
-            "url": "https://timesca.com/wp-content/uploads/2024/07/Icon.png",
-            "caption": "AI Incident Database (AIID)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-3b16b339854f7e3e6d2c0cbbf42611d9",
-      "title": "AI Suspected in Cyberattack on Greece’s Government IT Systems",
-      "url": "https://www.tovima.com/society/ai-suspected-in-cyberattack-on-greeces-government-it-systems/",
-      "source": "AI Incident Database (AIID)",
-      "timestamp": "2026-12-15T00:00:00.000Z",
-      "original_post_time": "2026-12-15T00:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Athens, Greece",
-      "lat": 37.9838,
-      "lon": 23.7275,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.tovima.com/wp-content/uploads/2026/12/08/2479734-ogimage.jpg",
-          "caption": "AI Suspected in Cyberattack on Greece’s Government IT Systems (AI Incident Database (AIID))"
-        },
-        {
-          "type": "image",
-          "url": "https://www.tovima.com/wp-content/uploads/2026/12/07/7187452-1024x684.jpg",
-          "caption": "AI Incident Database (AIID)"
-        },
-        {
-          "type": "image",
-          "url": "https://www.tovima.com/wp-content/uploads/2026/12/08/2479734.jpg",
-          "caption": "AI Incident Database (AIID)"
-        }
-      ],
-      "details": {
-        "summary": "Artificial intelligence may have played a central role in last week’s major cyberattack on Greece’s General Secretariat for Information Systems (GSIS), according to cybersecurity experts cited by the newspaper TA NEA. Technical teams were... (",
-        "source": "AI Incident Database (AIID)",
-        "sid": "aiid",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.tovima.com/wp-content/uploads/2026/12/08/2479734-ogimage.jpg",
-            "caption": "AI Suspected in Cyberattack on Greece’s Government IT Systems (AI Incident Database (AIID))"
-          },
-          {
-            "type": "image",
-            "url": "https://www.tovima.com/wp-content/uploads/2026/12/07/7187452-1024x684.jpg",
-            "caption": "AI Incident Database (AIID)"
-          },
-          {
-            "type": "image",
-            "url": "https://www.tovima.com/wp-content/uploads/2026/12/08/2479734.jpg",
-            "caption": "AI Incident Database (AIID)"
-          }
-        ]
       }
     }
   ],
