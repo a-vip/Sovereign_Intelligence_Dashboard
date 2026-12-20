@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T05:08:15.232Z",
+  "updatedAt": "2026-12-20T14:35:45.665Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 14,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T18:22:29.000Z",
       "reportedAt": "2026-12-19T18:22:29.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.417Z"
+      "verifiedAt": "2026-12-20T14:35:43.782Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T10:09:00.000Z",
       "reportedAt": "2026-12-18T10:09:00.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.418Z"
+      "verifiedAt": "2026-12-20T14:35:43.783Z"
     },
     {
       "id": "tech-huang",
@@ -93,10 +93,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQS1hDZUpabjBkak15UEJfMFozMEIwd2FKc3hxRDh4MkV5X3ZUZTdTcjVCMGJubmc5ODRxTDV4NGM1TklRQzhGaHFUaVN0R0Zzd1hCemswRzBZTFNheXlZSk1scDU4X0prVVp1NFFfdl9IMTNOOTlsY29sdFBZZUpPaVd4RQ?oc=5",
       "headline": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
       "evidenceSummary": "NVIDIA Newsroom release (17 Dec): NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-17T06:51:16.000Z",
       "reportedAt": "2026-12-17T06:51:16.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.418Z"
+      "verifiedAt": "2026-12-20T14:35:43.783Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T16:00:08.000Z",
       "reportedAt": "2026-12-18T16:00:08.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.419Z"
+      "verifiedAt": "2026-12-20T14:35:43.783Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:13.419Z",
-      "verifiedAt": "2026-12-20T05:08:13.419Z"
+      "reportedAt": "2026-12-20T14:35:43.783Z",
+      "verifiedAt": "2026-12-20T14:35:43.783Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:13.420Z",
-      "verifiedAt": "2026-12-20T05:08:13.420Z"
+      "reportedAt": "2026-12-20T14:35:43.784Z",
+      "verifiedAt": "2026-12-20T14:35:43.784Z"
     },
     {
       "id": "tech-nadella",
@@ -219,8 +219,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:13.830Z",
-      "verifiedAt": "2026-12-20T05:08:13.830Z"
+      "reportedAt": "2026-12-20T14:35:44.158Z",
+      "verifiedAt": "2026-12-20T14:35:44.158Z"
     },
     {
       "id": "tech-zuck",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Meta Menlo Park Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 13 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "The Independent",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcEhHRTFFb0UzM2lUZjZmT01ZbGRtSDBwVzNMWDVYOGdxRXo1N0VhTmNsMFBsOGp6U2h0WXdudnBCaS15cW1FdmF5VjV2VDZ4R2dDQTJNa1RzSVdwV2tIVHV4OWtublZVbk02RXBGRFMyUmpvZlc0R2w3c3NoSFV4WjczODF2X3MxVkE5cWlHVmIyRVdJdld2ODJn?oc=5",
-      "headline": "Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person",
-      "evidenceSummary": "The Independent report (18 Dec): Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-18T10:05:00.000Z",
-      "reportedAt": "2026-12-18T10:05:00.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.887Z"
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVzZ2YXFwUFYycklYWjF3Y0YzekJHSl90d3hoal9tM1ZMRzg5N3hTSVdWTDZkeVA5TnNTWGMxcmZfNWhLLUQ2d3VPNWxjcWtMcjBwS2Jld0lIR2xvWk9JU0xSemZjUGhMQVZRa3czTDlOTnlSNWp4S0QwckxpU1U5dHNwR1JXNUd2aFAzb0o3ei1KQWtPR2piU2RzVk9wdw?oc=5",
+      "headline": "Anthropic's Dario Amodei says $348B titans Jensen Huang and Mark Zuckerberg don't truly understand AI",
+      "evidenceSummary": "Yahoo Finance report (13 Dec): Anthropic's Dario Amodei says $348B titans Jensen Huang and Mark Zuckerberg don't truly understand AI.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-13T18:00:00.000Z",
+      "reportedAt": "2026-12-13T18:00:00.000Z",
+      "verifiedAt": "2026-12-20T14:35:44.216Z"
     },
     {
       "id": "tech-cook",
@@ -282,7 +282,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T12:45:00.000Z",
       "reportedAt": "2026-12-15T12:45:00.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.896Z"
+      "verifiedAt": "2026-12-20T14:35:44.269Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:13.904Z",
-      "verifiedAt": "2026-12-20T05:08:13.904Z"
+      "reportedAt": "2026-12-20T14:35:44.276Z",
+      "verifiedAt": "2026-12-20T14:35:44.276Z"
     },
     {
       "id": "tech-ellison",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T17:12:31.000Z",
       "reportedAt": "2026-12-15T17:12:31.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.914Z"
+      "verifiedAt": "2026-12-20T14:35:44.282Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T22:29:13.000Z",
       "reportedAt": "2026-12-15T22:29:13.000Z",
-      "verifiedAt": "2026-12-20T05:08:13.933Z"
+      "verifiedAt": "2026-12-20T14:35:44.287Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:14.214Z",
-      "verifiedAt": "2026-12-20T05:08:14.214Z"
+      "reportedAt": "2026-12-20T14:35:44.543Z",
+      "verifiedAt": "2026-12-20T14:35:44.543Z"
     },
     {
       "id": "tech-luckey",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T00:00:00.000Z",
       "reportedAt": "2026-12-16T00:00:00.000Z",
-      "verifiedAt": "2026-12-20T05:08:14.291Z"
+      "verifiedAt": "2026-12-20T14:35:44.698Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T18:27:54.000Z",
       "reportedAt": "2026-12-17T18:27:54.000Z",
-      "verifiedAt": "2026-12-20T05:08:14.341Z"
+      "verifiedAt": "2026-12-20T14:35:44.758Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T08:03:00.000Z",
       "reportedAt": "2026-12-15T08:03:00.000Z",
-      "verifiedAt": "2026-12-20T05:08:14.367Z"
+      "verifiedAt": "2026-12-20T14:35:44.772Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:14.378Z",
-      "verifiedAt": "2026-12-20T05:08:14.378Z"
+      "reportedAt": "2026-12-20T14:35:44.783Z",
+      "verifiedAt": "2026-12-20T14:35:44.783Z"
     },
     {
       "id": "tech-robinli",
@@ -555,13 +555,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzWEpHblZGekVtS0ZoeTlXa0luNS1CTHVHRHBBMjBlVTZGelhRVjZVWHNSNERHRXN6UnR4RkFtX1Fmd1l2blNDTWtIMTFUd2lCbUxJSGNGNVVWT3Vrd001dTNEbm45Uk0?oc=5",
-      "headline": "Snow and You_Baiduwiki",
-      "evidenceSummary": "百度百科 release (19 Dec): Snow and You_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9vS1FscmdwYkhuX3hqRUpwblU2aTVISE1sZkZ1YWFOaTRuSFRtd2RIcE9MS2tuekRBZGxkQTZMUXNGa2dicVJwN1hHZm81dFhoOFVMYmRtSEJzMWVtTHk4cTh3?oc=5",
+      "headline": "Li Shangyi（Comedian）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (19 Dec): Li Shangyi（Comedian）_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-19T09:24:56.000Z",
-      "reportedAt": "2026-12-19T09:24:56.000Z",
-      "verifiedAt": "2026-12-20T05:08:14.382Z"
+      "confirmedAt": "2026-12-19T08:02:50.000Z",
+      "reportedAt": "2026-12-19T08:02:50.000Z",
+      "verifiedAt": "2026-12-20T14:35:44.814Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:14.623Z",
-      "verifiedAt": "2026-12-20T05:08:14.623Z"
+      "reportedAt": "2026-12-20T14:35:44.912Z",
+      "verifiedAt": "2026-12-20T14:35:44.912Z"
     },
     {
       "id": "tech-ccwei",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-17T02:33:33.000Z",
       "reportedAt": "2026-12-17T02:33:33.000Z",
-      "verifiedAt": "2026-12-20T05:08:14.674Z"
+      "verifiedAt": "2026-12-20T14:35:45.056Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T05:15:00.000Z",
       "reportedAt": "2026-12-16T05:15:00.000Z",
-      "verifiedAt": "2026-12-20T05:08:14.684Z"
+      "verifiedAt": "2026-12-20T14:35:45.136Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:14.718Z",
-      "verifiedAt": "2026-12-20T05:08:14.718Z"
+      "reportedAt": "2026-12-20T14:35:45.162Z",
+      "verifiedAt": "2026-12-20T14:35:45.162Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:14.816Z",
-      "verifiedAt": "2026-12-20T05:08:14.816Z"
+      "reportedAt": "2026-12-20T14:35:45.180Z",
+      "verifiedAt": "2026-12-20T14:35:45.180Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:14.850Z",
-      "verifiedAt": "2026-12-20T05:08:14.850Z"
+      "reportedAt": "2026-12-20T14:35:45.263Z",
+      "verifiedAt": "2026-12-20T14:35:45.263Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T05:08:14.874Z",
-      "verifiedAt": "2026-12-20T05:08:14.874Z"
+      "reportedAt": "2026-12-20T14:35:45.384Z",
+      "verifiedAt": "2026-12-20T14:35:45.384Z"
     }
   ]
 }
