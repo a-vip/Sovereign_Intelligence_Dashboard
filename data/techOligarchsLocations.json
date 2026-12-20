@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T23:05:38.494Z",
+  "updatedAt": "2026-12-20T05:08:15.232Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 14,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T18:22:29.000Z",
       "reportedAt": "2026-12-19T18:22:29.000Z",
-      "verifiedAt": "2026-12-19T23:05:36.516Z"
+      "verifiedAt": "2026-12-20T05:08:13.417Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T10:09:00.000Z",
       "reportedAt": "2026-12-18T10:09:00.000Z",
-      "verifiedAt": "2026-12-19T23:05:36.517Z"
+      "verifiedAt": "2026-12-20T05:08:13.418Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T06:51:16.000Z",
       "reportedAt": "2026-12-17T06:51:16.000Z",
-      "verifiedAt": "2026-12-19T23:05:36.517Z"
+      "verifiedAt": "2026-12-20T05:08:13.418Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T16:00:08.000Z",
       "reportedAt": "2026-12-18T16:00:08.000Z",
-      "verifiedAt": "2026-12-19T23:05:36.518Z"
+      "verifiedAt": "2026-12-20T05:08:13.419Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:36.518Z",
-      "verifiedAt": "2026-12-19T23:05:36.518Z"
+      "reportedAt": "2026-12-20T05:08:13.419Z",
+      "verifiedAt": "2026-12-20T05:08:13.419Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:36.518Z",
-      "verifiedAt": "2026-12-19T23:05:36.518Z"
+      "reportedAt": "2026-12-20T05:08:13.420Z",
+      "verifiedAt": "2026-12-20T05:08:13.420Z"
     },
     {
       "id": "tech-nadella",
@@ -219,8 +219,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:36.926Z",
-      "verifiedAt": "2026-12-19T23:05:36.926Z"
+      "reportedAt": "2026-12-20T05:08:13.830Z",
+      "verifiedAt": "2026-12-20T05:08:13.830Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T10:05:00.000Z",
       "reportedAt": "2026-12-18T10:05:00.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.003Z"
+      "verifiedAt": "2026-12-20T05:08:13.887Z"
     },
     {
       "id": "tech-cook",
@@ -282,7 +282,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T12:45:00.000Z",
       "reportedAt": "2026-12-15T12:45:00.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.043Z"
+      "verifiedAt": "2026-12-20T05:08:13.896Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:37.046Z",
-      "verifiedAt": "2026-12-19T23:05:37.046Z"
+      "reportedAt": "2026-12-20T05:08:13.904Z",
+      "verifiedAt": "2026-12-20T05:08:13.904Z"
     },
     {
       "id": "tech-ellison",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T17:12:31.000Z",
       "reportedAt": "2026-12-15T17:12:31.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.054Z"
+      "verifiedAt": "2026-12-20T05:08:13.914Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T22:29:13.000Z",
       "reportedAt": "2026-12-15T22:29:13.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.070Z"
+      "verifiedAt": "2026-12-20T05:08:13.933Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:37.453Z",
-      "verifiedAt": "2026-12-19T23:05:37.453Z"
+      "reportedAt": "2026-12-20T05:08:14.214Z",
+      "verifiedAt": "2026-12-20T05:08:14.214Z"
     },
     {
       "id": "tech-luckey",
@@ -430,14 +430,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 16 December (base: Anduril Costa Mesa HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg",
+      "sourceName": "Bloomberg.com",
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTGt6Rk8wUlpEejQzV2l3eWRzR2JpNEhyRkN5YkMtd0Y1elJEQy1wWFFDdzFHUWVyOWdiN1hab09LQTdqNFI2bkR0VGx2YXI5UjM1OHZoU0xfaE1td2hXSHVkcGJGODBxazhYM0JFTmRJTFZJdUJudWdRRkNjZGZzeFVQSzk4RDlBY3RpMzFJc1pEYW1uSmNENGQyc2ZoNTZBdFYtdVNQUQ?oc=5",
       "headline": "Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China",
-      "evidenceSummary": "Bloomberg report (16 Dec): Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China.",
+      "evidenceSummary": "Bloomberg.com report (16 Dec): Watch Palmer Luckey's Bank Signs Deal With Taiwan Fund to Counter China.",
       "confidence": "Low",
       "confirmedAt": "2026-12-16T00:00:00.000Z",
       "reportedAt": "2026-12-16T00:00:00.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.495Z"
+      "verifiedAt": "2026-12-20T05:08:14.291Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-17T18:27:54.000Z",
       "reportedAt": "2026-12-17T18:27:54.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.499Z"
+      "verifiedAt": "2026-12-20T05:08:14.341Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T08:03:00.000Z",
       "reportedAt": "2026-12-15T08:03:00.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.538Z"
+      "verifiedAt": "2026-12-20T05:08:14.367Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:37.569Z",
-      "verifiedAt": "2026-12-19T23:05:37.569Z"
+      "reportedAt": "2026-12-20T05:08:14.378Z",
+      "verifiedAt": "2026-12-20T05:08:14.378Z"
     },
     {
       "id": "tech-robinli",
@@ -555,13 +555,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9vS1FscmdwYkhuX3hqRUpwblU2aTVISE1sZkZ1YWFOaTRuSFRtd2RIcE9MS2tuekRBZGxkQTZMUXNGa2dicVJwN1hHZm81dFhoOFVMYmRtSEJzMWVtTHk4cTh3?oc=5",
-      "headline": "Li Shangyi（Comedian）_Baiduwiki",
-      "evidenceSummary": "百度百科 release (19 Dec): Li Shangyi（Comedian）_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzWEpHblZGekVtS0ZoeTlXa0luNS1CTHVHRHBBMjBlVTZGelhRVjZVWHNSNERHRXN6UnR4RkFtX1Fmd1l2blNDTWtIMTFUd2lCbUxJSGNGNVVWT3Vrd001dTNEbm45Uk0?oc=5",
+      "headline": "Snow and You_Baiduwiki",
+      "evidenceSummary": "百度百科 release (19 Dec): Snow and You_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-19T08:02:50.000Z",
-      "reportedAt": "2026-12-19T08:02:50.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.603Z"
+      "confirmedAt": "2026-12-19T09:24:56.000Z",
+      "reportedAt": "2026-12-19T09:24:56.000Z",
+      "verifiedAt": "2026-12-20T05:08:14.382Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:37.859Z",
-      "verifiedAt": "2026-12-19T23:05:37.859Z"
+      "reportedAt": "2026-12-20T05:08:14.623Z",
+      "verifiedAt": "2026-12-20T05:08:14.623Z"
     },
     {
       "id": "tech-ccwei",
@@ -620,10 +620,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPU09lMnZOTGY1VkdNdVFCZGRvZmQyZzNqRHVicGZ5akpXcTRKbi1MMTNTN3pXQ2VPa0xuVDV6N05neVVXTmQ4RnJ2R0pzX041UnBLVFh6VUlyM21uZXpaWUMxRTNJZXZkcEcwYzdBNEsxeHNqTmhCM0VxVmlUYmFUNHdJdE1iOXRfNm9JU0FBMzRTdmNTb251clRjNWhSRUJUVUF1M0hVT2FhUDhmUU9udndPYVNNNTBxNEtJakhpWDk4Rkd1WlRYTlVGdXdZMHNKd3RLSGlvZVZRTDk5OS0xV3dGd0xCODFyTngzZ041aGs1Q3JacEFlazA2dkxCNVdtVmxKeXVnMDN2ODJUaUh4ZGY4UzZSWUNiU2JuNmIwYmFTcW03NnJSU2RUZVhWb3psSTRoOWREX3c4RF9wVGZhbDZn?oc=5",
       "headline": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
       "evidenceSummary": "TSMC release (17 Dec): TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-17T02:33:33.000Z",
       "reportedAt": "2026-12-17T02:33:33.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.878Z"
+      "verifiedAt": "2026-12-20T05:08:14.674Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T05:15:00.000Z",
       "reportedAt": "2026-12-16T05:15:00.000Z",
-      "verifiedAt": "2026-12-19T23:05:37.915Z"
+      "verifiedAt": "2026-12-20T05:08:14.684Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:37.956Z",
-      "verifiedAt": "2026-12-19T23:05:37.956Z"
+      "reportedAt": "2026-12-20T05:08:14.718Z",
+      "verifiedAt": "2026-12-20T05:08:14.718Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:38.015Z",
-      "verifiedAt": "2026-12-19T23:05:38.015Z"
+      "reportedAt": "2026-12-20T05:08:14.816Z",
+      "verifiedAt": "2026-12-20T05:08:14.816Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:38.071Z",
-      "verifiedAt": "2026-12-19T23:05:38.071Z"
+      "reportedAt": "2026-12-20T05:08:14.850Z",
+      "verifiedAt": "2026-12-20T05:08:14.850Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-19T23:05:38.141Z",
-      "verifiedAt": "2026-12-19T23:05:38.141Z"
+      "reportedAt": "2026-12-20T05:08:14.874Z",
+      "verifiedAt": "2026-12-20T05:08:14.874Z"
     }
   ]
 }
