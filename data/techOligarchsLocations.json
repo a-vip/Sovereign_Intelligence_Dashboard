@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-20T20:07:41.667Z",
+  "updatedAt": "2026-12-20T23:37:34.584Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 13,
+  "confirmedCount": 14,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T18:22:29.000Z",
       "reportedAt": "2026-12-19T18:22:29.000Z",
-      "verifiedAt": "2026-12-20T20:07:39.580Z"
+      "verifiedAt": "2026-12-20T23:37:32.770Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T10:09:00.000Z",
       "reportedAt": "2026-12-18T10:09:00.000Z",
-      "verifiedAt": "2026-12-20T20:07:39.581Z"
+      "verifiedAt": "2026-12-20T23:37:32.771Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-17T06:51:16.000Z",
       "reportedAt": "2026-12-17T06:51:16.000Z",
-      "verifiedAt": "2026-12-20T20:07:39.581Z"
+      "verifiedAt": "2026-12-20T23:37:32.771Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T16:00:08.000Z",
       "reportedAt": "2026-12-18T16:00:08.000Z",
-      "verifiedAt": "2026-12-20T20:07:39.582Z"
+      "verifiedAt": "2026-12-20T23:37:32.771Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:39.582Z",
-      "verifiedAt": "2026-12-20T20:07:39.582Z"
+      "reportedAt": "2026-12-20T23:37:32.772Z",
+      "verifiedAt": "2026-12-20T23:37:32.772Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:39.582Z",
-      "verifiedAt": "2026-12-20T20:07:39.582Z"
+      "reportedAt": "2026-12-20T23:37:32.772Z",
+      "verifiedAt": "2026-12-20T23:37:32.772Z"
     },
     {
       "id": "tech-nadella",
@@ -219,8 +219,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:40.022Z",
-      "verifiedAt": "2026-12-20T20:07:40.022Z"
+      "reportedAt": "2026-12-20T23:37:33.135Z",
+      "verifiedAt": "2026-12-20T23:37:33.135Z"
     },
     {
       "id": "tech-zuck",
@@ -237,21 +237,21 @@
       "cityCountry": "Menlo Park, California, USA",
       "displayLocation": "Meta Menlo Park Campus, Menlo Park, California, USA",
       "locationName": "Meta Menlo Park Campus, Menlo Park, California, USA",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "about.fb.com",
-      "sourceUrl": "https://about.fb.com/news/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:40.098Z",
-      "verifiedAt": "2026-12-20T20:07:40.098Z"
+      "sourceType": "News",
+      "sourceName": "The Independent",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcEhHRTFFb0UzM2lUZjZmT01ZbGRtSDBwVzNMWDVYOGdxRXo1N0VhTmNsMFBsOGp6U2h0WXdudnBCaS15cW1FdmF5VjV2VDZ4R2dDQTJNa1RzSVdwV2tIVHV4OWtublZVbk02RXBGRFMyUmpvZlc0R2w3c3NoSFV4WjczODF2X3MxVkE5cWlHVmIyRVdJdld2ODJn?oc=5",
+      "headline": "Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person",
+      "evidenceSummary": "The Independent report (18 Dec): Mark Zuckerberg announces birth of fourth child as he becomes world’s third-richest person.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-18T10:05:00.000Z",
+      "reportedAt": "2026-12-18T10:05:00.000Z",
+      "verifiedAt": "2026-12-20T23:37:33.244Z"
     },
     {
       "id": "tech-cook",
@@ -282,7 +282,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T12:45:00.000Z",
       "reportedAt": "2026-12-15T12:45:00.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.104Z"
+      "verifiedAt": "2026-12-20T23:37:33.247Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:40.118Z",
-      "verifiedAt": "2026-12-20T20:07:40.118Z"
+      "reportedAt": "2026-12-20T23:37:33.256Z",
+      "verifiedAt": "2026-12-20T23:37:33.256Z"
     },
     {
       "id": "tech-ellison",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T17:12:31.000Z",
       "reportedAt": "2026-12-15T17:12:31.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.139Z"
+      "verifiedAt": "2026-12-20T23:37:33.262Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T22:29:13.000Z",
       "reportedAt": "2026-12-15T22:29:13.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.148Z"
+      "verifiedAt": "2026-12-20T23:37:33.272Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:40.434Z",
-      "verifiedAt": "2026-12-20T20:07:40.434Z"
+      "reportedAt": "2026-12-20T23:37:33.540Z",
+      "verifiedAt": "2026-12-20T23:37:33.540Z"
     },
     {
       "id": "tech-luckey",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T00:00:00.000Z",
       "reportedAt": "2026-12-16T00:00:00.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.551Z"
+      "verifiedAt": "2026-12-20T23:37:33.643Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-17T18:27:54.000Z",
       "reportedAt": "2026-12-17T18:27:54.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.612Z"
+      "verifiedAt": "2026-12-20T23:37:33.724Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T08:03:00.000Z",
       "reportedAt": "2026-12-15T08:03:00.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.651Z"
+      "verifiedAt": "2026-12-20T23:37:33.740Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:40.673Z",
-      "verifiedAt": "2026-12-20T20:07:40.673Z"
+      "reportedAt": "2026-12-20T23:37:33.752Z",
+      "verifiedAt": "2026-12-20T23:37:33.752Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T08:02:50.000Z",
       "reportedAt": "2026-12-19T08:02:50.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.809Z"
+      "verifiedAt": "2026-12-20T23:37:33.758Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:40.913Z",
-      "verifiedAt": "2026-12-20T20:07:40.913Z"
+      "reportedAt": "2026-12-20T23:37:33.892Z",
+      "verifiedAt": "2026-12-20T23:37:33.892Z"
     },
     {
       "id": "tech-ccwei",
@@ -617,13 +617,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "TSMC",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPU09lMnZOTGY1VkdNdVFCZGRvZmQyZzNqRHVicGZ5akpXcTRKbi1MMTNTN3pXQ2VPa0xuVDV6N05neVVXTmQ4RnJ2R0pzX041UnBLVFh6VUlyM21uZXpaWUMxRTNJZXZkcEcwYzdBNEsxeHNqTmhCM0VxVmlUYmFUNHdJdE1iOXRfNm9JU0FBMzRTdmNTb251clRjNWhSRUJUVUF1M0hVT2FhUDhmUU9udndPYVNNNTBxNEtJakhpWDk4Rkd1WlRYTlVGdXdZMHNKd3RLSGlvZVZRTDk5OS0xV3dGd0xCODFyTngzZ041aGs1Q3JacEFlazA2dkxCNVdtVmxKeXVnMDN2ODJUaUh4ZGY4UzZSWUNiU2JuNmIwYmFTcW03NnJSU2RUZVhWb3psSTRoOWREX3c4RF9wVGZhbDZn?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE81dGMzcHkwTnZHX2w0SzlOUV9vRVprMHpINlJiRGNlQkthZDlKZFVsYjZUdHRXZDJUbkhqdWZDczY0OVFvR0JMNXFISjRPZw?oc=5",
       "headline": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
       "evidenceSummary": "TSMC release (17 Dec): TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-17T02:33:33.000Z",
-      "reportedAt": "2026-12-17T02:33:33.000Z",
-      "verifiedAt": "2026-12-20T20:07:40.974Z"
+      "confirmedAt": "2026-12-17T12:00:00.000Z",
+      "reportedAt": "2026-12-17T12:00:00.000Z",
+      "verifiedAt": "2026-12-20T23:37:34.009Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T05:15:00.000Z",
       "reportedAt": "2026-12-16T05:15:00.000Z",
-      "verifiedAt": "2026-12-20T20:07:41.023Z"
+      "verifiedAt": "2026-12-20T23:37:34.086Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:41.050Z",
-      "verifiedAt": "2026-12-20T20:07:41.050Z"
+      "reportedAt": "2026-12-20T23:37:34.134Z",
+      "verifiedAt": "2026-12-20T23:37:34.134Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:41.151Z",
-      "verifiedAt": "2026-12-20T20:07:41.151Z"
+      "reportedAt": "2026-12-20T23:37:34.143Z",
+      "verifiedAt": "2026-12-20T23:37:34.143Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:41.218Z",
-      "verifiedAt": "2026-12-20T20:07:41.218Z"
+      "reportedAt": "2026-12-20T23:37:34.209Z",
+      "verifiedAt": "2026-12-20T23:37:34.209Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T20:07:41.337Z",
-      "verifiedAt": "2026-12-20T20:07:41.337Z"
+      "reportedAt": "2026-12-20T23:37:34.214Z",
+      "verifiedAt": "2026-12-20T23:37:34.214Z"
     }
   ]
 }
