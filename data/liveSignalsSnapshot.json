@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:50:35.844Z",
+  "updatedAt": "2026-12-20T22:21:12.474Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
@@ -45,6 +45,634 @@
         "domainPillar": "None",
         "governanceInstrument": "Proposed Rule",
         "verificationStatus": "active"
+      }
+    },
+    {
+      "id": "5441ce7ecbdece0a22fc4eabf3f4a3b5",
+      "title": "Greaves pulls off stunning comeback to advance to third round of World Darts Championship",
+      "url": "https://bsky.app/profile/reuters.com/post/3n552dloaki2p",
+      "source": "@Reuters",
+      "timestamp": "2026-12-20T22:15:11.000Z",
+      "original_post_time": "2026-12-20T22:15:11.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "London, UK",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia5u46encsh7hhrlvpwwk3nwpd56pshs7mekezvtsdtz4ubvqfsgm@jpeg",
+          "caption": "Greaves pulls off stunning comeback to advance to third round of World Darts Championship"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3YhFuSf",
+        "sourceChannel": "x_osint",
+        "summary": "England's Beau Greaves reeled off nine consecutive legs to fight back from two sets down and beat Germany's ​Gabriel Clemens 3-2 at the PDC World Darts ‌Championship on Sunday, equalling Fallon Sherrock's record by reaching the third round.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia5u46encsh7hhrlvpwwk3nwpd56pshs7mekezvtsdtz4ubvqfsgm@jpeg",
+            "caption": "Greaves pulls off stunning comeback to advance to third round of World Darts Championship"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "9484743189593c03ec4e1f7e693945fd",
+      "title": "Mbappe double helps Real Madrid close out 2026 with win over Deportivo",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5522mjl7y2o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-20T22:10:09.000Z",
+      "original_post_time": "2026-12-20T22:10:09.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Madrid, Spain",
+      "lat": 40.4168,
+      "lon": -3.7038,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifheixbxbxmmjos67fw6grhm6hjmez4b6un2qgd2bjacdd7idekei@jpeg",
+          "caption": "Mbappe double helps Real Madrid close out 2026 with win over Deportivo"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4g3abkr",
+        "sourceChannel": "x_osint",
+        "summary": "Real Madrid kept the gap ​behind LaLiga leaders Barcelona ‌to eight points heading into the winter break after Kylian ​Mbappe scored twice in ​a 3-0 win at Deportivo ⁠A Coruna on Sunday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifheixbxbxmmjos67fw6grhm6hjmez4b6un2qgd2bjacdd7idekei@jpeg",
+            "caption": "Mbappe double helps Real Madrid close out 2026 with win over Deportivo"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "438ddfafba974aa89cc4fb6f0c5ba195",
+      "title": "COMMENTARY: The Asian equity investor's New Year's resolution? Cut concentration risk",
+      "url": "https://bsky.app/profile/reuters.com/post/3n54zrnzcsk2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-20T22:05:09.000Z",
+      "original_post_time": "2026-12-20T22:05:09.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihs2d354e56vbfza7h5h7a6yt4cvkuxarftu45y3oz3s7lnyn4zqe@jpeg",
+          "caption": "COMMENTARY: The Asian equity investor's New Year's resolution? Cut concentration risk"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4k28eWu",
+        "sourceChannel": "x_osint",
+        "summary": "The global equity investor's New Year's resolution for 2027 will likely be reducing concentration, particularly in US stocks and AI. Investors may find new opportunities across Asia, but they will need to be wary of the wide dispersion they are apt to see across the region.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihs2d354e56vbfza7h5h7a6yt4cvkuxarftu45y3oz3s7lnyn4zqe@jpeg",
+            "caption": "COMMENTARY: The Asian equity investor's New Year's resolution? Cut concentration risk"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "1edc32b793b6ec8d0ca31f1a60e720c5",
+      "title": "'Doomsday' leads a box-office bonanza despite bad reviews as 'Dune' scores with audiences",
+      "url": "https://bsky.app/profile/apnews.com/post/3n54zjcfcsf2b",
+      "source": "@AP",
+      "timestamp": "2026-12-20T22:00:28.000Z",
+      "original_post_time": "2026-12-20T22:00:28.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiefkb5wlv2ub55kaqu6bdrvc7t3oxu273krn2p4oh5hijyavsbfbq@jpeg",
+          "caption": "'Doomsday' leads a box-office bonanza despite bad reviews as 'Dune' scores with audiences"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4u8yW49",
+        "sourceChannel": "x_osint",
+        "summary": "Marvel’s “Avengers: Doomsday” shrugged off poor reviews to notch the highest-grossing opening of all time, collecting $365 million in U.S. and Canadian theaters.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiefkb5wlv2ub55kaqu6bdrvc7t3oxu273krn2p4oh5hijyavsbfbq@jpeg",
+            "caption": "'Doomsday' leads a box-office bonanza despite bad reviews as 'Dune' scores with audiences"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "6699fbc4c472272a5794a060c3bd3361",
+      "title": "Canada to provide $3.15 billion to help support Ukraine's 2027 budget, Zelensky says",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n54yvoewbs2c",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-20T21:49:30.443Z",
+      "original_post_time": "2026-12-20T21:49:30.443Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Ottawa, Canada",
+      "lat": 45.4215,
+      "lon": -75.6972,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiej6iuzehnho3kl5nmv6gdl5kodvlxnd2cmvhebpg55astsaslq6i@jpeg",
+          "caption": "Canada to provide $3.15 billion to help support Ukraine's 2027 budget, Zelensky says"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/canada-to-provide-3-15-billion-to-help-support-ukraines-2027-budget-zelensky-says/",
+        "sourceChannel": "x_osint",
+        "summary": "Hours before, Zelensky also revealed that the European Union will disburse a further 9.85 billion euros ($10.5 billion) to Ukraine before the end of 2026.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiej6iuzehnho3kl5nmv6gdl5kodvlxnd2cmvhebpg55astsaslq6i@jpeg",
+            "caption": "Canada to provide $3.15 billion to help support Ukraine's 2027 budget, Zelensky says"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "652074b286e2bb160174dff73316ff20",
+      "title": "SpaceX postpones Starship test flight over launchpad issue",
+      "url": "https://bsky.app/profile/reuters.com/post/3n54wpcrdsc23",
+      "source": "@Reuters",
+      "timestamp": "2026-12-20T21:10:09.000Z",
+      "original_post_time": "2026-12-20T21:10:09.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Austin, Texas, USA",
+      "lat": 30.2672,
+      "lon": -97.7431,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifxolabsi3msp4vzac3obih24cw235atk7hvj6ms2dhyswknqcrii@jpeg",
+          "caption": "SpaceX postpones Starship test flight over launchpad issue"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3XEfwIy",
+        "sourceChannel": "x_osint",
+        "summary": "SpaceX ​on ‌Sunday called off ​the ​planned launch ⁠of ​its 16th ​Starship flight test ​from ​Texas over a ‌technical ⁠issue with its ​launchpad ​and ⁠amid cloudy ​weather, ​the ⁠company said.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifxolabsi3msp4vzac3obih24cw235atk7hvj6ms2dhyswknqcrii@jpeg",
+            "caption": "SpaceX postpones Starship test flight over launchpad issue"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-938a0448a04e9e2d7117777e08aec365",
+      "title": "US Senate passes new chip export controls",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "TechCrunch AI",
+      "timestamp": "2026-12-20T21:05:06.000Z",
+      "original_post_time": "2026-12-20T21:05:06.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "The House could take up the bill on Monday.",
+        "source": "TechCrunch AI",
+        "sid": "techcrunch-ai",
+        "domainPillar": "Compute & Semiconductors",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2264644532.jpg?resize=1200,800",
+            "caption": "US Senate passes new chip export controls (TechCrunch AI)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2264644532.jpg?resize=1200,800",
+          "caption": "US Senate passes new chip export controls (TechCrunch AI)"
+        }
+      ]
+    },
+    {
+      "id": "d63c577aa009893028a09bf4990ab334",
+      "title": "A SIGNUM battalion operator used an unmanned ground vehicle equipped with a net gun to capture a Russian FPV drone that was attempting to strike the unit. #Ukraine",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n54waghnjc27",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-20T21:01:50.018Z",
+      "original_post_time": "2026-12-20T21:01:50.018Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreigywes4jrgbjda5zy6is6x66be27u4cqlmvlie7rp55gbx7udgahy/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreigywes4jrgbjda5zy6is6x66be27u4cqlmvlie7rp55gbx7udgahy/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "A SIGNUM battalion operator used an unmanned ground vehicle equipped with a net gun to capture a Russian FPV drone that was attempting to strike the unit. #Ukraine Reported via @NOELreports in Moscow, Russia.",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreigywes4jrgbjda5zy6is6x66be27u4cqlmvlie7rp55gbx7udgahy/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreigywes4jrgbjda5zy6is6x66be27u4cqlmvlie7rp55gbx7udgahy/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "5d9ce0bfa2b1ea7aa9ff75a22b08a4c8",
+      "title": "Senate declines to vote on Trump nominee who stirred controversy over pregnancy rights",
+      "url": "https://bsky.app/profile/apnews.com/post/3n54w5qg3i32j",
+      "source": "@AP",
+      "timestamp": "2026-12-20T21:00:19.000Z",
+      "original_post_time": "2026-12-20T21:00:19.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibpwy34ycjoxrogocvsvjgpetfhbpknwj3qf6fdkm6wshfc4wkkda@jpeg",
+          "caption": "Senate declines to vote on Trump nominee who stirred controversy over pregnancy rights"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4AWT1NF",
+        "sourceChannel": "x_osint",
+        "summary": "The Senate has declined to vote on President Donald Trump’s nominee to a civil rights agency after the candidate refused to say whether it is illegal to fire a woman for getting pregnant.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibpwy34ycjoxrogocvsvjgpetfhbpknwj3qf6fdkm6wshfc4wkkda@jpeg",
+            "caption": "Senate declines to vote on Trump nominee who stirred controversy over pregnancy rights"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "0f892ad0967338e04ae05f202c9bbaa7",
+      "title": "‼️Macron plans to maximize military support for Ukraine before his term ends in spring 2027.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n54vxpfgw227",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-20T20:56:57.393Z",
+      "original_post_time": "2026-12-20T20:56:57.393Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "He has confirmed the delivery of 24 Aster missiles and additional Mirage 2000 aircraft to Kyiv. France has already provided at least five Mirage 2000 fighters and Caesar self-propelled howitzers to Ukraine.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "2ed7514bab089e3a8142bacffe1b4158",
+      "title": "U.S. Senate fails to pass national defense bill, stalling Ukraine funding",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n54vo6kris27",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-20T20:51:37.751Z",
+      "original_post_time": "2026-12-20T20:51:37.751Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigps5tq25ahrquh75sg5iiesr74lagna4in5pcssv2vaxh5ygcoqm@jpeg",
+          "caption": "U.S. Senate fails to pass national defense bill, stalling Ukraine funding"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/u-s-senate-fails-to-pass-national-defense-bill-stalling-ukraine-funding/",
+        "sourceChannel": "x_osint",
+        "summary": "In the latest Senate draft of the 2027 NDAA, lawmakers extended and boosted the Ukraine Security Initiative. Aiming to \"build Ukraine's capacity to defend its sovereignty and territorial integrity\", t...",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigps5tq25ahrquh75sg5iiesr74lagna4in5pcssv2vaxh5ygcoqm@jpeg",
+            "caption": "U.S. Senate fails to pass national defense bill, stalling Ukraine funding"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "44e5ee047f8cfd573af6240cda017cbe",
+      "title": "Soldiers from the K-2 unit used a piece of salo to protect a drone from icing during operations.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n54vnha6us27",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-20T20:51:13.288Z",
+      "original_post_time": "2026-12-20T20:51:13.288Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihzpo6szbb5lvtwsobnjbm3ohgq2sl65kni4cjkozn5fue2tnkxly/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihzpo6szbb5lvtwsobnjbm3ohgq2sl65kni4cjkozn5fue2tnkxly/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "A cat, described by the unit as a quality control specialist, later inspected the food item and found no issues with its taste. #Ukraine",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihzpo6szbb5lvtwsobnjbm3ohgq2sl65kni4cjkozn5fue2tnkxly/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihzpo6szbb5lvtwsobnjbm3ohgq2sl65kni4cjkozn5fue2tnkxly/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "5788a71ef1997fdb2ade4ea5bf407c5c",
+      "title": "Ukrainian forces repelled a Russian aerial attack on the Zaporizhzhia axis using a Strela-10 short-range air defence system. #Ukraine",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n54uzrlnx227",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-20T20:40:13.061Z",
+      "original_post_time": "2026-12-20T20:40:13.061Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreif4vcuqvtri2rmcxtxpqg2lb6qazfxajyyjzh6ohwvht7n7b6wljy/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreif4vcuqvtri2rmcxtxpqg2lb6qazfxajyyjzh6ohwvht7n7b6wljy/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Ukrainian forces repelled a Russian aerial attack on the Zaporizhzhia axis using a Strela-10 short-range air defence system. #Ukraine Reported via @NOELreports in Kyiv, Ukraine.",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreif4vcuqvtri2rmcxtxpqg2lb6qazfxajyyjzh6ohwvht7n7b6wljy/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreif4vcuqvtri2rmcxtxpqg2lb6qazfxajyyjzh6ohwvht7n7b6wljy/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "d36d3b58666486521d7c8a5393c648b3",
+      "title": "Falcons WR Drake London exits Commanders game with concussion",
+      "url": "https://bsky.app/profile/reuters.com/post/3n54uqou7522s",
+      "source": "@Reuters",
+      "timestamp": "2026-12-20T20:35:07.000Z",
+      "original_post_time": "2026-12-20T20:35:07.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "London, UK",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihyywdxurzn5uf6qgtovf222lb4wekqyanobho3gcee4u3gymk7ly@jpeg",
+          "caption": "Falcons WR Drake London exits Commanders game with concussion"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/49xhj4Q",
+        "sourceChannel": "x_osint",
+        "summary": "The Atlanta Falcons ruled out wide receiver Drake ​London with a concussion ‌he suffered in the second quarter against the Washington Commanders ​on Sunday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihyywdxurzn5uf6qgtovf222lb4wekqyanobho3gcee4u3gymk7ly@jpeg",
+            "caption": "Falcons WR Drake London exits Commanders game with concussion"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "79a18de7d0f130ee45fb9e7afcbe8742",
+      "title": "Ukrainian air defence neutralized over 8,500 Russian strike drones between December 13 and 19.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n54u53tnlc27",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-20T20:24:10.727Z",
+      "original_post_time": "2026-12-20T20:24:10.727Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihxu7jh6rlwalezjbdvyz3x56pedyshda2aeu6jojwfatdtdhh6wm@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihxu7jh6rlwalezjbdvyz3x56pedyshda2aeu6jojwfatdtdhh6wm@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Russia launched over 2,200 drones into Ukraine and 7,277 Molniya strike drones over the front. #Ukraine",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihxu7jh6rlwalezjbdvyz3x56pedyshda2aeu6jojwfatdtdhh6wm@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihxu7jh6rlwalezjbdvyz3x56pedyshda2aeu6jojwfatdtdhh6wm@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "e149df0958bb7aa550214979bb4b2b9a",
+      "title": "Canada has adopted a financial decision to raise about 3.15 billion US dollars for Ukraine's 2027 budget support, President Volodymyr Zelenskyy said.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n54tz2e2u227",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-20T20:21:54.952Z",
+      "original_post_time": "2026-12-20T20:21:54.952Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Ottawa, Canada",
+      "lat": 45.4215,
+      "lon": -75.6972,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiah7l7godzzdkun5oskgocpvincd2h5rm3pz7w2zkvyomq573loaa@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiah7l7godzzdkun5oskgocpvincd2h5rm3pz7w2zkvyomq573loaa@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "He thanked Canadian Prime Minister Mark Carney and the government for the aid, which supports state functioning. #Ukraine",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiah7l7godzzdkun5oskgocpvincd2h5rm3pz7w2zkvyomq573loaa@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiah7l7godzzdkun5oskgocpvincd2h5rm3pz7w2zkvyomq573loaa@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "12fab034ed7a92d2683597e23026a8e8",
+      "title": "How taxpayer-funded scholarships became a saving grace for Catholic school decline",
+      "url": "https://bsky.app/profile/apnews.com/post/3n54sskdpct2d",
+      "source": "@AP",
+      "timestamp": "2026-12-20T20:00:22.000Z",
+      "original_post_time": "2026-12-20T20:00:22.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Miami, USA",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreig6nkysccnbls22lgct75hba3jznqvtcseiijxqxoc7rcjaeducgi@jpeg",
+          "caption": "How taxpayer-funded scholarships became a saving grace for Catholic school decline"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/3XEaEDg",
+        "sourceChannel": "x_osint",
+        "summary": "Florida is seeing a revival in Catholic school enrollment, thanks to generous school choice scholarships.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreig6nkysccnbls22lgct75hba3jznqvtcseiijxqxoc7rcjaeducgi@jpeg",
+            "caption": "How taxpayer-funded scholarships became a saving grace for Catholic school decline"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "d0325f45937d945d07961a61ceb31ffb",
+      "title": "Antti Niemi, first Finland-born goalie to win the Stanley Cup, dies at 43 in home accident",
+      "url": "https://bsky.app/profile/apnews.com/post/3n54phenfin2d",
+      "source": "@AP",
+      "timestamp": "2026-12-20T19:00:26.000Z",
+      "original_post_time": "2026-12-20T19:00:26.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Helsinki, Finland",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidndr6yzgpnjmmoglymi3uitjspym6226of62a3ywgfnelkkqycbi@jpeg",
+          "caption": "Antti Niemi, first Finland-born goalie to win the Stanley Cup, dies at 43 in home accident"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4AVLcYm",
+        "sourceChannel": "x_osint",
+        "summary": "Antti Niemi, who was the first Finland-born goalie to win the Stanley Cup, has died. He was 43. Niemi died Saturday, Finnish hockey club Kiekko-Vantaa said in a statement.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidndr6yzgpnjmmoglymi3uitjspym6226of62a3ywgfnelkkqycbi@jpeg",
+            "caption": "Antti Niemi, first Finland-born goalie to win the Stanley Cup, dies at 43 in home accident"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
       }
     },
     {
@@ -213,7 +841,7 @@
     },
     {
       "id": "rss-a6fb8d09a3a773498e33f54d20f53546",
-      "title": "US Senate passes chip export restrictions in wake of Nvidia scandal",
+      "title": "US Senate passes bills restricting AI chip exports amid concerns about Nvidia, China",
       "url": "https://www.scmp.com/news/world/united-states-canada/article/3378776/us-senate-passes-chip-export-restrictions-wake-nvidia-scandal",
       "source": "South China Morning Post Tech",
       "timestamp": "2026-12-20T17:31:13.000Z",
@@ -224,7 +852,7 @@
       "lat": 38.9072,
       "lon": -77.0369,
       "details": {
-        "summary": "US senators on Sunday passed three bills aimed at tightening controls on chip exports in the wake of the Nvidia scandal, risking retaliation from China and a fresh flare-up in trade tensions between the two powers. The legislation has also raised concerns among Washington’s allies, some of which would be affected by the proposed restrictions. The bills must now be approved by…",
+        "summary": "The US Senate on Sunday passed three bills aimed at tightening control over chip exports to China in the wake of the brewing Nvidia scandal, risking a backlash from Beijing and renewed conflict over rare earth and other pressure points between the two powers. The three measures have also raised concerns among Washington’s trading partners, some of whom would be affected by the…",
         "source": "South China Morning Post Tech",
         "sid": "scmp-tech",
         "domainPillar": "Compute & Semiconductors",
@@ -575,16 +1203,28 @@
       "location": "Brussels, Belgium",
       "lat": 50.8503,
       "lon": 4.3517,
-      "media": [],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
         "articleUrl": "https://kyivindependent.com/zelensky-announces-almost-10-billion-euros-in-eu-aid-to-come-by-end-of-2026/",
         "sourceChannel": "x_osint",
         "summary": "\"Thanks to this we will fully fund our defense budget for this year, just as agreed with the European Union,\" Zelensky said.",
-        "media": [],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigswv2wvynricvo4gprtsqk2xkovwadrhwzwzyqvfsglxowbt5mhm@jpeg",
+            "caption": "Zelensky announces almost 10 billion euros in EU aid to come by end of 2026"
+          }
+        ],
         "domainPillar": "Conflict Intelligence"
-      }
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigswv2wvynricvo4gprtsqk2xkovwadrhwzwzyqvfsglxowbt5mhm@jpeg",
+          "caption": "Zelensky announces almost 10 billion euros in EU aid to come by end of 2026"
+        }
+      ]
     },
     {
       "id": "8256bf8bad78482d65ff0e83467a7c7c",
@@ -798,6 +1438,27 @@
       }
     },
     {
+      "id": "e72b8c9d08dc7a215cf3c9b71d39ad95",
+      "title": "BREAKING: Putin has told NATO officials to withdraw troops and bases from 16 member states to return to 1997 borders as a key point in negotiations over ending the war in Ukraine.",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nblRZX3hJV0dEVG9OZ09lbXdweEx3OF9oV0wtTmx2Rk5ZMHpFampZZTB0TlhIbHczSXRxRHhjZzJGcE9PRmczczMtYTBVeHhIN0NCdUlfdWVzallhMHVnN3Nn?oc=5",
+      "source": "@WarMonitor3",
+      "timestamp": "2026-12-20T13:45:22.000Z",
+      "original_post_time": "2026-12-20T13:45:22.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@WarMonitor3",
+        "socialHandle": "@WarMonitor3",
+        "sourceChannel": "x_osint",
+        "summary": "BREAKING: Putin has told NATO officials to withdraw troops and bases from 16 member states to return to 1997 borders as a key point in negotiations over ending the war in Ukraine. Reported via @WarMonitor3 in Kyiv, Ukraine.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "f9dc62a6cc04f60c0cd1395ee4e0a9e0",
       "title": "Slovakia's Prime Minister Robert Fico claimed that Ukrainian politicians who follow European supporters of war are an obstacle to peace.",
       "url": "https://bsky.app/profile/noelreports.com/post/3n545lugfbc2b",
@@ -922,6 +1583,27 @@
             "caption": "Most Gulf stocks close higher, Saudi shares extend rebound"
           }
         ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "36b55d418f0da08e99cc6818962f4c56",
+      "title": "⚡️BREAKING: An Iranian scientist has been assassinated in a car blast, per sources on the ground The new Israeli government appears to be going back to covert operations and abandoning direct kinetic engagement with Tehran",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1jcFBESDJKVE5adVJIZmxRTjMxaDF0bVZsTEJQUUplVlhmakNjNmViVWJvWEt3aDZoTXZzdUxQbjh3WEJPWUlqMkF0eXNmWGhRdDhnSzN4YTdYalFZLW9qTXZ2bFo?oc=5",
+      "source": "@IranObserver0",
+      "timestamp": "2026-12-20T13:29:56.000Z",
+      "original_post_time": "2026-12-20T13:29:56.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@IranObserver0",
+        "socialHandle": "@IranObserver0",
+        "sourceChannel": "x_osint",
+        "summary": "⚡️BREAKING: An Iranian scientist has been assassinated in a car blast, per sources on the ground The new Israeli government appears to be going back to covert operations and abandoning direct kinetic engagement with Tehran Reported via @IranObserver0 in Tehran, Iran.",
+        "media": [],
         "domainPillar": "Political Intelligence"
       }
     },
@@ -1193,6 +1875,27 @@
       }
     },
     {
+      "id": "4a01d26a03c0b3b0515d575586d788be",
+      "title": "⚡️JUST IN: The Chief of Staff of Iran's Armed Forces states that Tehran has replaced all the missiles it used during the war Available sources indicate that Iran used roughly 7,050 combined missiles and drones against the U.S.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBaLTI3QUNhR25TUGw3OFZsRkQ1UHlUU0dwaFZxVVkwaFlhR1d6OU1vdks1TWRUdVZVcm5LVGtsa1ptTzE0NFp5Q3h6cEZzS2pKaERlVUphMEZka2ktQ3E5b2ZFSVU?oc=5",
+      "source": "@IranObserver0",
+      "timestamp": "2026-12-20T11:57:35.000Z",
+      "original_post_time": "2026-12-20T11:57:35.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@IranObserver0",
+        "socialHandle": "@IranObserver0",
+        "sourceChannel": "x_osint",
+        "summary": "⚡️JUST IN: The Chief of Staff of Iran's Armed Forces states that Tehran has replaced all the missiles it used during the war Available sources indicate that Iran used roughly 7,050 combined missiles and drones against the U.S. and its allies",
+        "media": [],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
       "id": "38851c505882a92c96d494cddc06bbdd",
       "title": "Russian attacks kill seven, injure at least 88 across Ukraine, with 65 wounded in Zaporizhzhia Oblast alone",
       "url": "https://bsky.app/profile/kyivindependent.com/post/3n53xoot4ls2y",
@@ -1260,6 +1963,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "e1280f132d352b2227a6dbde3226b7f4",
+      "title": "Multiple Ukrainian-produced FP-5 “Flamingo” Long-Range, Ground-Launched Cruise Missiles being launched at the Kerch Strait Bridge overnight from an unidentified location in Eastern Ukraine.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBPOUVkcFRXczZfXzVWUXM4WU1Rck1fRjBuakI3Mng4Nk40cGFHZHVWM2U2WXhKR2VvR1FTNVY2ZHhKS2gwTkxCODhHX2RKN3dSdFhySTZxM3hBTDk3QWw4SGluMA?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-20T10:37:56.000Z",
+      "original_post_time": "2026-12-20T10:37:56.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Multiple Ukrainian-produced FP-5 “Flamingo” Long-Range, Ground-Launched Cruise Missiles being launched at the Kerch Strait Bridge overnight from an unidentified location in Eastern Ukraine. Reported via @sentdefender in Kyiv, Ukraine.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -1614,6 +2338,18 @@
       "location": "London, UK",
       "lat": 51.5074,
       "lon": -0.1278,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/819788cf648d1900160a612540e2096ee77d1520/33_0_2636_2108/master/2636.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=53150acc3b88f6c670ff8c52e2a2c67c",
+          "caption": "Slide two hands across the face: how experts create AI-related signs for BSL"
+        },
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/819788cf648d1900160a612540e2096ee77d1520/33_0_2636_2108/master/2636.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=a0342c5e113bb77ef76724c08b09a586",
+          "caption": "Slide two hands across the face: how experts create AI-related signs for BSL"
+        }
+      ],
       "details": {
         "summary": "A team of 46 deaf scientists, educators and linguists share their process for adding 100 new terms, which included AI slop, chatbot and deepfake Inventing new signs for British Sign Language users is no easy feat, especially when you’re trying to capture fast-moving concepts such as AI slop, chatbot and machine learning. For the BSL Glossary Project, a team of 46 deaf…",
         "source": "The Guardian AI & Society",
@@ -1640,19 +2376,7 @@
             "caption": "Slide two hands across the face: how experts create AI-related signs for BSL"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/819788cf648d1900160a612540e2096ee77d1520/33_0_2636_2108/master/2636.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=53150acc3b88f6c670ff8c52e2a2c67c",
-          "caption": "Slide two hands across the face: how experts create AI-related signs for BSL"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/819788cf648d1900160a612540e2096ee77d1520/33_0_2636_2108/master/2636.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=a0342c5e113bb77ef76724c08b09a586",
-          "caption": "Slide two hands across the face: how experts create AI-related signs for BSL"
-        }
-      ]
+      }
     },
     {
       "id": "rss-5956b5532e675bc6bd40ffcf703190ae",
@@ -2348,6 +3072,38 @@
       }
     },
     {
+      "id": "gdacs-575fcd05985498",
+      "title": "Green earthquake (Magnitude 5.7M, Depth:550.078km) in Bonin Islands, Japan Region 16/12/2026 01:00 UTC, No people affected in 100km.",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1583448",
+      "source": "GDACS (UN / European Commission)",
+      "timestamp": "2026-12-20T01:17:39.000Z",
+      "original_post_time": "2026-12-20T01:17:39.000Z",
+      "category": "Disaster",
+      "severity": 3,
+      "location": "South Sandwich Islands Region",
+      "lat": -60.9289,
+      "lon": -23.2279,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.gdacs.org/contentdata/resources/imgtemp/gdacs/eq/eq1753454_1.png",
+          "caption": "GDACS Green Map — South Sandwich Islands Region"
+        }
+      ],
+      "details": {
+        "domainPillar": "GDACS Humanitarian & Hazard Alert",
+        "source": "Global Disaster Alert & Coordination System (gdacs.org)",
+        "summary": "On 12/16/2026 1:00:47 AM, an earthquake occurred in Bonin Islands, Japan Region potentially affecting No people affected in 100km. The earthquake had Magnitude 5.7M, Depth:550.078km.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.gdacs.org/contentdata/resources/imgtemp/gdacs/eq/eq1753454_1.png",
+            "caption": "GDACS Green Map — South Sandwich Islands Region"
+          }
+        ]
+      }
+    },
+    {
       "id": "1e6b4732dbd15ba74c906fec4dc3c42d",
       "title": "5 PLAN vessels and 1 official ship operating around #Taiwan detected up until 6 a.m.",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5aNGV6X3lNeXBWYkRsaERQSUdXLXJzZWFWb29ycnRxZ3BPVjdJYTJIMkJ0aEEzUlp6Z3NnMkt0MmJIUDFwYks1VkpjYlR4VmdwbFUzMXFQRk5pWXBYN251Ng?oc=5",
@@ -2457,6 +3213,27 @@
       }
     },
     {
+      "id": "17fd63e42f9cc3227081f1015a6fe2aa",
+      "title": "Along with the ongoing attack on the Crimean Bridge, Ukrainian attack drones are mounting a deep raid into western Russia tonight, with local channels reporting a stream of drones trundling towards targets northeast of Moscow.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ySXY0d1RCQkRZZXNNNElqbm5UR1dQWXgxMlpCRnFsX1B0WEUtd25DUXQ0alNHWW9KVUw5ZGZXMmpkMnYzbjl5dGlZS0VzSzdLbHdJa0g3OTZmQ01Wd0xTQnNYSWNWQQ?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2026-12-20T00:42:24.000Z",
+      "original_post_time": "2026-12-20T00:42:24.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "Along with the ongoing attack on the Crimean Bridge, Ukrainian attack drones are mounting a deep raid into western Russia tonight, with local channels reporting a stream of drones trundling towards targets northeast of Moscow. Reported via @Osinttechnical in Kyiv, Ukraine.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "7479901dda0b7935557561ae70f67867",
       "title": "Manning and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round",
       "url": "https://bsky.app/profile/apnews.com/post/3n52ryixydb22",
@@ -2559,6 +3336,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "e9085450d02cc00c8fe4cf749e54ad0c",
+      "title": "Luigi Mangione was sentenced Friday to 35 years and five months in federal prison for killing UnitedHealthcare CEO Brian Thompson.",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBWeWtUOXlDdDI3NnJBS1RqUlplSFdaRFZiZF9wQVMyOEJrN1AtamhKZGJjdXRScUxEd2NqdHVOWnpmRTF6U1NYQjFmTEhGLURmU0dBT0dLSjBPNDRFTU41N0pR?oc=5",
+      "source": "@Breaking911",
+      "timestamp": "2026-12-19T23:24:33.000Z",
+      "original_post_time": "2026-12-19T23:24:33.000Z",
+      "category": "Disaster",
+      "severity": 2,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "details": {
+        "source": "@Breaking911",
+        "socialHandle": "@Breaking911",
+        "sourceChannel": "x_osint",
+        "summary": "Mangione apologized to Thompson’s family and still faces a separate murder trial in New York in February.",
+        "media": [],
+        "domainPillar": "Disaster Intelligence"
       }
     },
     {
@@ -13366,7 +14164,6 @@
       "location": "Tel Aviv, Israel",
       "lat": 32.0853,
       "lon": 34.7915,
-      "media": [],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
@@ -21269,836 +22066,35 @@
         ],
         "domainPillar": "Political Intelligence"
       }
-    },
-    {
-      "id": "5ad76461a737b9173421ec530318adc7",
-      "title": "Ukraine, Belarus, Russia and the US have concluded a brief round of talks behind closed doors at the Nova Huta b...",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n4rztcpbdk2x",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-16T13:06:47.710Z",
-      "original_post_time": "2026-12-16T13:06:47.710Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihydbwzhjkbpbxbojn7t65xuu6yth5wzx4kxixtq7mmvq5fj5c72y/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihydbwzhjkbpbxbojn7t65xuu6yth5wzx4kxixtq7mmvq5fj5c72y/thumbnail.jpg",
-          "caption": "@NOELreports video clip"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Ukraine, Belarus, Russia and the US have concluded a brief round of talks behind closed doors at the Nova Huta border crossing. Kyrylo Budanov and Dmytro Lubinets took part for Ukraine on the second day of a major prisoner exchange with Russia. #Ukraine",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihydbwzhjkbpbxbojn7t65xuu6yth5wzx4kxixtq7mmvq5fj5c72y/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihydbwzhjkbpbxbojn7t65xuu6yth5wzx4kxixtq7mmvq5fj5c72y/thumbnail.jpg",
-            "caption": "@NOELreports video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "6a0096d38305b2eb59d4d758622bcf3f",
-      "title": "Ukrainian, Russian, US officials hold talks on Belarusian border amid POW exchange",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4rzlgvkns2i",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-16T13:02:23.675Z",
-      "original_post_time": "2026-12-16T13:02:23.675Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreideis6tytxvj4jmqu24fsnailghnp5ipayidfz2a6ewwoxmcrdfhi@jpeg",
-          "caption": "Ukrainian, Russian, US officials hold talks on Belarusian border amid POW exchange"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "sourceChannel": "x_osint",
-        "summary": "⚡️Ukrainian, Russian, US officials hold talks on Belarusian border amid POW exchange. \"We discussed additional humanitarian initiatives that could be carried out through the work of our delegations,\" said David Arakhamia, the head of President Volodymyr Zelensky's parliamentary faction.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreideis6tytxvj4jmqu24fsnailghnp5ipayidfz2a6ewwoxmcrdfhi@jpeg",
-            "caption": "Ukrainian, Russian, US officials hold talks on Belarusian border amid POW exchange"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "cd85b5da3be186033cf826e7b5c048e7",
-      "title": "Japan has recorded the seventh straight month of trade deficits, logging a 1.22 trillion yen, or $7.5 billion, t...",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4rzi7ra6f2x",
-      "source": "@AP",
-      "timestamp": "2026-12-16T13:00:35.000Z",
-      "original_post_time": "2026-12-16T13:00:35.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Tokyo, Japan",
-      "lat": 35.6895,
-      "lon": 139.6917,
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "sourceChannel": "x_osint",
-        "summary": "Japan has recorded the seventh straight month of trade deficits, logging a 1.22 trillion yen, or $7.5 billion, trade deficit in November as the soaring costs of energy imports outpace exports.",
-        "media": [],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "7e0c3b15d288f8ed9364230f9b62395e",
-      "title": "‼️Head of the Servant of the People faction David Arakhamia announced that 1,002 people will return to Ukraine o...",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n4rywvov7k2x",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-16T12:50:54.543Z",
-      "original_post_time": "2026-12-16T12:50:54.543Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "‼️Head of the Servant of the People faction David Arakhamia announced that 1,002 people will return to Ukraine over the next two days in the largest prisoner exchange yet. Among those returning are locomotive drivers from Ukrzaliznytsia. #Ukraine",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "f2c4baa297478493059f3a76fad60801",
-      "title": "Ukraine’s General Staff confirmed that Ukrainian forces hit the Perm Powder Plant overnight, about 1,500 km from...",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n4ryqjz3us2x",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-16T12:47:20.967Z",
-      "original_post_time": "2026-12-16T12:47:20.967Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreig2fphca6cbhboj6xusa2av2s77cigvjct3zpgxnwwux4q6bkqfxm@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreig2fphca6cbhboj6xusa2av2s77cigvjct3zpgxnwwux4q6bkqfxm@jpeg",
-          "caption": "@NOELreports (via @noelreports.com)"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Ukraine’s General Staff confirmed that Ukrainian forces hit the Perm Powder Plant overnight, about 1,500 km from Ukraine’s border. A fire broke out at the facility, one of Russia’s largest producers of gunpowder and explosives and a supplier for over 100 weapons systems. #Russia",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreig2fphca6cbhboj6xusa2av2s77cigvjct3zpgxnwwux4q6bkqfxm@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreig2fphca6cbhboj6xusa2av2s77cigvjct3zpgxnwwux4q6bkqfxm@jpeg",
-            "caption": "@NOELreports (via @noelreports.com)"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "c4e53eb9c5550c3852ca2dceddf5ba57",
-      "title": "Fire Point confirmed that Ukraine used FP-5 Flamingo cruise missiles to attack Russia’s Perm Powder Plant, setti...",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n4ry5pka2c2x",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-16T12:36:49.234Z",
-      "original_post_time": "2026-12-16T12:36:49.234Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreic2wlc7d5wrdirwf6thvynfo4cnpvzslcupqoggcxsivw7srdm6y4@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreic2wlc7d5wrdirwf6thvynfo4cnpvzslcupqoggcxsivw7srdm6y4@jpeg",
-          "caption": "@NOELreports (via @noelreports.com)"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Fire Point confirmed that Ukraine used FP-5 Flamingo cruise missiles to attack Russia’s Perm Powder Plant, setting a new distance record of 2,185 km for the Flamingo. The plant produces gunpowder, solid rocket fuel and components for more than 100 weapons systems. #Russia",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreic2wlc7d5wrdirwf6thvynfo4cnpvzslcupqoggcxsivw7srdm6y4@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreic2wlc7d5wrdirwf6thvynfo4cnpvzslcupqoggcxsivw7srdm6y4@jpeg",
-            "caption": "@NOELreports (via @noelreports.com)"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "db719ae7ea9b0fe6b5b8b0f94e19ca9b",
-      "title": "Last night, Ukrainian forces carried out missile strikes on Russia's Perm Gunpowder Plant, located over 1,400 kilometers from the border with Ukraine.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4zLU5JcGRuMzVUa2V3ZFZQREdSRi1VbXBvNE1pMzFySGpYU3VoTTVsMVhta1Ewa21vX3VrSTB0WUFlWXpyd1lNWk9tX1JubHJWdVh3Qml4MkRtei12ZzFlOEl3aw?oc=5",
-      "source": "@Archer83Able",
-      "timestamp": "2026-12-16T12:16:38.000Z",
-      "original_post_time": "2026-12-16T12:16:38.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@Archer83Able",
-        "socialHandle": "@Archer83Able",
-        "sourceChannel": "x_osint",
-        "summary": "Last night, Ukrainian forces carried out missile strikes on Russia's Perm Gunpowder Plant, located over 1,400 kilometers from the border with Ukraine. For this attack, the Ukrainians employed a number of domestically-made FP-5 Flamingo long-range cruise m",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "f8232b9d12a8ac59eee3771764ca9a71",
-      "title": "Ukrainian police say they foiled two contract killings linked to the same middleman. He allegedly offered a BMW...",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n4rwbebouc2x",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-16T12:03:04.158Z",
-      "original_post_time": "2026-12-16T12:03:04.158Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidxe4ci4g6xb23jbi4qopi6fx4rt4u4564ewgkgwr7bmsy7iuvufe/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidxe4ci4g6xb23jbi4qopi6fx4rt4u4564ewgkgwr7bmsy7iuvufe/thumbnail.jpg",
-          "caption": "@NOELreports video clip"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Ukrainian police say they foiled two contract killings linked to the same middleman. He allegedly offered a BMW X5 for the murder of a woman in Odesa and $50,000 for the murder of a senior executive at Ukraine’s state defense company Ukroboronprom in Kyiv. #Ukraine",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidxe4ci4g6xb23jbi4qopi6fx4rt4u4564ewgkgwr7bmsy7iuvufe/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreidxe4ci4g6xb23jbi4qopi6fx4rt4u4564ewgkgwr7bmsy7iuvufe/thumbnail.jpg",
-            "caption": "@NOELreports video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "ad48e05a7b03149031f65ddc97dac435",
-      "title": "Car bombing in Odesa injures 1, SBU says",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4rw4ubd3k2i",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-16T12:00:33.151Z",
-      "original_post_time": "2026-12-16T12:00:33.151Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Odesa, Ukraine",
-      "lat": 46.4825,
-      "lon": 30.7233,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigz366xdli7whtum76u4vfgkjidts7qk4fiyi3m5rdea5fhy2n6pe@jpeg",
-          "caption": "Car bombing in Odesa injures 1, SBU says"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "sourceChannel": "x_osint",
-        "summary": "⚡️Car bombing in Odesa injures 1, SBU says. The incident came days after a car bombing in Kyiv on Dec. 11 that killed four Ukrainian servicemen. Law enforcement classified both car explosions as terror attacks.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigz366xdli7whtum76u4vfgkjidts7qk4fiyi3m5rdea5fhy2n6pe@jpeg",
-            "caption": "Car bombing in Odesa injures 1, SBU says"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "fedreg-2026-25617",
-      "title": "Notice of Public Meetings of the Maryland Advisory Committee to the U.S. Commission on Civil Rights",
-      "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25617/notice-of-public-meetings-of-the-maryland-advisory-committee-to-the-us-commission-on-civil-rights",
-      "source": "US Federal Register (Civil Rights Commission)",
-      "timestamp": "2026-12-16T12:00:00.000Z",
-      "original_post_time": "2026-12-16T12:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "summary": "Notice is hereby given, pursuant to the provisions of the rules and regulations of the U.S. Commission on Civil Rights (Commission) and the Federal Advisory Committee Act, that the Maryland Advisory Committee (Committee) to the Commission will hold public meetings via Zoom. The purpose is for the committee to begin hearing expert testimony and continue briefing planning on the committee's chosen topic of artificial intelligence and its application in voting administration.",
-        "source": "US Federal Register (Civil Rights Commission)",
-        "sid": "federal-register",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D1",
-          "id": "discrimination-toxicity",
-          "label": "Discrimination & Toxicity",
-          "shortLabel": "Bias & Toxicity",
-          "color": "#f472b6",
-          "causalIntent": "Unintentional / Structural",
-          "timing": "Post-deployment"
-        },
-        "governanceInstrument": "Notice",
-        "verificationStatus": "active"
-      }
-    },
-    {
-      "id": "rss-f7fc8bbcc6dca4925094cfbe6d48089b",
-      "title": "Supporting the UK through the migration to post-quantum cryptography",
-      "url": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
-      "source": "UK NCSC Threat Advisories",
-      "timestamp": "2026-12-16T12:00:00.000Z",
-      "original_post_time": "2026-12-16T12:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-12/GettyImages-1189214568.jpg?itok=Hu0qzdP2",
-          "caption": "Supporting the UK through the migration to post-quantum cryptography (UK NCSC Threat Advisories)"
-        }
-      ],
-      "details": {
-        "summary": "How the NCSC will help organisations renew focus on PQC migration.",
-        "source": "UK NCSC Threat Advisories",
-        "sid": "ncsc-uk",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-12/GettyImages-1189214568.jpg?itok=Hu0qzdP2",
-            "caption": "Supporting the UK through the migration to post-quantum cryptography (UK NCSC Threat Advisories)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-41e1a26b3894e835554e1e17ea69137e",
-      "title": "UN rights chief urges enforceable global rules as AI agents risk ‘covering their tracks’",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169016",
-      "source": "UN Global Tech & Peace",
-      "timestamp": "2026-12-16T12:00:00.000Z",
-      "original_post_time": "2026-12-16T12:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Geneva, Switzerland",
-      "lat": 46.2044,
-      "lon": 6.1432,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/16-12-2026-Adobe-Stock-cyber-crime.jpg/image770x420cropped.jpg",
-          "caption": "UN rights chief urges enforceable global rules as AI agents risk ‘covering their tracks’"
-        },
-        {
-          "type": "image",
-          "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/15-12-2026-UN-GA-artificial-intelligence.jpg/image350x235cropped.jpg",
-          "caption": "UN Global Tech & Peace"
-        }
-      ],
-      "details": {
-        "summary": "As citizens worldwide increasingly turn to protests, advocacy and litigation to address the risks posed by artificial intelligence (AI), tech companies and governments have a duty to listen and respond, UN human rights chief Volker Türk stressed at a forum in Geneva on Wednesday.",
-        "source": "UN Global Tech & Peace",
-        "sid": "un",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/16-12-2026-Adobe-Stock-cyber-crime.jpg/image770x420cropped.jpg",
-            "caption": "UN rights chief urges enforceable global rules as AI agents risk ‘covering their tracks’"
-          },
-          {
-            "type": "image",
-            "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/15-12-2026-UN-GA-artificial-intelligence.jpg/image350x235cropped.jpg",
-            "caption": "UN Global Tech & Peace"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-df9618b2f8b061377ba450e6e0e8f485",
-      "title": "Why the Technical Rules of Telecommunications Matter for Human Rights: Reflections from ITU PP-26",
-      "url": "https://paradigmhq.org/why-the-technical-rules-of-telecommunications-matter-for-human-rights-reflections-from-itu-pp-26/",
-      "source": "Paradigm Initiative Africa",
-      "timestamp": "2026-12-16T11:33:35.000Z",
-      "original_post_time": "2026-12-16T11:33:35.000Z",
-      "category": "Humanitarian",
-      "severity": 2,
-      "location": "Geneva, Switzerland",
-      "lat": 46.2044,
-      "lon": 6.1432,
-      "details": {
-        "summary": "When we talk about digital rights, we usually think of privacy, freedom of expression, online safety and access to information. But many of the decisions that shape these rights are […] La entrada Why the Technical Rules of Telecommunications Matter for Human Rights: Reflections from ITU PP-26 se publicó primero en Paradigm Initiative.",
-        "source": "Paradigm Initiative Africa",
-        "sid": "paradigm-africa",
-        "domainPillar": "Digital Rights & Surveillance",
-        "mitRisk": {
-          "code": "D2",
-          "id": "privacy-security",
-          "label": "Privacy & Security",
-          "shortLabel": "Privacy & Security",
-          "color": "#38bdf8",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": []
-      }
-    },
-    {
-      "id": "95279507a0aec25df77d51408d65c1cf",
-      "title": "U.S. Special Envoy Steve Witkoff and President Trump’s son-in-law Jared Kushner arrived this morning in the Belarusian city of Gomel to oversee the second stage of the largest prisoner-of-war transfer since the start of Russia’s...",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aZHdZbEo1Qm1TdjZhVnVxemdKRl9uQ0lKMWt1MWZxakdfUTc0VWlTZmViN21IbGl6YW1lZWdKYVZrdEFrZmozOHZQV3ZtaTJpOGRrNERYMWZ3LWRrZW5VU0J5aw?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-16T11:31:46.000Z",
-      "original_post_time": "2026-12-16T11:31:46.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "U.S. Special Envoy Steve Witkoff and President Trump’s son-in-law Jared Kushner arrived this morning in the Belarusian city of Gomel to oversee the second stage of the largest prisoner-of-war transfer since the start of Russia’s full-scale invasion of Ukraine. 5",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "e24942b304ebbdb19924f09c33fb0cdd",
-      "title": "Russian attacks kill 15, injure 58 across Ukraine over past day as entire family killed in Kirovohrad Oblast strike",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4rujcu24c2i",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-16T11:31:43.614Z",
-      "original_post_time": "2026-12-16T11:31:43.614Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihz4wbtfqeg4t755vfcaefqgypda7mpuhzhy4uhwv4anngchwyhgi@jpeg",
-          "caption": "Russian attacks kill 15, injure 58 across Ukraine over past day as entire family killed in Kirovohrad Oblast strike"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "sourceChannel": "x_osint",
-        "summary": "Russian forces launched 140 drones, including 75 jet-powered ones, at Ukraine overnight on Dec. 16, the Air Force said. Russian forces also fired Iskander-M/S-400 ballistic missiles, though the Air Fo...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihz4wbtfqeg4t755vfcaefqgypda7mpuhzhy4uhwv4anngchwyhgi@jpeg",
-            "caption": "Russian attacks kill 15, injure 58 across Ukraine over past day as entire family killed in Kirovohrad Oblast strike"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "39e2cb154f3e5ef59f979e591857af71",
-      "title": "Five people have died and 23 others have been hospitalized after consuming hippo meat contaminated with anthrax...",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4rugtbbe52j",
-      "source": "@AP",
-      "timestamp": "2026-12-16T11:30:20.000Z",
-      "original_post_time": "2026-12-16T11:30:20.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Nairobi, Kenya",
-      "lat": -1.2921,
-      "lon": 36.8219,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibmy4xnkyoq7pwtfzudpwp5dxgr26yvjxgnb3p762qwlkywtknaqa@jpeg",
-          "caption": "Anthrax-infected hippo meat kills 5 people and sends 23 others to hospital in Kenya"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "sourceChannel": "x_osint",
-        "summary": "Five people have died and 23 others have been hospitalized after consuming hippo meat contaminated with anthrax in Kenya’s coastal Kilifi County.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibmy4xnkyoq7pwtfzudpwp5dxgr26yvjxgnb3p762qwlkywtknaqa@jpeg",
-            "caption": "Anthrax-infected hippo meat kills 5 people and sends 23 others to hospital in Kenya"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "6af8e83cda01c5a62d8306a9dd394e91",
-      "title": "Zelensky arrives in Paris to meet Macron after G20 summit",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4ruamfig22i",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-16T11:26:51.633Z",
-      "original_post_time": "2026-12-16T11:26:51.633Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Paris, France",
-      "lat": 48.8566,
-      "lon": 2.3522,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigor6onutqbpqw4u6wqnirczahpzofofpjfla3utg6uv3sv7ljxii@jpeg",
-          "caption": "Zelensky arrives in Paris to meet Macron after G20 summit"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "sourceChannel": "x_osint",
-        "summary": "⚡️Zelensky arrives in Paris to meet Macron after G20 summit. France is also hosting a meeting of Ukraine's ballistic missile defense coalition, a group of about a dozen countries working to bolster Ukrainian and European air defense capabilities.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigor6onutqbpqw4u6wqnirczahpzofofpjfla3utg6uv3sv7ljxii@jpeg",
-            "caption": "Zelensky arrives in Paris to meet Macron after G20 summit"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "6a78c5c5099585f802edaa8845f9ea86",
-      "title": "Footage of Ukrainian forces launching a salvo of FP-5 Flamingo cruise missiles at Russia’s Perm Gunpowder Plant overnight.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBtT0FBTF9QdXBOc2Q2WGNVOTczSVpaVUpTMzE4dGJ1Ykw3REtqdm5PZVFfUHlSeTNoZHhucEpzTmp2ZkhNd0NCeEpDZURQdlh3OTc4bzlUZlZfLUgxRk0tTW1TaW00UQ?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-16T11:21:35.000Z",
-      "original_post_time": "2026-12-16T11:21:35.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "At least one Flamingo penetrated nearly 1500 km of Russian airspace to successfully hit the plant, setting it on fire.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "d6227e51758d98359c506027ff7741bb",
-      "title": "🔴🇮🇷🇺🇸NOW: Initial reports of a violent explosion heard near Bubiyan Island, Kuwait.",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5NUWxYLXBzZTg4azlhdDRoVTltRk1fSmNtaVNsVE9LWDVBcUxRZDBRUWpMUU84bUF0RUVWUjRmSndFQ1NCaXZyMzVVMkJ6WEFvZHNYTDV5cGc0aUROM183MEJWRWNTYUEtMzJzOE1R?oc=5",
-      "source": "@BeamTracker_",
-      "timestamp": "2026-12-16T11:21:28.000Z",
-      "original_post_time": "2026-12-16T11:21:28.000Z",
-      "category": "Surveillance",
-      "severity": 2,
-      "location": "Kuwait City, Kuwait",
-      "lat": 29.3759,
-      "lon": 47.9774,
-      "details": {
-        "source": "@BeamTracker_",
-        "socialHandle": "@BeamTracker_",
-        "sourceChannel": "x_osint",
-        "summary": "🔴🇮🇷🇺🇸NOW: Initial reports of a violent explosion heard near Bubiyan Island, Kuwait. The cause is currently unclear.",
-        "media": [],
-        "domainPillar": "Surveillance Intelligence"
-      }
-    },
-    {
-      "id": "1f13e68d16243ee81226cf39c1053922",
-      "title": "BREAKING: Large update on Ukraine peace negotiations has been revealed: -The Kremlin is expected to drop demands on reducing the size of the Ukrainian military and deployment of foreign troops in Ukraine the first major concession made.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9SdkN6RFVBcE1ob0U2S2dxWTB1YXlnY0NsRk41ZkZmdWhlR2k3YUotWGdab0dZeVFVYmFsekZGUV9sa2FwYzM0VzA5SUtXS05GbWd0cENMeHp2NW8wSlZqTllB?oc=5",
-      "source": "@WarMonitor3",
-      "timestamp": "2026-12-16T11:14:25.000Z",
-      "original_post_time": "2026-12-16T11:14:25.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@WarMonitor3",
-        "socialHandle": "@WarMonitor3",
-        "sourceChannel": "x_osint",
-        "summary": "BREAKING: Large update on Ukraine peace negotiations has been revealed: -The Kremlin is expected to drop demands on reducing the size of the Ukrainian military and deployment of foreign troops in Ukraine the first major concession made. -The proviso is",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "d894fc39b71468639c64850d09985733",
-      "title": "A woman stands on the balcony of a burning apartment in Kharkiv on Dec. 16 after a Russian Shahed drone struck a...",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4rtcwbgq22i",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-16T11:10:15.353Z",
-      "original_post_time": "2026-12-16T11:10:15.353Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kharkiv, Ukraine",
-      "lat": 49.9935,
-      "lon": 36.2304,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3Ayazbevg3wkzp5llnzb44tqgh/bafkreiatjgamlmk4ipmr2nahfqdsv2beh6jxh3vurq37y4yizaar4e2paa/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3Ayazbevg3wkzp5llnzb44tqgh/bafkreiatjgamlmk4ipmr2nahfqdsv2beh6jxh3vurq37y4yizaar4e2paa/thumbnail.jpg",
-          "caption": "@KyivIndependent video clip"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "sourceChannel": "x_osint",
-        "summary": "A woman stands on the balcony of a burning apartment in Kharkiv on Dec. 16 after a Russian Shahed drone struck a residential high-rise, as rescuers work to save her.",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3Ayazbevg3wkzp5llnzb44tqgh/bafkreiatjgamlmk4ipmr2nahfqdsv2beh6jxh3vurq37y4yizaar4e2paa/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3Ayazbevg3wkzp5llnzb44tqgh/bafkreiatjgamlmk4ipmr2nahfqdsv2beh6jxh3vurq37y4yizaar4e2paa/thumbnail.jpg",
-            "caption": "@KyivIndependent video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-df449aa4e5c682b1dd09cf70ee0ce72f",
-      "title": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language",
-      "url": "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language",
-      "source": "The Guardian AI & Society",
-      "timestamp": "2026-12-16T11:08:31.000Z",
-      "original_post_time": "2026-12-16T11:08:31.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/675d5abdec6b3c036e504e7b9fec32795c22ccf4/53_0_425_340/master/425.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e44299b7f697b504df0ae4770c4c1a25",
-          "caption": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language (The Guardian AI & Society)"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/675d5abdec6b3c036e504e7b9fec32795c22ccf4/53_0_425_340/master/425.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&s=e6e9131db1ba91ac7b79c4c6d87f524a",
-          "caption": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language (The Guardian AI & Society)"
-        }
-      ],
-      "details": {
-        "summary": "Team behind 100 new AI-related signs hope they will give deaf people greater ability to discuss the technology “Deepfake”, “AI slop” and “machine learning” have been added as terms to British Sign Language, which has been updated with 100 new AI-related words and phrases. Previously, users of BSL had to fingerspell these terms, letter by letter. A group of deaf teachers, sign…",
-        "source": "The Guardian AI & Society",
-        "sid": "guardian-ai",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D3",
-          "id": "misinformation",
-          "label": "Misinformation & Synthetic Media",
-          "shortLabel": "Synthetic / Disinfo",
-          "color": "#fb923c",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/675d5abdec6b3c036e504e7b9fec32795c22ccf4/53_0_425_340/master/425.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e44299b7f697b504df0ae4770c4c1a25",
-            "caption": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language (The Guardian AI & Society)"
-          },
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/675d5abdec6b3c036e504e7b9fec32795c22ccf4/53_0_425_340/master/425.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&s=e6e9131db1ba91ac7b79c4c6d87f524a",
-            "caption": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language (The Guardian AI & Society)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "c6e249277c9ed284edd2c3218cdc7cf5",
-      "title": "⚡️BREAKING: The US has restarted production of MQ-9 Reaper drones following its shutdown in 2025 Over 50 MQ-9s have been shot down during the Middle East regional war This indicates that the stocks of MQ-9 drones are critically low",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUdENvQkhpM3FVU0RGeW9FNEdpOVh2eHlWejJqWjlzY0Nyc0Z6bUZYNlFKejVTeF9LcmRxYk5QT0xSWFh0R0NzM1NxdE5iVjhGb05tN3hXYmtkaXF4Q1hqam9rS3M?oc=5",
-      "source": "@IranObserver0",
-      "timestamp": "2026-12-16T11:00:04.000Z",
-      "original_post_time": "2026-12-16T11:00:04.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@IranObserver0",
-        "socialHandle": "@IranObserver0",
-        "sourceChannel": "x_osint",
-        "summary": "⚡️BREAKING: The US has restarted production of MQ-9 Reaper drones following its shutdown in 2025 Over 50 MQ-9s have been shot down during the Middle East regional war This indicates that the stocks of MQ-9 drones are critically low Reported via @IranObserver0 in United States.",
-        "media": [],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "rss-13d685eed5052814bae57232710ce99b",
-      "title": "Jensen Huang admits to yet more affairs: Are Nvidia’s troubles mounting?",
-      "url": "https://www.aljazeera.com/news/2026/12/16/jensen-huang-admits-to-yet-more-affairs-are-nvidias-troubles-mounting?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-16T10:50:06.000Z",
-      "original_post_time": "2026-12-16T10:50:06.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "Taipei, Taiwan",
-      "lat": 25.033,
-      "lon": 121.5654,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/getty_6af0e9130e-1794173203.jpg?resize=1920%2C1440",
-          "caption": "Jensen Huang admits to yet more affairs: Are Nvidia’s troubles mounting? (Al Jazeera Tech Wire)"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/getty_6af0e9130e-1794173203.jpg?resize=770%2C513&quality=80",
-          "caption": "Al Jazeera Tech Wire"
-        }
-      ],
-      "details": {
-        "summary": "The Nvidia CEO has admitted to having a sexual relationship with a woman in Taiwan and at least one other foreign woman.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/getty_6af0e9130e-1794173203.jpg?resize=1920%2C1440",
-            "caption": "Jensen Huang admits to yet more affairs: Are Nvidia’s troubles mounting? (Al Jazeera Tech Wire)"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/getty_6af0e9130e-1794173203.jpg?resize=770%2C513&quality=80",
-            "caption": "Al Jazeera Tech Wire"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-0dfc41fddb949fd0d5970d1ada23d905",
-      "title": "‘Stupid chip’: Trump marvels at Anthropic’s rise at G20 dinner with Xi",
-      "url": "https://www.scmp.com/tech/big-tech/article/3378338/stupid-chip-trump-marvels-anthropics-rise-g20-dinner-xi",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-16T10:37:15.000Z",
-      "original_post_time": "2026-12-16T10:37:15.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/16/3e4e486c-ef43-4d28-ab8e-4c6458d6da69_72818461.jpg",
-          "caption": "‘Stupid chip’: Trump marvels at Anthropic’s rise at G20 dinner with Xi"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/16/3e4e486c-ef43-4d28-ab8e-4c6458d6da69_72818461.jpg?itok=LS5My9aW&v=1797417429",
-          "caption": "‘Stupid chip’: Trump marvels at Anthropic’s rise at G20 dinner with Xi (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "US President Donald Trump poked fun at Silicon Valley’s billionaires during a Group of 20 dinner attended by President Xi Jinping at Mar-a-Lago, Florida, singling out Anthropic CEO Dario Amodei and the astronomical fortunes made in the artificial intelligence boom. Trump contrasted his own real estate career with the vast fortunes generated by AI, an area in which the United…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/16/3e4e486c-ef43-4d28-ab8e-4c6458d6da69_72818461.jpg",
-            "caption": "‘Stupid chip’: Trump marvels at Anthropic’s rise at G20 dinner with Xi"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/16/3e4e486c-ef43-4d28-ab8e-4c6458d6da69_72818461.jpg?itok=LS5My9aW&v=1797417429",
-            "caption": "‘Stupid chip’: Trump marvels at Anthropic’s rise at G20 dinner with Xi (South China Morning Post Tech)"
-          }
-        ]
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "938a0448a04e9e2d7117777e08aec365",
+      "title": "US Senate passes new chip export controls",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "TechCrunch AI",
+      "sid": "techcrunch-ai",
+      "location": "Washington D.C., USA",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-20T21:05:06.000Z",
+      "summary": "The House could take up the bill on Monday."
+    },
     {
       "id": "a6fb8d09a3a773498e33f54d20f53546",
       "title": "US Senate passes chip export restrictions in wake of Nvidia scandal",
@@ -27760,32 +27756,6 @@
       "isAcademic": false,
       "published_at": "2026-12-16T15:00:10.000Z",
       "summary": "As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container hardening can help teams prioritize remediation. [...]"
-    },
-    {
-      "id": "37f380ac7c3fc94ec4877371f7259c02",
-      "title": "GSE Announces Black Sea Seabed Survey Tender",
-      "url": "https://subtelforum.com/gse-black-sea-seabed-survey-tender/",
-      "source": "Submarine Telecoms Forum",
-      "sid": "subtelforum",
-      "location": "Tbilisi, Georgia",
-      "latitude": 41.7151,
-      "longitude": 44.8271,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 2,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-16T15:00:00.000Z",
-      "summary": "GSE Announces Black Sea Seabed Survey Tender SubTel Forum StaffDecember 15, 2026 Submarine cable on the seabed, shown for illustration. Image: iStock. Georgian State Electrosystem (GSE) has announced an international tender to survey the Black Sea seabed for a proposed electricity link between Georgia and Europe. Georgian Public Broadcaster (1TV) reported the announcement on…"
     }
   ]
 }
