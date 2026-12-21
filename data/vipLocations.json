@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-20T23:37:34.584Z",
+  "updatedAt": "2026-12-21T05:46:12.656Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 30,
-  "verifiedTravelCount": 7,
+  "confirmedCount": 28,
+  "verifiedTravelCount": 6,
   "items": [
     {
       "id": "vip-us",
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-20T22:13:03.000Z",
       "reportedAt": "2026-12-20T22:13:03.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.199Z"
+      "verifiedAt": "2026-12-21T05:46:06.626Z"
     },
     {
       "id": "vip-uk",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 51.5034,
       "lon": -0.1276,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 15 December (base: 10 Downing Street).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 17 December (base: 10 Downing Street).",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "GOV.UK",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeEhFT19OTGFnZmZwMEtoVWl5eWxHNzVfZk5sQktNTEoxZXV6WGhqRVB1WjJCeUlxUFByTlRWR1Z2S1M0YXU0b08yUV9wRnpUQUgzbGx5WGFoRGo2b0R6c3hyTTYtRUNWdDZ6ZjdQTURRQU41VHVhWmZGekIwWmRsQUctNjVHSTV2bDF4ejdyNHBycjg?oc=5",
-      "headline": "Cabinet Office - The Rt Hon Andy Burnham MP Hospitality - November 2026",
-      "evidenceSummary": "GOV.UK release (15 Dec): Cabinet Office - The Rt Hon Andy Burnham MP Hospitality - November 2026.",
+      "sourceType": "News",
+      "sourceName": "Semafor",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZjFadUZEU25wTzhRYlR2cVlwR1kxQVl4WDhhdWE2T29rTjVOX0pYdGlpdUlvaDdocmJNRlAxb0V0WWtYVDNLOFNBeW45Nm15NmtWRFhGRzNodm1feTAyVEdMVW45QktsNGRaMGh6aUxxUVh1RTdqNm8telhCelYzZ1hiVnFOWU1fQ001aEt4UTZEdEM1bVBoRGVoelBNTnptb1BmSXBwUlMtcjcyRlZ2SHZR?oc=5",
+      "headline": "UK Prime Minister Andy Burnham unveils plan to abolish House of Lords",
+      "evidenceSummary": "Semafor report (17 Dec): UK Prime Minister Andy Burnham unveils plan to abolish House of Lords.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-15T22:38:11.000Z",
-      "reportedAt": "2026-12-15T22:38:11.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.243Z"
+      "confirmedAt": "2026-12-17T22:34:00.000Z",
+      "reportedAt": "2026-12-17T22:34:00.000Z",
+      "verifiedAt": "2026-12-21T05:46:06.660Z"
     },
     {
       "id": "vip-fr",
@@ -87,7 +87,7 @@
       "lat": 48.8566,
       "lon": 2.3522,
       "lastSeenText": "Last seen in talks in Paris, France on 16 December; city-level location (event time unspecified).",
-      "nextScheduledText": "Next: Reported schedule (20 December) — French President Macron to visit Lebanon for talks with top officials",
+      "nextScheduledText": "Next: Reported schedule (20 December) — Macron expected to visit French UN peacekeepers in Lebanon on Monday",
       "sourceType": "News",
       "sourceName": "The Kyiv Independent",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMGpzQ1M1Zzc3MTlhbVRlV3lpSHJSR1Mzdk1iaGhzVzNGR1JScFFVZS1xeHR1V3Y5M0JheW5aeVdRUFo0MFhwZXFqUlhuV0FsYWI5MjJoSzhhbktBN0RQc1RIcWNqVHZNQThEV0Z3Z1d0Q3Fud2dTVHJJeGFTLVZLQkwydWR1X2hGNy1BRFc3cw?oc=5",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T11:24:50.000Z",
       "reportedAt": "2026-12-16T11:24:50.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.246Z"
+      "verifiedAt": "2026-12-21T05:46:06.662Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T15:11:00.000Z",
       "reportedAt": "2026-12-15T15:11:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.247Z"
+      "verifiedAt": "2026-12-21T05:46:06.663Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-20T11:48:14.000Z",
       "reportedAt": "2026-12-20T11:48:14.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.249Z"
+      "verifiedAt": "2026-12-21T05:46:06.664Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "High",
       "confirmedAt": "2026-12-18T07:15:13.000Z",
       "reportedAt": "2026-12-18T07:15:13.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.251Z"
+      "verifiedAt": "2026-12-21T05:46:06.665Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T05:00:00.000Z",
       "reportedAt": "2026-12-16T05:00:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.863Z"
+      "verifiedAt": "2026-12-21T05:46:07.337Z"
     },
     {
       "id": "vip-ru",
@@ -237,21 +237,21 @@
       "cityCountry": "Moscow, Russia",
       "displayLocation": "The Kremlin, Moscow, Russia",
       "locationName": "The Kremlin, Moscow, Russia",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 55.752,
       "lon": 37.6175,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 16 December (base: The Kremlin).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "Президент России",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBLQTcxQzhub0ZrRlQ4MEJ2NGpfSEhHc1E1cGRvRUhsbVNCcjVwWlVJcmZhbHhGVDk0d3J3amZrS1ltRTFtckFMdm1HODdaTzR2SW5rQnppWkR0MUxsYi01QzdOdw?oc=5",
-      "headline": "Vladimir Putin had a telephone conversation with Georgy Kamanin",
-      "evidenceSummary": "Президент России release (16 Dec): Vladimir Putin had a telephone conversation with Georgy Kamanin.",
+      "sourceType": "Default",
+      "sourceName": "en.kremlin.ru",
+      "sourceUrl": "http://en.kremlin.ru/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-16T14:34:11.000Z",
-      "reportedAt": "2026-12-16T14:34:11.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.881Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-21T05:46:07.349Z",
+      "verifiedAt": "2026-12-21T05:46:07.349Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "High",
       "confirmedAt": "2026-12-17T07:09:00.000Z",
       "reportedAt": "2026-12-17T07:09:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.889Z"
+      "verifiedAt": "2026-12-21T05:46:07.357Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T10:05:00.000Z",
       "reportedAt": "2026-12-18T10:05:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.898Z"
+      "verifiedAt": "2026-12-21T05:46:07.362Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T10:53:00.000Z",
       "reportedAt": "2026-12-16T10:53:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:29.904Z"
+      "verifiedAt": "2026-12-21T05:46:07.367Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:29.914Z",
-      "verifiedAt": "2026-12-20T23:37:29.914Z"
+      "reportedAt": "2026-12-21T05:46:07.374Z",
+      "verifiedAt": "2026-12-21T05:46:07.374Z"
     },
     {
       "id": "vip-ca",
@@ -388,25 +388,25 @@
       "country": "Canada",
       "countryCode": "ca",
       "seatVenue": "Office of the Prime Minister",
-      "venueName": "European Council (Europa Building)",
-      "cityCountry": "Brussels, Belgium",
-      "displayLocation": "European Council (Europa Building), Brussels, Belgium",
-      "locationName": "European Council (Europa Building), Brussels, Belgium",
+      "venueName": "Mar-a-Lago",
+      "cityCountry": "Palm Beach, Florida, USA",
+      "displayLocation": "Mar-a-Lago, Palm Beach, Florida, USA",
+      "locationName": "Mar-a-Lago, Palm Beach, Florida, USA",
       "locationPrecision": "venue",
       "locationMode": "verified_travel",
-      "lat": 50.8424,
-      "lon": 4.3812,
-      "lastSeenText": "Last seen at European Council (Europa Building) on 14 December; event time unspecified.",
+      "lat": 26.6771,
+      "lon": -80.037,
+      "lastSeenText": "Last seen at Mar-a-Lago on 14 December; event time unspecified.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "Prime Minister of Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbVU3Y3ZaRlQ2SmdqcWJYM3JxLVBHVEw5UWdsdS13TWVpazlkZnlnYkVHRnZWdmFqS01Bcy1EUWV1Y1U4UXJ0dDVZRGlmVFpEUXZxcjBKMTB3X25RYjJCbEZBQm9FVU5hRDgtTU80T1dVUU54NGZlODlpSG52MjRxWlJLQzJCRi1zRWQ5VmNzNWt0cEtuRi1zSEY3UEVDQlZTNUZLVFV2Q1pTQlFfRFRMSzJmdHBvb2otMmsyOWZn?oc=5",
-      "headline": "Prime Minister Carney meets with European Council President António Costa and European Commission President Ursula von der Leyen",
-      "evidenceSummary": "Prime Minister of Canada release (14 Dec): Prime Minister Carney meets with European Council President António Costa and European Commission President Ursula von der Leyen.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-14T22:45:00.000Z",
-      "reportedAt": "2026-12-14T22:45:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.378Z"
+      "sourceType": "News",
+      "sourceName": "Politico",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwLUdzY084MTRfREJsRll6Wk1rb0NWMmhLNGxDVmtRU0tXVFFsYlpmTFhyc09JRTRsYWFUUGE1Q1o3aEVORDUwSnZxWU9kWnl1bDQtOFlpSGNLc0IzbWxXaFF3Uk1raHNNQXRNeFVOa0VJdHV2bE1FZktfUU9uZw?oc=5",
+      "headline": "Carney heads to Mar-a-Lago, where Trump first floated a 51st state",
+      "evidenceSummary": "Politico report (14 Dec): Carney heads to Mar-a-Lago, where Trump first floated a 51st state.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-14T10:55:00.000Z",
+      "reportedAt": "2026-12-14T10:55:00.000Z",
+      "verifiedAt": "2026-12-21T05:46:07.901Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T23:32:36.000Z",
       "reportedAt": "2026-12-16T23:32:36.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.383Z"
+      "verifiedAt": "2026-12-21T05:46:07.909Z"
     },
     {
       "id": "vip-ua",
@@ -450,25 +450,25 @@
       "country": "Ukraine",
       "countryCode": "ua",
       "seatVenue": "Bankova Street (Presidential Office)",
-      "venueName": "European Council (Europa Building)",
-      "cityCountry": "Brussels, Belgium",
-      "displayLocation": "European Council (Europa Building), Brussels, Belgium",
-      "locationName": "European Council (Europa Building), Brussels, Belgium",
-      "locationPrecision": "venue",
-      "locationMode": "verified_travel",
-      "lat": 50.8424,
-      "lon": 4.3812,
-      "lastSeenText": "Last seen at European Council (Europa Building) on 15 December; event time unspecified.",
+      "venueName": "Bankova Street (Presidential Office)",
+      "cityCountry": "Kyiv, Ukraine",
+      "displayLocation": "Bankova Street (Presidential Office), Kyiv, Ukraine",
+      "locationName": "Bankova Street (Presidential Office), Kyiv, Ukraine",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
+      "lat": 50.4443,
+      "lon": 30.529,
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 16 December (base: Bankova Street (Presidential Office)).",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "France 24",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOaHd1bzk3dGM4OTZiakE2dF9yN1ExWk9nd3pmSDVQOHU2ZW11cVVCcXBjbG9tdlYxSFU5blVsaUsxNkFYUTZxd3E0dHBjdzlNeDNmX2xKMC16V2o0Q2ozMk1sckxJRmRMbmltZUl6c04wOVBRTkYtWVY0QkNxMENGYk96T1dTM3RDV3dTc2Z6Q0ZOLTNPMG5DRW52TmtiVExUZFVkVlJPV1dZRzNYMzRkUDlSY2xkSEwxMzZuMjBqX3QxeGRZcjhzb0JuNE4?oc=5",
-      "headline": "Zelensky joins EU leaders in Brussels summit show of support after G20 snub",
-      "evidenceSummary": "France 24 report (15 Dec): Zelensky joins EU leaders in Brussels summit show of support after G20 snub.",
+      "sourceType": "Official",
+      "sourceName": "Офіційне інтернет-представництво Президента України",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSTc0RmRLNU5DVmJ5VkJJRGVUdkhMRVlwQ0N4bnZHOHpXOUZORmJVRi1GYmFEcXpnMXMzTjN1N0ZRd3JUbWVRQXVNX2d5OG80ZzdKdkZIMHRkU1ZtTk9LWDdnQ3NQdFFQTzhXM2x1MWJwV1o5VlZnSXdhb1dkaDVlQVl3aE5oUkJDWExHTVZUdGpRZDlaUmJja2lUUzJtdkpyQmt6aEVDTQ?oc=5",
+      "headline": "Volodymyr Zelenskyy and Emmanuel Macron Discussed the Outcomes of the G20 Summit and the Opening of Negotiating Clusters for EU Accession — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
+      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (16 Dec): Volodymyr Zelenskyy and Emmanuel Macron Discussed the Outcomes of the G20 Summit and the Opening of Negotiating Clusters for EU Accession — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-15T23:02:00.000Z",
-      "reportedAt": "2026-12-15T23:02:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.387Z"
+      "confirmedAt": "2026-12-16T12:40:00.000Z",
+      "reportedAt": "2026-12-16T12:40:00.000Z",
+      "verifiedAt": "2026-12-21T05:46:07.956Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-20T18:17:54.000Z",
       "reportedAt": "2026-12-20T18:17:54.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.393Z"
+      "verifiedAt": "2026-12-21T05:46:07.967Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T09:10:23.000Z",
       "reportedAt": "2026-12-18T09:10:23.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.420Z"
+      "verifiedAt": "2026-12-21T05:46:07.975Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-20T18:08:09.000Z",
       "reportedAt": "2026-12-20T18:08:09.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.441Z"
+      "verifiedAt": "2026-12-21T05:46:08.000Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-15T11:35:39.000Z",
       "reportedAt": "2026-12-15T11:35:39.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.840Z"
+      "verifiedAt": "2026-12-21T05:46:08.431Z"
     },
     {
       "id": "vip-tr",
@@ -609,21 +609,21 @@
       "cityCountry": "Ankara, Türkiye",
       "displayLocation": "Presidential Complex (Beştepe), Ankara, Türkiye",
       "locationName": "Presidential Complex (Beştepe), Ankara, Türkiye",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 39.931,
       "lon": 32.7995,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 14 December (base: Presidential Complex (Beştepe)).",
-      "nextScheduledText": "Next: Reported schedule (17 December) — Erdoğan set to visit İzmir, announce investment plans",
-      "sourceType": "News",
-      "sourceName": "The Hill",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaG10VGc0cTduRlU3YkcxVHMzbVVGWmpiU0xRZUpGb2s5ZXhCSGRRT1BGcGRuaFFXRk40V1VzYjR1WDFuQ1VsSE5XQ3RkcjVOeTB1OXlGaEc5SXdwbmdaQzFWZUp2QTNzM2NoQlNObVI5TWRjbFZEMG5ZY09HdzJfai10eVQ0bGdtMERqdWFVRXlsck5nSWVJMmFWMkxta2c4eFU3ODVUNXlmRFg4WmEwS3V3VEtjSHYw0gG-AUFVX3lxTFA3VURLRmlxeWx3TGxHOHcyQm9FTTl2c3U3R2JtZUNPY0N1WnZmaXZwQkZvWEVwV1IyRWxpSng0WDFuNnFaWTdaV0ZUTkUwSFg4bEgxUjlkdE83dXdYcXF4WDRUY1BSeHJNRU5ybm5kZ1A1MGFKNXlyVEFFUF9heE9jQnpTRzFQRTFTcy0yeGVZOGJPWENHUDhxVjV0bUR4NFlVamRHV0gzNk1BZjZfVlNyU09uNkY1V01ldzZ1RXc?oc=5",
-      "headline": "Trump meets with Erdoğan, Lâm, Modi on sidelines of G20",
-      "evidenceSummary": "The Hill report (14 Dec): Trump meets with Erdoğan, Lâm, Modi on sidelines of G20.",
+      "lastSeenText": "Unable to determine current location.",
+      "nextScheduledText": null,
+      "sourceType": "Default",
+      "sourceName": "tccb.gov.tr",
+      "sourceUrl": "https://www.tccb.gov.tr/en/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-14T18:51:00.000Z",
-      "reportedAt": "2026-12-14T18:51:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.844Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-21T05:46:08.458Z",
+      "verifiedAt": "2026-12-21T05:46:08.458Z"
     },
     {
       "id": "vip-br",
@@ -654,7 +654,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-16T02:45:00.000Z",
       "reportedAt": "2026-12-16T02:45:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.864Z"
+      "verifiedAt": "2026-12-21T05:46:08.478Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T09:38:00.000Z",
       "reportedAt": "2026-12-16T09:38:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.870Z"
+      "verifiedAt": "2026-12-21T05:46:08.525Z"
     },
     {
       "id": "vip-ar",
@@ -709,14 +709,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 16 December (base: Casa Rosada).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1hRTXlLTjQzSC1uM25ITTIzWHhHWjdodWNmbk5aUzk2ZTRPRHFXV3RBczdaamlJQlczU1RRX0o2LThGd0dUa2FtNHBCMU9HaWJEWmY0NnV1SGxrQUEyY3VnbHNlRXBnZm5fcnR6LVVNTHF3YkExVW9aWFNoM1dPN1JNdG1QUGlQcXhpREF1V1k3WktfTEMwZDcwTjhaNS0yaXppY0Z1WDAyR29PaGhYR3hyUQ?oc=5",
-      "headline": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
-      "evidenceSummary": "Bloomberg.com report (16 Dec): ‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOR1RqLWpiWEJPT01QcGxpeU8yNmZURmJQM1JoRU1mRFQ5d1B4RThoVXV4RHdOY0RweU9fTklueWFPTGxPVUFOZEZ0NnNlUGhjYnJjOGM5UzYxa3YwYkhRU3BBR09BUkttVjREcG40clFoREYwc0JGeDNGYXB1LW8zLWtDb3pMNXVfTDNXR1BmQWpQNndaS1NFVDMzQWVxOUh2bVFLZXU2QUZhU1BVdGZz?oc=5",
+      "headline": "Argentina's Congress scraps presidential primaries in win for Milei",
+      "evidenceSummary": "Reuters report (16 Dec): Argentina's Congress scraps presidential primaries in win for Milei.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-16T17:36:35.000Z",
-      "reportedAt": "2026-12-16T17:36:35.000Z",
-      "verifiedAt": "2026-12-20T23:37:30.914Z"
+      "confirmedAt": "2026-12-16T21:45:43.000Z",
+      "reportedAt": "2026-12-16T21:45:43.000Z",
+      "verifiedAt": "2026-12-21T05:46:08.540Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:30.923Z",
-      "verifiedAt": "2026-12-20T23:37:30.923Z"
+      "reportedAt": "2026-12-21T05:46:08.575Z",
+      "verifiedAt": "2026-12-21T05:46:08.575Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:31.231Z",
-      "verifiedAt": "2026-12-20T23:37:31.231Z"
+      "reportedAt": "2026-12-21T05:46:08.886Z",
+      "verifiedAt": "2026-12-21T05:46:08.886Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T12:00:00.000Z",
       "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:31.287Z"
+      "verifiedAt": "2026-12-21T05:46:08.899Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-19T10:43:27.000Z",
       "reportedAt": "2026-12-19T10:43:27.000Z",
-      "verifiedAt": "2026-12-20T23:37:31.297Z"
+      "verifiedAt": "2026-12-21T05:46:08.919Z"
     },
     {
       "id": "vip-eg",
@@ -861,17 +861,17 @@
       "locationMode": "verified_travel",
       "lat": 25.7617,
       "lon": -80.1918,
-      "lastSeenText": "Last seen arriving in Miami, USA on 14 December; city-level location (event time unspecified).",
+      "lastSeenText": "Last seen in talks in Miami, USA on 14 December; city-level location (event time unspecified).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "الموقع الرسمي لرئاسة الجمهورية",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOc2cxY2R1RlRjWDVRN04xQkRmalZybjNVdkViYjNlWElyRXREaGxNWjlaQlNlcE5qWU5FRHRzN2c3RmZOMHpUVVlUdmFuM1VPTjdtcFctWG1pS054RF9pYlhndnFWOU5hT2hWaEt5Q1Bnc1lEdzdGeDF5UnhBNFpJSml0SWlvUnd4UlItR25rRGxub2dzVG9IRnBGMFJHSk5pUHBRYVA2b2Z4Rkp5T2NWQjZDNHhhQk9kaGxuR2Y0R1NycUFGMm1rV1pDbExsdm5hWTBBQ0JkTFF1TDh0ZDJvMERVQS05dHQyRjd2X0xaY3lIRGVVQW02NHZZUnZ6RHpZQXc?oc=5",
-      "headline": "President El-Sisi Arrives in Miami to Participate in the G20 Summit",
-      "evidenceSummary": "الموقع الرسمي لرئاسة الجمهورية release (14 Dec): President El-Sisi Arrives in Miami to Participate in the G20 Summit.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQU2dvQm1HSy1ncDZIZXFza2E5enRHTDNQd1l4R0tKSHlUOF9QNkZxUjYxSFVjTzVkYzlYWk8teGZuLVpzaWlsTXliVmdwUThUcDR5NFJod0R6ZTZRSWItd1FVSWx6THJySTYzSTdoamMxcjJITU1EdFZfX01iQlpJZTIyYk4wR3Z5NnN3b3VMVVQ1MmNyXzNUSms3TVY4UFVWclRlbm5TMTVnZ2Q4aHlNM1JjUzF1Vm0xMmVJbnRQMGMzOEdoR0lHSFlkemE5RXZUY1plLW1mV2d1MXJtTmhWU2hMWmVQajNYenhMZlhIWUE4T0xyWENrMkstX2lPYTRkQlhoeQ?oc=5",
+      "headline": "President El-Sisi Meets World Leaders on Sidelines of G20 Summit in Miami, Florida",
+      "evidenceSummary": "الموقع الرسمي لرئاسة الجمهورية release (14 Dec): President El-Sisi Meets World Leaders on Sidelines of G20 Summit in Miami, Florida.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-14T03:05:00.000Z",
-      "reportedAt": "2026-12-14T03:05:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:31.304Z"
+      "confirmedAt": "2026-12-14T18:46:00.000Z",
+      "reportedAt": "2026-12-14T18:46:00.000Z",
+      "verifiedAt": "2026-12-21T05:46:08.927Z"
     },
     {
       "id": "vip-ke",
@@ -888,21 +888,21 @@
       "cityCountry": "Nairobi, Kenya",
       "displayLocation": "State House, Nairobi, Kenya",
       "locationName": "State House, Nairobi, Kenya",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": -1.2921,
       "lon": 36.8219,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 15 December (base: State House).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Daily Nation",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZWFMbG1icWlDalNfZUQ4SnpsY0QwUjJhcDZUNWlGUWsxZkxZNkx6WGV2eGpqV2k4OXVSM3NRbGg0SXU3MXI5emhOVkI1QWVIa1RmS1M2aWl5ZXVIOXZlU2xlTWRGSldxMHRUTnU4NzliamNVWDE1a3RoYi1RRXYzZ09KSTc4aFcxQU1pWlVCYTZTS1lsUERzTUtWVFhBRDhsMC1ZemZwS1V0WTR5VWlkOUtyT0E?oc=5",
-      "headline": "Ruto calls on G20 to invest in Africa as Kenya signs deal with US",
-      "evidenceSummary": "Daily Nation report (15 Dec): Ruto calls on G20 to invest in Africa as Kenya signs deal with US.",
+      "sourceType": "Default",
+      "sourceName": "president.go.ke",
+      "sourceUrl": "https://www.president.go.ke/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-15T13:35:19.000Z",
-      "reportedAt": "2026-12-15T13:35:19.000Z",
-      "verifiedAt": "2026-12-20T23:37:31.357Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-21T05:46:09.060Z",
+      "verifiedAt": "2026-12-21T05:46:09.060Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T04:20:09.000Z",
       "reportedAt": "2026-12-16T04:20:09.000Z",
-      "verifiedAt": "2026-12-20T23:37:31.461Z"
+      "verifiedAt": "2026-12-21T05:46:09.120Z"
     },
     {
       "id": "vip-rw",
@@ -961,10 +961,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ0lyNVpNU0dPRC1vSEliWHhSdmE1MjZ2M09sSnl6RFg1d1U0bWtNSGVNYm5reGd4eTI5QW1yMjlLZnpsSFFHWkNfMk1POHFxNkYtMHBoMVd5RThXVnFIMlBNN21RVG5jM0w4ay1ocHAySExOSExiSVROamVkNk5Cb2hyX1FPLXVsZEo4aHduRUkyNVdvbF83d1ZzWVR2MDZaTVdSblFSMA?oc=5",
       "headline": "President Kagame in conversation with H.R. McMaster",
       "evidenceSummary": "Embassy of Rwanda in USA release (18 Dec): President Kagame in conversation with H.R. McMaster.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-18T01:53:52.000Z",
       "reportedAt": "2026-12-18T01:53:52.000Z",
-      "verifiedAt": "2026-12-20T23:37:31.693Z"
+      "verifiedAt": "2026-12-21T05:46:09.237Z"
     },
     {
       "id": "vip-id",
@@ -994,8 +994,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:31.766Z",
-      "verifiedAt": "2026-12-20T23:37:31.766Z"
+      "reportedAt": "2026-12-21T05:46:09.446Z",
+      "verifiedAt": "2026-12-21T05:46:09.446Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:31.769Z",
-      "verifiedAt": "2026-12-20T23:37:31.769Z"
+      "reportedAt": "2026-12-21T05:46:09.458Z",
+      "verifiedAt": "2026-12-21T05:46:09.458Z"
     },
     {
       "id": "vip-my",
@@ -1043,21 +1043,21 @@
       "cityCountry": "Putrajaya / Kuala Lumpur, Malaysia",
       "displayLocation": "Perdana Putra, Putrajaya / Kuala Lumpur, Malaysia",
       "locationName": "Perdana Putra, Putrajaya / Kuala Lumpur, Malaysia",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 2.9264,
       "lon": 101.6964,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 17 December (base: Perdana Putra).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "pmo.gov.my",
-      "sourceUrl": "https://www.pmo.gov.my/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "News",
+      "sourceName": "Hindustan Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVWZ5OEE3dlM4djkyellnSldOOHJjRUc4OU9ycEZnWENKLUNTaFNUaTdjSFEzdi1mbGgxUm9LOVdYSk9YcnNUNUF3MmV3bTYxcElxSENTU1ZPLW94dHFPT3RMYTlXU1NWSUpvUEM3Vkd4OHZjcWN3MjBGU3JYcFRuUGpMTng1ODlRanNJdDNJOVc5RHBybFpjZ2NUYnd0U1F2S2JOVWJfT0Z0aDNnaTA4b0NzSDVZV2VHeGZ1QlBER3NIcUdZdi1yWXQ5QXA0MEI2cnfSAdcBQVVfeXFMTjVQMU9WdW53Tmx4UGNOTGJrbXNET1RKaXowMmFRUmoxX2xNUkVIbUdqZXI5amhvNVlwLUJOU2ozd3FScWdaazZfcmV3QndaYXpNNkMyQlllY19TeWdlX01Pek9RRkhkVzZveGtoNTJFel9PcTZYN1hyQjc0LTMtaEphamp0Ti1fZnJrdEpNVE54YjlMWTNKV2pSc0ZIRFJhVnFJaWg0NUxiY2RPTEJ4dEo0TlYzV0hIMlBESnF5bEFzZFRWRW8tMXBudHlKV3hjS2c0ZE5qY2M?oc=5",
+      "headline": "Malaysian PM Anwar Ibrahim says attempts to topple government ‘put on hold’ | World News",
+      "evidenceSummary": "Hindustan Times report (17 Dec): Malaysian PM Anwar Ibrahim says attempts to topple government ‘put on hold’ | World News.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:31.777Z",
-      "verifiedAt": "2026-12-20T23:37:31.777Z"
+      "confirmedAt": "2026-12-17T08:10:17.000Z",
+      "reportedAt": "2026-12-17T08:10:17.000Z",
+      "verifiedAt": "2026-12-21T05:46:09.515Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-18T00:46:56.000Z",
       "reportedAt": "2026-12-18T00:46:56.000Z",
-      "verifiedAt": "2026-12-20T23:37:31.843Z"
+      "verifiedAt": "2026-12-21T05:46:09.584Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:31.889Z",
-      "verifiedAt": "2026-12-20T23:37:31.889Z"
+      "reportedAt": "2026-12-21T05:46:09.603Z",
+      "verifiedAt": "2026-12-21T05:46:09.603Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T22:09:00.000Z",
       "reportedAt": "2026-12-18T22:09:00.000Z",
-      "verifiedAt": "2026-12-20T23:37:32.114Z"
+      "verifiedAt": "2026-12-21T05:46:09.784Z"
     },
     {
       "id": "vip-pk",
@@ -1172,7 +1172,7 @@
       "lat": 33.6844,
       "lon": 73.0479,
       "lastSeenText": "Unable to determine current location.",
-      "nextScheduledText": "Next: Reported schedule (20 December) — Pakistan's Shehbaz Sharif to visit Oman for key talks",
+      "nextScheduledText": null,
       "sourceType": "Default",
       "sourceName": "pmo.gov.pk",
       "sourceUrl": "https://pmo.gov.pk/",
@@ -1180,8 +1180,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:32.217Z",
-      "verifiedAt": "2026-12-20T23:37:32.217Z"
+      "reportedAt": "2026-12-21T05:46:09.829Z",
+      "verifiedAt": "2026-12-21T05:46:09.829Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-20T23:37:32.264Z",
-      "verifiedAt": "2026-12-20T23:37:32.264Z"
+      "reportedAt": "2026-12-21T05:46:10.035Z",
+      "verifiedAt": "2026-12-21T05:46:10.035Z"
     }
   ]
 }
