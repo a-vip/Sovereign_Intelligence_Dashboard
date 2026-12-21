@@ -4,6 +4,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Copy, Check, Scale, History, Printer, Lock, Search, X } from 'lucide-react';
 import { DIFF_DIMENSIONS, REGULATORY_DIFF_PROFILES } from '@/lib/governanceIndex';
+import EPOCH_INTEL from '@/data/epochIntelSnapshot.json';
 
 const LEGAL_DIFF_VERSION_HISTORY = [
   {
@@ -192,6 +193,12 @@ export default function RegulatoryCompareClient() {
           </div>
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 10px', borderRadius: '6px', border: '1px solid rgba(245,158,11,0.35)', background: 'rgba(245,158,11,0.08)', fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-text)', flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 800, color: 'var(--sov-amber)' }}>LIVE FLOP TRIGGERS:</span>
+              <span>EU Art.51 (≥10²⁵): <strong>{EPOCH_INTEL?.modelsAndHardware?.euThresholdCount || 0}</strong></span>
+              <span>CA SB53 / NY RAISE (≥10²⁶): <strong>{EPOCH_INTEL?.modelsAndHardware?.usThresholdCount || 0}</strong></span>
+              <span style={{ color: 'var(--sov-muted)', fontSize: '9.5px' }}>Epoch AI (CC-BY)</span>
+            </div>
             <button
               type="button"
               onClick={handleCopyMarkdown}

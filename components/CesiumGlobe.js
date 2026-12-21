@@ -3670,9 +3670,12 @@ export default function CesiumGlobe({
         data.points.forEach(point => {
           try {
             const isLng = point.facilityType === 'lng_terminal';
-            const icon = isLng
-              ? createCircleCanvas(point.color || '#38bdf8', 7, '#0f172a', 1.2)
-              : createDiamondCanvas(point.color || '#f59e0b', 10, '#0f172a', 1.2);
+            const isBasin = point.facilityType === 'basin';
+            const icon = isBasin
+              ? createCircleCanvas(point.color || '#10b981', 11, '#0f172a', 1.8)
+              : isLng
+                ? createCircleCanvas(point.color || '#38bdf8', 7, '#0f172a', 1.2)
+                : createDiamondCanvas(point.color || '#f59e0b', 10, '#0f172a', 1.2);
             const entity = viewer.entities.add({
               name: point.name,
               position: Cesium.Cartesian3.fromDegrees(point.coordinate[0], point.coordinate[1], targetHeight),
@@ -5184,8 +5187,8 @@ export default function CesiumGlobe({
         </div>
       )}
 
-      {/* Aircraft, Maritime & Data Centers Color Legend Key */}
-      {(betaLayers?.enabled?.aircraft || betaLayers?.enabled?.ships || dataCentersEnabled) && (
+      {/* Aircraft, Maritime, Data Centers & Oil/Gas Color Legend Key */}
+      {(betaLayers?.enabled?.aircraft || betaLayers?.enabled?.ships || dataCentersEnabled || oilGasEnabled) && (
         <div
           style={{
             position: 'absolute',
@@ -5304,6 +5307,16 @@ export default function CesiumGlobe({
               )}
               <span style={{ color: '#f59e0b', fontWeight: 800 }}>◆ Frontier AI (Epoch)</span>
               <span style={{ color: '#0ea5e9', fontWeight: 700 }}>● Colocation / IXP</span>
+            </div>
+          )}
+          {oilGasEnabled && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 800, color: 'var(--sov-muted)' }}>🛢️ OIL &amp; GAS:</span>
+              <span style={{ color: '#f97316', fontWeight: 700 }}>━ Crude</span>
+              <span style={{ color: '#38bdf8', fontWeight: 700 }}>━ Gas</span>
+              <span style={{ color: '#f59e0b', fontWeight: 700 }}>◆ Refinery</span>
+              <span style={{ color: '#38bdf8', fontWeight: 700 }}>● LNG</span>
+              <span style={{ color: '#10b981', fontWeight: 700 }}>◎ Basin / Chokepoint</span>
             </div>
           )}
         </div>

@@ -4,20 +4,19 @@
  *
  * Merges three authoritative open datasets into data/dataCentersSnapshot.json:
  *  1. Epoch AI Frontier AI Data Centers (CC-BY):
- *     https://epoch.ai/data/data_centers/data_centers.csv
- *  2. CAIDA Daily PeeringDB Archive (zero rate limits, no API key needed):
- *     https://publicdata.caida.org/datasets/peeringdb/YYYY/MM/peeringdb_2_dump_YYYY_MM_DD.json
- *  3. ATLAS Global Data Center Map GeoJSON:
- *     https://raw.githubusercontent.com/Ringmast4r/Global-Data-Center-Map/main/datacenters.geojson
- *
- * Deduplicates strictly by normalized name + 0.01° grid cell so distinct campus
- * buildings are preserved while true duplicates merge cleanly (PeeringDB wins).
+ *     - data_centers.csv (master sites)
+ *     - data_center_timelines.csv (MW, H100e, CapEx, OpEx, construction trajectories)
+ *     - data_centers_chip_quantities.csv (chip deployments per campus)
+ *     - data_center_cooling_towers.csv & data_center_chillers.csv (cooling catalog counts)
+ *     - official campus satellite .webp thumbnails from epoch.ai/data/ai-data-centers
+ *  2. CAIDA Daily PeeringDB Archive (zero rate limits, no API key needed)
+ *  3. ATLAS Global Data Center Map GeoJSON
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { fetchEpochFrontierClusters } from '../lib/epochSync.js';
+import { fetchEpochFrontierClusters, parseCsv } from '../lib/epochSync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -59,6 +58,112 @@ function dcNameCoordKey(name, lat, lon) {
   return `${String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24)}|${lat.toFixed(2)},${lon.toFixed(2)}`;
 }
 
+function normClusterName(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+async function fetchText(url, timeoutMs = 15000) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'SovereignObservatory/2.9 (+https://app.sovdash.com)' },
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.text();
+}
+
+async function fetchEpochEnrichment() {
+  const [tlRes, chipRes, towerRes, chillerRes, htmlRes] = await Promise.allSettled([
+    fetchText('https://epoch.ai/data/data_centers/data_center_timelines.csv', 15000),
+    fetchText('https://epoch.ai/data/data_centers/data_centers_chip_quantities.csv', 15000),
+    fetchText('https://epoch.ai/data/data_centers/data_center_cooling_towers.csv', 12000),
+    fetchText('https://epoch.ai/data/data_centers/data_center_chillers.csv', 12000),
+    fetchText('https://epoch.ai/data/ai-data-centers', 15000)
+  ]);
+
+  const timelinesByNorm = new Map();
+  if (tlRes.status === 'fulfilled') {
+    const rows = parseCsv(tlRes.value);
+    for (const r of rows) {
+      const dcName = r['Data center'] || r['Data Center'] || '';
+      const key = normClusterName(dcName);
+      const date = String(r.Date || '').trim();
+      if (!key || !date) continue;
+      const entry = {
+        date: date.slice(0, 10),
+        status: String(r['Construction status'] || '').trim() || undefined,
+        buildings: r['Buildings operational'] ? Number(parseFloat(r['Buildings operational'])) || undefined : undefined,
+        itPowerMw: r['IT power (MW)'] ? Math.round((parseFloat(r['IT power (MW)']) || 0) * 10) / 10 : undefined,
+        powerMw: r['Power (MW)'] ? Math.round((parseFloat(r['Power (MW)']) || 0) * 10) / 10 : undefined,
+        h100e: r['H100 equivalents'] ? Math.round(parseFloat(r['H100 equivalents']) || 0) : undefined,
+        capexB: r['Total capital cost (2025 USD billions)']
+          ? Math.round((parseFloat(r['Total capital cost (2025 USD billions)']) || 0) * 100) / 100
+          : undefined,
+        opexB: r['Annual operating cost (2025 USD billions)']
+          ? Math.round((parseFloat(r['Annual operating cost (2025 USD billions)']) || 0) * 100) / 100
+          : undefined
+      };
+      // Strip undefined keys to stay lean
+      Object.keys(entry).forEach((k) => entry[k] === undefined && delete entry[k]);
+      if (!timelinesByNorm.has(key)) timelinesByNorm.set(key, []);
+      timelinesByNorm.get(key).push(entry);
+    }
+    for (const [k, arr] of timelinesByNorm.entries()) {
+      arr.sort((a, b) => a.date.localeCompare(b.date));
+      // Keep up to 12 evenly spaced points including first & last
+      if (arr.length > 12) {
+        const picked = [arr[0]];
+        const step = (arr.length - 1) / 11;
+        for (let i = 1; i < 11; i++) picked.push(arr[Math.round(i * step)]);
+        picked.push(arr[arr.length - 1]);
+        timelinesByNorm.set(k, picked);
+      }
+    }
+  }
+
+  const chipsByNorm = new Map();
+  if (chipRes.status === 'fulfilled') {
+    const rows = parseCsv(chipRes.value);
+    for (const r of rows) {
+      const dcName = r['Data center'] || r['Data Center'] || '';
+      const key = normClusterName(dcName);
+      const chipType = String(r['Chip type'] || '').replace(/#(confident|likely|speculative|uncertain)/gi, '').trim();
+      if (!key || !chipType) continue;
+      const unitsRaw = parseFloat(String(r['Number of Units'] || '').replace(/,/g, ''));
+      const entry = {
+        date: String(r.Date || '').trim().slice(0, 10) || undefined,
+        chipType,
+        units: Number.isFinite(unitsRaw) && unitsRaw > 0 ? Math.round(unitsRaw) : undefined,
+        user: String(r.User || '').replace(/#(confident|likely|speculative|uncertain)/gi, '').replace(/\s+,/g, ',').trim() || undefined
+      };
+      Object.keys(entry).forEach((k) => entry[k] === undefined && delete entry[k]);
+      if (!chipsByNorm.has(key)) chipsByNorm.set(key, []);
+      chipsByNorm.get(key).push(entry);
+    }
+    for (const [k, arr] of chipsByNorm.entries()) {
+      arr.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      chipsByNorm.set(k, arr.slice(0, 8));
+    }
+  }
+
+  const coolingTowerModels = towerRes.status === 'fulfilled' ? parseCsv(towerRes.value).length : 0;
+  const chillerModels = chillerRes.status === 'fulfilled' ? parseCsv(chillerRes.value).length : 0;
+
+  const thumbsByNorm = new Map();
+  if (htmlRes.status === 'fulfilled') {
+    const matches = [...new Set(htmlRes.value.match(/\/assets\/images\/data_centers\/thumbnails\/[^"'\s)]+\.(?:webp|png|jpg)/gi) || [])];
+    for (const rel of matches) {
+      const base = rel.split('/').pop().replace(/\.(webp|png|jpg)$/i, '');
+      const key = normClusterName(base.replace(/_/g, ' '));
+      if (key) thumbsByNorm.set(key, `https://epoch.ai${rel}`);
+    }
+  }
+
+  return { timelinesByNorm, chipsByNorm, thumbsByNorm, coolingCatalog: { coolingTowerModels, chillerModels } };
+}
+
 async function fetchLatestCaidaPeeringDb() {
   const now = new Date();
   const candidates = [
@@ -72,7 +177,7 @@ async function fetchLatestCaidaPeeringDb() {
     const dirUrl = `https://publicdata.caida.org/datasets/peeringdb/${yyyy}/${mm}/`;
     try {
       const idxRes = await fetch(dirUrl, {
-        headers: { 'User-Agent': 'SovereignObservatory/2.8 (+https://app.sovdash.com)' },
+        headers: { 'User-Agent': 'SovereignObservatory/2.9 (+https://app.sovdash.com)' },
         signal: AbortSignal.timeout(15000)
       });
       if (!idxRes.ok) continue;
@@ -83,7 +188,7 @@ async function fetchLatestCaidaPeeringDb() {
       const dumpUrl = `${dirUrl}${latestFile}`;
       console.log(`[dc-sync] Downloading CAIDA PeeringDB dump: ${dumpUrl}`);
       const dumpRes = await fetch(dumpUrl, {
-        headers: { 'User-Agent': 'SovereignObservatory/2.8 (+https://app.sovdash.com)' },
+        headers: { 'User-Agent': 'SovereignObservatory/2.9 (+https://app.sovdash.com)' },
         signal: AbortSignal.timeout(150000)
       });
       if (!dumpRes.ok) continue;
@@ -97,7 +202,24 @@ async function fetchLatestCaidaPeeringDb() {
   return null;
 }
 
-function mapEpochCluster(c) {
+function findBestMatch(map, name) {
+  const norm = normClusterName(name);
+  if (!norm) return null;
+  if (map.has(norm)) return map.get(norm);
+  for (const [k, v] of map.entries()) {
+    if (k.length >= 6 && norm.length >= 6 && (k.includes(norm) || norm.includes(k))) {
+      return v;
+    }
+  }
+  return null;
+}
+
+function mapEpochCluster(c, enrichment) {
+  const timeline = findBestMatch(enrichment.timelinesByNorm, c.name) || [];
+  const chipDeployments = findBestMatch(enrichment.chipsByNorm, c.name) || [];
+  const imageUrl = findBestMatch(enrichment.thumbsByNorm, c.name) || null;
+  const latestTl = timeline.length > 0 ? timeline[timeline.length - 1] : null;
+
   const rec = {
     id: c.id,
     name: `${c.name}${c.powerMw ? ` (${c.powerMw} MW)` : ''}`,
@@ -123,28 +245,51 @@ function mapEpochCluster(c) {
   if (c.constructionCompanies) rec.constructionCompanies = c.constructionCompanies;
   if (c.investors) rec.investors = c.investors;
   if (c.calculationsSheet) rec.calculationsSheet = c.calculationsSheet;
+  if (imageUrl) rec.imageUrl = imageUrl;
+  if (timeline.length > 0) rec.timeline = timeline;
+  if (chipDeployments.length > 0) rec.chipDeployments = chipDeployments;
+  if (latestTl?.status) rec.latestStatus = latestTl.status;
+  if (latestTl?.buildings != null) rec.buildingsOperational = latestTl.buildings;
+  if (latestTl?.opexB != null) rec.annualOpexB = latestTl.opexB;
   return rec;
 }
 
+function loadExistingPeeringDbFallback() {
+  if (!fs.existsSync(OUT_PATH)) return { peeringDbList: [], caidaDump: null };
+  try {
+    const prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8'));
+    const peeringDbList = (prev?.dataCenters || []).filter((d) => !d.isFrontierCluster && d.dataSource === 'PeeringDB');
+    return { peeringDbList, caidaDump: prev?.metadata?.caidaDump || null };
+  } catch {
+    return { peeringDbList: [], caidaDump: null };
+  }
+}
+
 async function main() {
-  const [epochRes, caidaRes, atlasRes] = await Promise.allSettled([
+  const skipCaida = process.argv.includes('--skip-caida');
+  const [epochRes, enrichRes, caidaRes, atlasRes] = await Promise.allSettled([
     fetchEpochFrontierClusters(500),
-    fetchLatestCaidaPeeringDb(),
+    fetchEpochEnrichment(),
+    skipCaida ? Promise.resolve(null) : fetchLatestCaidaPeeringDb(),
     fetch('https://raw.githubusercontent.com/Ringmast4r/Global-Data-Center-Map/main/datacenters.geojson', {
-      headers: { 'User-Agent': 'SovereignObservatory/2.8 (+https://app.sovdash.com)' },
+      headers: { 'User-Agent': 'SovereignObservatory/2.9 (+https://app.sovdash.com)' },
       signal: AbortSignal.timeout(20000)
     }).then((r) => (r.ok ? r.json() : null))
   ]);
+
+  const enrichment = enrichRes.status === 'fulfilled'
+    ? enrichRes.value
+    : { timelinesByNorm: new Map(), chipsByNorm: new Map(), thumbsByNorm: new Map(), coolingCatalog: { coolingTowerModels: 0, chillerModels: 0 } };
 
   const frontierList =
     epochRes.status === 'fulfilled' && Array.isArray(epochRes.value)
       ? epochRes.value
           .filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon))
-          .map(mapEpochCluster)
+          .map((c) => mapEpochCluster(c, enrichment))
       : [];
 
   const seenNameCoord = new Set();
-  const peeringDbList = [];
+  let peeringDbList = [];
   let caidaDump = null;
 
   if (caidaRes.status === 'fulfilled' && caidaRes.value?.json) {
@@ -207,6 +352,14 @@ async function main() {
       if (f.website) rec.website = String(f.website).trim();
       peeringDbList.push(rec);
     }
+  } else {
+    // Preserve previous CAIDA PeeringDB snapshot if local run skipped or timed out
+    const prev = loadExistingPeeringDbFallback();
+    peeringDbList = prev.peeringDbList;
+    caidaDump = prev.caidaDump;
+    for (const p of peeringDbList) {
+      seenNameCoord.add(dcNameCoordKey(p.name, p.lat, p.lon));
+    }
   }
 
   const atlasUniqueList = [];
@@ -256,18 +409,27 @@ async function main() {
   const combined = [...frontierList, ...colocation];
   const sources = [];
   if (frontierList.length > 0) sources.push('Epoch AI (CC-BY)');
-  if (peeringDbList.length > 0) sources.push(`PeeringDB via CAIDA (${caidaDump})`);
+  if (peeringDbList.length > 0) sources.push(`PeeringDB via CAIDA (${caidaDump || 'cached'})`);
   if (atlasUniqueList.length > 0) sources.push('ATLAS Global DC Map');
+
+  const withThumbs = frontierList.filter((f) => f.imageUrl).length;
+  const withTimelines = frontierList.filter((f) => f.timeline?.length > 0).length;
+  const withChips = frontierList.filter((f) => f.chipDeployments?.length > 0).length;
 
   const payload = {
     metadata: {
       total: combined.length,
       frontierClusters: frontierList.length,
+      frontierWithImages: withThumbs,
+      frontierWithTimelines: withTimelines,
+      frontierWithChips: withChips,
+      coolingCatalog: enrichment.coolingCatalog,
       peeringDbFacilities: peeringDbList.length,
       atlasUniqueFacilities: atlasUniqueList.length,
       colocationFacilities: colocation.length,
       caidaDump,
       sources,
+      attribution: 'Frontier AI Data Centers, Timelines & Chip Quantities: Source: Epoch AI (CC-BY) — https://epoch.ai/data/ai-data-centers',
       updatedAt: new Date().toISOString()
     },
     dataCenters: combined
@@ -276,8 +438,7 @@ async function main() {
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   let serialized = JSON.stringify(payload);
   let mb = Buffer.byteLength(serialized, 'utf8') / 1024 / 1024;
-  if (mb > 3.0) {
-    // Keep Vercel serverless payload comfortably under 4.5 MB cap
+  if (mb > 3.1) {
     for (const dc of colocation) {
       if (!dc.isFrontierCluster) {
         delete dc.address;
@@ -289,11 +450,9 @@ async function main() {
   }
   fs.writeFileSync(OUT_PATH, serialized, 'utf8');
   console.log(
-    `[dc-sync] Epoch=${frontierList.length} PeeringDB=${peeringDbList.length} ATLAS_unique=${atlasUniqueList.length} TOTAL=${combined.length} size=${mb.toFixed(2)} MB (${caidaDump || 'no CAIDA dump'})`
+    `[dc-sync] Epoch=${frontierList.length} (img=${withThumbs}, tl=${withTimelines}, chips=${withChips}) PeeringDB=${peeringDbList.length} ATLAS_unique=${atlasUniqueList.length} TOTAL=${combined.length} size=${mb.toFixed(2)} MB`
   );
-  if (combined.length === 0) {
-    process.exit(1);
-  }
+  if (combined.length === 0) process.exit(1);
 }
 
 main().catch((err) => {

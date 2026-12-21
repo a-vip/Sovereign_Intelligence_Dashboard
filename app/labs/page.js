@@ -2,7 +2,31 @@ import Link from 'next/link';
 import { FRONTIER_LABS, matchModelsToLab, computeFliRankCorrelation } from '@/lib/frontierLabs';
 import { getFrontierModels, saveFrontierModels } from '@/lib/db';
 import { fetchEpochFrontierModels } from '@/lib/epochSync';
+import EPOCH_INTEL from '@/data/epochIntelSnapshot.json';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
+
+function formatUsdCompact(v) {
+  const n = Number(v);
+  if (!n || isNaN(n)) return null;
+  if (n >= 1e12) return `$${(n / 1e12).toFixed(2)}T`;
+  if (n >= 1e9) return `$${(n / 1e9).toFixed(n >= 10e9 ? 0 : 1)}B`;
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(0)}M`;
+  return null;
+}
+
+function getLabEcon(slug = '') {
+  const s = String(slug).toLowerCase();
+  const map = EPOCH_INTEL?.labEconomics || {};
+  if (s.includes('openai')) return map.openai || null;
+  if (s.includes('anthropic')) return map.anthropic || null;
+  if (s.includes('google') || s.includes('deepmind')) return map['google-deepmind'] || null;
+  if (s.includes('xai')) return map.xai || null;
+  if (s.includes('meta')) return map.meta || null;
+  if (s.includes('mistral')) return map.mistral || null;
+  if (s.includes('deepseek')) return map.deepseek || null;
+  if (s.includes('cohere')) return map.cohere || null;
+  return map[s] || null;
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -252,6 +276,34 @@ export default async function FrontierLabsWatchPage() {
                   HQ DOSSIER →
                 </Link>
               </div>
+              {(() => {
+                const econ = getLabEcon(lab.slug);
+                if (!econ) return null;
+                const metrics = [
+                  { k: 'ARR', v: formatUsdCompact(econ.latestArrUsd), c: 'var(--sov-emerald)' },
+                  { k: 'Valuation', v: formatUsdCompact(econ.valuationUsd), c: 'var(--sov-sky)' },
+                  { k: 'Compute Spend', v: formatUsdCompact(econ.latestComputeSpendUsd), c: 'var(--sov-amber)' },
+                  { k: 'Staff', v: econ.staffCount ? econ.staffCount.toLocaleString() : null, c: 'var(--sov-text)' },
+                  { k: 'Open Roles', v: econ.openRolesTotal ? econ.openRolesTotal.toLocaleString() : null, c: 'var(--sov-purple)' }
+                ].filter((m) => m.v);
+                if (metrics.length === 0) return null;
+                return (
+                  <div style={{ padding: '8px 10px', borderRadius: '7px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', fontWeight: 700 }}>
+                      <span>LAB ECONOMICS &amp; HIRING</span>
+                      <span>Epoch AI (CC-BY)</span>
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                      {metrics.map((m) => (
+                        <div key={m.k} style={{ display: 'flex', flexDirection: 'column' }}>
+                          <span style={{ fontSize: '9px', color: 'var(--sov-muted)', textTransform: 'uppercase' }}>{m.k}</span>
+                          <span style={{ fontSize: '12px', fontWeight: 800, color: m.c, fontFamily: 'var(--font-jetbrains-fallback)' }}>{m.v}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
 
               <p style={{ fontSize: '12.5px', color: 'var(--sov-text)', lineHeight: 1.55 }}>
                 {lab.externalEvaluations.summary}

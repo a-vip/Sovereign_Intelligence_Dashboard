@@ -342,7 +342,7 @@ async function main() {
 
   // 4) Backfill & enrich existing/new direct-URL feed items with article banner / photo / video evidence
   try {
-    const enrichedCount = await enrichEventsWithMedia(uniqueEvents, { maxFetch: 65, concurrency: 8 });
+    const enrichedCount = await enrichEventsWithMedia(uniqueEvents, { maxFetch: 140, concurrency: 10 });
     console.log(`[ingest-live] Media enriched on ${enrichedCount} articles (total with media: ${uniqueEvents.filter((e) => e.details?.media?.length > 0).length}).`);
   } catch (mediaErr) {
     console.warn('[ingest-live] Media enrichment skipped:', mediaErr.message);

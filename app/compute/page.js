@@ -6,6 +6,7 @@ import {
   computeGovernanceCoverage,
   resolveClusterJurisdiction
 } from '@/lib/epochSync';
+import EPOCH_INTEL from '@/data/epochIntelSnapshot.json';
 import ObservatorySubNav from '@/components/ObservatorySubNav';
 
 export const dynamic = 'force-dynamic';
@@ -80,7 +81,9 @@ export default async function ComputeObservatoryPage() {
             { label: 'Tracked AI Clusters', value: coverage.totalClusters, color: 'var(--sov-accent)' },
             { label: 'Aggregate Power Capacity', value: `${coverage.totalPowerGw} GW`, color: 'var(--sov-amber)' },
             { label: 'Compute Equivalents', value: `${coverage.totalH100Millions}M H100e`, color: 'var(--sov-emerald)' },
-            { label: 'Recent Frontier Models', value: models.length, color: 'var(--sov-purple)' }
+            { label: 'Recent Frontier Models', value: models.length, color: 'var(--sov-purple)' },
+            { label: 'Models ≥10²⁵ FLOP (EU)', value: EPOCH_INTEL?.modelsAndHardware?.euThresholdCount || 0, color: '#ef4444' },
+            { label: 'Models ≥10²⁶ FLOP (US)', value: EPOCH_INTEL?.modelsAndHardware?.usThresholdCount || 0, color: '#f97316' }
           ].map((kpi) => (
             <div key={kpi.label} style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px', padding: '16px' }}>
               <div style={{ fontSize: '11px', color: 'var(--sov-muted)', textTransform: 'uppercase' }}>{kpi.label}</div>
@@ -254,6 +257,7 @@ export default async function ComputeObservatoryPage() {
                   <th style={{ padding: '11px 12px' }}>Organization</th>
                   <th style={{ padding: '11px 12px' }}>Release Date</th>
                   <th style={{ padding: '11px 12px' }}>Compute (FLOP)</th>
+                  <th style={{ padding: '11px 12px' }}>Regulatory Trigger</th>
                   <th style={{ padding: '11px 12px' }}>Weights</th>
                   <th style={{ padding: '11px 12px' }}>Origin</th>
                 </tr>
@@ -269,6 +273,18 @@ export default async function ComputeObservatoryPage() {
                     <td style={{ padding: '10px 12px', color: 'var(--sov-text)' }}>{m.organization}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>{m.publicationDate}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-amber)' }}>{formatFlop(m.trainingComputeFlop)}</td>
+                    <td style={{ padding: '10px 12px' }}>
+                      {(() => {
+                        const f = Number(m.trainingComputeFlop) || 0;
+                        if (f >= 1e26) {
+                          return <span style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, padding: '2px 6px', borderRadius: '4px', background: 'rgba(239,68,68,0.16)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.35)' }}>EU 10²⁵ · US SB53/RAISE 10²⁶</span>;
+                        }
+                        if (f >= 1e25) {
+                          return <span style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(245,158,11,0.16)', color: 'var(--sov-amber)', border: '1px solid rgba(245,158,11,0.35)' }}>EU Art. 51 (≥10²⁵)</span>;
+                        }
+                        return <span style={{ fontSize: '10px', color: 'var(--sov-muted)' }}>Below threshold</span>;
+                      })()}
+                    </td>
                     <td style={{ padding: '10px 12px' }}>
                       <span style={{ color: m.openWeights ? '#34d399' : '#94a3b8', fontSize: '11px', fontWeight: 600 }}>
                         {m.openWeights ? 'Open Weights' : 'Restricted / API'}
@@ -298,6 +314,86 @@ export default async function ComputeObservatoryPage() {
                 </div>
                 <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
                   {m.publicationDate} · {m.country || 'Global'}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Chip Supply Chain, Trade Geopolitics & Hardware Benchmarks (Epoch AI CC-BY) */}
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '16px' }}>
+          <div style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <h2 style={{ fontSize: '15px', fontWeight: 800, margin: 0, color: 'var(--sov-text)' }}>Top AI Chip Owners (H100-eq)</h2>
+              <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>Epoch AI (CC-BY)</span>
+            </div>
+            {(EPOCH_INTEL?.chipGeopolitics?.topOwners || []).slice(0, 10).map((o, i, arr) => {
+              const pct = Math.max(4, Math.round((o.h100e / (arr[0]?.h100e || 1)) * 100));
+              return (
+                <div key={o.owner} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+                    <span style={{ fontWeight: 600, color: 'var(--sov-text)' }}>{i + 1}. {o.owner}</span>
+                    <span style={{ fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, color: 'var(--sov-amber)' }}>{(o.h100e / 1000).toFixed(0)}k H100e</span>
+                  </div>
+                  <div style={{ width: '100%', height: '6px', borderRadius: '99px', background: 'rgba(148,163,184,0.18)', overflow: 'hidden' }}>
+                    <div style={{ width: `${pct}%`, height: '100%', background: '#f59e0b' }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <h2 style={{ fontSize: '15px', fontWeight: 800, margin: 0, color: 'var(--sov-text)' }}>Chip Trade &amp; BIS Export Tiers ({EPOCH_INTEL?.chipGeopolitics?.tradeWindow || '4Q'})</h2>
+              <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>Epoch AI (CC-BY)</span>
+            </div>
+            {(EPOCH_INTEL?.chipGeopolitics?.topTradeCountries || []).slice(0, 10).map((c) => {
+              const isT3 = c.bisTier?.includes('Tier 3');
+              const isT1 = c.bisTier?.includes('Tier 1');
+              return (
+                <div key={c.country} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', borderBottom: '1px solid var(--sov-border)', paddingBottom: '5px' }}>
+                  <span style={{ fontWeight: 600, color: 'var(--sov-text)' }}>{c.country}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '11px' }}>
+                    <span style={{ color: 'var(--sov-sky)', fontWeight: 700 }}>${c.usdBillions4Q}B</span>
+                    <span style={{ color: isT3 ? '#ef4444' : isT1 ? 'var(--sov-emerald)' : 'var(--sov-amber)', fontWeight: 700, fontSize: '10px' }}>
+                      {isT3 ? 'BIS T3' : isT1 ? 'ALLIED' : 'BIS T2'}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ML Hardware & Empirical Pulse */}
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '16px' }}>
+          <div style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ fontSize: '15px', fontWeight: 800, margin: 0, color: 'var(--sov-text)' }}>Top AI Accelerators (FP8 / FP16)</h2>
+              <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>ml_hardware.csv</span>
+            </div>
+            {(EPOCH_INTEL?.modelsAndHardware?.topAccelerators || []).slice(0, 8).map((hw) => (
+              <div key={hw.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '11.5px', borderBottom: '1px solid var(--sov-border)', paddingBottom: '4px' }}>
+                <span style={{ fontWeight: 600, color: 'var(--sov-text)' }}>{hw.name}</span>
+                <span style={{ fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-emerald)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                  {hw.fp8Tflops ? `${hw.fp8Tflops.toLocaleString()} TF8` : `${hw.fp16Tflops.toLocaleString()} TF16`}{hw.memoryGb ? ` · ${hw.memoryGb}GB` : ''}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ fontSize: '15px', fontWeight: 800, margin: 0, color: 'var(--sov-text)' }}>Public AI Usage Polling (Nov 2026)</h2>
+              <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>Epoch AI (CC-BY)</span>
+            </div>
+            {(EPOCH_INTEL?.empiricalPulse?.pollingHighlights || []).slice(0, 5).map((p, idx) => (
+              <div key={idx} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '7px 9px', fontSize: '11.5px' }}>
+                <div style={{ fontWeight: 600, color: 'var(--sov-text)', lineHeight: 1.35 }}>{p.question}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '3px', fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '10.5px', color: 'var(--sov-muted)' }}>
+                  <span>{p.response}</span>
+                  <strong style={{ color: 'var(--sov-emerald)' }}>{p.pct}%</strong>
                 </div>
               </div>
             ))}

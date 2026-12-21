@@ -20,11 +20,41 @@ function parseCsvLine(line) {
   return result;
 }
 
+const OG_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+let OG_CACHE = { fetchedAt: 0, payload: null };
+
+function greatCircleSubdivide(p1, p2, stepDeg = 1.0) {
+  const [lon1, lat1] = p1;
+  const [lon2, lat2] = p2;
+  const deg = Math.hypot(lon2 - lon1, lat2 - lat1);
+  if (deg <= stepDeg) return [p1];
+  const steps = Math.min(20, Math.ceil(deg / stepDeg));
+  const r = Math.PI / 180;
+  const φ1 = lat1 * r, λ1 = lon1 * r;
+  const φ2 = lat2 * r, λ2 = lon2 * r;
+  const sinΔ = Math.sin(Math.acos(Math.min(1, Math.max(-1, Math.sin(φ1) * Math.sin(φ2) + Math.cos(φ1) * Math.cos(φ2) * Math.cos(λ2 - λ1)))));
+  const Δ = Math.acos(Math.min(1, Math.max(-1, Math.sin(φ1) * Math.sin(φ2) + Math.cos(φ1) * Math.cos(φ2) * Math.cos(λ2 - λ1))));
+  if (!Number.isFinite(Δ) || Δ < 1e-5 || Math.abs(sinΔ) < 1e-6) return [p1];
+  const out = [];
+  for (let i = 0; i < steps; i++) {
+    const f = i / steps;
+    const A = Math.sin((1 - f) * Δ) / sinΔ;
+    const B = Math.sin(f * Δ) / sinΔ;
+    const x = A * Math.cos(φ1) * Math.cos(λ1) + B * Math.cos(φ2) * Math.cos(λ2);
+    const y = A * Math.cos(φ1) * Math.sin(λ1) + B * Math.cos(φ2) * Math.sin(λ2);
+    const z = A * Math.sin(φ1) + B * Math.sin(φ2);
+    const lat = Math.atan2(z, Math.hypot(x, y)) / r;
+    const lon = Math.atan2(y, x) / r;
+    out.push([Number(lon.toFixed(4)), Number(lat.toFixed(4))]);
+  }
+  return out;
+}
+
 /**
- * Splits polylines across antimeridian jumps (>180 deg lon) and filters invalid vertices
- * so no straight wrap-around lines shoot across the globe or 2D map.
+ * Splits polylines across antimeridian jumps (>180 deg lon) AND anomalous >3.5 deg chord jumps
+ * in external spreadsheets so zero false straight lines cut across continents/oceans.
  */
-function sanitizePipelineSegments(rawCoords = []) {
+function sanitizePipelineSegments(rawCoords = [], maxJumpDeg = 3.5, subdivide = true) {
   const clean = [];
   for (const coord of rawCoords) {
     if (!Array.isArray(coord) || coord.length < 2) continue;
@@ -36,20 +66,32 @@ function sanitizePipelineSegments(rawCoords = []) {
   }
   if (clean.length < 2) return [];
 
-  const chunks = [];
+  const rawChunks = [];
   let current = [clean[0]];
   for (let i = 1; i < clean.length; i++) {
     const prev = clean[i - 1];
     const curr = clean[i];
-    if (Math.abs(curr[0] - prev[0]) > 180) {
-      if (current.length >= 2) chunks.push(current);
+    const dLon = Math.abs(curr[0] - prev[0]);
+    const jump = Math.hypot(dLon, curr[1] - prev[1]);
+    if (dLon > 180 || jump > maxJumpDeg) {
+      if (current.length >= 2) rawChunks.push(current);
       current = [curr];
     } else {
       current.push(curr);
     }
   }
-  if (current.length >= 2) chunks.push(current);
-  return chunks;
+  if (current.length >= 2) rawChunks.push(current);
+
+  if (!subdivide) return rawChunks;
+  return rawChunks.map((chunk) => {
+    const smooth = [];
+    for (let i = 0; i < chunk.length - 1; i++) {
+      const seg = greatCircleSubdivide(chunk[i], chunk[i + 1], 1.1);
+      smooth.push(...seg);
+    }
+    smooth.push(chunk[chunk.length - 1]);
+    return smooth;
+  });
 }
 
 // Major global gas & crude trunk pipeline corridors with accurate multi-vertex geographies
@@ -364,6 +406,151 @@ const TRUNK_PIPELINES = [
     countries: 'Australia',
     color: '#38bdf8',
     coordinates: [[140.20, -28.10], [144.30, -31.90], [148.00, -34.00], [151.20, -33.87]]
+  },
+  // Expanded Global Trunk Corridors
+  {
+    project: 'Enbridge Mainline Crude System',
+    type: 'oil_pipelines',
+    status: 'operating',
+    capacity: '3.0 Mb/d',
+    countries: 'Canada, United States',
+    color: '#f97316',
+    coordinates: [[-113.49, 53.54], [-104.60, 50.45], [-97.14, 49.90], [-92.10, 46.78], [-87.63, 41.88], [-82.41, 42.97]]
+  },
+  {
+    project: 'Alliance Natural Gas Pipeline',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '1.6 Bcf/d',
+    countries: 'Canada, United States',
+    color: '#38bdf8',
+    coordinates: [[-120.84, 56.25], [-114.07, 51.04], [-104.00, 48.00], [-96.79, 44.50], [-88.08, 41.52]]
+  },
+  {
+    project: 'Transco Interstate Natural Gas Corridor',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '19.5 Bcf/d',
+    countries: 'United States',
+    color: '#38bdf8',
+    coordinates: [[-97.40, 27.80], [-94.10, 30.08], [-90.07, 29.95], [-84.38, 33.75], [-80.84, 35.22], [-77.43, 37.54], [-74.01, 40.71]]
+  },
+  {
+    project: 'Langeled Subsea Gas Pipeline',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '25.5 Bcm/y',
+    countries: 'Norway, United Kingdom',
+    color: '#38bdf8',
+    coordinates: [[6.94, 62.84], [2.25, 58.18], [0.13, 53.65]]
+  },
+  {
+    project: 'Franpipe Subsea Gas Pipeline',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '20 Bcm/y',
+    countries: 'Norway, France',
+    color: '#38bdf8',
+    coordinates: [[2.47, 58.19], [2.52, 54.00], [2.37, 51.04]]
+  },
+  {
+    project: 'Interconnector UK–Belgium Gas Pipeline',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '20 Bcm/y',
+    countries: 'United Kingdom, Belgium',
+    color: '#38bdf8',
+    coordinates: [[1.69, 52.84], [3.22, 51.33]]
+  },
+  {
+    project: 'Kirkuk–Ceyhan Crude Oil Pipeline',
+    type: 'oil_pipelines',
+    status: 'operating',
+    capacity: '1.6 Mb/d',
+    countries: 'Iraq, Turkey',
+    color: '#f97316',
+    coordinates: [[44.39, 35.47], [42.36, 37.16], [38.79, 37.17], [35.93, 36.88]]
+  },
+  {
+    project: 'Arab Gas Pipeline (Egypt–Jordan–Syria)',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '10 Bcm/y',
+    countries: 'Egypt, Jordan, Syria, Lebanon',
+    color: '#38bdf8',
+    coordinates: [[33.80, 31.13], [35.01, 29.53], [35.93, 31.95], [36.28, 33.51], [36.71, 34.73]]
+  },
+  {
+    project: 'Iran IGAT Trunkline (South Pars–Tehran–Tabriz)',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '40 Bcm/y',
+    countries: 'Iran',
+    color: '#38bdf8',
+    coordinates: [[52.61, 27.49], [52.53, 29.59], [51.67, 32.65], [51.39, 35.69], [46.29, 38.08]]
+  },
+  {
+    project: 'Kazakhstan–China Crude Oil Pipeline',
+    type: 'oil_pipelines',
+    status: 'operating',
+    capacity: '400 kb/d',
+    countries: 'Kazakhstan, China',
+    color: '#f97316',
+    coordinates: [[51.88, 47.12], [60.22, 48.02], [72.90, 47.00], [82.58, 45.20], [84.88, 45.58]]
+  },
+  {
+    project: 'China West–East Gas Pipeline (Lines 1 & 2)',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '47 Bcm/y',
+    countries: 'China',
+    color: '#38bdf8',
+    coordinates: [[82.97, 41.72], [87.62, 43.82], [94.66, 40.14], [103.83, 36.06], [108.94, 34.34], [113.62, 34.75], [121.47, 31.23]]
+  },
+  {
+    project: 'Power of Siberia 2 (Proposed / Soyuz Vostok)',
+    type: 'gas_pipelines',
+    status: 'construction',
+    capacity: '50 Bcm/y',
+    countries: 'Russia, Mongolia, China',
+    color: '#38bdf8',
+    coordinates: [[66.60, 66.00], [86.00, 56.00], [104.28, 52.29], [106.91, 47.92], [111.75, 40.84], [116.41, 39.90]]
+  },
+  {
+    project: 'Chad–Cameroon Crude Export Pipeline',
+    type: 'oil_pipelines',
+    status: 'operating',
+    capacity: '250 kb/d',
+    countries: 'Chad, Cameroon',
+    color: '#f97316',
+    coordinates: [[16.84, 8.61], [14.60, 6.20], [11.52, 3.87], [9.91, 2.94]]
+  },
+  {
+    project: 'Escravos–Lagos Gas Pipeline (ELPS)',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '2.2 Bcf/d',
+    countries: 'Nigeria',
+    color: '#38bdf8',
+    coordinates: [[5.18, 5.62], [4.50, 6.10], [3.38, 6.45]]
+  },
+  {
+    project: 'Camisea Natural Gas Pipeline',
+    type: 'gas_pipelines',
+    status: 'operating',
+    capacity: '16 Bcm/y',
+    countries: 'Peru',
+    color: '#38bdf8',
+    coordinates: [[-72.95, -11.76], [-74.22, -13.16], [-76.20, -13.71], [-77.04, -12.05]]
+  },
+  {
+    project: 'Oleoducto Norperuano Crude Pipeline',
+    type: 'oil_pipelines',
+    status: 'operating',
+    capacity: '200 kb/d',
+    countries: 'Peru',
+    color: '#f97316',
+    coordinates: [[-74.88, -4.55], [-77.60, -5.06], [-79.20, -5.19], [-81.03, -5.81]]
   }
 ];
 
@@ -485,19 +672,36 @@ const VERIFIED_FACILITIES = [
   { name: 'Dahej LNG Receiving Terminal', facilityType: 'lng_terminal', operator: 'Petronet LNG', country: 'India', capacity: '17.5 mtpa', coordinate: [72.58, 21.71], color: '#38bdf8' },
   { name: 'Futtsu LNG Terminal (Tokyo Bay)', facilityType: 'lng_terminal', operator: 'JERA', country: 'Japan', capacity: '19.5 mtpa', coordinate: [139.83, 35.33], color: '#38bdf8' },
   { name: 'Incheon LNG Receiving Terminal', facilityType: 'lng_terminal', operator: 'KOGAS', country: 'South Korea', capacity: '40 mtpa', coordinate: [126.59, 37.34], color: '#38bdf8' },
-  { name: 'Pecém LNG Terminal (Ceará)', facilityType: 'lng_terminal', operator: 'Petrobras', country: 'Brazil', capacity: '7 Mcm/d', coordinate: [-38.79, -3.53], color: '#38bdf8' }
+  { name: 'Pecém LNG Terminal (Ceará)', facilityType: 'lng_terminal', operator: 'Petrobras', country: 'Brazil', capacity: '7 Mcm/d', coordinate: [-38.79, -3.53], color: '#38bdf8' },
+  // Strategic Global Energy Basins & Maritime Chokepoints
+  { name: 'Permian Basin (West Texas / NM)', facilityType: 'basin', operator: 'Multi-Operator Shale Basin', country: 'United States', capacity: '6.3 Mb/d crude', coordinate: [-102.50, 31.85], color: '#10b981' },
+  { name: 'Ghawar Supergiant Oil Field', facilityType: 'basin', operator: 'Saudi Aramco', country: 'Saudi Arabia', capacity: '3.8 Mb/d crude', coordinate: [49.25, 25.43], color: '#10b981' },
+  { name: 'North Field / South Pars Gas Dome', facilityType: 'basin', operator: 'QatarEnergy / NIOC', country: 'Qatar / Iran', capacity: 'Largest gas field (~1,800 Tcf)', coordinate: [51.90, 26.75], color: '#10b981' },
+  { name: 'Stabroek Offshore Block', facilityType: 'basin', operator: 'ExxonMobil / Hess / CNOOC', country: 'Guyana', capacity: '650+ kb/d (scaling 1.3 Mb/d)', coordinate: [-56.85, 8.15], color: '#10b981' },
+  { name: 'Johan Sverdrup Offshore Field', facilityType: 'basin', operator: 'Equinor', country: 'Norway', capacity: '755 kb/d crude', coordinate: [2.60, 58.88], color: '#10b981' },
+  { name: 'Pre-Salt Santos Basin (Búzios / Tupi)', facilityType: 'basin', operator: 'Petrobras / Consortium', country: 'Brazil', capacity: '2.5+ Mb/d offshore', coordinate: [-42.50, -24.75], color: '#10b981' },
+  { name: 'Strait of Hormuz Energy Chokepoint', facilityType: 'basin', operator: 'Global Maritime Transit', country: 'Oman / Iran', capacity: '~21 Mb/d oil (~20% global LNG)', coordinate: [56.25, 26.56], color: '#ef4444' },
+  { name: 'Bab el-Mandeb Energy Chokepoint', facilityType: 'basin', operator: 'Red Sea–Suez Transit', country: 'Yemen / Djibouti', capacity: '~8.8 Mb/d crude/products', coordinate: [43.33, 12.58], color: '#ef4444' }
 ];
 
 export async function GET() {
   try {
+    const now = Date.now();
+    if (OG_CACHE.payload && now - OG_CACHE.fetchedAt < OG_CACHE_TTL_MS) {
+      return NextResponse.json(OG_CACHE.payload, {
+        headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=21600, stale-while-revalidate=600' }
+      });
+    }
+
     // Official Global Energy Monitor - Global Oil Infrastructure Tracker (GOIT) Spreadsheet Data GID
     const sheetUrl =
       'https://docs.google.com/spreadsheets/d/1OysHd1cBjVN98ufNEDIwtI8Du3hY7hm8-wfpYk7wRDE/export?format=csv&gid=997296159';
 
     const res = await fetch(sheetUrl, {
       headers: {
-        'User-Agent': 'SovereignObservatory/2.0'
+        'User-Agent': 'SovereignObservatory/2.9'
       },
+      signal: AbortSignal.timeout(10000),
       next: { revalidate: 86400 }
     }).catch(() => null);
 
@@ -561,14 +765,29 @@ export async function GET() {
       }
     }
 
-    return NextResponse.json({
-      lines: [...resultLines, ...TRUNK_PIPELINES],
+    const subdividedTrunks = [];
+    for (const trunk of TRUNK_PIPELINES) {
+      const segs = sanitizePipelineSegments(trunk.coordinates, 14.0, true);
+      for (const seg of segs) {
+        subdividedTrunks.push({ ...trunk, coordinates: seg });
+      }
+    }
+
+    const payload = {
+      lines: [...resultLines, ...subdividedTrunks],
       points: VERIFIED_FACILITIES,
       meta: {
-        pipelinesCount: resultLines.length + TRUNK_PIPELINES.length,
+        pipelinesCount: resultLines.length + subdividedTrunks.length,
         refineriesCount: VERIFIED_FACILITIES.filter(f => f.facilityType === 'refinery').length,
-        lngTerminalsCount: VERIFIED_FACILITIES.filter(f => f.facilityType === 'lng_terminal').length
+        lngTerminalsCount: VERIFIED_FACILITIES.filter(f => f.facilityType === 'lng_terminal').length,
+        basinsCount: VERIFIED_FACILITIES.filter(f => f.facilityType === 'basin').length,
+        maxSegmentJumpDeg: 3.5,
+        source: 'Global Energy Monitor (GOIT) + Verified Geodesic Trunk Corridors'
       }
+    };
+    OG_CACHE = { fetchedAt: now, payload };
+    return NextResponse.json(payload, {
+      headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=21600, stale-while-revalidate=600' }
     });
   } catch (err) {
     console.error('Oil & Gas API error:', err);

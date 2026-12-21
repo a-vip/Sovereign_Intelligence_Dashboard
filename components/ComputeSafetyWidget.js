@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { X, Cpu, ShieldCheck, MapPin, GripHorizontal, Search, LayoutGrid, Table2, Eye, Download, ExternalLink } from 'lucide-react';
 import { classifyMitRiskDomain, MIT_RISK_DOMAINS } from '@/lib/mitRiskTaxonomy';
+import EPOCH_INTEL from '@/data/epochIntelSnapshot.json';
 import WidgetInfoTooltip from './WidgetInfoTooltip';
 
 const WATER_RANK = {
@@ -263,8 +264,10 @@ export default function ComputeSafetyWidget({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '7px 12px', borderBottom: '1px solid var(--sov-border)', gap: '6px' }}>
         <div style={{ display: 'flex', gap: '5px' }}>
           {[
-            { id: 'compute', label: 'Compute & Grid' },
-            { id: 'safety', label: 'MIT Risk & Labs' }
+            { id: 'compute', label: 'Compute' },
+            { id: 'safety', label: 'Safety' },
+            { id: 'geopolitics', label: 'Geopolitics' },
+            { id: 'pulse', label: 'Epoch Pulse' }
           ].map((t) => {
             const on = tab === t.id;
             return (
@@ -500,6 +503,131 @@ export default function ComputeSafetyWidget({
                       Whistleblower: {lab.whistleblowerProtection}
                     </span>
                   )}
+                </div>
+              </div>
+            ))}
+          </>
+        )}
+
+        {tab === 'geopolitics' && (
+          <>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-amber)' }}>
+                CHIP OWNERS (H100-EQ)
+              </span>
+              <span style={{ fontSize: '8.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
+                Source: Epoch AI (CC-BY)
+              </span>
+            </div>
+            {(EPOCH_INTEL?.chipGeopolitics?.topOwners || []).slice(0, 8).map((o, idx, arr) => {
+              const maxH = arr[0]?.h100e || 1;
+              const pct = Math.max(4, Math.round((o.h100e / maxH) * 100));
+              return (
+                <div key={o.owner} style={{ display: 'flex', flexDirection: 'column', gap: '3px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 8px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10.5px', gap: '6px' }}>
+                    <span style={{ fontWeight: 700, color: 'var(--sov-text)' }}>{idx + 1}. {o.owner}</span>
+                    <span style={{ fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-amber)', fontWeight: 700 }}>
+                      {(o.h100e / 1000).toFixed(0)}k H100e
+                    </span>
+                  </div>
+                  <div style={{ width: '100%', height: '5px', borderRadius: '99px', background: 'rgba(148,163,184,0.18)', overflow: 'hidden' }}>
+                    <div style={{ width: `${pct}%`, height: '100%', background: '#f59e0b' }} />
+                  </div>
+                </div>
+              );
+            })}
+
+            <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-sky)', marginTop: '4px' }}>
+              CHIP TRADE BY COUNTRY ({EPOCH_INTEL?.chipGeopolitics?.tradeWindow || '4Q'}) · BIS TIERS
+            </div>
+            {(EPOCH_INTEL?.chipGeopolitics?.topTradeCountries || []).slice(0, 10).map((c) => {
+              const isT3 = c.bisTier?.includes('Tier 3');
+              const isT1 = c.bisTier?.includes('Tier 1');
+              return (
+                <div key={c.country} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '5px 8px', fontSize: '10px' }}>
+                  <span style={{ fontWeight: 600, color: 'var(--sov-text)' }}>{c.country}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                    <span style={{ color: 'var(--sov-sky)', fontWeight: 700 }}>${c.usdBillions4Q}B</span>
+                    <span style={{ fontSize: '8.5px', padding: '1px 4px', borderRadius: '3px', fontWeight: 700, background: isT3 ? 'rgba(239,68,68,0.16)' : isT1 ? 'rgba(16,185,129,0.14)' : 'rgba(245,158,11,0.16)', color: isT3 ? '#ef4444' : isT1 ? 'var(--sov-emerald)' : 'var(--sov-amber)' }}>
+                      {isT3 ? 'BIS T3' : isT1 ? 'ALLIED' : 'BIS T2'}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+
+            {onFocusLocation && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '4px' }}>
+                {[
+                  { label: 'Taiwan · TSMC', lat: 24.78, lon: 120.99 },
+                  { label: 'NL · ASML', lat: 51.41, lon: 5.42 },
+                  { label: 'US · Santa Clara', lat: 37.37, lon: -121.96 }
+                ].map((pt) => (
+                  <button
+                    key={pt.label}
+                    type="button"
+                    onClick={() => onFocusLocation(pt.lat, pt.lon)}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', padding: '3px 7px', borderRadius: '4px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-accent)', fontSize: '9.5px', fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    <MapPin size={10} /> {pt.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+
+        {tab === 'pulse' && (
+          <>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-emerald)' }}>
+                MONTHLY CVEs &amp; AI RESEARCH USE
+              </span>
+              <span style={{ fontSize: '8.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
+                Epoch AI (CC-BY)
+              </span>
+            </div>
+            {(EPOCH_INTEL?.empiricalPulse?.cveMonthly || []).length > 1 && (() => {
+              const rows = EPOCH_INTEL.empiricalPulse.cveMonthly;
+              const maxV = Math.max(...rows.map((r) => r.total), 1);
+              return (
+                <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '8px 9px' }}>
+                  <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', marginBottom: '5px' }}>
+                    CVE VOLUME ({rows[0].month} → {rows[rows.length - 1].month}) · Latest: <strong style={{ color: '#ef4444' }}>{rows[rows.length - 1].total.toLocaleString()}</strong>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: '38px' }}>
+                    {rows.map((r) => (
+                      <div key={r.month} title={`${r.month}: ${r.total} CVEs`} style={{ flex: 1, height: `${Math.max(8, Math.round((r.total / maxV) * 100))}%`, background: '#ef4444', borderRadius: '2px 2px 0 0', opacity: 0.8 }} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+            {(EPOCH_INTEL?.empiricalPulse?.researchUseMonthly || []).length > 1 && (() => {
+              const rows = EPOCH_INTEL.empiricalPulse.researchUseMonthly;
+              const maxV = Math.max(...rows.map((r) => r.pct), 1);
+              return (
+                <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '7px', padding: '8px 9px' }}>
+                  <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', marginBottom: '5px' }}>
+                    AI-ACKNOWLEDGED PAPERS ({rows[0].month} → {rows[rows.length - 1].month}) · Latest: <strong style={{ color: 'var(--sov-sky)' }}>{rows[rows.length - 1].pct}%</strong>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: '38px' }}>
+                    {rows.map((r) => (
+                      <div key={r.month} title={`${r.month}: ${r.pct}% (${r.acknowledged}/${r.examined})`} style={{ flex: 1, height: `${Math.max(8, Math.round((r.pct / maxV) * 100))}%`, background: '#38bdf8', borderRadius: '2px 2px 0 0', opacity: 0.85 }} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+            <div style={{ fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-muted)', marginTop: '2px' }}>
+              NOV 2026 PUBLIC AI USAGE POLLING (CC-BY)
+            </div>
+            {(EPOCH_INTEL?.empiricalPulse?.pollingHighlights || []).slice(0, 5).map((p, i) => (
+              <div key={i} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '6px', padding: '6px 8px', fontSize: '10px' }}>
+                <div style={{ color: 'var(--sov-text)', fontWeight: 600, lineHeight: 1.35 }}>{p.question}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '3px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
+                  <span>{p.response}</span>
+                  <strong style={{ color: 'var(--sov-emerald)' }}>{p.pct}%</strong>
                 </div>
               </div>
             ))}

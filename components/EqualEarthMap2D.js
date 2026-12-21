@@ -1050,52 +1050,79 @@ export default function EqualEarthMap2D({
       });
     }
 
-    // 6B. Oil & Gas Pipelines + LNG/Refinery Plants
+    // 6B. Oil & Gas Pipelines, Refineries, LNG Terminals & Strategic Basins
     if (oilGasEnabled && layerCache.oilGas) {
       const og = layerCache.oilGas;
       (og.lines || []).forEach((line) => {
         const title = line.project || 'Energy Pipeline';
+        const isInactive = /inactive|construction|proposed/i.test(String(line.status || ''));
         const hitMeta = {
           kind: 'oilgas',
           tooltipType: 'energy',
           title: `🛢️ ${title}`,
-          details: {
+          getDetails: () => ({
             Type: String(line.type || 'Pipeline').replace(/_/g, ' '),
             Capacity: line.capacity || 'N/A',
             Countries: line.countries || 'Transnational'
-          },
-          payload: { id: title, title, isOilGas: true, category: 'Economic', severity: 2 }
+          }),
+          getPayload: () => ({ id: title, title, isOilGas: true, category: 'Economic', severity: 2 })
         };
-        drawSegmentedLine(line.coordinates, line.color || '#f97316', 1.6, 0.72, false, hitMeta);
+        drawSegmentedLine(line.coordinates, line.color || '#f97316', isInactive ? 1.25 : 1.6, isInactive ? 0.5 : 0.78, isInactive, hitMeta);
       });
 
       (og.points || []).forEach((pt) => {
         if (!Array.isArray(pt.coordinate) || pt.coordinate.length < 2) return;
         const isLng = pt.facilityType === 'lng_terminal';
+        const isBasin = pt.facilityType === 'basin';
         const [sx, sy] = lonLatToScreen(pt.coordinate[0], pt.coordinate[1]);
-        const r = isLng ? 4.2 : 4.8;
+        const fillCol = pt.color || (isLng ? '#38bdf8' : isBasin ? '#10b981' : '#f59e0b');
+        const r = isBasin ? 5.6 : isLng ? 4.2 : 4.8;
         ctx.beginPath();
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        ctx.fillStyle = pt.color || (isLng ? '#38bdf8' : '#f59e0b');
-        ctx.fill();
-        ctx.lineWidth = 1.1;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
+        if (isBasin) {
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = `${fillCol}33`;
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = fillCol;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.0, 0, Math.PI * 2);
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+        } else if (isLng) {
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+        } else {
+          ctx.moveTo(sx, sy - r);
+          ctx.lineTo(sx + r, sy);
+          ctx.lineTo(sx, sy + r);
+          ctx.lineTo(sx - r, sy);
+          ctx.closePath();
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+          ctx.lineWidth = 1.0;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+        }
 
         hitPoints.push({
           x: sx,
           y: sy,
           r: r + 4,
-          priority: 3,
+          priority: isBasin ? 5 : 3,
           tooltipType: 'energy',
-          title: `${isLng ? '⚓ ' : '🏭 '}${pt.name || 'Energy Facility'}`,
-          details: {
-            Facility: isLng ? 'LNG Terminal' : 'Oil Refinery',
+          title: `${isBasin ? '◎ ' : isLng ? '⚓ ' : '◆ '}${pt.name || 'Energy Facility'}`,
+          getDetails: () => ({
+            Facility: isBasin ? 'Strategic Basin / Chokepoint' : isLng ? 'LNG Terminal' : 'Oil Refinery',
             Operator: pt.operator || 'Operator',
             Capacity: pt.capacity || 'N/A',
             Country: pt.country || 'Global'
-          },
-          payload: {
+          }),
+          getPayload: () => ({
             ...pt,
             title: pt.name || 'Energy Facility',
             lat: pt.coordinate[1],
@@ -1103,8 +1130,8 @@ export default function EqualEarthMap2D({
             location: pt.country || 'Global',
             isOilGas: true,
             category: 'Economic',
-            severity: 2
-          }
+            severity: isBasin ? 3 : 2
+          })
         });
       });
     }

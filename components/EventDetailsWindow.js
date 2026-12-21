@@ -32,6 +32,74 @@ import { classifyMitRiskDomain } from '@/lib/mitRiskTaxonomy';
 import { openCourtReadyDossierPdf } from '@/lib/evidenceDossierBuilder';
 import { stripHtmlToCleanText } from '@/lib/textClean';
 import CountryFlag, { flagEmojiToIso2, stripFlagEmojis } from './CountryFlag';
+import EPOCH_INTEL from '@/data/epochIntelSnapshot.json';
+
+function formatUsdShort(val) {
+  const n = Number(val);
+  if (!n || isNaN(n)) return null;
+  if (n >= 1e12) return `$${(n / 1e12).toFixed(2)}T`;
+  if (n >= 1e9) return `$${(n / 1e9).toFixed(n >= 10e9 ? 0 : 1)}B`;
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(0)}M`;
+  return `$${Math.round(n).toLocaleString()}`;
+}
+
+function matchOligarchLabEcon(companyStr = '') {
+  const s = String(companyStr || '').toLowerCase();
+  if (!s) return null;
+  const map = EPOCH_INTEL?.labEconomics || {};
+  if (/openai/.test(s)) return map.openai || null;
+  if (/anthropic/.test(s)) return map.anthropic || null;
+  if (/deepmind|google|alphabet/.test(s)) return map['google-deepmind'] || null;
+  if (/xai|x\.ai|spacex/.test(s)) return map.xai || null;
+  if (/meta|facebook/.test(s)) return map.meta || null;
+  if (/mistral/.test(s)) return map.mistral || null;
+  if (/deepseek/.test(s)) return map.deepseek || null;
+  if (/cohere/.test(s)) return map.cohere || null;
+  if (/nvidia/.test(s)) return map.nvidia || null;
+  if (/amazon|aws/.test(s)) return map.amazon || null;
+  if (/microsoft/.test(s)) return map.microsoft || null;
+  return null;
+}
+
+function EpochDcBuildoutSparkline({ timeline = [] }) {
+  const pts = timeline.filter((t) => Number.isFinite(Number(t.powerMw)) && Number(t.powerMw) > 0);
+  if (pts.length < 2) return null;
+  const W = 280;
+  const H = 64;
+  const padX = 6;
+  const padY = 8;
+  const maxMw = Math.max(...pts.map((p) => Number(p.powerMw) || 0), 1);
+  const coords = pts.map((p, i) => {
+    const x = padX + (i / (pts.length - 1)) * (W - padX * 2);
+    const y = H - padY - ((Number(p.powerMw) || 0) / maxMw) * (H - padY * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const areaPath = `M ${padX},${H - padY} L ${coords.join(' L ')} L ${W - padX},${H - padY} Z`;
+  const first = pts[0];
+  const last = pts[pts.length - 1];
+  return (
+    <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px', padding: '9px 11px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+        <span style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-amber)', letterSpacing: '0.05em' }}>
+          POWER &amp; BUILDOUT TRAJECTORY (MW)
+        </span>
+        <span style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
+          {first.date?.slice(0, 7)} → {last.date?.slice(0, 7)}
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: '60px', display: 'block' }}>
+        <path d={areaPath} fill="rgba(245,158,11,0.16)" />
+        <polyline fill="none" stroke="#f59e0b" strokeWidth="2" points={coords.join(' ')} strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={padX} cy={H - padY - ((Number(first.powerMw) || 0) / maxMw) * (H - padY * 2)} r="2.6" fill="#f59e0b" />
+        <circle cx={W - padX} cy={H - padY - ((Number(last.powerMw) || 0) / maxMw) * (H - padY * 2)} r="3.2" fill="#10b981" stroke="#fff" strokeWidth="1" />
+      </svg>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
+        <span>Start: <strong style={{ color: 'var(--sov-text)' }}>{Math.round(first.powerMw)} MW</strong></span>
+        <span>Peak/Latest: <strong style={{ color: 'var(--sov-amber)' }}>{Math.round(last.powerMw)} MW</strong>{last.h100e ? ` · ${(last.h100e / 1000).toFixed(0)}k H100e` : ''}</span>
+      </div>
+    </div>
+  );
+}
 
 const CAT_COLORS = {
   Conflict: '#ff2d55',
@@ -239,7 +307,7 @@ export default function EventDetailsWindow({
   }, [isDataCenter, event?.isFrontierCluster, event?.peeringDbUrl, event?.address, event?.title, event?.name, event?.lat, event?.lon, event?.operator, event?.country]);
 
   const [showProvenance, setShowProvenance] = useState(false);
-  const [showMedia, setShowMedia] = useState(false);
+  const [showMedia, setShowMedia] = useState(true);
   const [editMode, setEditMode] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [addressQuery, setAddressQuery] = useState('');
@@ -281,7 +349,7 @@ export default function EventDetailsWindow({
     });
     setEditMode(false);
     setShowProvenance(false);
-    setShowMedia(false);
+    setShowMedia(true);
   }, [event]);
 
   const eventMediaList = Array.isArray(event?.media) && event.media.length > 0
@@ -939,6 +1007,22 @@ export default function EventDetailsWindow({
             {/* DATA CENTER STRUCTURED CARD */}
             {isDataCenter && (
               <>
+                {event.isFrontierCluster && event.imageUrl && (
+                  <div style={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--sov-border)', background: 'var(--sov-card-bg)' }}>
+                    <img
+                      src={event.imageUrl}
+                      alt={`${event.title || event.name} satellite view`}
+                      loading="lazy"
+                      onError={(e) => { if (e.currentTarget.parentElement) e.currentTarget.parentElement.style.display = 'none'; }}
+                      style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block' }}
+                    />
+                    <div style={{ padding: '4px 9px', fontSize: '9.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', display: 'flex', justifyContent: 'space-between', gap: '6px' }}>
+                      <span>Campus satellite view</span>
+                      <span>Source: Epoch AI (CC-BY)</span>
+                    </div>
+                  </div>
+                )}
+
                 <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px', padding: '9px 11px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                     <span style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, color: 'var(--sov-muted)', letterSpacing: '0.05em' }}>
@@ -984,6 +1068,9 @@ export default function EventDetailsWindow({
                     {(event.project || event.investors) && (
                       <InfoCell label="PROJECT / INVESTORS" value={event.project || event.investors} color="var(--sov-sky)" />
                     )}
+                    {event.latestStatus && <InfoCell label="CONSTRUCTION STATUS" value={event.latestStatus} color="var(--sov-emerald)" />}
+                    {event.buildingsOperational != null && <InfoCell label="BUILDINGS OPERATIONAL" value={String(event.buildingsOperational)} color="var(--sov-text)" />}
+                    {event.annualOpexB != null && <InfoCell label="EST. ANNUAL OPEX" value={`$${event.annualOpexB}B / yr`} color="var(--sov-amber)" />}
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
@@ -1018,6 +1105,27 @@ export default function EventDetailsWindow({
                   </div>
                 )}
 
+                {event.isFrontierCluster && Array.isArray(event.timeline) && event.timeline.length >= 2 && (
+                  <EpochDcBuildoutSparkline timeline={event.timeline} />
+                )}
+
+                {event.isFrontierCluster && Array.isArray(event.chipDeployments) && event.chipDeployments.length > 0 && (
+                  <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '8px', padding: '9px 11px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                    <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: 'var(--sov-sky)', letterSpacing: '0.05em' }}>
+                      CHIP DEPLOYMENTS ({event.chipDeployments.length}) · EPOCH AI (CC-BY)
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', maxHeight: '110px', overflowY: 'auto' }}>
+                      {event.chipDeployments.slice(0, 6).map((ch, idx) => (
+                        <div key={`${ch.chipType}-${idx}`} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-text)', borderBottom: idx < Math.min(5, event.chipDeployments.length - 1) ? '1px solid var(--sov-border)' : 'none', paddingBottom: '2px' }}>
+                          <span style={{ color: 'var(--sov-muted)' }}>{ch.date ? ch.date.slice(0, 7) : '—'}</span>
+                          <span style={{ flex: 1, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ch.chipType}</span>
+                          <span style={{ color: 'var(--sov-emerald)', fontWeight: 700 }}>{ch.units ? Number(ch.units).toLocaleString() : '—'}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderLeft: `3px solid ${catColor}`, borderRadius: '7px', padding: '9px 11px', display: 'flex', flexDirection: 'column', gap: '7px' }}>
                   <div>
                     <div style={{ fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 800, color: catColor, letterSpacing: '0.04em' }}>
@@ -1035,9 +1143,9 @@ export default function EventDetailsWindow({
                       {dcProfile}
                     </div>
                   </div>
-                  {dcResolved?.source && (
+                  {(dcResolved?.source || event.isFrontierCluster) && (
                     <div style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)' }}>
-                      Verified via {dcResolved.source}
+                      {event.isFrontierCluster ? 'Source: Epoch AI (CC-BY)' : `Verified via ${dcResolved.source}`}
                     </div>
                   )}
                 </div>
@@ -1814,7 +1922,7 @@ export default function EventDetailsWindow({
             {isOsintSignal && (
               <>
                 {!event.isPeopleProfile && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px' }}>
                     {(() => {
                       let isDirectArticle = false;
                       if (event.url) {
@@ -1835,27 +1943,28 @@ export default function EventDetailsWindow({
                       return (
                         <span
                           style={{
-                            fontSize: '10.5px',
+                            fontSize: '10px',
                             fontFamily: 'var(--font-jetbrains-fallback)',
                             fontWeight: 700,
-                            padding: '2px 7px',
+                            padding: '2px 6px',
                             borderRadius: '4px',
+                            whiteSpace: 'nowrap',
                             background: isVer ? 'rgba(16, 185, 129, 0.14)' : 'rgba(56, 189, 248, 0.12)',
                             border: `1px solid ${isVer ? 'rgba(16, 185, 129, 0.35)' : 'rgba(56, 189, 248, 0.35)'}`,
                             color: isVer ? 'var(--sov-emerald)' : 'var(--sov-sky)'
                           }}
                         >
-                          {isVer ? '✓ Verified Source' : 'Agency Portal'}
+                          {isVer ? '✓ Verified' : 'Agency Portal'}
                         </span>
                       );
                     })()}
                     {adm && (
-                      <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, padding: '2px 7px', borderRadius: '4px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-accent)' }}>
+                      <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', whiteSpace: 'nowrap', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-accent)' }}>
                         Admiralty {adm.grade}
                       </span>
                     )}
                     {mit && (
-                      <span style={{ fontSize: '10.5px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 600, padding: '2px 7px', borderRadius: '4px', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)' }}>
+                      <span style={{ fontSize: '10px', fontFamily: 'var(--font-jetbrains-fallback)', fontWeight: 600, padding: '2px 6px', borderRadius: '4px', whiteSpace: 'nowrap', background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)' }}>
                         {mit.code}: {mit.shortLabel || mit.domain}
                       </span>
                     )}
@@ -1942,6 +2051,34 @@ export default function EventDetailsWindow({
                         {' '}· Updated {peopleIntel.updatedAgo || 'recently'}
                       </span>
                     </div>
+
+                    {event.peopleKind === 'oligarch' && (() => {
+                      const econ = matchOligarchLabEcon(event.company || event.personRole || '');
+                      if (!econ) return null;
+                      const items = [
+                        { k: 'ARR', v: formatUsdShort(econ.latestArrUsd), c: 'var(--sov-emerald)' },
+                        { k: 'Valuation', v: formatUsdShort(econ.valuationUsd), c: 'var(--sov-sky)' },
+                        { k: 'Staff', v: econ.staffCount ? econ.staffCount.toLocaleString() : null, c: 'var(--sov-text)' },
+                        { k: 'Open Roles', v: econ.openRolesTotal ? econ.openRolesTotal.toLocaleString() : null, c: 'var(--sov-purple)' }
+                      ].filter((x) => x.v);
+                      if (items.length === 0) return null;
+                      return (
+                        <div style={{ padding: '9px 13px', borderTop: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '5px', background: 'var(--sov-panel-bg)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9px', fontFamily: 'var(--font-jetbrains-fallback)', color: 'var(--sov-muted)', fontWeight: 700 }}>
+                            <span>LAB ECONOMICS &amp; HIRING</span>
+                            <span>Epoch AI (CC-BY)</span>
+                          </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(4, items.length)}, 1fr)`, gap: '6px' }}>
+                            {items.map((it) => (
+                              <div key={it.k} style={{ display: 'flex', flexDirection: 'column' }}>
+                                <span style={{ fontSize: '8.5px', color: 'var(--sov-muted)', textTransform: 'uppercase' }}>{it.k}</span>
+                                <span style={{ fontSize: '11.5px', fontWeight: 800, color: it.c, fontFamily: 'var(--font-jetbrains-fallback)' }}>{it.v}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 ) : structuredRows ? (
                   <div

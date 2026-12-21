@@ -26,6 +26,8 @@ const OLIGARCH_OUT = process.env.OLIGARCH_OUT_PATH || path.join(ROOT, 'data', 't
 const DOMAIN_ALLOWLIST = new Set(RELIABLE_TIER1_DOMAINS);
 const CONCURRENCY = 6;
 const MAX_ARTICLE_AGE_MS = 168 * 3600 * 1000; // 7 days
+const FOREIGN_SIGHTING_STALE_MS = 72 * 3600 * 1000; // 3 days without corroboration expires foreign travel
+const RETURN_HOME_RX = /\b(?:returns?\s+(?:home|to\s+(?:tokyo|london|paris|berlin|rome|madrid|seoul|beijing|moscow|kyiv|delhi|ottawa|canberra|brasilia|riyadh|abu\s+dhabi|jerusalem|washington))|returned\s+(?:home|to)|back\s+in\s+(?:the\s+capital|office|tokyo|london|paris|berlin|washington|seoul|delhi)|arrives?\s+back|flying\s+home|departed\s+(?:miami|summit|g20|g7))\b/i;
 
 const KNOWN_VENUES = [
   { venueName: 'Élysée Palace', cityCountry: 'Paris, France', lat: 48.8704, lon: 2.3168, rx: /\b(?:[eé]lys[eé]e\s+palace|at\s+the\s+[eé]lys[eé]e)\b/i },
@@ -259,8 +261,9 @@ async function fetchPersonNewsRss(person) {
   const lastToken = person.name.split(/\s+/).slice(-1)[0];
   const nameQuery = person.terms?.[1] ? `("${person.name}" OR "${person.terms[1]}")` : `"${person.name}"`;
   const generalQ = `${nameQuery} when:7d`;
+  const freshLocQ = `${nameQuery} (arrives OR visits OR summit OR meets OR palace OR parliament OR cabinet OR hosts OR speech) when:5d`;
 
-  const queries = [fetchRssQuery(generalQ, person)];
+  const queries = [fetchRssQuery(generalQ, person), fetchRssQuery(freshLocQ, person)];
   if (person.officialDomains?.length) {
     const sitePart = person.officialDomains.slice(0, 3).map((d) => `site:${d}`).join(' OR ');
     queries.push(fetchRssQuery(`${lastToken} (${sitePart}) when:10d`, person));
@@ -289,11 +292,16 @@ async function resolvePersonEntry(person, prevEntry) {
 
   let bestSighting = null;
   let bestDomesticActivity = null;
+  let latestReturnHome = null;
   let nextScheduled = null;
 
   for (const art of articles) {
     const combinedText = art.title;
     const isOfficial = isOfficialDomain(art.srcUrl, art.domainHost, person.officialDomains);
+
+    if (!latestReturnHome && RETURN_HOME_RX.test(combinedText)) {
+      latestReturnHome = art;
+    }
 
     // 1. Track future schedules separately
     if (FUTURE_SCHEDULE_RX.test(combinedText)) {
@@ -376,8 +384,29 @@ async function resolvePersonEntry(person, prevEntry) {
     nextScheduledText = `Next: Reported schedule (${schedDay}${timeStr ? ` at ${timeStr}` : ''}) — ${nextScheduled.title}`;
   }
 
-  // Prefer explicit physical travel / venue sighting
-  if (bestSighting) {
+  // Recency-first arbitration: do NOT strand leaders in a stale foreign summit city (>72h old)
+  // or after a newer return-home / domestic official activity report.
+  let useForeignSighting = Boolean(bestSighting);
+  if (bestSighting && bestSighting.distKm > 120) {
+    const sightingMs = Date.parse(bestSighting.art.isoDate) || 0;
+    const sightingAgeMs = Math.max(0, nowMs - sightingMs);
+    const domesticMs = bestDomesticActivity ? Date.parse(bestDomesticActivity.art.isoDate) || 0 : 0;
+    const returnMs = latestReturnHome ? Date.parse(latestReturnHome.isoDate) || 0 : 0;
+
+    if (returnMs > sightingMs) {
+      useForeignSighting = false;
+      if (!bestDomesticActivity || returnMs > domesticMs) {
+        bestDomesticActivity = { art: latestReturnHome, isOfficial: isOfficialDomain(latestReturnHome.srcUrl, latestReturnHome.domainHost, person.officialDomains), corroborations: 1 };
+      }
+    } else if (bestDomesticActivity && domesticMs - sightingMs >= 6 * 3600 * 1000) {
+      useForeignSighting = false;
+    } else if (sightingAgeMs > FOREIGN_SIGHTING_STALE_MS) {
+      useForeignSighting = false;
+    }
+  }
+
+  // Prefer fresh explicit physical travel / venue sighting
+  if (useForeignSighting && bestSighting) {
     const { art, geo, venue, distKm, isOfficial, corroborations } = bestSighting;
     const confirmedAt = art.isoDate || verifiedAt;
     const ageHours = Math.max(0, (nowMs - Date.parse(confirmedAt)) / 3600000);

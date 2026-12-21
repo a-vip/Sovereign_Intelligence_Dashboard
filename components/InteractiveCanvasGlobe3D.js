@@ -1474,29 +1474,67 @@ export default function InteractiveCanvasGlobe3D({
       }
     }
 
-    // 8B. Oil & Gas Pipelines & Refineries
+    // 8B. Oil & Gas Pipelines, Refineries, LNG Terminals & Strategic Basins
     if (oilGasEnabled && layerCache.oilGas) {
+      ctx.save();
       (layerCache.oilGas.lines || []).forEach((line) => {
-        drawSphericalLine(line.coordinates, line.color || '#f97316', 1.55, 0.72);
+        const isInactive = /inactive|construction|proposed/i.test(String(line.status || ''));
+        ctx.setLineDash(isInactive ? [4, 4] : []);
+        drawSphericalLine(line.coordinates, line.color || '#f97316', isInactive ? 1.25 : 1.55, isInactive ? 0.55 : 0.78);
       });
+      ctx.setLineDash([]);
+      ctx.restore();
+
       (layerCache.oilGas.points || []).forEach((pt) => {
         if (!Array.isArray(pt.coordinate) || pt.coordinate.length < 2) return;
         const [sx, sy, z] = projLonLat(pt.coordinate[0], pt.coordinate[1]);
         if (z < 0.04 || !onScreen(sx, sy)) return;
         const isLng = pt.facilityType === 'lng_terminal';
-        const r = isLng ? 4.0 : 4.4;
+        const isBasin = pt.facilityType === 'basin';
+        const fillCol = pt.color || (isLng ? '#38bdf8' : isBasin ? '#10b981' : '#f59e0b');
+        const r = isBasin ? 5.6 : isLng ? 4.2 : 4.6;
         ctx.beginPath();
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        ctx.fillStyle = pt.color || (isLng ? '#38bdf8' : '#f59e0b');
-        ctx.fill();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
+        if (isBasin) {
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = `${fillCol}33`;
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = fillCol;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.0, 0, Math.PI * 2);
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+        } else if (isLng) {
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+        } else {
+          // Diamond for refineries
+          ctx.moveTo(sx, sy - r);
+          ctx.lineTo(sx + r, sy);
+          ctx.lineTo(sx, sy + r);
+          ctx.lineTo(sx - r, sy);
+          ctx.closePath();
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+          ctx.lineWidth = 1.0;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+        }
         hitPoints.push({
-          x: sx, y: sy, r: r + 5, priority: 3, tooltipType: 'energy',
-          title: `${isLng ? '⚓ ' : '🏭 '}${pt.name || 'Energy Facility'}`,
-          details: { Operator: pt.operator || 'Operator', Country: pt.country || 'Global', Capacity: pt.capacity || 'N/A' },
-          payload: { ...pt, title: pt.name || 'Energy Facility', lat: pt.coordinate[1], lon: pt.coordinate[0], isOilGas: true, category: 'Economic', severity: 2 }
+          x: sx, y: sy, r: r + 5, priority: isBasin ? 5 : 3, tooltipType: 'energy',
+          title: `${isBasin ? '◎ ' : isLng ? '⚓ ' : '◆ '}${pt.name || 'Energy Facility'}`,
+          getDetails: () => ({
+            Type: isBasin ? 'Strategic Basin / Chokepoint' : isLng ? 'LNG Terminal' : 'Oil Refinery',
+            Operator: pt.operator || 'Operator',
+            Country: pt.country || 'Global',
+            Capacity: pt.capacity || 'N/A'
+          }),
+          getPayload: () => ({ ...pt, title: pt.name || 'Energy Facility', lat: pt.coordinate[1], lon: pt.coordinate[0], isOilGas: true, category: 'Economic', severity: isBasin ? 3 : 2 })
         });
       });
     }

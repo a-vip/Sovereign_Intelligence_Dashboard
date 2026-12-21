@@ -1,0 +1,37 @@
+name: Sync Epoch AI CC-BY Intelligence Snapshot
+
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-epoch-intel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync Epoch AI CC-BY chip, lab, model, hardware & empirical pulse datasets
+        run: node scripts/sync-epoch-intel.mjs
+
+      - name: Commit updated Epoch intel snapshot
+        run: |
+          git config user.name "sovdash-epoch-bot"
+          git config user.email "bot@sovdash.com"
+          git add data/epochIntelSnapshot.json
+          if git diff --cached --quiet; then
+            echo "Epoch intel snapshot unchanged."
+          else
+            git commit -m "chore(epoch): daily CC-BY chip, lab, model & pulse sync"
+            git pull --rebase origin main || true
+            git push
+          fi
