@@ -193,6 +193,19 @@ const MCP_TOOLS = [
     }
   },
   {
+    name: 'lex_get_policy_tracker_status',
+    description: '[Federated: Lex Machina MCP] Query the autonomously reconciled Global AI Policy Tracker registry (673 verified regulations across 106 countries: in_effect, passed, policy, proposed, revoked_or_lapsed).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        country: { type: 'string', description: 'Optional country name or ISO code (e.g. "Indonesia", "United States", "Brazil", "id")' },
+        status: { type: 'string', enum: ['in_effect', 'passed', 'policy', 'proposed', 'revoked_or_lapsed'], description: 'Optional lifecycle status filter' },
+        query: { type: 'string', description: 'Optional keyword search (e.g. "AI Act", "14110", "2338")' },
+        limit: { type: 'integer', minimum: 1, maximum: 50, default: 20 }
+      }
+    }
+  },
+  {
     name: 'regwatch_recent_changes',
     description:
       '[Federated: SovDash RegWatch] Recent detected changes on tracked official AI/cyber policy, guidance and sanctions pages (Git-verified diffs).',
@@ -254,7 +267,7 @@ export async function GET() {
   return NextResponse.json(
     {
       name: 'sovereign-observatory-mcp',
-      version: '1.3.0',
+      version: '1.4.0',
       protocolVersion: '2025-03-26',
       transport: 'streamable-http-jsonrpc',
       endpoint: 'https://app.sovdash.com/api/mcp',
@@ -334,7 +347,7 @@ export async function POST(request) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: {
           name: 'sovereign-observatory-mcp',
-          version: '1.3.0',
+          version: '1.4.0',
           tier: access.tier,
           quota: access.quota
         }
@@ -561,7 +574,8 @@ export async function POST(request) {
       lex_diff_provisions: 'diff_provisions',
       lex_get_jurisdiction_brief: 'get_jurisdiction_brief',
       lex_fact_check_legal_claim: 'fact_check_legal_claim',
-      lex_analyze_ai_case: 'analyze_ai_case'
+      lex_analyze_ai_case: 'analyze_ai_case',
+      lex_get_policy_tracker_status: 'get_policy_tracker_status'
     };
     if (lexMap[toolName]) {
       const lex = await callLexMachinaTool(lexMap[toolName], args);

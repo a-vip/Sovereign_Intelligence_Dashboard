@@ -52,7 +52,7 @@ export async function GET() {
         tools: [...LEX_ALLOWED_TOOLS],
         repo: LEX_MACHINA_REPO_URL,
         description:
-          'SovDash consumes the Lex Machina v5.0 MCP server (110 primary global AI, data-center/energy, privacy, cyber, CCW/TPNW/IHL statutes across 90+ jurisdictions, 30 landmark court cases & ongoing litigation dossiers, 20 verified fact checks, bitemporal applicability, and ABA Opinion 512 verifier) over Streamable HTTP JSON-RPC 2.0.'
+          'SovDash consumes the Lex Machina v6.0 autonomous MCP server (222 primary global AI, data-center/energy, privacy, cyber, CCW/TPNW/IHL statutes across 106+ jurisdictions, 673 continuously verified Global AI Policy Tracker entries, 132 landmark court cases & ongoing litigation dossiers, 20 verified fact checks, 13 MCP tools, bitemporal applicability, and ABA Opinion 512 verifier) over Streamable HTTP JSON-RPC 2.0.'
       },
       { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } }
     );
