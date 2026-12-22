@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-22T11:41:22.096Z",
+  "updatedAt": "2026-12-22T19:23:23.124Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 17,
+  "confirmedCount": 14,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T05:29:42.000Z",
       "reportedAt": "2026-12-21T05:29:42.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.284Z"
+      "verifiedAt": "2026-12-22T19:23:21.188Z"
     },
     {
       "id": "tech-amodei",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7905,
       "lon": -122.4005,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 20 December (base: Anthropic HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVWdYQlpGTU0xUHBuUHp6cVBiR1BJSkZaMlZhSTJqSXd1S3JhbTJrTVo3aTJUM3RkczhSYXFhTUJZcVBIV2FiRmpGRW9oak5SZ1V3MzJzbUNsdUl1N3ExSXloM0cwVU5QLThOVFNPUm05RGFXNmh1OFQyU21FNkhoaWNBMW4xM240b0paS0lR?oc=5",
-      "headline": "Two AI researchers take aim at Sam Altman and Dario Amodei at Paris summit",
-      "evidenceSummary": "Yahoo report (20 Dec): Two AI researchers take aim at Sam Altman and Dario Amodei at Paris summit.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-20T09:09:00.000Z",
-      "reportedAt": "2026-12-20T09:09:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.285Z"
+      "sourceName": "Business Insider Africa",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZ2JNNWUxdE12ejlkMzY5RjVaS3FJd2NkZGlkRUp2ekRmZnlTRnlaTFZyYm9ZeVBtYkVzN0Q4NnUyc1Z1MmJNbW5VdVNmaDZGa1l6V3dJenJaR1MxZkNwR01CUHBTOEh2dVpfMUZKVEpnVnd2bFY4ZEw5dVc5c05Jc3hkS0RBNUtocVg5U1g0SVRSOFhaME84YmJ6M1E2aFZKbWhEX0ctRnhuVFVsR3Y1bGNBQ2NodmhfQnRZN1h6aF9mbk9YVjl5WnoxOU8?oc=5",
+      "headline": "Dario Amodei told staff Sam Altman wasn't a good guy, former Anthropic researcher says",
+      "evidenceSummary": "Business Insider Africa report (18 Dec): Dario Amodei told staff Sam Altman wasn't a good guy, former Anthropic researcher says.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-18T18:04:26.000Z",
+      "reportedAt": "2026-12-18T18:04:26.000Z",
+      "verifiedAt": "2026-12-22T19:23:21.189Z"
     },
     {
       "id": "tech-huang",
@@ -86,17 +86,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.3708,
       "lon": -122.0375,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: NVIDIA Voyager Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: NVIDIA Voyager Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbXZ0dDNGemtPMTZzYzlaaUlqNHhZdUVIbHgwV1BXeW9MN3VxU0Frb2NCZklBbDJfZC1BVzRWQ3Z4Rk9GQXZTXzZ1N3JDaTdIVXZNc1lSU3NRWVEyMkNkZFF1SXFBellaazRNNy1KX3VVT2toVjFXZW5HQjd2czd1MjJRckhaaHdXTExoLVJBczRLMmtQTktmNExfbkhlazJhQVgxLXZWTC1zQlVxTi1zT0J3?oc=5",
-      "headline": "Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’",
-      "evidenceSummary": "Bloomberg.com report (21 Dec): Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’.",
+      "sourceName": "WSJ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPbGFueW5sUXk3NkN0cjh1RmFjRmRCUmlMZWRNV1FydTREdEt0alh4YWdRMFpuczdiZ3BqbjRLd2JGX3d4c2sxdE42VEZQTjBndHdDMG9sSmRwSmktY0ZpZXBEX3FCQ25NSXBiZGQ1eXBXVVZnamxOOUJlM3d3bjBDOUxGZUwxcjV3VFh0UHhCSnktbzUtNzMyaGNWb2piLXhBdjEtWg?oc=5",
+      "headline": "Nvidia CEO Jensen Huang Says He’s ‘100% Back,’ Commits to Prevent Chip Smuggling",
+      "evidenceSummary": "WSJ report (22 Dec): Nvidia CEO Jensen Huang Says He’s ‘100% Back,’ Commits to Prevent Chip Smuggling.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-21T18:41:14.000Z",
-      "reportedAt": "2026-12-21T18:41:14.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.285Z"
+      "confirmedAt": "2026-12-22T13:24:00.000Z",
+      "reportedAt": "2026-12-22T13:24:00.000Z",
+      "verifiedAt": "2026-12-22T19:23:21.189Z"
     },
     {
       "id": "tech-musk",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: Gigafactory Texas).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "The Hill",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTXRMSmRUMmNKRGxiY0xMMmdzTlEzMHBWWDJLTVI2S2g3Z3hOYWk2SllaaHNoanpPR0lRS0tHdUN4NGR2VW1hdTlzZmppa2ktWTVOZXgxTjVtMzhuZzA2eWN6dnFEOE5IRGpiMGE3OTA5a2dDemN1blkzQllMQW9XOE9PbEprSlZTaGNqZjJ6cDZ5eDTSAZgBQVVfeXFMUGtSWDc4M19iWk9mZXNoR1BUVEp2SHZaUXY2YWtLeFlUSDY2TEhubHNJRG8zLUJrN1F0UlN2eVZOOEVKTEdYMEFRUjN0UVp6YXg4WXpubVRPekh4Nzh6UDNsNnRmYXRrY3kxc0Y3MVBHSEhXazYzemJiZUJlaV9BUWNUWlkzOGwzNHJvdHJYWFJpREpmWGZ0Ymo?oc=5",
-      "headline": "Trump Accounts reach $13B in deposits after Elon Musk SpaceX gift, says Bessent",
-      "evidenceSummary": "The Hill report (21 Dec): Trump Accounts reach $13B in deposits after Elon Musk SpaceX gift, says Bessent.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-21T22:25:00.000Z",
-      "reportedAt": "2026-12-21T22:25:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.285Z"
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR1h6VDRvVk82R1duS1VFcWYtNHk4eTFRVFdGM3BOaWIyUUZ3bm4xa3dpcUpFMGVrdzUxbGxsMkU3dnJTOXJmWjZ0TUtjU0paZGN4V2VjM2UxT2FRQXVwR1FtcnRibVI4Zk5sMHRmbnYzem9iejBQRmNvcnp2dkVDak85MTdoc2tzS3B0SDRGZFZwazlJ?oc=5",
+      "headline": "Elon Musk Says ‘Yeah, That's Real’ After Texts Resurface Showing Bill Gates Held a $500 Million Bet Against Tesla While Pitching Him on Philanthropy",
+      "evidenceSummary": "Yahoo Finance report (18 Dec): Elon Musk Says ‘Yeah, That's Real’ After Texts Resurface Showing Bill Gates Held a $500 Million Bet Against Tesla While Pitching Him on Philanthropy.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-18T16:00:08.000Z",
+      "reportedAt": "2026-12-18T16:00:08.000Z",
+      "verifiedAt": "2026-12-22T19:23:21.189Z"
     },
     {
       "id": "tech-hassabis",
@@ -158,7 +158,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T08:00:00.000Z",
       "reportedAt": "2026-12-18T08:00:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.286Z"
+      "verifiedAt": "2026-12-22T19:23:21.189Z"
     },
     {
       "id": "tech-pichai",
@@ -175,21 +175,21 @@
       "cityCountry": "Mountain View, California, USA",
       "displayLocation": "Googleplex, Mountain View, California, USA",
       "locationName": "Googleplex, Mountain View, California, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.422,
       "lon": -122.0841,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 19 December (base: Googleplex).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "HT Tech",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPQ0ZFTDJRNkdsN1Zub1NUVTQ2a3RvTnRqWXhYazFGZk1VZnVJUnpGbW9hT3drSUhPbXVVVkwxNThwV1FickxEQ1otdWZGR2JadXYxb1ptSnBzOHk0MWhwQS1xNjhDakVYUm5WMy1zcVdwUGszWVE1WS10MUdEYlI5d2xuV3VhMGlQRzlCSXV2VEVGNkttYXdwZWNpdThXQ1ZWQlNEZm5HUTBNc1M5MlE3c05wMUs5VWpyQ3luZ0pZb25SZ0MtZDNobDJPTnVkMHJHYTFjUjY0SnU5d2hG?oc=5",
-      "headline": "Google brings artist formerly known as Bard, into Gemini era; Sundar Pichai says supports 'entire ecosystem'",
-      "evidenceSummary": "HT Tech report (19 Dec): Google brings artist formerly known as Bard, into Gemini era; Sundar Pichai says supports 'entire ecosystem'.",
+      "sourceType": "Default",
+      "sourceName": "blog.google",
+      "sourceUrl": "https://blog.google/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-19T00:53:27.000Z",
-      "reportedAt": "2026-12-19T00:53:27.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.286Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-22T19:23:21.190Z",
+      "verifiedAt": "2026-12-22T19:23:21.190Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T10:02:30.000Z",
       "reportedAt": "2026-12-22T10:02:30.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.628Z"
+      "verifiedAt": "2026-12-22T19:23:21.552Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T10:05:00.000Z",
       "reportedAt": "2026-12-18T10:05:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.694Z"
+      "verifiedAt": "2026-12-22T19:23:21.651Z"
     },
     {
       "id": "tech-cook",
@@ -268,21 +268,21 @@
       "cityCountry": "Cupertino, California, USA",
       "displayLocation": "Apple Park, Cupertino, California, USA",
       "locationName": "Apple Park, Cupertino, California, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.3346,
       "lon": -122.009,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 15 December (base: Apple Park).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPU05ncVd0NG5sTmJpb0hhWEFPZ0twek1kSF9kQmhxajZlVkRadVZva2ItVUxTbFExdVFlUW9MM1E2WnQzWEh5aUh0QnFXTk14YjJGTkRGVXM4aW9HSUxmRFFZSzRCSUttakJPSEVuZm1KWmhJbEgtVmFzamI2bmdlUUduNkV0QkNyZjNrWUp3?oc=5",
-      "headline": "‘Hundred-year flood’: Tim Cook said he has never seen a price shock like this — Elon Musk agrees. Protect your wealth",
-      "evidenceSummary": "Yahoo Finance report (15 Dec): ‘Hundred-year flood’: Tim Cook said he has never seen a price shock like this — Elon Musk agrees. Protect your wealth.",
+      "sourceType": "Default",
+      "sourceName": "apple.com",
+      "sourceUrl": "https://www.apple.com/newsroom/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-15T12:45:00.000Z",
-      "reportedAt": "2026-12-15T12:45:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.739Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-22T19:23:21.655Z",
+      "verifiedAt": "2026-12-22T19:23:21.655Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:20.745Z",
-      "verifiedAt": "2026-12-22T11:41:20.745Z"
+      "reportedAt": "2026-12-22T19:23:21.711Z",
+      "verifiedAt": "2026-12-22T19:23:21.711Z"
     },
     {
       "id": "tech-ellison",
@@ -330,21 +330,21 @@
       "cityCountry": "Austin, Texas, USA",
       "displayLocation": "Oracle Austin Campus, Austin, Texas, USA",
       "locationName": "Oracle Austin Campus, Austin, Texas, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 30.242,
       "lon": -97.721,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 15 December (base: Oracle Austin Campus).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Forbes",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMWFRLTBTUkhnZVEyNDBOSWNzSWtDQklVbVh6Z1VkQ0QyZm5TR25hVUJ2bUFYWEJqZ1pPTEJEMUtBSzZOWVlpWXJDaTNEZGRUMEU2aTcwT0ZPVFRBX3BlYzBwR2N2SG02bjVXbWdnVGFENVltN1hoVjFIbzVDU0ZOSE1yUWVxSWJENVluR0htdTBnemR3Rzg2M0xhMXJmcjZsQ0EzRVJKeWlwN1VuaHlzNENjN3lldi1qTkZhQndMZTBiVjJKWEhFZWVjWXhyNGlUM3A0?oc=5",
-      "headline": "Billionaire Larry Ellison Back In Top 10 Richest As Oracle Rallies Post-Earnings",
-      "evidenceSummary": "Forbes report (15 Dec): Billionaire Larry Ellison Back In Top 10 Richest As Oracle Rallies Post-Earnings.",
+      "sourceType": "Default",
+      "sourceName": "oracle.com",
+      "sourceUrl": "https://www.oracle.com/news/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-15T17:12:31.000Z",
-      "reportedAt": "2026-12-15T17:12:31.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.838Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-22T19:23:21.730Z",
+      "verifiedAt": "2026-12-22T19:23:21.730Z"
     },
     {
       "id": "tech-karp",
@@ -368,14 +368,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 19 December (base: Palantir HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTVlEYUl1OU1kNFhfTE5HTFctNzAyUjB3YUV4Wnh1UXlYOWhoSlZ2YW1uTkN4OGtFR3d0SW9BdkZhaTBtQmxpOFBBbl9SRkItQk0zTUZBR25VRkN3X3ZJM2xENUJKMld3RXBrc2oxc1pkUnZjNjhSOHM4ZEQ3Y2dxenlYdzY4dFBNRE1TWg?oc=5",
-      "headline": "Palantir CEO Alex Karp says whoever invented social dinners 'should be imprisoned for life'",
-      "evidenceSummary": "Business Insider report (21 Dec): Palantir CEO Alex Karp says whoever invented social dinners 'should be imprisoned for life'.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-21T15:51:00.000Z",
-      "reportedAt": "2026-12-21T15:51:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:20.845Z"
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTkYxeXlPZGYybHpLbnNaTW9MbG1OZHBweFpuMFlaR1lIV1VsMk9pNml4UkhOeDRHRzdWY0t5ZTk3b2xHSkNoRVZfOWhKdlN3SGxuWkJzQzItd1VpakhSVGoyRFJlUmRYN2xWVTI3NmlVSVpscDdfWUt3bWUxQUllWHZqYVhaXzV3bG1nN2tiWDl6MmE4ZHRwVFpLNEZYcFAw?oc=5",
+      "headline": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't.",
+      "evidenceSummary": "Yahoo Finance report (19 Dec): Palantir's Stock Is Back Where It Started 2026. Its Business Isn't..",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-19T23:24:02.000Z",
+      "reportedAt": "2026-12-19T23:24:02.000Z",
+      "verifiedAt": "2026-12-22T19:23:21.740Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:21.101Z",
-      "verifiedAt": "2026-12-22T11:41:21.101Z"
+      "reportedAt": "2026-12-22T19:23:22.077Z",
+      "verifiedAt": "2026-12-22T19:23:22.077Z"
     },
     {
       "id": "tech-luckey",
@@ -435,9 +435,9 @@
       "headline": "AEye Signs Five-Year Lidar Supply Agreement with Anduril Industries as Deliveries Set to Begin in 2027",
       "evidenceSummary": "Yahoo Finance report (16 Dec): AEye Signs Five-Year Lidar Supply Agreement with Anduril Industries as Deliveries Set to Begin in 2027.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-16T17:08:53.000Z",
-      "reportedAt": "2026-12-16T17:08:53.000Z",
-      "verifiedAt": "2026-12-22T11:41:21.161Z"
+      "confirmedAt": "2026-12-16T15:33:13.000Z",
+      "reportedAt": "2026-12-16T15:33:13.000Z",
+      "verifiedAt": "2026-12-22T19:23:22.111Z"
     },
     {
       "id": "tech-mensch",
@@ -458,17 +458,17 @@
       "locationMode": "verified_in_capital",
       "lat": 48.8566,
       "lon": 2.3522,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: Mistral AI HQ).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: Mistral AI HQ).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Mistral AI",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1YWDhqNkZNZzBMMUJmMWNER25Ma2lZXzVnUzB1TnpIV0FZNENwNjNHdEJPYUQzcDRWS3RxRXdfWHZHVktLcjI1THZ3?oc=5",
-      "headline": "Mistral 5. Nano and Flash",
-      "evidenceSummary": "Mistral AI release (17 Dec): Mistral 5. Nano and Flash.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-17T18:27:54.000Z",
-      "reportedAt": "2026-12-17T18:27:54.000Z",
-      "verifiedAt": "2026-12-22T11:41:21.177Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBmQzBHdzVPY2ZRcFNJd1BvdlNGMVFER1lUblNoN1Fvak1NS1pEcF9YSkwwcEgtcEc4UHJSU3NkcXI5TXU0VG5Dd2xqSFF1RlVzVzdUOA?oc=5",
+      "headline": "Mistral Discovery: Open Science Research Team",
+      "evidenceSummary": "Mistral AI release (22 Dec): Mistral Discovery: Open Science Research Team.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-22T15:34:38.000Z",
+      "reportedAt": "2026-12-22T15:34:38.000Z",
+      "verifiedAt": "2026-12-22T19:23:22.144Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T06:00:07.000Z",
       "reportedAt": "2026-12-18T06:00:07.000Z",
-      "verifiedAt": "2026-12-22T11:41:21.195Z"
+      "verifiedAt": "2026-12-22T19:23:22.156Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:21.231Z",
-      "verifiedAt": "2026-12-22T11:41:21.231Z"
+      "reportedAt": "2026-12-22T19:23:22.216Z",
+      "verifiedAt": "2026-12-22T19:23:22.216Z"
     },
     {
       "id": "tech-robinli",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.0569,
       "lon": 116.3075,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 20 December (base: Baidu Campus).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: Baidu Campus).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE14bF9tWXAwZGVjU2R0NENXbktudzRTZGNDZXJSZmR2X1hTYm1sVVVqbjMyelByUEdEdnRsN0VIWHlHTWVldkdoUjFGX3NFa044QUtraTV5UkRZQnhjMXlNOQ?oc=5",
-      "headline": "Li Weiwei（Lyricist of the Large-Scale National Symphonic Work The Long March）_Baiduwiki",
-      "evidenceSummary": "百度百科 release (20 Dec): Li Weiwei（Lyricist of the Large-Scale National Symphonic Work The Long March）_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBhSTRKc29pbGpyNFJweUJMdEI5XzJTaTJ0anR3eEhhaEdlbXliSUl5UjQxc1B6VDlYdG9JRkRxUTZFS25fOVp0YVZYeWdIb2w4SmkzVFl3TGJUb1JQS1RLejV2Zw?oc=5",
+      "headline": "Li Chaoheng（Wedding Photographer in Changge）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (22 Dec): Li Chaoheng（Wedding Photographer in Changge）_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-20T14:31:18.000Z",
-      "reportedAt": "2026-12-20T14:31:18.000Z",
-      "verifiedAt": "2026-12-22T11:41:21.332Z"
+      "confirmedAt": "2026-12-22T10:41:58.000Z",
+      "reportedAt": "2026-12-22T10:41:58.000Z",
+      "verifiedAt": "2026-12-22T19:23:22.231Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:21.517Z",
-      "verifiedAt": "2026-12-22T11:41:21.517Z"
+      "reportedAt": "2026-12-22T19:23:22.492Z",
+      "verifiedAt": "2026-12-22T19:23:22.492Z"
     },
     {
       "id": "tech-ccwei",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-17T12:00:00.000Z",
       "reportedAt": "2026-12-17T12:00:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:21.520Z"
+      "verifiedAt": "2026-12-22T19:23:22.508Z"
     },
     {
       "id": "tech-fouquet",
@@ -647,14 +647,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "MarketWatch",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNTlJJV2NUVzYzdEtZcXE5eVRJZ0R5SGp6bjFteTEwc1IyZFlYSEs4VDR0QXNwX3FRMmIzbWVRbXQ2UG1tNkhHVUV6WHRoemZBaDlIbUtqVFBzRUc0Vm02eTBJMEQyUExKUGxySm5PNkVSdld1SHpYQ3dBbmx3ZFNBem5WOE5GSTk0YkQ0S2p4YUFhSW9jRzlZcUlTbXA1a09EbTBwdGR4Nm5hMW1WV0FkSlFaeE42ZEdobHBMRjRPc0wyejA2S00teXU3SGk1TG44?oc=5",
-      "headline": "Nvidia and ASML stock fall after Congress passes the Match Act. Why Beijing may hold its fire.",
-      "evidenceSummary": "MarketWatch report (22 Dec): Nvidia and ASML stock fall after Congress passes the Match Act. Why Beijing may hold its fire..",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUWVSV25hQXRLWURZdk5GUUZETGVxdFplbDRlZXV3dy0yd0JpTm5IcjAzcUFKYzBaQzJfYy1PaG9lOHFZaEhuVjNiOUp3YTVUMUkxYjQ5ekROTU1NSGpxMDdhMW5sUlF0U05fQnlDODdoQmpuNG5nYkNqdDE0aWRMdkRxaEoxampCbFBPN0VCX0JCMUxNZ2RvVGFHQnMydFktVm1EZHVtMVFId2U0aXlLZjJSc1M?oc=5",
+      "headline": "ASML Warns New US Export Curbs May Worsen Global Chip Shortages",
+      "evidenceSummary": "Bloomberg.com report (22 Dec): ASML Warns New US Export Curbs May Worsen Global Chip Shortages.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T10:57:00.000Z",
-      "reportedAt": "2026-12-22T10:57:00.000Z",
-      "verifiedAt": "2026-12-22T11:41:21.544Z"
+      "confirmedAt": "2026-12-22T11:46:43.000Z",
+      "reportedAt": "2026-12-22T11:46:43.000Z",
+      "verifiedAt": "2026-12-22T19:23:22.543Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:21.550Z",
-      "verifiedAt": "2026-12-22T11:41:21.550Z"
+      "reportedAt": "2026-12-22T19:23:22.571Z",
+      "verifiedAt": "2026-12-22T19:23:22.571Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:21.639Z",
-      "verifiedAt": "2026-12-22T11:41:21.639Z"
+      "reportedAt": "2026-12-22T19:23:22.671Z",
+      "verifiedAt": "2026-12-22T19:23:22.671Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:21.753Z",
-      "verifiedAt": "2026-12-22T11:41:21.753Z"
+      "reportedAt": "2026-12-22T19:23:22.719Z",
+      "verifiedAt": "2026-12-22T19:23:22.719Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-22T11:41:21.799Z",
-      "verifiedAt": "2026-12-22T11:41:21.799Z"
+      "reportedAt": "2026-12-22T19:23:22.777Z",
+      "verifiedAt": "2026-12-22T19:23:22.777Z"
     }
   ]
 }
