@@ -1,10 +1,789 @@
 {
-  "updatedAt": "2026-12-22T00:32:14.479Z",
+  "updatedAt": "2026-12-22T07:03:29.763Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "rss-0158a24e1ac0ae9462aeff28c5b4f856",
+      "title": "‘Your data has been leaked.’ Has it really? Just another day in our new tech hellscape, then | Imogen West-Knights",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/22/data-leaked-cybersecurity-technology",
+      "source": "The Guardian AI & Society",
+      "timestamp": "2026-12-22T07:00:59.000Z",
+      "original_post_time": "2026-12-22T07:00:59.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "Stockholm, Sweden",
+      "lat": 59.3293,
+      "lon": 18.0686,
+      "details": {
+        "summary": "The countless stories about the cybersecurity crisis have finally got to me – and, like everyone else, I’ve realised I’m strapped in for a ride I didn’t want to get on I got an email this week from a Swedish ebook company that I bought an item from eight years ago about a personuppgiftsincident, telling me my data had been leaked. It went straight into the bin. I get so many…",
+        "source": "The Guardian AI & Society",
+        "sid": "guardian-ai",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://i.guim.co.uk/img/media/4da3931d1357b5acd27621b4eaf52d66444cf3bc/488_290_3394_2716/master/3394.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=e8008dabd767e23b63bd5f5040590d97",
+            "caption": "‘Your data has been leaked.’ Has it really? Just another day in our new tech hellscape, then | Imogen West-Knights"
+          },
+          {
+            "type": "image",
+            "url": "https://i.guim.co.uk/img/media/4da3931d1357b5acd27621b4eaf52d66444cf3bc/488_290_3394_2716/master/3394.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=20983c8d345a48bed2b98e5e87808f5b",
+            "caption": "‘Your data has been leaked.’ Has it really? Just another day in our new tech hellscape, then | Imogen West-Knights"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/4da3931d1357b5acd27621b4eaf52d66444cf3bc/488_290_3394_2716/master/3394.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=e8008dabd767e23b63bd5f5040590d97",
+          "caption": "‘Your data has been leaked.’ Has it really? Just another day in our new tech hellscape, then | Imogen West-Knights"
+        },
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/4da3931d1357b5acd27621b4eaf52d66444cf3bc/488_290_3394_2716/master/3394.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=20983c8d345a48bed2b98e5e87808f5b",
+          "caption": "‘Your data has been leaked.’ Has it really? Just another day in our new tech hellscape, then | Imogen West-Knights"
+        }
+      ]
+    },
+    {
+      "id": "c892b73a9f3ae553d9b46df621325e3c",
+      "title": "South Korea to cut industrial electricity rates, with bigger cuts away from Seoul",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ai5tunzf2l",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T07:00:29.000Z",
+      "original_post_time": "2026-12-22T07:00:29.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Seoul, South Korea",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreieujcagn7kal6ftfypk6o52n36rd3lr5lgaie74riywqz6gjnocmi@jpeg",
+          "caption": "South Korea to cut industrial electricity rates, with bigger cuts away from Seoul"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4u8z4kt",
+        "sourceChannel": "x_osint",
+        "summary": "South Korea will cut its average industrial tariff by 9 won per kilowatt hour ​from April 2027, with bigger cuts in rates ‌the further a user is from the Seoul area, the energy ministry said on Tuesday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreieujcagn7kal6ftfypk6o52n36rd3lr5lgaie74riywqz6gjnocmi@jpeg",
+            "caption": "South Korea to cut industrial electricity rates, with bigger cuts away from Seoul"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2dec7514af3519009af77e2348c91e75",
+      "title": "Former US ambassador who spied for Cuba agrees to be stripped of American citizenship",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5ai5icuqv27",
+      "source": "@AP",
+      "timestamp": "2026-12-22T07:00:17.000Z",
+      "original_post_time": "2026-12-22T07:00:17.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreie6vdmpwbevj3zlmzfbrcd25bp4m2n22o6rhasp74rqxlhrbeikhy@jpeg",
+          "caption": "Former US ambassador who spied for Cuba agrees to be stripped of American citizenship"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/3XHwkOT",
+        "sourceChannel": "x_osint",
+        "summary": "A former U.S. ambassador has agreed to give up his American citizenship after decades of spying for Cuba.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreie6vdmpwbevj3zlmzfbrcd25bp4m2n22o6rhasp74rqxlhrbeikhy@jpeg",
+            "caption": "Former US ambassador who spied for Cuba agrees to be stripped of American citizenship"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "49d7f7a8a11071f9d32fce859394f776",
+      "title": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ahudlrdc27",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T06:55:10.922Z",
+      "original_post_time": "2026-12-22T06:55:10.922Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidzu3lvxlsjcsgajw4id7mmw27lxfxggyj4viz2ohkorx2wiun2nu@jpeg",
+          "caption": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4BN8xLR",
+        "sourceChannel": "x_osint",
+        "summary": "The previously unreported push could mark ‌a breakthrough for the once-dominant US chipmaker after years of struggling to challenge Nvidia in AI.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidzu3lvxlsjcsgajw4id7mmw27lxfxggyj4viz2ohkorx2wiun2nu@jpeg",
+            "caption": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters"
+          }
+        ],
+        "domainPillar": "Compute & Semiconductors"
+      }
+    },
+    {
+      "id": "9fa81d4c4b91839f21d43b2be1366eb5",
+      "title": "Thai authorities arrest suspect tied to island trafficking camps",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ahlehhiy2p",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T06:50:09.000Z",
+      "original_post_time": "2026-12-22T06:50:09.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Bangkok, Thailand",
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicqzpnkei7kterouasigtpkupyfggmzohswewt7uhjzl4m7xmoxzq@jpeg",
+          "caption": "Thai authorities arrest suspect tied to island trafficking camps"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3YoIpsl",
+        "sourceChannel": "x_osint",
+        "summary": "Thai police have arrested a woman suspected of involvement in a human trafficking network that held at least 240 Bangladeshi and Rohingya migrants captive on ​islands off the coast of the southern province of Krabi, provincial ‌authorities said.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicqzpnkei7kterouasigtpkupyfggmzohswewt7uhjzl4m7xmoxzq@jpeg",
+            "caption": "Thai authorities arrest suspect tied to island trafficking camps"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "a9af061700b38f75e2a788be978082be",
+      "title": "China's securities regulator vows to step up efforts against AI risks, state media says",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ahcfdrbq23",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T06:45:08.000Z",
+      "original_post_time": "2026-12-22T06:45:08.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicghue455ixwr7545zt6uua2yxs3vbb3kfg7mabpc6delna5z3hx4@jpeg",
+          "caption": "China's securities regulator vows to step up efforts against AI risks, state media says"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4fOIQSM",
+        "sourceChannel": "x_osint",
+        "summary": "China's securities regulator has vowed to increase efforts to mitigate risks posed by AI ​to fairness and system security in capital ‌markets, the China Securities Journal reported on Tuesday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicghue455ixwr7545zt6uua2yxs3vbb3kfg7mabpc6delna5z3hx4@jpeg",
+            "caption": "China's securities regulator vows to step up efforts against AI risks, state media says"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "8481de1758f2b148e3a7305fd9405d09",
+      "title": "Families' patience wears thin as India coal mine rescue enters 10th day",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5agzhkya32o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T06:40:09.000Z",
+      "original_post_time": "2026-12-22T06:40:09.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "New Delhi, India",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibbqhajg2m2pkiryalusmnmlywnhpp35b7uak7t6pis7p2hfbcgji@jpeg",
+          "caption": "Families' patience wears thin as India coal mine rescue enters 10th day"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4ua3B1h",
+        "sourceChannel": "x_osint",
+        "summary": "Rescuers in eastern India struggled on Tuesday to recover the bodies of dozens of workers killed in a coal mine disaster, sparking clashes with grieving families angered by ​the delays and alleged cuts in compensation.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibbqhajg2m2pkiryalusmnmlywnhpp35b7uak7t6pis7p2hfbcgji@jpeg",
+            "caption": "Families' patience wears thin as India coal mine rescue enters 10th day"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "73bed97acecd87c425df9b01eb75fd15",
+      "title": "Indonesia's new state firm sets fees for monitoring commodity exports",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5agqgisl623",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T06:35:05.000Z",
+      "original_post_time": "2026-12-22T06:35:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Jakarta, Indonesia",
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidyjbu6swnq4p5ljuzhn3fvlvffs2jw5g7iyfjid6435gb2vwkk7u@jpeg",
+          "caption": "Indonesia's new state firm sets fees for monitoring commodity exports"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4ADvNLo",
+        "sourceChannel": "x_osint",
+        "summary": "State firm Danantara Sumberdaya Indonesia has set the fees it will charge to monitor exports of the country's top commodities, such as coal, palm ​oil, and ferroalloys, a company official said on Tuesday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidyjbu6swnq4p5ljuzhn3fvlvffs2jw5g7iyfjid6435gb2vwkk7u@jpeg",
+            "caption": "Indonesia's new state firm sets fees for monitoring commodity exports"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "5ae102d67afdc0a2866ac0cf2a5e8945",
+      "title": "Mexico's antitrust authority approves Viva-Volaris merger with conditions",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5aghvw5wu2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T06:30:20.000Z",
+      "original_post_time": "2026-12-22T06:30:20.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Mexico City, Mexico",
+      "lat": 19.4326,
+      "lon": -99.1332,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreib7j2ltxspjz5r4vlxc2myh5xwvcvg2dcfv2bbfqs7vvii3acrrwi@jpeg",
+          "caption": "Mexico's antitrust authority approves Viva-Volaris merger with conditions"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4B1LJZ3",
+        "sourceChannel": "x_osint",
+        "summary": "Mexico's antitrust authority approved the merger of low-cost carriers Volaris and Viva Aerobus, Volaris said ​on Monday, clearing the way for the creation of ‌a dominant player in the country's domestic aviation market.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreib7j2ltxspjz5r4vlxc2myh5xwvcvg2dcfv2bbfqs7vvii3acrrwi@jpeg",
+            "caption": "Mexico's antitrust authority approves Viva-Volaris merger with conditions"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "d2e46aaf6fef7405a0c2550a0e992cb7",
+      "title": "Michigan QB Bryce Underwood to transfer",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ag6mxb2b2s",
+      "source": "@Reuters",
+      "timestamp": "2026-12-22T06:25:08.000Z",
+      "original_post_time": "2026-12-22T06:25:08.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Detroit, USA",
+      "lat": 42.3314,
+      "lon": -83.0458,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreif3zt35fv34i4vpri6jg5kjzq7wr4gt34keqm3ggdsyizeqz2724y@jpeg",
+          "caption": "Michigan QB Bryce Underwood to transfer"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3XPg1Q8",
+        "sourceChannel": "x_osint",
+        "summary": "Michigan quarterback Bryce Underwood, the No. 1 overall recruit in his high school class of 2025, will enter the transfer portal.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreif3zt35fv34i4vpri6jg5kjzq7wr4gt34keqm3ggdsyizeqz2724y@jpeg",
+            "caption": "Michigan QB Bryce Underwood to transfer"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-1411b2c1d03af10c7ca69e1c40c67710",
+      "title": "Nvidia’s Jensen Huang stresses US national security importance in letter to staff",
+      "url": "https://www.scmp.com/tech/article/3378951/nvidias-jensen-huang-stresses-us-national-security-importance-letter-staff",
+      "source": "South China Morning Post Tech",
+      "timestamp": "2026-12-22T06:00:21.000Z",
+      "original_post_time": "2026-12-22T06:00:21.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "Nvidia CEO Jensen Huang has apologised for his “personal failings” in a year-end letter to employees, pledging tighter technology safeguards and touting the importance of US national security as the company navigates ongoing scrutiny over its China dealings. In the internal letter sent on Monday, seen by the South China Morning Post, Huang told staff that the past several…",
+        "source": "South China Morning Post Tech",
+        "sid": "scmp-tech",
+        "domainPillar": "Compute & Semiconductors",
+        "mitRisk": {
+          "code": "D6",
+          "id": "socioeconomic-environmental",
+          "label": "Socioeconomic & Environmental",
+          "shortLabel": "Socioecon & Energy",
+          "color": "#facc15",
+          "causalIntent": "Structural / Economic",
+          "timing": "Pre- & Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-cb1bae0699872405b233016ed7b70c80",
+      "title": "Hong Kong finance staff scrap Christmas holidays amid cyberattack fears, sources say",
+      "url": "https://www.scmp.com/business/banking-finance/article/3378945/hong-kong-finance-staff-scrap-christmas-holidays-amid-cyberattack-fears-sources-say",
+      "source": "South China Morning Post Tech",
+      "timestamp": "2026-12-22T06:00:16.000Z",
+      "original_post_time": "2026-12-22T06:00:16.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "Hong Kong",
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "details": {
+        "summary": "Some staff at financial firms in Hong Kong are cancelling their Christmas holidays to monitor computer systems and guard against potential cyberattacks, as a wave of hacking incidents puts the sector on high alert, according to multiple sources. “Hackers like to carry out attacks during the holiday period when people are away, so the coming Christmas holiday is a high-risk…",
+        "source": "South China Morning Post Tech",
+        "sid": "scmp-tech",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D4",
+          "id": "malicious-actors",
+          "label": "Malicious Actors & Dual-Use Misuse",
+          "shortLabel": "Malicious / Dual-Use",
+          "color": "#ff2d55",
+          "causalIntent": "Intentional",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-e5735f8b89856a60022835cc05bf23ff",
+      "title": "Australia’s spy agency blames ‘opportunistic’ criminals for cyberattacks",
+      "url": "https://www.aljazeera.com/news/2026/12/22/australias-spy-agency-blames-opportunistic-criminals-for-cyberattacks?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2026-12-22T04:15:33.000Z",
+      "original_post_time": "2026-12-22T04:15:33.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "Canberra, Australia",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "details": {
+        "summary": "Prime Minister Anthony Albanese vows to protect consumers and businesses, keep supply chains running.",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261222__E37P4CQ__v1__HighRes__AustraliaCybercrimePolitics-1797908903.jpg?resize=1920%2C1440",
+            "caption": "Australia’s spy agency blames ‘opportunistic’ criminals for cyberattacks"
+          },
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261222__E37P4CQ__v1__HighRes__AustraliaCybercrimePolitics-1797908903.jpg?resize=1920%2C1080",
+            "caption": "Australia’s spy agency blames ‘opportunistic’ criminals for cyberattacks"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261222__E37P4CQ__v1__HighRes__AustraliaCybercrimePolitics-1797908903.jpg?resize=1920%2C1440",
+          "caption": "Australia’s spy agency blames ‘opportunistic’ criminals for cyberattacks"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261222__E37P4CQ__v1__HighRes__AustraliaCybercrimePolitics-1797908903.jpg?resize=1920%2C1080",
+          "caption": "Australia’s spy agency blames ‘opportunistic’ criminals for cyberattacks"
+        }
+      ]
+    },
+    {
+      "id": "22760e7cb261d4a488a38807843af32d",
+      "title": "University of Southern California found liable in rankings scandal and ordered to pay around $25M",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5a63rxyqz2k",
+      "source": "@AP",
+      "timestamp": "2026-12-22T04:00:23.000Z",
+      "original_post_time": "2026-12-22T04:00:23.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Sacramento, California, USA",
+      "lat": 38.5816,
+      "lon": -121.4944,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreid6xapn5v7tmd4yjn2dsfulykjipnaqfslil5fonmdxzvbr7avbyy@jpeg",
+          "caption": "University of Southern California found liable in rankings scandal and ordered to pay around $25M"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4AHd9Ch",
+        "sourceChannel": "x_osint",
+        "summary": "The University of Southern California has been ordered to pay around $25 million in damages for using misleading U.S.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreid6xapn5v7tmd4yjn2dsfulykjipnaqfslil5fonmdxzvbr7avbyy@jpeg",
+            "caption": "University of Southern California found liable in rankings scandal and ordered to pay around $25M"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-aa64fea6d04e7990bc52115286072b8c",
+      "title": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/explainer-us-export-controls-bill-trump-china-eu-unhappy",
+      "source": "The Guardian AI & Society",
+      "timestamp": "2026-12-22T03:55:45.000Z",
+      "original_post_time": "2026-12-22T03:55:45.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "details": {
+        "summary": "Export controls bill passed through Congress with overwhelming support in the House but has riled Beijing and allies in Europe The US Congress has voted overwhelmingly to approve legislation aimed at tightening US semiconductor export controls amid pressure to crack down on China’s access to sensitive American technology. It is unclear if President Donald Trump will sign the…",
+        "source": "The Guardian AI & Society",
+        "sid": "guardian-ai",
+        "domainPillar": "Compute & Semiconductors",
+        "mitRisk": {
+          "code": "D6",
+          "id": "socioeconomic-environmental",
+          "label": "Socioeconomic & Environmental",
+          "shortLabel": "Socioecon & Energy",
+          "color": "#facc15",
+          "causalIntent": "Structural / Economic",
+          "timing": "Pre- & Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://i.guim.co.uk/img/media/3626125367e665caeafb883a345898f66439429a/0_0_5433_4347/master/5433.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=8f9005082b166b043111190e55bf82ba",
+            "caption": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?"
+          },
+          {
+            "type": "image",
+            "url": "https://i.guim.co.uk/img/media/3626125367e665caeafb883a345898f66439429a/0_0_5433_4347/master/5433.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=67085fcd440d60a87eed612b4e21d06e",
+            "caption": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/3626125367e665caeafb883a345898f66439429a/0_0_5433_4347/master/5433.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=8f9005082b166b043111190e55bf82ba",
+          "caption": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?"
+        },
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/3626125367e665caeafb883a345898f66439429a/0_0_5433_4347/master/5433.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=67085fcd440d60a87eed612b4e21d06e",
+          "caption": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?"
+        }
+      ]
+    },
+    {
+      "id": "bc3b864609accbecb8e7156203350da3",
+      "title": "Russia expects invitation to Serbia blast probe if other countries involved",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5a5smf4ec2v",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-22T03:55:15.608Z",
+      "original_post_time": "2026-12-22T03:55:15.608Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidmflsmfwpwv77y26jsg3daei5nprdk7wut5wdhhgmwjxw3jez3ga@jpeg",
+          "caption": "Russia expects invitation to Serbia blast probe if other countries involved"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/russia-expects-invitation-to-serbia-blast-probe-if-other-countries-involved/",
+        "sourceChannel": "x_osint",
+        "summary": "\"We expect that if representatives of third countries are invited to conduct such an investigation, the Russian Federation will also receive such an invitation,\" Russian Economic Development Minister...",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidmflsmfwpwv77y26jsg3daei5nprdk7wut5wdhhgmwjxw3jez3ga@jpeg",
+            "caption": "Russia expects invitation to Serbia blast probe if other countries involved"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "ffb0eeb1058d5dae6abc7788745336b4",
+      "title": "SpaceX Starship blasts off on a test flight redo, booster returns to pad this time",
+      "url": "https://bsky.app/profile/apnews.com/post/3n57z2lqj5422",
+      "source": "@AP",
+      "timestamp": "2026-12-22T02:30:14.000Z",
+      "original_post_time": "2026-12-22T02:30:14.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Austin, Texas, USA",
+      "lat": 30.2672,
+      "lon": -97.7431,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreigahiosl3lbwwgyrxgqtuwgwi77rjtzxgdzmuhkdndphlwgvjn7ee@jpeg",
+          "caption": "SpaceX Starship blasts off on a test flight redo, booster returns to pad this time"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/3WIxFEM",
+        "sourceChannel": "x_osint",
+        "summary": "SpaceX’s enormous Starship has blasted off from Texas, with Elon Musk closer than ever to achieving a double catch back at the launch pad for the first time.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreigahiosl3lbwwgyrxgqtuwgwi77rjtzxgdzmuhkdndphlwgvjn7ee@jpeg",
+            "caption": "SpaceX Starship blasts off on a test flight redo, booster returns to pad this time"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "ac6764389145c3a442aca701518f04c9",
+      "title": "The United States Embassy in Havana will suspend routine consular services from December 23 to 25 and from December 30 to January 1.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9pZzZYQnNRWmtBSV9NRUR4bmY4TlBybFlfMlBNbUdGUVFibGlHbTR3YzFCLVEtNm5zSDcySnBFcHM5QU1LS0pYQnEwUTBOM3VhT1p3TE5zeFR1YlpyZWRQUW1qWXI?oc=5",
+      "source": "@Worldsource24",
+      "timestamp": "2026-12-22T02:01:55.000Z",
+      "original_post_time": "2026-12-22T02:01:55.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@Worldsource24",
+        "socialHandle": "@Worldsource24",
+        "sourceChannel": "x_osint",
+        "summary": "Emergency services for U.S. citizens remain available.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "755b760402fe3982273d3939cd43ec76",
+      "title": "Appeals court dismisses Trump administration lawsuit to block Peltola win in Alaska Senate race",
+      "url": "https://bsky.app/profile/apnews.com/post/3n57w75wh6e26",
+      "source": "@AP",
+      "timestamp": "2026-12-22T01:39:06.000Z",
+      "original_post_time": "2026-12-22T01:39:06.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreig5aboyzrhznndylkg7e2vnvwm4qsvv5fsg6ztysemtl5ot5ab7lq@jpeg",
+          "caption": "Appeals court dismisses Trump administration lawsuit to block Peltola win in Alaska Senate race"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4ktyvOI",
+        "sourceChannel": "x_osint",
+        "summary": "A federal appeals court is dismissing an effort by the Trump administration to block Democrat Mary Peltola’s win in Alaska’s U.S. Senate race. The 9th U.S.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreig5aboyzrhznndylkg7e2vnvwm4qsvv5fsg6ztysemtl5ot5ab7lq@jpeg",
+            "caption": "Appeals court dismisses Trump administration lawsuit to block Peltola win in Alaska Senate race"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "10b8b4f61cdccd69a2001d89aca7f0ba",
+      "title": "Judge orders release of woman arrested by ICE on the jet bridge at Seattle’s airport",
+      "url": "https://bsky.app/profile/apnews.com/post/3n57w5rxf5p2x",
+      "source": "@AP",
+      "timestamp": "2026-12-22T01:38:20.000Z",
+      "original_post_time": "2026-12-22T01:38:20.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Seattle, USA",
+      "lat": 47.6205,
+      "lon": -122.3212,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihkozxt2yl7hi4r5p2qvkgjk2ee4vced7k43lnfclfd5iyk7zcxbi@jpeg",
+          "caption": "Judge orders release of woman arrested by ICE on the jet bridge at Seattle’s airport"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4AUmI1H",
+        "sourceChannel": "x_osint",
+        "summary": "A federal judge has ordered the release of a woman who has been held in immigration detention since she and her father were arrested by agents on a crowded jet bridge at Seattle-Tacoma International Airport one month ago.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihkozxt2yl7hi4r5p2qvkgjk2ee4vced7k43lnfclfd5iyk7zcxbi@jpeg",
+            "caption": "Judge orders release of woman arrested by ICE on the jet bridge at Seattle’s airport"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "706bdefdf1ddaaa13fb23038bca16195",
+      "title": "Glenn says he's not here for a 'get-rich-quick scheme' as Jets try to build a long-term identity",
+      "url": "https://bsky.app/profile/apnews.com/post/3n57u2ai4fv24",
+      "source": "@AP",
+      "timestamp": "2026-12-22T01:00:34.000Z",
+      "original_post_time": "2026-12-22T01:00:34.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreieugu35hh7kra7nv5ro5fvrr273pttghqhgksvazq64qzt5xmgk6m@jpeg",
+          "caption": "Glenn says he's not here for a 'get-rich-quick scheme' as Jets try to build a long-term identity"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4Ay607n",
+        "sourceChannel": "x_osint",
+        "summary": "Aaron Glenn remains committed to building a foundation as head coach of the New York Jets, despite ongoing speculation about his future.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreieugu35hh7kra7nv5ro5fvrr273pttghqhgksvazq64qzt5xmgk6m@jpeg",
+            "caption": "Glenn says he's not here for a 'get-rich-quick scheme' as Jets try to build a long-term identity"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "7a03a14c8d3ab3956d1ee5d52867da7a",
+      "title": "Several hundred U.S. Marines will be deploying soon to Guantanamo Bay Naval Base in Eastern Cuba for a series of training exercises, with a source familiar with planning for the deployment telling ABC News last week that the move is...",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YdXFXMjZtYXFEeE5FcDFnUnVWb05wTjE5OFRmdUY3Q0Fxa0RxMkliNWlvdlBLaV9HMDJRNlZoaExHWDY4WVZKbXRGU0IwTEE4a0RVc01jZTRia2NsMXB3LWV3WQ?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-22T00:59:23.000Z",
+      "original_post_time": "2026-12-22T00:59:23.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Several hundred U.S. Marines will be deploying soon to Guantanamo Bay Naval Base in Eastern Cuba for a series of training exercises, with a source familiar with planning for the deployment telling ABC News last week that the move is part of an ongoing pre",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
     {
       "id": "b82345b3120e02b1d085ed6c06fbbedb",
       "title": "Citi confirms sale of frozen Russian shares including Lukoil after US approvals",
@@ -192,6 +971,18 @@
       "location": "London, UK",
       "lat": 51.5074,
       "lon": -0.1278,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=2734446927b1fd4e67aa99a29fe0e7dd",
+          "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
+        },
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=d086153dd9e0e152a4eac0428b7c8357",
+          "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
+        }
+      ],
       "details": {
         "summary": "US-based AI companies could extract hundreds of millions of pounds in fees from UK businesses without paying tax The widespread use of artificial intelligence could “blow a £110bn hole” in Britain’s public finances by 2036-37, according to a study that illustrates the potential impact of the technology on tax revenues. In a warning to ministers, the Institute for Public Policy…",
         "source": "The Guardian AI & Society",
@@ -218,19 +1009,7 @@
             "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=2734446927b1fd4e67aa99a29fe0e7dd",
-          "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=d086153dd9e0e152a4eac0428b7c8357",
-          "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
-        }
-      ]
+      }
     },
     {
       "id": "5a70c9efa9021177836e9bdd1125e451",
@@ -394,6 +1173,27 @@
       }
     },
     {
+      "id": "b4dc1e8e6aa9e38d2e22d0c54e81dcdc",
+      "title": "A bipartisan group of more than 60 lawmakers is urging the White House to approve the sale of at least 100 F-16s to Ukraine, funded by Europe, as a new Congress prepares to take office and pass a defense spending bill - Politico",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1qb1BhN3BWMGpqb1FtTmROSzFBMER3aEVGdnd4SzNSSUVGSm1IbU1fWXZRdDZWOWJHMTZwWFJiLTJZT0V0aEhLZlpaanJRMjZpSzk1WEh0X3drVkZvYlZqS1g5QTlSdw?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2026-12-21T23:06:56.000Z",
+      "original_post_time": "2026-12-21T23:06:56.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "A bipartisan group of more than 60 lawmakers is urging the White House to approve the sale of at least 100 F-16s to Ukraine, funded by Europe, as a new Congress prepares to take office and pass a defense spending bill - Politico Reported via @Osinttechnical in Washington D.C., USA.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "0a18394abd2d6ce60c68ad23bc757214",
       "title": "Steelers turning to Will Howard at QB after injury to Mason Rudolph",
       "url": "https://bsky.app/profile/apnews.com/post/3n57ndedulp2a",
@@ -461,6 +1261,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=85a24b35c548c5738b1c351e2519e93b",
+          "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
+        },
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=6aa5001816b042c1072bd1d82d2b9e24",
+          "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
+        }
+      ],
       "details": {
         "summary": "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s access to highly sensitive American-manufactured artificial intelligence technology in a move fueled by the backlash to the recent Nvidia scandal. The House of…",
         "source": "The Guardian AI & Society",
@@ -487,19 +1299,7 @@
             "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=85a24b35c548c5738b1c351e2519e93b",
-          "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=6aa5001816b042c1072bd1d82d2b9e24",
-          "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
-        }
-      ]
+      }
     },
     {
       "id": "rss-c3c6c89f8d0ba7d956aa9102db4add36",
@@ -513,6 +1313,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1440",
+          "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1080",
+          "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
+        }
+      ],
       "details": {
         "summary": "The new measures would give Congress greater oversight of AI chip exports and require companies to track certain chips.",
         "source": "Al Jazeera Tech Wire",
@@ -539,19 +1351,7 @@
             "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1440",
-          "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1080",
-          "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
-        }
-      ]
+      }
     },
     {
       "id": "8d0f7368c1e920c2f9c0d1dcd7403d66",
@@ -774,6 +1574,27 @@
       }
     },
     {
+      "id": "58356fd8e9a7f30c091d83fd330e60a4",
+      "title": "Drivers in Seattle battled snowy road conditions as vehicles lost traction, prompting bystanders to help push stranded cars back into motion.",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5djZyMlQ4MGIyTXE4aVVrWnY2VTdiS2wwbmIycDVtbXRvOThONU9IVFEzSFpSM2FLSUc3Vnozc1ZpTEhJTUNuckJqeTVYRjJ5bEswNGd1NTNPdHgyMlRtR21R?oc=5",
+      "source": "@Breaking911",
+      "timestamp": "2026-12-21T21:04:05.000Z",
+      "original_post_time": "2026-12-21T21:04:05.000Z",
+      "category": "Disaster",
+      "severity": 2,
+      "location": "Seattle, USA",
+      "lat": 47.6205,
+      "lon": -122.3212,
+      "details": {
+        "source": "@Breaking911",
+        "socialHandle": "@Breaking911",
+        "sourceChannel": "x_osint",
+        "summary": "Drivers in Seattle battled snowy road conditions as vehicles lost traction, prompting bystanders to help push stranded cars back into motion. Reported via @Breaking911 in Seattle, USA.",
+        "media": [],
+        "domainPillar": "Disaster Intelligence"
+      }
+    },
+    {
       "id": "5b636f863969dd45e600ccfeae48f20e",
       "title": "Strikes with UAVs and guided air-dropped bombs in the Zaporizhzhia region killed 10 people and injured 83 others, including 3 children.",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9BT0pEVExBWFR4OVFacmF5aUZweVl0ZjVtVEhvYUJnQmhYQlpDMkZQd1ZFdWUxdE5BSWFwR3NDaXc4dFJNRHgzckg3RF9wUkxLMnl4Nk9kQTJkNXphR184?oc=5",
@@ -894,6 +1715,18 @@
       "location": "Madrid, Spain",
       "lat": 40.4168,
       "lon": -3.7038,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1440",
+          "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1080",
+          "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
+        }
+      ],
       "details": {
         "summary": "Authority says citizens' information was protected, just days after a cyberattack on Spain's rail operator.",
         "source": "Al Jazeera Tech Wire",
@@ -920,19 +1753,7 @@
             "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1440",
-          "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1080",
-          "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
-        }
-      ]
+      }
     },
     {
       "id": "3e55f4ac270730a055853a3de650df27",
@@ -1037,6 +1858,18 @@
       "location": "London, UK",
       "lat": 51.5074,
       "lon": -0.1278,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-scaled.jpg",
+          "caption": "UK proposes LFR on public transit as part of crackdown on ‘antisocial behavior’"
+        },
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-1024x683.jpg",
+          "caption": "Biometric Update & Digital ID"
+        }
+      ],
       "details": {
         "summary": "UK Prime Minister Andy Burnham has announced a plan to crack down on “antisocial behavior” with more police, new powers for local authorities and possibly live facial recognition (LFR) on public transit vehicles. The government announcement targets communities in England and Wales facing unacceptable levels of crime, which it says will be met by a surge response. That could…",
         "source": "Biometric Update & Digital ID",
@@ -1063,19 +1896,7 @@
             "caption": "Biometric Update & Digital ID"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-scaled.jpg",
-          "caption": "UK proposes LFR on public transit as part of crackdown on ‘antisocial behavior’"
-        },
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-1024x683.jpg",
-          "caption": "Biometric Update & Digital ID"
-        }
-      ]
+      }
     },
     {
       "id": "rss-c98aa86c1034c9b59fe1eb9c0e4acbd7",
@@ -1089,6 +1910,13 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/21/chip-fab.jpg",
+          "caption": "AI-powered ARTEX attacks target US chipmakers, federal agencies"
+        }
+      ],
       "details": {
         "summary": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
         "source": "BleepingComputer Security",
@@ -1108,26 +1936,9 @@
             "type": "image",
             "url": "https://www.bleepstatic.com/content/hl-images/2026/12/21/chip-fab.jpg",
             "caption": "AI-powered ARTEX attacks target US chipmakers, federal agencies"
-          },
-          {
-            "type": "image",
-            "url": "https://www.bleepstatic.com/c/w/CTOGuide-to-AI_970.jpg",
-            "caption": "BleepingComputer Security"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/21/chip-fab.jpg",
-          "caption": "AI-powered ARTEX attacks target US chipmakers, federal agencies"
-        },
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/c/w/CTOGuide-to-AI_970.jpg",
-          "caption": "BleepingComputer Security"
-        }
-      ]
+      }
     },
     {
       "id": "94a50fb12dcaf1a8d0c28096943869b7",
@@ -1211,6 +2022,18 @@
       "location": "Amsterdam, Netherlands",
       "lat": 52.3676,
       "lon": 4.9041,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1700-nu-rw-lo-l85-e365/hackersss.jpg",
+          "caption": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member (The Hacker News)"
+        },
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWypk5aSrjVVXdRpyJaxKDe9VERLYId6cVdoZUwHGSe-EMh90qROsc-jk3uEKqB8-L4eSpBaka7err1zF86IrsEA4S2IZ8yyEsoZTsiGq2YvGuaCtdFvE8-ej7uEBhLbYJNENjs9umU6qmZCJ1aAzvG-ZDO0NtTVddy5hIGv4FBpDJp8UeOxYEzF5AeuK1/s727-nu-rw-lo-l85-e365/core-d.png",
+          "caption": "The Hacker News"
+        }
+      ],
       "details": {
         "summary": "A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group's own former members. They named the targets for the first time at the suspect's first public hearing in Rotterdam, identifying the researcher as Austin Larsen, a threat intelligence…",
         "source": "The Hacker News",
@@ -1237,19 +2060,7 @@
             "caption": "The Hacker News"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1700-nu-rw-lo-l85-e365/hackersss.jpg",
-          "caption": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member (The Hacker News)"
-        },
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWypk5aSrjVVXdRpyJaxKDe9VERLYId6cVdoZUwHGSe-EMh90qROsc-jk3uEKqB8-L4eSpBaka7err1zF86IrsEA4S2IZ8yyEsoZTsiGq2YvGuaCtdFvE8-ej7uEBhLbYJNENjs9umU6qmZCJ1aAzvG-ZDO0NtTVddy5hIGv4FBpDJp8UeOxYEzF5AeuK1/s727-nu-rw-lo-l85-e365/core-d.png",
-          "caption": "The Hacker News"
-        }
-      ]
+      }
     },
     {
       "id": "409d5074c86e7e628005e23fba2a23ba",
@@ -1438,6 +2249,13 @@
       "location": "Khartoum, Sudan",
       "lat": 15.5007,
       "lon": 32.5599,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "More than 30 gold miners killed by collapse in eastern Sudan"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -1452,14 +2270,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "More than 30 gold miners killed by collapse in eastern Sudan"
-        }
-      ]
+      }
     },
     {
       "id": "8e5133459f4229fb0d152d8284758d96",
@@ -1508,6 +2319,13 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "US wireless carriers' JV names AST as first satellite partner"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -1522,14 +2340,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "US wireless carriers' JV names AST as first satellite partner"
-        }
-      ]
+      }
     },
     {
       "id": "8d1f74bfb1eae7e539df0671452b918f",
@@ -2141,7 +2952,7 @@
         }
       ],
       "details": {
-        "summary": "Ikea, Liverpool FC and Kmart Australia are among thousands of companies worldwide that use the online shopping platform and allow it to store customer data Millions of online shoppers have been caught in a data breach of Yotpo, a software platform many had “never heard of”. Ikea, Liverpool FC and Kmart Australia are among thousands of companies worldwide that use the…",
+        "summary": "Ikea, Liverpool FC and Kmart Australia are among thousands of companies worldwide that use the online shopping platform and allow it to store customer data Millions of online shoppers have been caught up in a data breach involving Yotpo, a software platform many had “never heard of”. Ikea, Liverpool FC and Kmart Australia are among thousands of companies worldwide that use the…",
         "source": "The Guardian AI & Society",
         "sid": "guardian-ai",
         "domainPillar": "Cyber & Espionage",
@@ -2458,11 +3269,6 @@
           "type": "image",
           "url": "https://www.bleepstatic.com/content/hl-images/2026/12/21/Nestle_headpic.jpg",
           "caption": "Nestlé data breach exposed information of 1 million accounts"
-        },
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/c/w/CTOGuide-to-AI_970.jpg",
-          "caption": "BleepingComputer Security"
         }
       ],
       "details": {
@@ -2484,11 +3290,6 @@
             "type": "image",
             "url": "https://www.bleepstatic.com/content/hl-images/2026/12/21/Nestle_headpic.jpg",
             "caption": "Nestlé data breach exposed information of 1 million accounts"
-          },
-          {
-            "type": "image",
-            "url": "https://www.bleepstatic.com/c/w/CTOGuide-to-AI_970.jpg",
-            "caption": "BleepingComputer Security"
           }
         ]
       }
@@ -2830,6 +3631,27 @@
       }
     },
     {
+      "id": "65626c6beb859c1e1cfb37ec9449a49f",
+      "title": "Last night in the Strait of Hormuz 👨‍🚒",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1BM1l2bVFRNDlGN3pTV3NMVEZnNXBmWmQ0WXdGZldEbFRBdHN2N1ZHOHFDMncyRUZyVUpIcVcxSGU3eGNPMXJwSUNSU1A4OHg3U0xIZHZCNnNMUHZmZzByRA?oc=5",
+      "source": "@MenchOsint",
+      "timestamp": "2026-12-21T10:42:54.000Z",
+      "original_post_time": "2026-12-21T10:42:54.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Bandar Abbas, Iran",
+      "lat": 27.1832,
+      "lon": 56.2666,
+      "details": {
+        "source": "@MenchOsint",
+        "socialHandle": "@MenchOsint",
+        "sourceChannel": "x_osint",
+        "summary": "Last night in the Strait of Hormuz 👨‍🚒 Reported via @MenchOsint in Bandar Abbas, Iran.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "c4fb2eb4df4ffc1e00084f3e0c0935b4",
       "title": "Compilation footage showing recent Russian Geran-4 jet-drone strikes on 10 different bridges in Donetsk Oblast, which are used by Ukrainian forces for frontline logistics.",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1SZ3NpTGplRlVUVi1saFhoWDNMLVZNczlEb3h3TFItbW14dk5lU3B6MUxMZ0FmcThwV0N1b09zTlJGOTFudTJ2MlVRYVBmcU56R2M1cHllMU13a25OR0R5dzIzNA?oc=5",
@@ -2846,6 +3668,27 @@
         "socialHandle": "@AMK_Mapping_",
         "sourceChannel": "x_osint",
         "summary": "The video shows strikes on various bridges along the Slovyansk-Barvinkove road, Kram",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "1f67c18e3798087b874f36a7674d596f",
+      "title": "Poland has arrested four people suspected of involvement in a GRU-backed plot to burn down a Gdańsk warehouse storing tires for the Ukrainian military.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1VUEVNbTZYTGQ4bFd3NW8wd2dLUjQzejctSUFFamRkbFg4dHZJTS1lVnNzelBJRGRvTzl1eXFJZjZHNU5Wc3pEZnpSbUp1Ymp3WEVXWmExZk1BNE1Pam1fUG1QRnF3UQ?oc=5",
+      "source": "@Conflict_Radar",
+      "timestamp": "2026-12-21T10:08:53.000Z",
+      "original_post_time": "2026-12-21T10:08:53.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Warsaw, Poland",
+      "lat": 52.2297,
+      "lon": 21.0122,
+      "details": {
+        "source": "@Conflict_Radar",
+        "socialHandle": "@Conflict_Radar",
+        "sourceChannel": "x_osint",
+        "summary": "Two suspects are also linked to a July 19 arson attack on a pro-Ukraine organization in Riga, Latvia.",
         "media": [],
         "domainPillar": "Conflict Intelligence"
       }
@@ -3857,6 +4700,13 @@
       "location": "Tokyo, Japan",
       "lat": 35.6895,
       "lon": 139.6917,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -3871,14 +4721,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback"
-        }
-      ]
+      }
     },
     {
       "id": "20cde8881ecaa573e2aa4c2db577cce0",
@@ -4122,6 +4965,13 @@
       "location": "Singapore",
       "lat": 1.3521,
       "lon": 103.8198,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Singapore's Aspial Lifestyle says app user data exposed in cyber incident"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -4136,14 +4986,7 @@
           }
         ],
         "domainPillar": "Cyber & Espionage"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Singapore's Aspial Lifestyle says app user data exposed in cyber incident"
-        }
-      ]
+      }
     },
     {
       "id": "4bcddfc648a476a0f8f640b880dbed4d",
@@ -4192,6 +5035,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://censys.com/wp-content/uploads/Cyber-Alert-at-the-Waterworks-1030x580.png",
+          "caption": "TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs (AI Incident Database (AIID))"
+        },
+        {
+          "type": "image",
+          "url": "https://censys.com/wp-content/uploads/Censys-Enrich-Everything-Blog-1200x627-1-1030x538.png",
+          "caption": "AI Incident Database (AIID)"
+        }
+      ],
       "details": {
         "summary": "Executive Summary In July 2026, a cyberattack hit multiple water and wastewater facilities in the U.S. Some facilities switched to manual operations and issued boil water advisories. On December 9, Dragos published a report on TURNTAG, th... (report_number: 8769)",
         "source": "AI Incident Database (AIID)",
@@ -4218,19 +5073,7 @@
             "caption": "AI Incident Database (AIID)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://censys.com/wp-content/uploads/Cyber-Alert-at-the-Waterworks-1030x580.png",
-          "caption": "TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs (AI Incident Database (AIID))"
-        },
-        {
-          "type": "image",
-          "url": "https://censys.com/wp-content/uploads/Censys-Enrich-Everything-Blog-1200x627-1-1030x538.png",
-          "caption": "AI Incident Database (AIID)"
-        }
-      ]
+      }
     },
     {
       "id": "c15ef193b19d9ec582cf43f47260adaa",
@@ -4244,6 +5087,13 @@
       "location": "Tunis, Tunisia",
       "lat": 36.8065,
       "lon": 10.1815,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "MC Alger fan dead, 20 injured in bus crash after CL game in Tunisia"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -4258,14 +5108,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "MC Alger fan dead, 20 injured in bus crash after CL game in Tunisia"
-        }
-      ]
+      }
     },
     {
       "id": "36d1a2af4291115596c8a64a44968f40",
@@ -6028,6 +6871,13 @@
       "location": "Tehran, Iran",
       "lat": 35.6892,
       "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
+          "caption": "Two killed in vehicle explosion near Iran's capital"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -6042,14 +6892,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
-          "caption": "Two killed in vehicle explosion near Iran's capital"
-        }
-      ]
+      }
     },
     {
       "id": "61705764a2fb21938a15806d519ebfb0",
@@ -6924,6 +7767,13 @@
       "location": "Riyadh, Saudi Arabia",
       "lat": 24.7136,
       "lon": 46.6753,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
+          "caption": "Saudi-led coalition says Houthi drone struck gas company in Jeddah"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -6938,14 +7788,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
-          "caption": "Saudi-led coalition says Houthi drone struck gas company in Jeddah"
-        }
-      ]
+      }
     },
     {
       "id": "9f273e85ef3006da298b56c8f4a27968",
@@ -8844,6 +9687,13 @@
       "location": "Brasília, Brazil",
       "lat": -15.7975,
       "lon": -47.8919,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Brazil's Gabriel Medina wins fourth world surfing title at Hawaii's Pipeline"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -8858,14 +9708,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Brazil's Gabriel Medina wins fourth world surfing title at Hawaii's Pipeline"
-        }
-      ]
+      }
     },
     {
       "id": "2d2e81855020d5b3334883523682bcfe",
@@ -8900,6 +9743,13 @@
       "location": "Bern, Switzerland",
       "lat": 46.948,
       "lon": 7.4474,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Swiss court rejects Russia bid to move or delay World Junior Championship"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -8914,14 +9764,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Swiss court rejects Russia bid to move or delay World Junior Championship"
-        }
-      ]
+      }
     },
     {
       "id": "2a97f14a426884580630f4e86b8611fe",
@@ -8956,6 +9799,13 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
+          "caption": "Three people rescued after US strike on suspected drug boat, WSJ reports"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -8970,14 +9820,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
-          "caption": "Three people rescued after US strike on suspected drug boat, WSJ reports"
-        }
-      ]
+      }
     },
     {
       "id": "4625700bd04695c07df65e3f2be0f4dd",
@@ -9347,6 +10190,13 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreibd3e4faeuljwe7mi7htlom66hpn3t7mvfeuheygyhp247cbyb32i@jpeg",
+          "caption": "US intelligence assessed that Russia’s GRU was behind the December 12 explosions at Serbia’s Prva Iskra factory, The New York Times reports."
+        }
+      ],
       "details": {
         "source": "@NOELreports",
         "socialHandle": "@NOELreports",
@@ -9360,14 +10210,7 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreibd3e4faeuljwe7mi7htlom66hpn3t7mvfeuheygyhp247cbyb32i@jpeg",
-          "caption": "US intelligence assessed that Russia’s GRU was behind the December 12 explosions at Serbia’s Prva Iskra factory, The New York Times reports."
-        }
-      ]
+      }
     },
     {
       "id": "07d4cf8599ab6ebf7cbb74d1b3d65568",
@@ -9728,6 +10571,13 @@
       "location": "San José, Costa Rica",
       "lat": 9.9281,
       "lon": -84.0907,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
+          "caption": "Costa Rica extradites suspected drug trafficking ringleader to US"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -9742,14 +10592,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
-          "caption": "Costa Rica extradites suspected drug trafficking ringleader to US"
-        }
-      ]
+      }
     },
     {
       "id": "07c721b22ea1e1c6c47b512c5cb250b8",
@@ -10804,6 +11647,13 @@
       "location": "Paris, France",
       "lat": 48.8566,
       "lon": 2.3522,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Fire breaks out at Safran plant in eastern France, local authorities say"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -10818,14 +11668,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Fire breaks out at Safran plant in eastern France, local authorities say"
-        }
-      ]
+      }
     },
     {
       "id": "fb7fa161cad5bc0bdd04c9f0c6670689",
@@ -10943,6 +11786,13 @@
       "location": "New Delhi, India",
       "lat": 28.6139,
       "lon": 77.209,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "India court declares fugitive jeweller Choksi economic offender in bank fraud case"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -10957,14 +11807,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "India court declares fugitive jeweller Choksi economic offender in bank fraud case"
-        }
-      ]
+      }
     },
     {
       "id": "d809b1c862346ed84f2a9bf32e7582d3",
@@ -11446,6 +12289,27 @@
       }
     },
     {
+      "id": "a244c3431a7d4d56ca91da7ac38a4754",
+      "title": "📍Strait of Hormuz In the past 24 hours Iran reported only two Tankers caught fire, sharp contrast to circulating rumors of dozens of anti-ship missiles being fired.",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9EOGR2MkdaNTlacVFKU01CU2hoUUx2V2VPZHZZLXRHN2Fmc0pMcHdCTlZhcXR6Z25QTmdtZ0ZNQjZmR3REaGNwamxNbklNQjhGeF8zNmhWVU14a2FJSjI5Wg?oc=5",
+      "source": "@MenchOsint",
+      "timestamp": "2026-12-19T05:08:07.000Z",
+      "original_post_time": "2026-12-19T05:08:07.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Bandar Abbas, Iran",
+      "lat": 27.1832,
+      "lon": 56.2666,
+      "details": {
+        "source": "@MenchOsint",
+        "socialHandle": "@MenchOsint",
+        "sourceChannel": "x_osint",
+        "summary": "The calm before the storm? Likely, SNSC Secretary Rezaei vowed to BREAK the blockade, and IR",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "dc008ddc4eb9817bf4d417ae8d3f4f5b",
       "title": "Laborda scores and the Whitecaps defeat the Revolution 1-0 for the MLS Cup",
       "url": "https://bsky.app/profile/apnews.com/post/3n4yqa5vpgf26",
@@ -11492,6 +12356,13 @@
       "location": "San Francisco, USA",
       "lat": 37.765,
       "lon": -122.435,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
+          "caption": "49ers coach: Mike Evans' new Achilles ailment not as bad as earlier one"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -11506,14 +12377,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
-          "caption": "49ers coach: Mike Evans' new Achilles ailment not as bad as earlier one"
-        }
-      ]
+      }
     },
     {
       "id": "usgs-us7000u78e",
@@ -12332,6 +13196,13 @@
       "location": "Brasília, Brazil",
       "lat": -15.7975,
       "lon": -47.8919,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Brazil sees 2027 opening to trim costly floating-rate debt"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -12346,14 +13217,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Brazil sees 2027 opening to trim costly floating-rate debt"
-        }
-      ]
+      }
     },
     {
       "id": "0608bcc2f2d6c56ed3d2c3214f73580e",
@@ -12528,6 +13392,13 @@
       "location": "Sanaa, Yemen",
       "lat": 15.3694,
       "lon": 44.191,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -12542,14 +13413,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia"
-        }
-      ]
+      }
     },
     {
       "id": "5626207bf41182cc166b127fadf96a06",
@@ -13402,6 +14266,13 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidi2l33ob3b4ulq2gr5l3cd5ipgj7t2hllgz6rteq2thgyuqq65aa@jpeg",
+          "caption": "Major US retailers pull AI chatbot toys after consumer tests yield sex talk and dangerous advice"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -13416,14 +14287,7 @@
           }
         ],
         "domainPillar": "AI Governance & Policy"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidi2l33ob3b4ulq2gr5l3cd5ipgj7t2hllgz6rteq2thgyuqq65aa@jpeg",
-          "caption": "Major US retailers pull AI chatbot toys after consumer tests yield sex talk and dangerous advice"
-        }
-      ]
+      }
     },
     {
       "id": "5d81f996d8dd89fc7fdc091c7baa46cf",
@@ -14125,6 +14989,13 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Roberto Martinez in negotiations to take over as US men's national team coach"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -14139,14 +15010,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
-          "caption": "Roberto Martinez in negotiations to take over as US men's national team coach"
-        }
-      ]
+      }
     },
     {
       "id": "aa390ee59a100dd3e45b0a7c0b0bb722",
@@ -15228,6 +16092,13 @@
       "location": "Marseille, France",
       "lat": 43.2965,
       "lon": 5.3698,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Marseille must play all Europa League home games in empty stadium as UEFA punishment for fan violence"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -15242,14 +16113,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
-          "caption": "Marseille must play all Europa League home games in empty stadium as UEFA punishment for fan violence"
-        }
-      ]
+      }
     },
     {
       "id": "7eef65328441af66ea0811d509f4ca6a",
@@ -15383,6 +16247,13 @@
       "location": "Moscow, Russia",
       "lat": 55.7558,
       "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreid2jyarphp7rr6f7ysclxjhgxy7ddowafegm443imr36e5fctgita@jpeg",
+          "caption": "Dobropillia in Donetsk Oblast cleared of Russian troops despite being outnumbered 4 to 1, Ukrainian military says"
+        }
+      ],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
@@ -15397,14 +16268,7 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreid2jyarphp7rr6f7ysclxjhgxy7ddowafegm443imr36e5fctgita@jpeg",
-          "caption": "Dobropillia in Donetsk Oblast cleared of Russian troops despite being outnumbered 4 to 1, Ukrainian military says"
-        }
-      ]
+      }
     },
     {
       "id": "1e580235432c941c1a021078e052c06f",
@@ -15474,6 +16338,13 @@
       "location": "Tokyo, Japan",
       "lat": 35.6895,
       "lon": 139.6917,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibf3wx3gqvlxme23xv7zxxz3vidutjetvzvrfzvxirzv4nmnsq3rm@jpeg",
+          "caption": "A quake recording magnitude 7.2 shakes eastern Hokkaido, Japan's weather agency says"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -15488,14 +16359,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibf3wx3gqvlxme23xv7zxxz3vidutjetvzvrfzvxirzv4nmnsq3rm@jpeg",
-          "caption": "A quake recording magnitude 7.2 shakes eastern Hokkaido, Japan's weather agency says"
-        }
-      ]
+      }
     },
     {
       "id": "c24aea0e9f27001f156d398fabf51617",
@@ -16908,6 +17772,13 @@
       "location": "Kyiv, Ukraine",
       "lat": 50.4501,
       "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihk7m7tu7jve26reewyyo66bvejfk2n3bdddh76shrkd47rxh5xee@jpeg",
+          "caption": "Railway traffic suspended on Crimean Bridge as Ukraine reportedly targets key crossing again"
+        }
+      ],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
@@ -16922,14 +17793,7 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihk7m7tu7jve26reewyyo66bvejfk2n3bdddh76shrkd47rxh5xee@jpeg",
-          "caption": "Railway traffic suspended on Crimean Bridge as Ukraine reportedly targets key crossing again"
-        }
-      ]
+      }
     },
     {
       "id": "bc3bfab212a0c3eb8dd1ec8bcf617bf3",
@@ -17006,6 +17870,13 @@
       "location": "Tokyo, Japan",
       "lat": 35.6895,
       "lon": 139.6917,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreid54geikqczoiq352j7zip5gjwxgecmzfusshavkd6p7f73hxil3q@jpeg",
+          "caption": "Japan's central bank raises its benchmark interest rate to around 1.5%"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -17020,14 +17891,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreid54geikqczoiq352j7zip5gjwxgecmzfusshavkd6p7f73hxil3q@jpeg",
-          "caption": "Japan's central bank raises its benchmark interest rate to around 1.5%"
-        }
-      ]
+      }
     },
     {
       "id": "16de3ed1167bde07c2a67898ba550dee",
@@ -17619,6 +18483,13 @@
       "location": "Canberra, Australia",
       "lat": -35.2809,
       "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -17633,14 +18504,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
-          "caption": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting"
-        }
-      ]
+      }
     },
     {
       "id": "rss-c7901c5399b7433962a0e4ec01e78dc1",
@@ -18972,6 +19836,13 @@
       "location": "New Delhi, India",
       "lat": 28.6139,
       "lon": 77.209,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "India slashes windfall tax on diesel, jet fuel exports"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -18986,14 +19857,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "India slashes windfall tax on diesel, jet fuel exports"
-        }
-      ]
+      }
     },
     {
       "id": "f5e1c70f1ce1868a33673297247fa2a0",
@@ -19007,6 +19871,13 @@
       "location": "Tel Aviv, Israel",
       "lat": 32.0853,
       "lon": 34.7915,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigswv2wvynricvo4gprtsqk2xkovwadrhwzwzyqvfsglxowbt5mhm@jpeg",
+          "caption": "Zelensky holds first talk with Israel's new PM, invites him to Ukraine"
+        }
+      ],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
@@ -19021,14 +19892,7 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreigswv2wvynricvo4gprtsqk2xkovwadrhwzwzyqvfsglxowbt5mhm@jpeg",
-          "caption": "Zelensky holds first talk with Israel's new PM, invites him to Ukraine"
-        }
-      ]
+      }
     },
     {
       "id": "7bd3fa279e440a9d949bf35f5e999e7a",
@@ -19129,6 +19993,13 @@
       "location": "Paris, France",
       "lat": 48.8566,
       "lon": 2.3522,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "French investment manager Ardian hit by 'major' cybersecurity incident​"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -19143,14 +20014,7 @@
           }
         ],
         "domainPillar": "Cyber & Espionage"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "French investment manager Ardian hit by 'major' cybersecurity incident​"
-        }
-      ]
+      }
     },
     {
       "id": "97d02f8fb55ceb8bd68db9b8b75f4c5e",
@@ -20056,6 +20920,14 @@
       "location": "Moscow, Russia",
       "lat": 55.7558,
       "lon": 37.6173,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiaq6zm5qydtlyhayr2okr3uvgay6weofkwumnu7e26vy7s4en7yna/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiaq6zm5qydtlyhayr2okr3uvgay6weofkwumnu7e26vy7s4en7yna/thumbnail.jpg",
+          "caption": "Russian Defense Minister Andrey Belousov also accused NATO of planning to invade Kaliningrad and trying to turn the Arctic into a “theater of war.” He called for a military buildup in the areas he considers most at risk and said nuclear..."
+        }
+      ],
       "details": {
         "source": "@NOELreports",
         "socialHandle": "@NOELreports",
@@ -20070,15 +20942,7 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
-      },
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiaq6zm5qydtlyhayr2okr3uvgay6weofkwumnu7e26vy7s4en7yna/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiaq6zm5qydtlyhayr2okr3uvgay6weofkwumnu7e26vy7s4en7yna/thumbnail.jpg",
-          "caption": "Russian Defense Minister Andrey Belousov also accused NATO of planning to invade Kaliningrad and trying to turn the Arctic into a “theater of war.” He called for a military buildup in the areas he considers most at risk and said nuclear..."
-        }
-      ]
+      }
     },
     {
       "id": "879e39afa603494d8637aaa7fa6d37ca",
@@ -21112,1048 +21976,243 @@
           }
         ]
       }
-    },
-    {
-      "id": "rss-3da978217569178bdf872da87bf6132a",
-      "title": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley",
-      "url": "https://www.theguardian.com/commentisfree/2026/dec/18/its-the-end-of-the-world-as-we-know-it-and-ai-dont-feel-fine",
-      "source": "The Guardian AI & Society",
-      "timestamp": "2026-12-17T14:00:42.000Z",
-      "original_post_time": "2026-12-17T14:00:42.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Canberra, Australia",
-      "lat": -35.2809,
-      "lon": 149.13,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=e7ce37df31caa34e784d836d5864d2fb",
-          "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=e088131b2587021991d9a6cea0de11a4",
-          "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
-        }
-      ],
-      "details": {
-        "summary": "It’s harder than ever to stop running through scenarios. I don’t want to read the next chapter of this narrative Ever since the researchers at Anthropic warned a few months back that artificial intelligence could kill all humans within a decade, I’ve probably been somewhat more anxious than usual. And that was before the unprecedented AI-generated attacks on Australian retail…",
-        "source": "The Guardian AI & Society",
-        "sid": "guardian-ai",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=e7ce37df31caa34e784d836d5864d2fb",
-            "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
-          },
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/d1d7e6ce18e04017e23f3e152edd609ce9a5dc2b/358_0_3546_2838/master/3546.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=e088131b2587021991d9a6cea0de11a4",
-            "caption": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley"
-          }
-        ]
-      }
-    },
-    {
-      "id": "881cdf167d2b20bef3cd5ac3b64878e2",
-      "title": "Why some Americans don’t make charitable donations, according to a new AP-NORC poll",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4unc3hnmr27",
-      "source": "@AP",
-      "timestamp": "2026-12-17T14:00:23.000Z",
-      "original_post_time": "2026-12-17T14:00:23.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreid6rbe4pz3tfezubrwbql3mgpmxss62cfvknbpzc2wmkps5foss4i@jpeg",
-          "caption": "Why some Americans don’t make charitable donations, according to a new AP-NORC poll"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4lU8fy3",
-        "sourceChannel": "x_osint",
-        "summary": "A new AP-NORC poll finds the vast majority of people who didn't make a charitable donation say the key reason was they didn't have enough money to spare.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreid6rbe4pz3tfezubrwbql3mgpmxss62cfvknbpzc2wmkps5foss4i@jpeg",
-            "caption": "Why some Americans don’t make charitable donations, according to a new AP-NORC poll"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "3fe8bcfedb5809bce0df2640daff7b42",
-      "title": "Two Ukrainian commanders displayed their country’s flag in Tersianka after Russia’s military chief Valery Gerasimov claimed his forces had captured the village.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n4unblrhzc2z",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-17T14:00:07.554Z",
-      "original_post_time": "2026-12-17T14:00:07.554Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreic3xwnxjvk6hrkjkqjtvc3j7cp2lt452ootbxctr5574l4qg5luva/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreic3xwnxjvk6hrkjkqjtvc3j7cp2lt452ootbxctr5574l4qg5luva/thumbnail.jpg",
-          "caption": "@NOELreports video clip"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "“We advise you to throw away your maps,” Brig. Gen. Yevhen Lasiichuk told Russia’s General Staff. #Ukraine",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreic3xwnxjvk6hrkjkqjtvc3j7cp2lt452ootbxctr5574l4qg5luva/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreic3xwnxjvk6hrkjkqjtvc3j7cp2lt452ootbxctr5574l4qg5luva/thumbnail.jpg",
-            "caption": "@NOELreports video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "d5c444c24110c9991190a476b4bb967a",
-      "title": "Israeli PM Eisenkot’s meeting with Trump is expected to take place next Tuesday at 4:00 p.m.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1PcnVUVmZtQkE2RjZ4MExIT0w1blU5TzcxUWl0bHJtOFZkNHI1SFZJdDY2U0Jqdkc5c1ZpLWZCbkw3Y2xtMEtrU2JOM2ZxWXFrMm9DZDBGYUdPYllnSHJ2Y2Rvc2NoQQ?oc=5",
-      "source": "@Conflict_Radar",
-      "timestamp": "2026-12-17T13:52:39.000Z",
-      "original_post_time": "2026-12-17T13:52:39.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Tel Aviv, Israel",
-      "lat": 32.0853,
-      "lon": 34.7915,
-      "details": {
-        "source": "@Conflict_Radar",
-        "socialHandle": "@Conflict_Radar",
-        "sourceChannel": "x_osint",
-        "summary": "in Washington. (11:00 p.m. Israel time).",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-9b574b7a902e187ab8411f1629d3b43a",
-      "title": "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
-      "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
-      "source": "The Hacker News",
-      "timestamp": "2026-12-17T13:51:19.000Z",
-      "original_post_time": "2026-12-17T13:51:19.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Toronto, Canada",
-      "lat": 43.6629,
-      "lon": -79.3957,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgNMW-beVII0kTPHxj2akIKs61ym1efpm7LdG3nnn-2EXtRdM76IAvuwpzR0LQQU1k4dsPzLdZJ_nv4Vu-I6VeEbBibl5ZjFYzdzjYLY90Y8BryPPZJP3erA5NMLKR04VC4ePcPBfFqMtuPno5sY5ld4kh8GRzKFhvgeszob-odDUTf7AMx58xbXjluTVU/s1700-nu-rw-lo-l85-e365/wechat-exploit.png",
-          "caption": "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests (The Hacker News)"
-        }
-      ],
-      "details": {
-        "summary": "A friend request that the recipient never accepted was enough to allow an attacker to run code inside WeChat for Android once the target later opened or switched back to the app. Researchers at the University of Toronto's Citizen Lab reconstructed the attack, linked it to the spyware maker Candiru, and say Tencent fixed the underlying flaws in October. Candiru is an Israeli…",
-        "source": "The Hacker News",
-        "sid": "thn",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgNMW-beVII0kTPHxj2akIKs61ym1efpm7LdG3nnn-2EXtRdM76IAvuwpzR0LQQU1k4dsPzLdZJ_nv4Vu-I6VeEbBibl5ZjFYzdzjYLY90Y8BryPPZJP3erA5NMLKR04VC4ePcPBfFqMtuPno5sY5ld4kh8GRzKFhvgeszob-odDUTf7AMx58xbXjluTVU/s1700-nu-rw-lo-l85-e365/wechat-exploit.png",
-            "caption": "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests (The Hacker News)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "5622578f292750b636f0761fab11c21f",
-      "title": "Ukraine strikes major oil refinery in Russia's Ryazan Oblast, damaging 2 processing units, General Staff confirms",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4umbbun6c23",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T13:42:03.429Z",
-      "original_post_time": "2026-12-17T13:42:03.429Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihj6p2byekbga3z62zcf4dcrlhb6zzujxid4jxvf2cnvbyics2g5a@jpeg",
-          "caption": "Ukraine strikes major oil refinery in Russia's Ryazan Oblast, damaging 2 processing units, General Staff confirms"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/fires-burn-in-ryazan-after-ukrainian-forces-launch-drone-strikes/",
-        "sourceChannel": "x_osint",
-        "summary": "Ukraine's General Staff reported damage to two primary crude distillation units, AVT-1 and AVT-4, as well as fires at the facility following the Dec. 17 attack.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihj6p2byekbga3z62zcf4dcrlhb6zzujxid4jxvf2cnvbyics2g5a@jpeg",
-            "caption": "Ukraine strikes major oil refinery in Russia's Ryazan Oblast, damaging 2 processing units, General Staff confirms"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-2be97a8f3587b895a282743bcb48c9bf",
-      "title": "EU slaps TikTok with record US$2 billion fine over alleged ‘addictive design’",
-      "url": "https://www.scmp.com/tech/big-tech/article/3378518/eu-slaps-tiktok-record-us2-billion-fine-over-alleged-addictive-design",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-17T13:35:43.000Z",
-      "original_post_time": "2026-12-17T13:35:43.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Brussels, Belgium",
-      "lat": 50.8503,
-      "lon": 4.3517,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/17/2295e80b-94fb-48ba-8a59-2285f8ab0761_a94df3d0.jpg",
-          "caption": "EU slaps TikTok with record US$2 billion fine over alleged ‘addictive design’"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/17/2295e80b-94fb-48ba-8a59-2285f8ab0761_a94df3d0.jpg?itok=90A2S2g8&v=1797514530",
-          "caption": "EU slaps TikTok with record US$2 billion fine over alleged ‘addictive design’ (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "The European Commission has slapped TikTok with a record €1.91 billion (US$2.04 billion) fine for its alleged “addictive design” and failure to properly assess risks to users’ well-being, while the social media platform has vowed to appeal the decision. TikTok had breached the Digital Services Act by “neglecting the harmful impact” of its design, including infinite scroll,…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/17/2295e80b-94fb-48ba-8a59-2285f8ab0761_a94df3d0.jpg",
-            "caption": "EU slaps TikTok with record US$2 billion fine over alleged ‘addictive design’"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/17/2295e80b-94fb-48ba-8a59-2285f8ab0761_a94df3d0.jpg?itok=90A2S2g8&v=1797514530",
-            "caption": "EU slaps TikTok with record US$2 billion fine over alleged ‘addictive design’ (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-a9b1681c1fc3c371096b9524ede6b4e6",
-      "title": "TikTok fined $2 bilion in Europe over addictive design",
-      "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
-      "source": "BleepingComputer Security",
-      "timestamp": "2026-12-17T13:24:48.000Z",
-      "original_post_time": "2026-12-17T13:24:48.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Brussels, Belgium",
-      "lat": 50.8503,
-      "lon": 4.3517,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/17/TikTok.jpg",
-          "caption": "TikTok fined $2 bilion in Europe over addictive design"
-        },
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/c/t/ask-us-anything.jpg",
-          "caption": "BleepingComputer Security"
-        }
-      ],
-      "details": {
-        "summary": "The European Commission has fined TikTok a record €1.91 billion (approximately $2 billion) for breaching the EU's Digital Services Act (DSA) by failing to address how its addictive design affects users' well-being. [...]",
-        "source": "BleepingComputer Security",
-        "sid": "bleeping",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.bleepstatic.com/content/hl-images/2026/12/17/TikTok.jpg",
-            "caption": "TikTok fined $2 bilion in Europe over addictive design"
-          },
-          {
-            "type": "image",
-            "url": "https://www.bleepstatic.com/c/t/ask-us-anything.jpg",
-            "caption": "BleepingComputer Security"
-          }
-        ]
-      }
-    },
-    {
-      "id": "7909d3933f7ae1521aeeb9188d6d32ba",
-      "title": "US man accused of planting bomb at Florida air base pleads not guilty after China kicks him out",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4ujwp3q5d2x",
-      "source": "@AP",
-      "timestamp": "2026-12-17T13:00:20.000Z",
-      "original_post_time": "2026-12-17T13:00:20.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreich77w5hjzsxwtnoqvo3eb5e5nbvaioeftfo7hymgpu6lx2wutj4e@jpeg",
-          "caption": "US man accused of planting bomb at Florida air base pleads not guilty after China kicks him out"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4a19VyF",
-        "sourceChannel": "x_osint",
-        "summary": "U.S. federal prosecutors say a man who fled to China after leaving an explosive device outside MacDill Air Force Base in Tampa in March has been arrested and returned to the United States to face charges along with his sister.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreich77w5hjzsxwtnoqvo3eb5e5nbvaioeftfo7hymgpu6lx2wutj4e@jpeg",
-            "caption": "US man accused of planting bomb at Florida air base pleads not guilty after China kicks him out"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "rss-65649cd79a77b563fd8a09b4c08ae7b2",
-      "title": "Germany commandeers Android malware to alert victims to device infections",
-      "url": "https://therecord.media/germany-android-malware-infection",
-      "source": "The Record (Recorded Future)",
-      "timestamp": "2026-12-17T13:00:00.000Z",
-      "original_post_time": "2026-12-17T13:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Berlin, Germany",
-      "lat": 52.52,
-      "lon": 13.405,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/BSI_HQ_59467aac8b.jpg",
-          "caption": "Germany commandeers Android malware to alert victims to device infections"
-        },
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/large_BSI_HQ_59467aac8b.jpg",
-          "caption": "The Record (Recorded Future)"
-        }
-      ],
-      "details": {
-        "summary": "Germany’s cybersecurity agency has commandeered the command-and-control infrastructure for a strain of malware that comes pre-installed on cheap Android tablets to send a pop-up warning owners that their devices are infected.",
-        "source": "The Record (Recorded Future)",
-        "sid": "therecord",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cms.therecord.media/uploads/BSI_HQ_59467aac8b.jpg",
-            "caption": "Germany commandeers Android malware to alert victims to device infections"
-          },
-          {
-            "type": "image",
-            "url": "https://cms.therecord.media/uploads/large_BSI_HQ_59467aac8b.jpg",
-            "caption": "The Record (Recorded Future)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "f1699bd95bab15986aad5232b6e9c930",
-      "title": "Ukrainian government reduces draft exemption quotas as part of conscription reform",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4ujvjpmb223",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T12:59:41.517Z",
-      "original_post_time": "2026-12-17T12:59:41.517Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihgjidowng4rqh6ca5zdjmvsoke7j3s2xmbttyiwjt5bzrm5c7lr4@jpeg",
-          "caption": "Ukrainian government reduces draft exemption quotas as part of conscription reform"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/ukrainian-government-reduces-draft-exemption-quotas-as-part-of-conscription-reform-2/",
-        "sourceChannel": "x_osint",
-        "summary": "As Ukraine is facing manpower shortages, the Ukrainian authorities have been trying to reform the conscription system to resolve them. At the same time, the Cabinet of Ministers has been carrying out...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihgjidowng4rqh6ca5zdjmvsoke7j3s2xmbttyiwjt5bzrm5c7lr4@jpeg",
-            "caption": "Ukrainian government reduces draft exemption quotas as part of conscription reform"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "2e292257e13bba2435f88bb430191740",
-      "title": "Distinguished musician Yurii Karnaukh killed in Russian attack on Kyiv",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4ujrph7xs24",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T12:57:33.316Z",
-      "original_post_time": "2026-12-17T12:57:33.316Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidbtesub5usree63kw5ct6dvde67hqnuuwwgvtm6trapjykgrsboy@jpeg",
-          "caption": "Distinguished musician Yurii Karnaukh killed in Russian attack on Kyiv"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/distinguished-musician-yurii-karnaukh-killed-in-russian-attack-on-kyiv/",
-        "sourceChannel": "x_osint",
-        "summary": "\"Yet another crime committed by the aggressor has claimed the life of a musician who devoted his entire life to music and who, even after retiring, remained an important part of the Philharmonic famil...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidbtesub5usree63kw5ct6dvde67hqnuuwwgvtm6trapjykgrsboy@jpeg",
-            "caption": "Distinguished musician Yurii Karnaukh killed in Russian attack on Kyiv"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "4d0d9ccae9b3b438f04f3f5e0ddfe53c",
-      "title": "19 accused war criminals hold 'Hero of Russia' title, report finds",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4uj4c2chc24",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T12:45:34.617Z",
-      "original_post_time": "2026-12-17T12:45:34.617Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiapmmmg3kui7rhnxy634npkgbcovvpwjjnkzxqtj4svghvzinquze@jpeg",
-          "caption": "19 accused war criminals hold 'Hero of Russia' title, report finds"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/19-accused-war-criminals-hold-hero-of-russia-title-report-finds/",
-        "sourceChannel": "x_osint",
-        "summary": "\"The Russian state celebrates its soldiers as national heroes, despite allegations of war crimes, and in some cases, according to Ukrainian law enforcement, precisely for the acts they are accused of,...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiapmmmg3kui7rhnxy634npkgbcovvpwjjnkzxqtj4svghvzinquze@jpeg",
-            "caption": "19 accused war criminals hold 'Hero of Russia' title, report finds"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-8b0af180341b83373f149384d0e16920",
-      "title": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027",
-      "url": "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html",
-      "source": "The Hacker News",
-      "timestamp": "2026-12-17T12:40:00.000Z",
-      "original_post_time": "2026-12-17T12:40:00.000Z",
-      "category": "Surveillance",
-      "severity": 4,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7yFWn_yGRKP4YyixH1olBlo1EqYeZ8CyGuXOl2yrNJXnGPCMXqtgYxqiaWPQv2M4KHsu2tqe13RQrIJ2lll_P7sJ9kVp3zsGpkVVTPWGJjyY5v5BQRLnZ-3DAoZ6jeAwM_MOGVEe3OZ9db74H24dXrfZ4cg69vJH-ioS_Wtb5Jc9QKmtkb333Ou4irbsp/s1700-nu-rw-lo-l85-e365/sans-predict.png",
-          "caption": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027 (The Hacker News)"
-        }
-      ],
-      "details": {
-        "summary": "AI systems are getting better at finding and exploiting software flaws, changing the cybersecurity world in ways I haven’t seen in thirty years in the industry. While this is a big area of concern, it is also tremendously exciting and presents numerous areas of opportunities. On December 9, CISA added six vulnerabilities to its Known Exploited Vulnerabilities Catalog based on…",
-        "source": "The Hacker News",
-        "sid": "thn",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7yFWn_yGRKP4YyixH1olBlo1EqYeZ8CyGuXOl2yrNJXnGPCMXqtgYxqiaWPQv2M4KHsu2tqe13RQrIJ2lll_P7sJ9kVp3zsGpkVVTPWGJjyY5v5BQRLnZ-3DAoZ6jeAwM_MOGVEe3OZ9db74H24dXrfZ4cg69vJH-ioS_Wtb5Jc9QKmtkb333Ou4irbsp/s1700-nu-rw-lo-l85-e365/sans-predict.png",
-            "caption": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027 (The Hacker News)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "1c88c7997a1330c9056379c9f74e4720",
-      "title": "Andy Burnham says UK will abolish Parliament's unelected House of Lords before 2030",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4uibuloow2a",
-      "source": "@AP",
-      "timestamp": "2026-12-17T12:30:48.000Z",
-      "original_post_time": "2026-12-17T12:30:48.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicgujcaubfiakxmwyv2vlm4n4hiwdsippn3lrt53jg2m5fvk3kpgy@jpeg",
-          "caption": "Andy Burnham says UK will abolish Parliament's unelected House of Lords before 2030"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4BwWlPs",
-        "sourceChannel": "x_osint",
-        "summary": "Prime Minister Andy Burnham says the U.K. will abolish Parliament’s unelected 700-year-old House of Lords under sweeping reforms designed to “rewire” the British state and spread power around the country.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicgujcaubfiakxmwyv2vlm4n4hiwdsippn3lrt53jg2m5fvk3kpgy@jpeg",
-            "caption": "Andy Burnham says UK will abolish Parliament's unelected House of Lords before 2030"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "rss-bbaefc840d1453f9527e1363e5620f67",
-      "title": "Hygon bets on new GPU, software compatibility to power China’s 10-trillion-parameter AI push",
-      "url": "https://www.scmp.com/tech/tech-war/article/3378490/hygon-bets-new-gpu-software-compatibility-power-chinas-10-trillion-parameter-ai-push",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-17T12:30:13.000Z",
-      "original_post_time": "2026-12-17T12:30:13.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/17/011a18e1-ab1b-479c-a5a8-93b971356d68_e65cf950.jpg",
-          "caption": "Hygon bets on new GPU, software compatibility to power China’s 10-trillion-parameter AI push"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/17/011a18e1-ab1b-479c-a5a8-93b971356d68_e65cf950.jpg?itok=MX0QmTOS&v=1797500637",
-          "caption": "Hygon bets on new GPU, software compatibility to power China’s 10-trillion-parameter AI push (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "Chinese AI chipmaker Hygon Information Technology is betting that its newly unveiled DCU-4G processor and compatibility with mainstream software will help scale domestic artificial intelligence training towards the 10-trillion-parameter era, as US sanctions accelerate the shift away from foreign chips. “Using domestic chips to train domestic models is already a fact,” Hygon…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/17/011a18e1-ab1b-479c-a5a8-93b971356d68_e65cf950.jpg",
-            "caption": "Hygon bets on new GPU, software compatibility to power China’s 10-trillion-parameter AI push"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/17/011a18e1-ab1b-479c-a5a8-93b971356d68_e65cf950.jpg?itok=MX0QmTOS&v=1797500637",
-            "caption": "Hygon bets on new GPU, software compatibility to power China’s 10-trillion-parameter AI push (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "0f61158db56b6482ce66931e72c61e01",
-      "title": "Black Sea excluded from proposed Christmas, New Year ceasefire, Kremlin claims",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4uha6dhnc24",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T12:11:57.456Z",
-      "original_post_time": "2026-12-17T12:11:57.456Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreifzkpc7kfy5cscs3qsufpdy43yd7dn2mydmaly26pnyj35jc4zmgq@jpeg",
-          "caption": "Black Sea excluded from proposed Christmas, New Year ceasefire, Kremlin claims"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/black-sea-excluded-from-proposed-christmas-new-year-ceasefire-kremlin-claims/",
-        "sourceChannel": "x_osint",
-        "summary": "Kremlin spokesperson Dmitry Peskov said Russia is not currently holding \"specific talks\" with the U.S. or the European Union on ensuring safe shipping in the Black Sea.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreifzkpc7kfy5cscs3qsufpdy43yd7dn2mydmaly26pnyj35jc4zmgq@jpeg",
-            "caption": "Black Sea excluded from proposed Christmas, New Year ceasefire, Kremlin claims"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "47da54266bf25d5694b7dada74ff3840",
-      "title": "Russian attacks kill 12, injure 73, across Ukraine over past day, as Moscow continues targeting energy sector",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4uh45poks2j",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T12:09:42.591Z",
-      "original_post_time": "2026-12-17T12:09:42.591Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreid5tcnw4acqxpa2usixztsrxno4ydzaoxl7pewftger4hlnbd3d3m@jpeg",
-          "caption": "Russian attacks kill 12, injure 73, across Ukraine over past day, as Moscow continues targeting energy sector"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/russian-attacks-kill-12-injure-73-across-ukraine-over-past-day-as-moscow-continues-targeting-energy-sector/",
-        "sourceChannel": "x_osint",
-        "summary": "Russian forces launched 152 drones, including 90 jet-powered ones, at Ukraine overnight on Dec. 17, the Air Force said.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreid5tcnw4acqxpa2usixztsrxno4ydzaoxl7pewftger4hlnbd3d3m@jpeg",
-            "caption": "Russian attacks kill 12, injure 73, across Ukraine over past day, as Moscow continues targeting energy sector"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "32f230c27ab659bd9fd21ccec12dc5e6",
-      "title": "EU greenlights 3 billion euros for Ukraine during Zelensky visit to Brussels",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4ugzzv6j226",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T12:08:31.468Z",
-      "original_post_time": "2026-12-17T12:08:31.468Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Brussels, Belgium",
-      "lat": 50.8503,
-      "lon": 4.3517,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreieffnmfil2wdritlqw4zm2t3jiwnnhhultbeubzwelmb4bkyy7vsi@jpeg",
-          "caption": "EU greenlights 3 billion euros for Ukraine during Zelensky visit to Brussels"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/eu-greenlights-3-billion-euros-for-ukraine-during-zelensky-visit-to-brussels/",
-        "sourceChannel": "x_osint",
-        "summary": "\"Today we are disbursing a further three billion euros. To keep the Ukrainian state running in times of war. And help build the institutions that will serve your people in times of peace,\" said Europe...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreieffnmfil2wdritlqw4zm2t3jiwnnhhultbeubzwelmb4bkyy7vsi@jpeg",
-            "caption": "EU greenlights 3 billion euros for Ukraine during Zelensky visit to Brussels"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "614a49fc88ca12a6a6236d5019a810b6",
-      "title": "The Ukrainian 429th Unmanned Systems Brigade \"Achilles\" released a clip of what is presumably the first documented case of interception of the new Russian Geran-5K Pelargonia cruise missile.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE01dFUzS0JKM1hJRGoydTNabUVvS3JzeWNaaElzNDBRRzg4UDJiM3FyRWJ4cU9mRTI5cHJDUVowRDJ5d3BaWTlYNHYtQW5CVVl0QW9TYWd0bXc3RU9lUXpHalBFUQ?oc=5",
-      "source": "@Archer83Able",
-      "timestamp": "2026-12-17T12:00:30.000Z",
-      "original_post_time": "2026-12-17T12:00:30.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@Archer83Able",
-        "socialHandle": "@Archer83Able",
-        "sourceChannel": "x_osint",
-        "summary": "The \"Pelargonia\" variant is assessed to be a Geran-5 version d",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-a951aa4af15ef84183f465070b75417c",
-      "title": "US curbs on AI cryptography research create ‘black hole’ for China: quantum scientist",
-      "url": "https://www.scmp.com/tech/tech-trends/article/3378502/us-curbs-ai-cryptography-research-create-black-hole-china-quantum-scientist",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-17T12:00:09.000Z",
-      "original_post_time": "2026-12-17T12:00:09.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/17/426f8502-ccf2-4bcb-a24d-361f66edaebd_e9dc33b1.jpg",
-          "caption": "US curbs on AI cryptography research create ‘black hole’ for China: quantum scientist"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/17/426f8502-ccf2-4bcb-a24d-361f66edaebd_e9dc33b1.jpg?itok=0YGGIYya&v=1797504193",
-          "caption": "US curbs on AI cryptography research create ‘black hole’ for China: quantum scientist (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "US restrictions on artificial intelligence-assisted cryptography research have created a “black hole” for Chinese scientists seeking to understand emerging threats to cybersecurity, a leading Chinese quantum scientist has warned. Speaking at the Hong Kong Cybersecurity Symposium and Summit 2026 on Thursday, Peng Cheng-Zhi, an academician of the Chinese Academy of Sciences who…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/17/426f8502-ccf2-4bcb-a24d-361f66edaebd_e9dc33b1.jpg",
-            "caption": "US curbs on AI cryptography research create ‘black hole’ for China: quantum scientist"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/17/426f8502-ccf2-4bcb-a24d-361f66edaebd_e9dc33b1.jpg?itok=0YGGIYya&v=1797504193",
-            "caption": "US curbs on AI cryptography research create ‘black hole’ for China: quantum scientist (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "fedreg-2026-25733",
-      "title": "Forensic Practices in Deepfake Detection",
-      "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection",
-      "source": "US Federal Register (Commerce Department, National Institute of Standards and Technology)",
-      "timestamp": "2026-12-17T12:00:00.000Z",
-      "original_post_time": "2026-12-17T12:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "summary": "The National Institute of Standards and Technology (NIST) at the Department of Commerce requests information from stakeholders in order to gain a better understanding of the operational challenges that super intelligence (SI) (NOTE: See executive order 14434) driven technologies create for forensic examiners, including real-world experience with deepfakes, the limitations of current detection processes in achieving courtroom-ready analysis, and potential or existing tools, me",
-        "source": "US Federal Register (Commerce Department, National Institute of Standards and Technology)",
-        "sid": "federal-register",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D3",
-          "id": "misinformation",
-          "label": "Misinformation & Synthetic Media",
-          "shortLabel": "Synthetic / Disinfo",
-          "color": "#fb923c",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "governanceInstrument": "Notice",
-        "verificationStatus": "active"
-      }
-    },
-    {
-      "id": "rss-005042a4d3b53be8e83a0b1941ee6043",
-      "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
-      "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
-      "source": "US NIST / CAISI Standards & AI",
-      "timestamp": "2026-12-17T12:00:00.000Z",
-      "original_post_time": "2026-12-17T12:00:00.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.nist.gov/sites/default/files/styles/social/public/images/2026/12/16/cropped_cctv.png?itok=YJMA0mYR",
-          "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence"
-        },
-        {
-          "type": "image",
-          "url": "https://www.nist.gov/themes/custom/nist_www/img/homepage/nist_mark.png",
-          "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence (US NIST / CAISI Standards & AI)"
-        }
-      ],
-      "details": {
-        "summary": "NIST is asking forensic examiners to share their methods for spotting deepfaked images, videos and audio.",
-        "source": "US NIST / CAISI Standards & AI",
-        "sid": "nist-news",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.nist.gov/sites/default/files/styles/social/public/images/2026/12/16/cropped_cctv.png?itok=YJMA0mYR",
-            "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence"
-          },
-          {
-            "type": "image",
-            "url": "https://www.nist.gov/themes/custom/nist_www/img/homepage/nist_mark.png",
-            "caption": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence (US NIST / CAISI Standards & AI)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-96f02348b07eae23242681ad7665ebdf",
-      "title": "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations",
-      "url": "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html",
-      "source": "The Hacker News",
-      "timestamp": "2026-12-17T11:30:39.000Z",
-      "original_post_time": "2026-12-17T11:30:39.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4K3d0jfDY4rGSmQA-33hXCVNXx_HbK3rmfDZO9Z8J_3SCwdfElDKorSdKCiaP3TF2vLxuxTVTqSrstYihxYhUD3LHnD-eyfzWphqopc6cOTTbqM2EjtI6GkH1Q-OskyNt4CpLAGNUurf0xR8-f3KOQFogLHnWpvV9qEniuDdqrm0b7KLAjr3XVjaMoC6g/s1700-nu-rw-lo-l85-e365/google-gemini.jpg",
-          "caption": "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations (The Hacker News)"
-        }
-      ],
-      "details": {
-        "summary": "Google has agreed to pay $1 billion to settle with the U.S. Federal Trade Commission (FTC) and allow parents and schools to use its online search engine without artificial intelligence (AI) mode. The FTC said the settlement is the largest amount ever obtained for a violation of the Children's Online Privacy Protection Rule. The agency said Google violated privacy laws for…",
-        "source": "The Hacker News",
-        "sid": "thn",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D2",
-          "id": "privacy-security",
-          "label": "Privacy & Security",
-          "shortLabel": "Privacy & Security",
-          "color": "#38bdf8",
-          "causalIntent": "Mixed",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4K3d0jfDY4rGSmQA-33hXCVNXx_HbK3rmfDZO9Z8J_3SCwdfElDKorSdKCiaP3TF2vLxuxTVTqSrstYihxYhUD3LHnD-eyfzWphqopc6cOTTbqM2EjtI6GkH1Q-OskyNt4CpLAGNUurf0xR8-f3KOQFogLHnWpvV9qEniuDdqrm0b7KLAjr3XVjaMoC6g/s1700-nu-rw-lo-l85-e365/google-gemini.jpg",
-            "caption": "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations (The Hacker News)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "d5f1b7c2c6d69ef0d7689dfeef8cddbe",
-      "title": "The world’s oldest gunmaker marks 500 years under the same family",
-      "url": "https://bsky.app/profile/apnews.com/post/3n4uevks3dm2x",
-      "source": "@AP",
-      "timestamp": "2026-12-17T11:30:13.000Z",
-      "original_post_time": "2026-12-17T11:30:13.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Rome, Italy",
-      "lat": 41.9028,
-      "lon": 12.4964,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiem3dgd2umgyb2p7suff6uah2db7eqgjdh4fkk7kmvpqislyjia4m@jpeg",
-          "caption": "The world’s oldest gunmaker marks 500 years under the same family"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/3Yc13Ug",
-        "sourceChannel": "x_osint",
-        "summary": "Beretta, the world’s oldest gunmaker, celebrates its 500th anniversary this year. Founded in 1526, the Italian company has a rich history, from supplying muskets to the French army to its iconic M9 sidearm for the U.S. military.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiem3dgd2umgyb2p7suff6uah2db7eqgjdh4fkk7kmvpqislyjia4m@jpeg",
-            "caption": "The world’s oldest gunmaker marks 500 years under the same family"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "ed69192da933abbf6599d58c305fadee",
-      "title": "US army officer has been arrested in England on suspicion of espionage after they sent a letter to the Russian embassy in London offering to spy on US and British military installations for Moscow.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1xTlAwbUZFOWpjYXMxVlNJcWRmSUxOVHQwMFpvRkQ4LTBCNkJyVjNJM3VpX1B4dktUWExwNHdoQlZXSHRka1pkNjlZQTFqRDJYa05BWTBtRnVwdnJJbDFHbkpn?oc=5",
-      "source": "@WarMonitor3",
-      "timestamp": "2026-12-17T10:46:06.000Z",
-      "original_post_time": "2026-12-17T10:46:06.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@WarMonitor3",
-        "socialHandle": "@WarMonitor3",
-        "sourceChannel": "x_osint",
-        "summary": "His letter was caught in the post by Royal Mail.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "8811d1ba3716a4f09e5b96f890501e61",
-      "title": "EU envoys formally agree to unlock 2 remaining membership clusters for Ukraine, Moldova",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n4ubajfvf226",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-17T10:24:46.621Z",
-      "original_post_time": "2026-12-17T10:24:46.621Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Brussels, Belgium",
-      "lat": 50.8503,
-      "lon": 4.3517,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidr44wni7qby3axx46knjexirxswsgjkb3s6wtm3sddewcd3zwq5y@jpeg",
-          "caption": "EU envoys formally agree to unlock 2 remaining membership clusters for Ukraine, Moldova"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/eu-envoys-formally-agree-to-unlock-2-remaining-membership-clusters-for-ukraine-moldova/",
-        "sourceChannel": "x_osint",
-        "summary": "The two clusters address issues that have been sensitive in some EU countries, like Poland, namely agriculture and transport. This was due to fears that Ukrainian companies would outcompete them once...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidr44wni7qby3axx46knjexirxswsgjkb3s6wtm3sddewcd3zwq5y@jpeg",
-            "caption": "EU envoys formally agree to unlock 2 remaining membership clusters for Ukraine, Moldova"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "0158a24e1ac0ae9462aeff28c5b4f856",
+      "title": "‘Your data has been leaked.’ Has it really? Just another day in our new tech hellscape, then | Imogen West-Knights",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/22/data-leaked-cybersecurity-technology",
+      "source": "The Guardian AI & Society",
+      "sid": "guardian-ai",
+      "location": "Stockholm, Sweden",
+      "latitude": 59.3293,
+      "longitude": 18.0686,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T07:00:59.000Z",
+      "summary": "The countless stories about the cybersecurity crisis have finally got to me – and, like everyone else, I’ve realised I’m strapped in for a ride I didn’t want to get on I got an email this week from a Swedish ebook company that I bought an item from eight years ago about a personuppgiftsincident, telling me my data had been leaked. It went straight into the bin. I get so many…"
+    },
+    {
+      "id": "28c7f23978d12a625268b30a41ab1ef1",
+      "title": "Dune is a warning about the dangers of artificial intelligence. We must pay attention",
+      "url": "https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention",
+      "source": "The Guardian AI & Society",
+      "sid": "guardian-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T07:00:57.000Z",
+      "summary": "Frank Herbert sounded the alarm over the perils of synthetic super-intelligence. We are now fighting for the ability to think for ourselves Frank Herbert’s Dune, with its giant sandworms, space wars and psychotropic drugs, might have been brought into the mainstream via Denis Villeneuve’s remarkable film trilogy, but perhaps its most important idea has been overlooked in the…"
+    },
+    {
+      "id": "1411b2c1d03af10c7ca69e1c40c67710",
+      "title": "Nvidia’s Jensen Huang stresses US national security importance in letter to staff",
+      "url": "https://www.scmp.com/tech/article/3378951/nvidias-jensen-huang-stresses-us-national-security-importance-letter-staff",
+      "source": "South China Morning Post Tech",
+      "sid": "scmp-tech",
+      "location": "United States",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 3,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T06:00:21.000Z",
+      "summary": "Nvidia CEO Jensen Huang has apologised for his “personal failings” in a year-end letter to employees, pledging tighter technology safeguards and touting the importance of US national security as the company navigates ongoing scrutiny over its China dealings. In the internal letter sent on Monday, seen by the South China Morning Post, Huang told staff that the past several…"
+    },
+    {
+      "id": "cb1bae0699872405b233016ed7b70c80",
+      "title": "Hong Kong finance staff scrap Christmas holidays amid cyberattack fears, sources say",
+      "url": "https://www.scmp.com/business/banking-finance/article/3378945/hong-kong-finance-staff-scrap-christmas-holidays-amid-cyberattack-fears-sources-say",
+      "source": "South China Morning Post Tech",
+      "sid": "scmp-tech",
+      "location": "Hong Kong",
+      "latitude": 22.3193,
+      "longitude": 114.1694,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T06:00:16.000Z",
+      "summary": "Some staff at financial firms in Hong Kong are cancelling their Christmas holidays to monitor computer systems and guard against potential cyberattacks, as a wave of hacking incidents puts the sector on high alert, according to multiple sources. “Hackers like to carry out attacks during the holiday period when people are away, so the coming Christmas holiday is a high-risk…"
+    },
+    {
+      "id": "e5735f8b89856a60022835cc05bf23ff",
+      "title": "Australia’s spy agency blames ‘opportunistic’ criminals for cyberattacks",
+      "url": "https://www.aljazeera.com/news/2026/12/22/australias-spy-agency-blames-opportunistic-criminals-for-cyberattacks?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Canberra, Australia",
+      "latitude": -35.2809,
+      "longitude": 149.13,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T04:15:33.000Z",
+      "summary": "Prime Minister Anthony Albanese vows to protect consumers and businesses, keep supply chains running."
+    },
+    {
+      "id": "aa64fea6d04e7990bc52115286072b8c",
+      "title": "Why are China and the EU unhappy about a US law to restrict chip exports – and will Trump veto it?",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/explainer-us-export-controls-bill-trump-china-eu-unhappy",
+      "source": "The Guardian AI & Society",
+      "sid": "guardian-ai",
+      "location": "Beijing, China",
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T03:55:45.000Z",
+      "summary": "Export controls bill passed through Congress with overwhelming support in the House but has riled Beijing and allies in Europe The US Congress has voted overwhelmingly to approve legislation aimed at tightening US semiconductor export controls amid pressure to crack down on China’s access to sensitive American technology. It is unclear if President Donald Trump will sign the…"
+    },
+    {
+      "id": "0bf31bde834e99268b1dceb1f34d8797",
+      "title": "Anthropic updates Claude ‘constitution’ to curb AI misuse",
+      "url": "https://www.aljazeera.com/economy/2026/12/22/anthropic-updates-claude-constitution-to-curb-ai-misuse?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T03:24:09.000Z",
+      "summary": "Revised document sets out rules for Claude when working with other AI systems."
+    },
+    {
+      "id": "3350bf7a2634c739c5074ddc9b3d0a6a",
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "source": "The Hacker News",
+      "sid": "thn",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 4,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T02:39:40.000Z",
+      "summary": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by…"
+    },
+    {
+      "id": "beed3b7bf2dedd8136b599614fa830b9",
+      "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "source": "The Hacker News",
+      "sid": "thn",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-22T02:28:11.000Z",
+      "summary": "Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026. The campaign is being tracked by the tech giant under the moniker Storm-3429. \"The activity involved unauthorized access and use of application credentials…"
+    },
     {
       "id": "96190fcc4791353ea4e9e42dad63d445",
       "title": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows",
@@ -22205,6 +22264,32 @@
       "isAcademic": false,
       "published_at": "2026-12-21T23:44:58.000Z",
       "summary": "Top AI-minded lawmaker Rep. Lori Trahan said the actor’s SNL comments were a “shot in the arm for us to get something done.”"
+    },
+    {
+      "id": "8f912b41de91102019aa447499196ee0",
+      "title": "Nvidia scandal propels Congress to crack down on chip exports",
+      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+      "source": "The Verge AI",
+      "sid": "theverge-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Economic",
+      "severity": 3,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-21T23:05:26.000Z",
+      "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip […]"
     },
     {
       "id": "5137f0859b5a0487d7b9018da95d69ba",
@@ -27557,266 +27642,6 @@
       "isAcademic": false,
       "published_at": "2026-12-17T15:00:00.000Z",
       "summary": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief advisor of the AI Now Institute, an independent AI research group. And until recently, her extensive work in both AI and secure messaging was relatively distinct. That’s all […]"
-    },
-    {
-      "id": "e4a39720c1a4feb05c1c12272202cfe8",
-      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-      "source": "The Hacker News",
-      "sid": "thn",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T14:49:19.000Z",
-      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie…"
-    },
-    {
-      "id": "3882458ea7761ce5cad1a5310443065a",
-      "title": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
-      "url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
-      "source": "TechCrunch AI",
-      "sid": "techcrunch-ai",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Economic",
-      "severity": 3,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D6",
-        "id": "socioeconomic-environmental",
-        "label": "Socioeconomic & Environmental",
-        "shortLabel": "Socioecon & Energy",
-        "color": "#facc15",
-        "causalIntent": "Structural / Economic",
-        "timing": "Pre- & Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T14:30:22.000Z",
-      "summary": "Commerce Secretary Howard Lutnick testifies before the Senate Banking Committee on the Nvidia scandal as senators press him on why Commerce delayed blacklisting Megaspeed despite four agencies urging action."
-    },
-    {
-      "id": "e13c594e41c2dca4d60bbc2271ec2207",
-      "title": "Google agrees to $1 billion fine for requiring AI search for children",
-      "url": "https://therecord.media/google-ai-overview-ftc",
-      "source": "The Record (Recorded Future)",
-      "sid": "therecord",
-      "location": "Washington D.C., USA",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T14:30:00.000Z",
-      "summary": "Google will pay $1 billion and will no longer require schools to use a version of its search engine featuring artificial intelligence as part of a settlement with the Federal Trade Commission."
-    },
-    {
-      "id": "b2e0776c13c6e6e74242b77c7805ab75",
-      "title": "Suspected Chinese hackers use Telegram to target organization in Belarus",
-      "url": "https://therecord.media/belarus-silver-fox-china-malware",
-      "source": "The Record (Recorded Future)",
-      "sid": "therecord",
-      "location": "Beijing, China",
-      "latitude": 39.9042,
-      "longitude": 116.4074,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T14:28:00.000Z",
-      "summary": "Researchers say it appears that the China-linked, financially motivated group known as Silver Fox has expanded its footprint beyond Asia."
-    },
-    {
-      "id": "b3b79253b345446bdd7ce2a42811d7af",
-      "title": "Italian luxury fashion houses investigating suspected ransomware attacks",
-      "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks",
-      "source": "The Record (Recorded Future)",
-      "sid": "therecord",
-      "location": "Rome, Italy",
-      "latitude": 41.9028,
-      "longitude": 12.4964,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 4,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T14:15:00.000Z",
-      "summary": "Italian luxury fashion houses Brunello Cucinelli and Loro Piana said they are investigating suspected cyberattacks after a ransomware group claimed to have stolen data from four major brands and demanded a combined $1.55 million ransom."
-    },
-    {
-      "id": "3da978217569178bdf872da87bf6132a",
-      "title": "I’ve found myself getting a bit of extra cash out. Am I prepping for the AI armageddon? | Paul Daley",
-      "url": "https://www.theguardian.com/commentisfree/2026/dec/18/its-the-end-of-the-world-as-we-know-it-and-ai-dont-feel-fine",
-      "source": "The Guardian AI & Society",
-      "sid": "guardian-ai",
-      "location": "Canberra, Australia",
-      "latitude": -35.2809,
-      "longitude": 149.13,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T14:00:42.000Z",
-      "summary": "It’s harder than ever to stop running through scenarios. I don’t want to read the next chapter of this narrative Ever since the researchers at Anthropic warned a few months back that artificial intelligence could kill all humans within a decade, I’ve probably been somewhat more anxious than usual. And that was before the unprecedented AI-generated attacks on Australian retail…"
-    },
-    {
-      "id": "9b574b7a902e187ab8411f1629d3b43a",
-      "title": "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
-      "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
-      "source": "The Hacker News",
-      "sid": "thn",
-      "location": "Toronto, Canada",
-      "latitude": 43.6629,
-      "longitude": -79.3957,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T13:51:19.000Z",
-      "summary": "A friend request that the recipient never accepted was enough to allow an attacker to run code inside WeChat for Android once the target later opened or switched back to the app. Researchers at the University of Toronto's Citizen Lab reconstructed the attack, linked it to the spyware maker Candiru, and say Tencent fixed the underlying flaws in October. Candiru is an Israeli…"
-    },
-    {
-      "id": "2be97a8f3587b895a282743bcb48c9bf",
-      "title": "EU slaps TikTok with record US$2 billion fine over alleged ‘addictive design’",
-      "url": "https://www.scmp.com/tech/big-tech/article/3378518/eu-slaps-tiktok-record-us2-billion-fine-over-alleged-addictive-design",
-      "source": "South China Morning Post Tech",
-      "sid": "scmp-tech",
-      "location": "Brussels, Belgium",
-      "latitude": 50.8503,
-      "longitude": 4.3517,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T13:35:43.000Z",
-      "summary": "The European Commission has slapped TikTok with a record €1.91 billion (US$2.04 billion) fine for its alleged “addictive design” and failure to properly assess risks to users’ well-being, while the social media platform has vowed to appeal the decision. TikTok had breached the Digital Services Act by “neglecting the harmful impact” of its design, including infinite scroll,…"
-    },
-    {
-      "id": "a9b1681c1fc3c371096b9524ede6b4e6",
-      "title": "TikTok fined $2 bilion in Europe over addictive design",
-      "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
-      "source": "BleepingComputer Security",
-      "sid": "bleeping",
-      "location": "Brussels, Belgium",
-      "latitude": 50.8503,
-      "longitude": 4.3517,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 3,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T13:24:48.000Z",
-      "summary": "The European Commission has fined TikTok a record €1.91 billion (approximately $2 billion) for breaching the EU's Digital Services Act (DSA) by failing to address how its addictive design affects users' well-being. [...]"
-    },
-    {
-      "id": "65649cd79a77b563fd8a09b4c08ae7b2",
-      "title": "Germany commandeers Android malware to alert victims to device infections",
-      "url": "https://therecord.media/germany-android-malware-infection",
-      "source": "The Record (Recorded Future)",
-      "sid": "therecord",
-      "location": "Berlin, Germany",
-      "latitude": 52.52,
-      "longitude": 13.405,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-17T13:00:00.000Z",
-      "summary": "Germany’s cybersecurity agency has commandeered the command-and-control infrastructure for a strain of malware that comes pre-installed on cheap Android tablets to send a pop-up warning owners that their devices are infected."
     }
   ]
 }
