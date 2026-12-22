@@ -266,6 +266,160 @@
       "title": "KTN Kenya | Live",
       "authorName": "KTN News Kenya",
       "authorUrl": "https://www.youtube.com/@ktnnews_kenya"
+    },
+    "UC16niRr50-MSBwiO3YDb3RA": {
+      "name": "BBC World / BBC News",
+      "videoId": "",
+      "title": "BBC News Live",
+      "authorName": "BBC News",
+      "authorUrl": "https://www.youtube.com/@BBCNews"
+    },
+    "UCupvZG-5ko_eiXAupbDfxWw": {
+      "name": "CNN",
+      "videoId": "GotlA1KKWoo",
+      "title": "CNN Headlines: 24/7 Live News",
+      "authorName": "CNN",
+      "authorUrl": "https://www.youtube.com/@CNN"
+    },
+    "UCXIJgqnII2ZOINSWNOGFThA": {
+      "name": "Fox News (No Audio)",
+      "videoId": "wcY4K5CNVx4",
+      "title": "Fox News Live",
+      "authorName": "Fox News",
+      "authorUrl": "https://www.youtube.com/@FoxNews"
+    },
+    "UCx6h-dWzJ5NpAlja1YsApdg": {
+      "name": "Newsmax",
+      "videoId": "nHHZxkhB8gA",
+      "title": "NEWSMAX2 LIVE",
+      "authorName": "Newsmax",
+      "authorUrl": "https://www.youtube.com/@NewsmaxTV"
+    },
+    "UCwd8Byi93KbnsYmCcKLExvQ": {
+      "name": "Negocios TV",
+      "videoId": "KC3UJ6Q6TRE",
+      "title": "Negocios TV Directo",
+      "authorName": "Negocios TV",
+      "authorUrl": "https://www.youtube.com/@NegociosTV"
+    },
+    "UCBjUPsHj7bXt24SUWNoZ0zA": {
+      "name": "TVP World",
+      "videoId": "tvXWIgsWuK0",
+      "title": "TVP World Livestream",
+      "authorName": "TVP World",
+      "authorUrl": "https://www.youtube.com/@TVPWorld"
+    },
+    "UCX-xHRN9CnoXto5gcPskANA": {
+      "name": "UNITED24 Ukraine",
+      "videoId": "bJwV0rbdI3I",
+      "title": "Ukraine Live: War Updates",
+      "authorName": "UNITED24",
+      "authorUrl": "https://www.youtube.com/@UNITED24media"
+    },
+    "UCat6bC0Wrqq9Bcq7EkH_yQw": {
+      "name": "Iran International",
+      "videoId": "5JDxjsAVaGk",
+      "title": "Iran International Live",
+      "authorName": "Iran International",
+      "authorUrl": "https://www.youtube.com/@IranIntl"
+    },
+    "UCIJXOvggjKtCagMfxvcCzAA": {
+      "name": "Sky News Arabia",
+      "videoId": "bKvSNecsLYs",
+      "title": "Sky News Arabia Live",
+      "authorName": "Sky News Arabia",
+      "authorUrl": "https://www.youtube.com/@skynewsarabia"
+    },
+    "UCzznO4xSV8BKnUBPyswtCUw": {
+      "name": "Arirang TV",
+      "videoId": "",
+      "title": "Arirang News Live",
+      "authorName": "Arirang News",
+      "authorUrl": "https://www.youtube.com/@ArirangCoKrArirangNEWS"
+    },
+    "UC5BMQOsAB8hKUyHu9KI6yig": {
+      "name": "KBS World",
+      "videoId": "WTojpv_4fjY",
+      "title": "KBS WORLD TV Live",
+      "authorName": "KBS WORLD TV",
+      "authorUrl": "https://www.youtube.com/@kbsworldtv"
+    },
+    "cam-norfolk-ships": {
+      "name": "Norfolk Ships (Thimble Shoals)",
+      "videoId": "Ya2ZIIw6alA",
+      "title": "Thimble Shoals Shipwatching",
+      "authorName": "Thimble Shoals Shipwatching",
+      "authorUrl": "https://www.youtube.com/@ThimbleShoalsShipwatching"
+    },
+    "cam-rotterdam-amazonehaven": {
+      "name": "Rotterdam · Amazonehaven",
+      "videoId": "M09NaBVPjAI",
+      "title": "Live stream | Amazonehaven west",
+      "authorName": "Port of Rotterdam",
+      "authorUrl": "https://www.youtube.com/@port-of-rotterdam"
+    },
+    "cam-rotterdam-waterweg": {
+      "name": "Rotterdam · Nieuwe Waterweg",
+      "videoId": "_KVWehizoNU",
+      "title": "Live stream | Nieuwe Waterweg",
+      "authorName": "Port of Rotterdam",
+      "authorUrl": "https://www.youtube.com/@port-of-rotterdam"
+    },
+    "cam-kilauea": {
+      "name": "Kīlauea Volcano (USGS)",
+      "videoId": "JH8npQ8FhjA",
+      "title": "[V2cam] Kīlauea volcano, Hawaii",
+      "authorName": "USGS",
+      "authorUrl": "https://www.youtube.com/@usgs"
+    },
+    "cam-semeru": {
+      "name": "Semeru Volcano 24/7 (afarTV)",
+      "videoId": "ppo7MqNm_Zg",
+      "title": "Live Now: 24/7 Erupting Semeru Volcano",
+      "authorName": "afarTV",
+      "authorUrl": "https://www.youtube.com/@afartv"
+    },
+    "cam-mecca-kaaba": {
+      "name": "Makkah Kaaba Live",
+      "videoId": "IsJTAdC3-Jw",
+      "title": "Makkah Live",
+      "authorName": "Saudi Quran TV",
+      "authorUrl": "https://www.youtube.com/@SaudiQuranTv"
+    },
+    "cam-taipei-city": {
+      "name": "Taipei City Live Cam",
+      "videoId": "215ahZ_0rTg",
+      "title": "Taipei Live Cam 4K",
+      "authorName": "Taipei Travel Official",
+      "authorUrl": "https://www.youtube.com/@TaipeiTravelOfficial"
+    },
+    "cam-sydney-harbour": {
+      "name": "Sydney Harbour 24/7",
+      "videoId": "5uZa3-RMFos",
+      "title": "WebcamSydney 1 Live Stream of Harbour 24/7",
+      "authorName": "WebcamSydney",
+      "authorUrl": "https://www.youtube.com/@WebcamSydney"
+    },
+    "cam-earthcam-live": {
+      "name": "EarthCam Global Live",
+      "videoId": "AzQ_2Vi5wWA",
+      "title": "EarthCam Live",
+      "authorName": "EarthCam",
+      "authorUrl": "https://www.youtube.com/@EarthCam"
+    },
+    "cam-iss-live": {
+      "name": "ISS Live (NASA)",
+      "videoId": "-7rurBIgjgw",
+      "title": "Live Video from the International Space Station",
+      "authorName": "NASA",
+      "authorUrl": "https://www.youtube.com/@NASA"
+    },
+    "cam-starbase-live": {
+      "name": "Starbase LIVE (NSF)",
+      "videoId": "lbT3Ysoc8Wg",
+      "title": "SpaceX Starship Live",
+      "authorName": "NASASpaceflight",
+      "authorUrl": "https://www.youtube.com/@NASASpaceflight"
     }
   }
 }

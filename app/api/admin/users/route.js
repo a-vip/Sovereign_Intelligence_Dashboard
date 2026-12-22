@@ -15,10 +15,18 @@ export async function GET(request) {
     const search = searchParams.get('search') || '';
 
     const result = await getAllUsers(page, limit, search);
-    return NextResponse.json(result);
+    return NextResponse.json({ ...result, postgresConnected: true });
   } catch (error) {
-    console.error('Admin users GET error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.warn('Admin users GET DB fallback:', error?.message || error);
+    return NextResponse.json({
+      users: [],
+      total: 0,
+      page: 1,
+      limit: 50,
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: 'Database quota reached; user directory paused until quota resets.'
+    });
   }
 }
 

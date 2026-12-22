@@ -12,9 +12,16 @@ export async function GET(request) {
 
   try {
     const sources = await listSocialSources();
-    return NextResponse.json({ success: true, total: sources.length, sources });
+    return NextResponse.json({ success: true, total: sources.length, sources, postgresConnected: true });
   } catch (err) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({
+      success: true,
+      total: 0,
+      sources: [],
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: 'Database quota reached; social sources paused until quota resets.'
+    });
   }
 }
 

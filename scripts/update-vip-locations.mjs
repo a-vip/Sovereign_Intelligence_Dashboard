@@ -59,7 +59,8 @@ const KNOWN_VENUES = [
   { venueName: 'Lancaster House', cityCountry: 'London, UK', lat: 51.5040, lon: -0.1391, rx: /\blancaster\s+house\b/i },
   { venueName: 'Apple Park', cityCountry: 'Cupertino, California, USA', lat: 37.3346, lon: -122.0090, rx: /\bapple\s+park\b/i },
   { venueName: 'Googleplex', cityCountry: 'Mountain View, California, USA', lat: 37.4220, lon: -122.0841, rx: /\bgoogleplex\b/i },
-  { venueName: 'NVIDIA Voyager Campus', cityCountry: 'Santa Clara, California, USA', lat: 37.3708, lon: -122.0375, rx: /\bnvidia\s+(?:campus|hq|gtc)\b/i }
+  { venueName: 'NVIDIA Voyager Campus', cityCountry: 'Santa Clara, California, USA', lat: 37.3708, lon: -122.0375, rx: /\bnvidia\s+(?:campus|hq|gtc)\b/i },
+  { venueName: 'Konstantinovsky Palace', cityCountry: 'St. Petersburg, Russia', lat: 59.8554, lon: 30.0561, rx: /\b(?:konstantinovsky\s+palace|st\.?\s*petersburg|saint\s+petersburg|cis\s+(?:informal\s+)?summit)\b/i }
 ];
 
 const OFFICIAL_INSTITUTIONAL_DOMAINS = [
@@ -79,16 +80,20 @@ const PHYSICAL_SIGHTING_RX = /\b(arrives?\s+in|arrived\s+in|lands?\s+in|landed\s
 
 const DOMESTIC_ACTIVITY_RX = /\b(signs?|signed|announces?|announced|launches?|launched|unveils?|unveiled|briefing|press\s+conference|remarks|speech|addresses|addressed|parliament|congress|cabinet|senate|summit|statement|interview|keynote|earnings|fireside|testifies|testified|conference|holds?\s+talks|meeting\s+with|meets?\s+with|releases?|told\s+reporters|says|said|reveals?|debuts?|warns?|backs?|urges?|appoints?|reshuffles?|chairs?|presides?)\b/i;
 
-const FUTURE_SCHEDULE_RX = /\b(scheduled\s+to|will\s+(?:visit|meet|travel|fly|host|attend|address|speak|receive)|expected\s+(?:in|to\s+visit|to\s+attend|to\s+meet)|set\s+to\s+(?:visit|attend|address|meet|host)|to\s+visit|to\s+host|to\s+meet|in\s+['"]?pipeline['"]?|next\s+week|for\s+[\w']+\s+visit|ahead\s+of\b|plans\s+to\s+(?:visit|travel|attend))\b/i;
+const FUTURE_SCHEDULE_RX = /\b(scheduled\s+to|will\s+(?:visit|meet|travel|fly|host|attend|address|speak|receive|take\s+part)|expected\s+(?:in|to\s+visit|to\s+attend|to\s+meet)|set\s+to\s+(?:visit|attend|address|meet|host)|to\s+visit|to\s+host|to\s+meet|to\s+discuss|heads?\s+to|in\s+['"]?pipeline['"]?|next\s+week|for\s+[\w']+\s+visit|ahead\s+of\b|plans\s+to\s+(?:visit|travel|attend))\b/i;
 
 const FOREIGN_TOPIC_STRIP_RX = /\b(?:war|peace(?:\s+deal)?|conflict|ceasefire|fighting|invasion|sanctions|strikes|elections?|tensions|crisis|negotiations?|talks|policy|deal|aid|tariff|tariffs|fab|plant|factory|data\s+center|chip|chips|investment)\s+(?:in|on|over|with|for|against)\s+[A-Z][a-zA-Z\s'-]{2,28}/g;
 
 const FOREIGN_TITLE_STRIP_RX = /\b(?:(?:Prime\s+Minister|President|Minister|Ambassador|Envoy|Secretary|King|Crown\s+Prince|Leader)\s+(?:of|to)\s+(?:the\s+)?[A-Z][a-zA-Z\s'-]{2,28}|(?:South\s+Korea's|Japan's|China's|Russia's|Ukraine's|Israel's|Canada's|France's|Germany's|Italy's|U\.S\.|US|UK|UAE|EU|Emirati|Saudi|Iranian|Turkish|Indian|Brazilian)\s+(?:PM|President|Minister|Ambassador|Leader|[\w'-]{3,20}))\b/g;
 
-const EXPLICIT_IN_AT_PLACE_RX = /\b(?:in|at)\s+(?:the\s+)?(Miami|Brussels|Paris|London|Berlin|Rome|Washington(?:\s+D\.?C\.?)?|Florida|Kyiv|Moscow|Beijing|Tokyo|New\s+Delhi|Seoul|Riyadh|Abu\s+Dhabi|Cairo|Nairobi|Davos|Geneva|New\s+York|Ottawa|Mexico\s+City|Madrid|Munich|Singapore|Manila|Jakarta|Bangkok|Kuala\s+Lumpur|San\s+Francisco|Santa\s+Clara|Austin|Seattle|Mumbai|Taipei|Shenzhen|Hangzhou|Dubai|G20|G7)\b/gi;
+const EXPLICIT_IN_AT_PLACE_RX = /\b(?:in|at)\s+(?:the\s+)?(Miami|Brussels|Paris|London|Berlin|Rome|Washington(?:\s+D\.?C\.?)?|Florida|Kyiv|Moscow|St\.?\s*Petersburg|Saint\s+Petersburg|Beijing|Tokyo|New\s+Delhi|Seoul|Riyadh|Abu\s+Dhabi|Cairo|Nairobi|Davos|Geneva|New\s+York|Ottawa|Mexico\s+City|Madrid|Munich|Singapore|Manila|Jakarta|Bangkok|Kuala\s+Lumpur|San\s+Francisco|Santa\s+Clara|Austin|Seattle|Mumbai|Taipei|Shenzhen|Hangzhou|Dubai|Beirut|Jerusalem|Tel\s+Aviv|Doha|Amman|Ankara|Istanbul|Canberra|Bras[ií]lia|Buenos\s+Aires|Santiago|Bogot[aá]|Pretoria|Abuja|Addis\s+Ababa|Kigali|Hanoi|Islamabad|Dhaka|G20|G7)\b/gi;
+
+const INSTITUTION_NOISE_RX = /\b(?:calligraphy\s+center|arabic\s+calligraphy|foundation|award|scholarship|stadium|airport|boulevard|bridge|museum|library|university|hospital|prize|fellowship|endowment)\b/i;
 
 const PERSON_FALSE_POSITIVES = {
-  'vip-ae': /\bkhaled\s+bin\s+mohamed\s+bin\s+zayed\b/i
+  'vip-ae': /\b(?:khaled|abdullah|mansour|hazza|tahnoon)\s+bin\s+(?:mohamed\s+bin\s+)?zayed\b/i,
+  'vip-sa': INSTITUTION_NOISE_RX,
+  'vip-in': /\b(?:agriculture|railways?|health|finance|defence|defense|education)\s+minister\s+shri\b/i
 };
 
 function isDomainAllowed(urlStr = '', domainField = '', extraDomains = []) {
@@ -217,17 +222,21 @@ function parseRssXml(xml, person) {
     if (OPINION_EXCLUDE_RX.test(rawTitle) && !PHYSICAL_SIGHTING_RX.test(title)) continue;
     if (!isDomainAllowed(srcUrl || link, srcName, person.officialDomains)) continue;
     if (PERSON_FALSE_POSITIVES[person.id]?.test(title)) continue;
+    if (INSTITUTION_NOISE_RX.test(title) && !PHYSICAL_SIGHTING_RX.test(title)) continue;
 
     let domainHost = '';
     try {
       domainHost = new URL(srcUrl || link).hostname.replace(/^www\./, '');
     } catch {}
 
-    const titleLower = `${title} ${desc}`.toLowerCase();
-    const mentionsPerson = (person.terms || [person.name.toLowerCase()]).some((t) =>
-      titleLower.includes(t.toLowerCase())
-    );
-    if (!mentionsPerson) continue;
+    // Require the leader's name/alias in the HEADLINE (prevents tangential mentions in description)
+    // unless published on their own official Presidential/PM domain.
+    const titleOnlyLower = title.toLowerCase();
+    const isOwnOfficial = isOfficialDomain(srcUrl || link, domainHost, person.officialDomains);
+    const terms = person.terms || [person.name.toLowerCase()];
+    const mentionsInTitle = terms.some((t) => titleOnlyLower.includes(t.toLowerCase()));
+    const mentionsInCombined = isOwnOfficial && terms.some((t) => `${title} ${desc}`.toLowerCase().includes(t.toLowerCase()));
+    if (!mentionsInTitle && !mentionsInCombined) continue;
 
     parsed.push({
       title,
@@ -309,22 +318,7 @@ async function resolvePersonEntry(person, prevEntry) {
       continue;
     }
 
-    // 2. Track most recent verified domestic activity (fallback if no foreign travel sighting)
-    if (!bestDomesticActivity && (isOfficial || DOMESTIC_ACTIVITY_RX.test(combinedText))) {
-      bestDomesticActivity = { art, isOfficial, corroborations: 1 };
-    } else if (bestDomesticActivity) {
-      const prevOut = cleanSourceLabel(bestDomesticActivity.art.srcName, bestDomesticActivity.art.srcUrl);
-      const curOut = cleanSourceLabel(art.srcName, art.srcUrl);
-      if (prevOut !== curOut && Math.abs(Date.parse(bestDomesticActivity.art.isoDate) - Date.parse(art.isoDate)) < 72 * 3600 * 1000) {
-        bestDomesticActivity.corroborations += 1;
-        if (!bestDomesticActivity.isOfficial && isOfficial) {
-          bestDomesticActivity.isOfficial = true;
-          bestDomesticActivity.art = art;
-        }
-      }
-    }
-
-    // 3. Extract explicit physical sighting / venue from headline (strip foreign topic & dignitary titles)
+    // 2. Extract explicit physical sighting / venue from headline (strip foreign topic & dignitary titles)
     const strippedForGeo = combinedText
       .replace(FOREIGN_TOPIC_STRIP_RX, ' ')
       .replace(FOREIGN_TITLE_STRIP_RX, ' ');
@@ -342,6 +336,32 @@ async function resolvePersonEntry(person, prevEntry) {
       geo = geocodeText(strippedForGeo, '', '');
     }
 
+    const articleDistKm =
+      geo?.hasExplicitLocation && Number.isFinite(geo.lat) && Number.isFinite(geo.lon)
+        ? Math.hypot(
+            (geo.lat - person.lat) * 111,
+            (geo.lon - person.lon) * 111 * Math.cos((person.lat * Math.PI) / 180)
+          )
+        : 0;
+    const mentionsForeignCity = articleDistKm > 120;
+
+    // 3. Track most recent verified domestic activity (skip articles referencing a foreign city/summit)
+    if (!mentionsForeignCity) {
+      if (!bestDomesticActivity && (isOfficial || DOMESTIC_ACTIVITY_RX.test(combinedText))) {
+        bestDomesticActivity = { art, isOfficial, corroborations: 1 };
+      } else if (bestDomesticActivity) {
+        const prevOut = cleanSourceLabel(bestDomesticActivity.art.srcName, bestDomesticActivity.art.srcUrl);
+        const curOut = cleanSourceLabel(art.srcName, art.srcUrl);
+        if (prevOut !== curOut && Math.abs(Date.parse(bestDomesticActivity.art.isoDate) - Date.parse(art.isoDate)) < 72 * 3600 * 1000) {
+          bestDomesticActivity.corroborations += 1;
+          if (!bestDomesticActivity.isOfficial && isOfficial) {
+            bestDomesticActivity.isOfficial = true;
+            bestDomesticActivity.art = art;
+          }
+        }
+      }
+    }
+
     if (!geo?.hasExplicitLocation || !Number.isFinite(geo.lat) || !Number.isFinite(geo.lon)) continue;
 
     const hasPhysicalSignal = PHYSICAL_SIGHTING_RX.test(combinedText) || Boolean(venue);
@@ -351,10 +371,7 @@ async function resolvePersonEntry(person, prevEntry) {
       continue;
     }
 
-    const distKm = Math.hypot(
-      (geo.lat - person.lat) * 111,
-      (geo.lon - person.lon) * 111 * Math.cos((person.lat * Math.PI) / 180)
-    );
+    const distKm = articleDistKm;
 
     if (!bestSighting) {
       bestSighting = { art, geo, venue, distKm, isOfficial, corroborations: 1 };

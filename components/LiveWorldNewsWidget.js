@@ -14,6 +14,7 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UCIALMKvObZNtJ6AmdCLP7Lg', name: 'Bloomberg Television', country: 'United States / Global', flag: '🇺🇸', region: 'Global', color: '#38bdf8' },
   { id: 'UC5O114-PQNYkurlTg6hekZw', name: 'UN Web TV', country: 'United Nations HQ', flag: '🇺🇳', region: 'Global', color: '#0ea5e9' },
   // Europe & UK
+  { id: 'UC16niRr50-MSBwiO3YDb3RA', name: 'BBC World / BBC News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#b91c1c' },
   { id: 'UCoMdktPbSTixAyNGwb-UYkQ', name: 'Sky News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#ef4444' },
   { id: 'UC0vn8ISa4LKMunLbzaXLnOQ', name: 'GB News', country: 'United Kingdom', flag: '🇬🇧', region: 'Europe & UK', color: '#2563eb', officialLiveUrl: 'https://www.gbnews.com/watch-live' },
   { id: 'UCQfwfsi5VrQ8yKZ-UWmAEFg', name: 'France 24 English', country: 'France', flag: '🇫🇷', region: 'Europe & UK', color: '#3b82f6' },
@@ -22,7 +23,13 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UCknLrEdhRCp1aegoMqRaCZg', name: 'DW News', country: 'Germany', flag: '🇩🇪', region: 'Europe & UK', color: '#22d3ee' },
   { id: 'UCT4Jg8h03dD0iN3Pb5L0PMA', name: 'DW Español', country: 'Germany / LatAm', flag: '🇩🇪', region: 'Europe & UK', color: '#06b6d4' },
   { id: 'UCSrZ3UV4jOidv8ppoVuvW9Q', name: 'Euronews', country: 'Pan-European', flag: '🇪🇺', region: 'Europe & UK', color: '#60a5fa' },
+  { id: 'UCwd8Byi93KbnsYmCcKLExvQ', name: 'Negocios TV', country: 'Spain · Spanish', flag: '🇪🇸', region: 'Europe & UK', color: '#f59e0b' },
+  { id: 'UCBjUPsHj7bXt24SUWNoZ0zA', name: 'TVP World', country: 'Poland · English', flag: '🇵🇱', region: 'Europe & UK', color: '#dc2626' },
+  { id: 'UCX-xHRN9CnoXto5gcPskANA', name: 'UNITED24 Ukraine', country: 'Ukraine · English', flag: '🇺🇦', region: 'Europe & UK', color: '#3b82f6' },
   // Americas (US & Latin America)
+  { id: 'UCupvZG-5ko_eiXAupbDfxWw', name: 'CNN', country: 'United States · English', flag: '🇺🇸', region: 'Americas', color: '#cc0000' },
+  { id: 'UCXIJgqnII2ZOINSWNOGFThA', name: 'Fox News (No Audio)', country: 'United States · English', flag: '🇺🇸', region: 'Americas', color: '#003366' },
+  { id: 'UCx6h-dWzJ5NpAlja1YsApdg', name: 'Newsmax', country: 'United States · English', flag: '🇺🇸', region: 'Americas', color: '#1d4ed8' },
   { id: 'UCJg9wBPyKMNA5sRDnvzmkdg', name: 'LiveNOW from FOX', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#2563eb' },
   { id: 'UCBi2mrWuNuyYy4gbM6fU18Q', name: 'ABC News Live', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#38bdf8' },
   { id: 'UCeY0bbntWzzVIaj2z3QigXg', name: 'NBC News NOW', country: 'United States', flag: '🇺🇸', region: 'Americas', color: '#a855f7' },
@@ -32,9 +39,13 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UCFxHplbcoJK9m70c4VyTIxg', name: 'MILENIO', country: 'Mexico', flag: '🇲🇽', region: 'Americas', color: '#10b981' },
   { id: 'UCvdwhh_fDyWccR42-rReZLw', name: 'CNN Brasil', country: 'Brazil', flag: '🇧🇷', region: 'Americas', color: '#e11d48' },
   // Middle East
+  { id: 'UCat6bC0Wrqq9Bcq7EkH_yQw', name: 'Iran International', country: 'Iran · Persian', flag: '🇮🇷', region: 'Middle East', color: '#dc2626' },
+  { id: 'UCIJXOvggjKtCagMfxvcCzAA', name: 'Sky News Arabia', country: 'UAE · Arabic', flag: '🇦🇪', region: 'Middle East', color: '#0ea5e9' },
   { id: 'UC7fWeaHhqgM4Ry-RMpM2YYw', name: 'TRT World', country: 'Türkiye', flag: '🇹🇷', region: 'Middle East', color: '#14b8a6' },
   { id: 'UCahpxixMCwoANAftn6IxkTg', name: 'Al Arabiya', country: 'Saudi Arabia / UAE', flag: '🇸🇦', region: 'Middle East', color: '#10b981' },
   // Asia-Pacific & Global South
+  { id: 'UCzznO4xSV8BKnUBPyswtCUw', name: 'Arirang TV', country: 'South Korea · English', flag: '🇰🇷', region: 'Asia-Pacific', color: '#0284c7' },
+  { id: 'UC5BMQOsAB8hKUyHu9KI6yig', name: 'KBS World', country: 'South Korea · Korean', flag: '🇰🇷', region: 'Asia-Pacific', color: '#3b82f6' },
   { id: 'UC83jt4dlz1Gjl58fzQrrKZg', name: 'CNA (Channel NewsAsia)', country: 'Singapore', flag: '🇸🇬', region: 'Asia-Pacific', color: '#ef4444' },
   { id: 'UCSPEjw8F2nQDtmUKPFNF7_A', name: 'NHK World-Japan', country: 'Japan', flag: '🇯🇵', region: 'Asia-Pacific', color: '#38bdf8' },
   { id: 'UC_gUM8rL-Lrg6O3adPW9K1g', name: 'WION', country: 'India', flag: '🇮🇳', region: 'Asia-Pacific', color: '#f97316' },
@@ -51,10 +62,24 @@ export const LIVE_NEWS_CHANNELS = [
   { id: 'UCyEJX-kSj0kOOCS7Qlq2G7g', name: 'ARISE News', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#f59e0b' },
   { id: 'UCgp4A6I8LCWrhUzn-5SbKvA', name: 'TVC News', country: 'Nigeria', flag: '🇳🇬', region: 'Africa', color: '#3b82f6' },
   { id: 'UC8yH-uI81UUtEMDsowQyx1g', name: 'SABC News', country: 'South Africa', flag: '🇿🇦', region: 'Africa', color: '#14b8a6' },
-  { id: 'UCKVsdeoHExltrWMuK0hOWmg', name: 'KTN News', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#dc2626' }
+  { id: 'UCKVsdeoHExltrWMuK0hOWmg', name: 'KTN News', country: 'Kenya', flag: '🇰🇪', region: 'Africa', color: '#dc2626' },
+  // Verified Live Maritime, Ports & Chokepoints
+  { id: 'cam-norfolk-ships', channelId: 'UCBtyFLeMnYT5aGWUsDYxkyw', name: 'Norfolk Ships (Thimble Shoals)', country: 'United States · Live Cam', flag: '🇺🇸', region: 'Maritime & Ports', color: '#0284c7' },
+  { id: 'cam-rotterdam-amazonehaven', channelId: 'UCv0wG9OEynMBWnoH1url0ig', name: 'Rotterdam · Amazonehaven', country: 'Netherlands · Port Cam', flag: '🇳🇱', region: 'Maritime & Ports', color: '#0ea5e9' },
+  { id: 'cam-rotterdam-waterweg', channelId: 'UCv0wG9OEynMBWnoH1url0ig', name: 'Rotterdam · Nieuwe Waterweg', country: 'Netherlands · Port Cam', flag: '🇳🇱', region: 'Maritime & Ports', color: '#38bdf8' },
+  // Verified Live Volcanoes & Cities
+  { id: 'cam-kilauea', channelId: 'UCeXH8GZyV3sVqAr45AvupOA', name: 'Kīlauea Volcano (USGS)', country: 'Hawaii, USA · Live Cam', flag: '🇺🇸', region: 'Cities & Volcanoes', color: '#f97316' },
+  { id: 'cam-semeru', channelId: 'UCaG0IHN1RMOZ4-U3wDXAkwA', name: 'Semeru Volcano 24/7 (afarTV)', country: 'Indonesia · Seismic Cam', flag: '🇮🇩', region: 'Cities & Volcanoes', color: '#ef4444' },
+  { id: 'cam-mecca-kaaba', channelId: 'UCos52azQNBgW63_9uDJoPDA', name: 'Makkah Kaaba Live', country: 'Saudi Arabia · Official', flag: '🇸🇦', region: 'Cities & Volcanoes', color: '#10b981' },
+  { id: 'cam-taipei-city', channelId: 'UCJLjpq7pTJRbP3vtx0LxB9Q', name: 'Taipei City Live Cam', country: 'Taiwan · 4K Live', flag: '🇹🇼', region: 'Cities & Volcanoes', color: '#22d3ee' },
+  { id: 'cam-sydney-harbour', channelId: 'UCLav_kTu9PmAEChvGyrPbhQ', name: 'Sydney Harbour 24/7', country: 'Australia · Live Cam', flag: '🇦🇺', region: 'Cities & Volcanoes', color: '#3b82f6' },
+  { id: 'cam-earthcam-live', channelId: 'UC6qrG3W8SMK0jior2olka3g', name: 'EarthCam Global Live', country: 'United States · Live Cam', flag: '🇺🇸', region: 'Cities & Volcanoes', color: '#6366f1' },
+  // Verified Live Space Feeds
+  { id: 'cam-iss-live', channelId: 'UCLA_DiR1FfKNvjuUpBHmylQ', name: 'ISS Live (NASA)', country: 'Orbital · Live Earth View', flag: '🌍', region: 'Space', color: '#a855f7' },
+  { id: 'cam-starbase-live', channelId: 'UCSUu1lih2RifWkKtDOJdsBA', name: 'Starbase LIVE (NSF)', country: 'Texas, USA · SpaceX Cam', flag: '🇺🇸', region: 'Space', color: '#8b5cf6' }
 ];
 
-const REGION_TABS = ['All', 'Global', 'Europe & UK', 'Americas', 'Middle East', 'Asia-Pacific', 'Africa'];
+const REGION_TABS = ['All', 'Global', 'Europe & UK', 'Americas', 'Middle East', 'Asia-Pacific', 'Africa', 'Maritime & Ports', 'Cities & Volcanoes', 'Space'];
 
 function sendYtCommand(iframeEl, func, args = []) {
   try {
@@ -91,7 +116,8 @@ function LiveStreamWindow({
     let alive = true;
     setResolving(true);
     setStreamStatusMsg(null);
-    fetch(`/api/live-news/resolve?channelId=${encodeURIComponent(win.channel.id)}`)
+    const ytChannelId = win.channel.channelId || win.channel.id;
+    fetch(`/api/live-news/resolve?channelId=${encodeURIComponent(ytChannelId)}&feedId=${encodeURIComponent(win.channel.id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!alive) return;

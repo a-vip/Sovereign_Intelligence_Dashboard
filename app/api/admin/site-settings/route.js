@@ -9,9 +9,15 @@ export async function GET(request) {
   if (auth.error) return auth.error;
   try {
     const settings = await getSiteSettings();
-    return NextResponse.json({ success: true, settings });
+    return NextResponse.json({ success: true, settings, postgresConnected: true });
   } catch (err) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({
+      success: true,
+      settings: {},
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: 'Database quota reached; showing default site settings.'
+    });
   }
 }
 

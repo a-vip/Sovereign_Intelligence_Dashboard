@@ -18,15 +18,35 @@ async function main() {
 
   for (const [channelId, meta] of Object.entries(streams)) {
     try {
-      const feedRes = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`, {
-        signal: AbortSignal.timeout(6000)
-      });
-      if (!feedRes.ok) continue;
-      const xml = await feedRes.text();
-      const entries = [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<yt:channelId>([^<]+)<\/yt:channelId>[\s\S]*?<title>([^<]+)<\/title>[\s\S]*?<\/entry>/g)];
-      const liveCand = entries.find((e) => e[2] === channelId && LIVE_RX.test(e[3]));
-      if (liveCand) {
-        const vid = liveCand[1];
+      let vid = null;
+      // Prefer canonical /channel/<id>/live check for long-running 24/7 broadcasts
+      try {
+        const liveRes = await fetch(`https://www.youtube.com/channel/${encodeURIComponent(channelId)}/live`, {
+          headers: { 'User-Agent': 'Mozilla/5.0 Chrome/131.0.0.0', 'Accept-Language': 'en-US,en;q=0.9' },
+          signal: AbortSignal.timeout(6000)
+        });
+        if (liveRes.ok) {
+          const html = await liveRes.text();
+          if (/"isLiveNow":true|"isLive":true/.test(html)) {
+            const m = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/);
+            if (m) vid = m[1];
+          }
+        }
+      } catch {}
+
+      if (!vid) {
+        const feedRes = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`, {
+          signal: AbortSignal.timeout(6000)
+        });
+        if (feedRes.ok) {
+          const xml = await feedRes.text();
+          const entries = [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<yt:channelId>([^<]+)<\/yt:channelId>[\s\S]*?<title>([^<]+)<\/title>[\s\S]*?<\/entry>/g)];
+          const liveCand = entries.find((e) => e[2] === channelId && LIVE_RX.test(e[3]));
+          if (liveCand) vid = liveCand[1];
+        }
+      }
+
+      if (vid) {
         const oeRes = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${vid}`)}&format=json`, {
           signal: AbortSignal.timeout(4500)
         });
@@ -36,7 +56,7 @@ async function main() {
             streams[channelId] = {
               ...meta,
               videoId: vid,
-              title: oe.title || liveCand[3],
+              title: oe.title || meta.title,
               authorName: oe.author_name || meta.authorName,
               authorUrl: oe.author_url || meta.authorUrl
             };

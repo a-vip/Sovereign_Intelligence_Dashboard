@@ -4,8 +4,10 @@ import { verifyAdmin } from '@/lib/adminAuth';
 import { resolveJurisdictionForLocation } from '@/lib/jurisdictions';
 import { SAGRI_BASE_SCORES } from '@/lib/governanceIndex';
 import { sql } from '@vercel/postgres';
-import fs from 'fs';
-import path from 'path';
+import LOCAL_AI_REGS from '@/data/aiRegulationsSnapshot.json';
+
+const AI_REG_CACHE_TTL_MS = 30 * 60 * 1000;
+let AI_REG_CACHE = { fetchedAt: 0, payload: null };
 
 const US_STATE_CODES = {
   AL: 'Alabama, USA', AK: 'Alaska, USA', AZ: 'Arizona, USA', AR: 'Arkansas, USA', CA: 'California, USA',
@@ -182,50 +184,68 @@ function normalizeRegulation(reg) {
 
 export async function GET() {
   try {
-    await initDb();
-    let regulations = await getAiRegulations();
-
-    if (regulations.length < 100) {
-      const localFilePath = path.resolve('ai-regulations-local.json');
-      if (fs.existsSync(localFilePath)) {
-        try {
-          const raw = fs.readFileSync(localFilePath, 'utf8');
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            if (process.env.POSTGRES_URL) {
-              await sql`TRUNCATE TABLE ai_regulations`;
-            } else {
-              fs.writeFileSync(localFilePath, JSON.stringify(parsed, null, 2), 'utf8');
-            }
-            await saveAiRegulations(parsed);
-            regulations = await getAiRegulations();
-          }
-        } catch (e) {
-          console.error("Auto-population sync error:", e);
-        }
-      }
+    const now = Date.now();
+    if (AI_REG_CACHE.payload && now - AI_REG_CACHE.fetchedAt < AI_REG_CACHE_TTL_MS) {
+      return NextResponse.json(AI_REG_CACHE.payload, {
+        headers: { 'Cache-Control': 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=600' }
+      });
     }
 
-    const archivedInfo = await getArchivedInfo();
-    const normalized = regulations
-      .filter((reg) => !isEventArchived(reg, archivedInfo))
-      .map(normalizeRegulation);
+    let regulations = [];
+    let archivedInfo = null;
+    let dbOk = false;
 
-    return NextResponse.json({
+    try {
+      await initDb();
+      const [dbRegs, arch] = await Promise.all([
+        getAiRegulations(),
+        getArchivedInfo().catch(() => null)
+      ]);
+      if (Array.isArray(dbRegs) && dbRegs.length >= 50) {
+        regulations = dbRegs;
+        archivedInfo = arch;
+        dbOk = true;
+      }
+    } catch (dbErr) {
+      console.warn('GET /api/ai-regulations DB unavailable, using snapshot:', dbErr?.message || dbErr);
+    }
+
+    if (regulations.length < 50 && Array.isArray(LOCAL_AI_REGS) && LOCAL_AI_REGS.length > 0) {
+      regulations = LOCAL_AI_REGS;
+      dbOk = false;
+    }
+
+    const filtered = archivedInfo
+      ? regulations.filter((reg) => !isEventArchived(reg, archivedInfo))
+      : regulations;
+    const normalized = filtered.map(normalizeRegulation);
+
+    const payload = {
       metadata: {
         total: normalized.length,
         directLinks: normalized.filter((r) => r.urlType === 'direct').length,
+        source: dbOk ? 'database' : 'snapshot',
         timestamp: new Date().toISOString()
       },
       aiRegulations: normalized
-    }, {
+    };
+
+    if (normalized.length > 0) {
+      AI_REG_CACHE = { fetchedAt: now, payload };
+    }
+
+    return NextResponse.json(payload, {
       headers: {
-        'Cache-Control': 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=300'
+        'Cache-Control': 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=600'
       }
     });
   } catch (err) {
-    console.error("GET /api/ai-regulations error:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    console.error('GET /api/ai-regulations error:', err);
+    const fallback = Array.isArray(LOCAL_AI_REGS) ? LOCAL_AI_REGS.map(normalizeRegulation) : [];
+    return NextResponse.json({
+      metadata: { total: fallback.length, directLinks: fallback.filter((r) => r.urlType === 'direct').length, source: 'snapshot_error_fallback', timestamp: new Date().toISOString() },
+      aiRegulations: fallback
+    }, { status: fallback.length > 0 ? 200 : 500 });
   }
 }
 

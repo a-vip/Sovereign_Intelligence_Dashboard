@@ -15,10 +15,18 @@ export async function GET(request) {
     const limit = parseInt(searchParams.get('limit') || '50');
 
     const result = await getArchivedEvents(page, limit);
-    return NextResponse.json(result);
+    return NextResponse.json({ ...result, postgresConnected: true });
   } catch (error) {
-    console.error('Admin archive GET error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.warn('Admin archive GET DB fallback:', error?.message || error);
+    return NextResponse.json({
+      events: [],
+      total: 0,
+      page: 1,
+      limit: 50,
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: 'Database quota reached; archive paused until quota resets.'
+    });
   }
 }
 

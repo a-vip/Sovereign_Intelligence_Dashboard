@@ -2,24 +2,51 @@ import { NextResponse } from 'next/server';
 import { verifyAdmin } from '@/lib/adminAuth';
 import { getAllEvents, updateEvent, archiveEvent, deleteEventPermanently } from '@/lib/db';
 import { clearRouteCache } from '@/lib/cache';
+import fs from 'fs';
+import path from 'path';
 
 export const dynamic = 'force-dynamic';
+
+function loadSnapshotEvents(page, limit, search) {
+  try {
+    const p = path.resolve('data/liveSignalsSnapshot.json');
+    if (!fs.existsSync(p)) return { events: [], total: 0, page, limit };
+    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
+    let list = Array.isArray(raw) ? raw : Array.isArray(raw?.events) ? raw.events : [];
+    const q = String(search || '').trim().toLowerCase();
+    if (q) {
+      list = list.filter((e) => `${e.title || ''} ${e.category || ''} ${e.location || ''} ${e.source || ''}`.toLowerCase().includes(q));
+    }
+    const start = Math.max(0, (page - 1) * limit);
+    return {
+      events: list.slice(start, start + limit),
+      total: list.length,
+      page,
+      limit,
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: 'Neon Postgres quota reached; showing read-only liveSignalsSnapshot.json until quota resets.'
+    };
+  } catch {
+    return { events: [], total: 0, page, limit, postgresConnected: false, readOnlySnapshot: true };
+  }
+}
 
 export async function GET(request) {
   const auth = await verifyAdmin(request);
   if (auth.error) return auth.error;
 
-  try {
-    const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get('page') || '1');
-    const limit = parseInt(searchParams.get('limit') || '50');
-    const search = searchParams.get('search') || '';
+  const { searchParams } = new URL(request.url);
+  const page = parseInt(searchParams.get('page') || '1');
+  const limit = parseInt(searchParams.get('limit') || '50');
+  const search = searchParams.get('search') || '';
 
+  try {
     const result = await getAllEvents(page, limit, search);
-    return NextResponse.json(result);
+    return NextResponse.json({ ...result, postgresConnected: true });
   } catch (error) {
-    console.error('Admin events GET error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.warn('Admin events GET DB fallback:', error?.message || error);
+    return NextResponse.json(loadSnapshotEvents(page, limit, search));
   }
 }
 

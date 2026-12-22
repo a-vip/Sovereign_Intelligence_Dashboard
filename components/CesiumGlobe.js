@@ -3042,6 +3042,7 @@ export default function CesiumGlobe({
         const satColor = MISSION_COLORS[sat.missionType] || '#38bdf8';
         const labelFillColor = Cesium.Color.fromCssColorString('#f8fafc');
         const existingSat = viewer.entities.getById(satId);
+        const glyphKey = `${satColor}-${isSelected ? '1' : '0'}-${isStation ? '1' : '0'}`;
         if (existingSat) {
           existingSat.position = newPos;
           if (existingSat.label) {
@@ -3051,14 +3052,15 @@ export default function CesiumGlobe({
             existingSat.label.outlineColor = labelOutlineColor;
             existingSat.label.backgroundColor = labelBgColor;
           }
-          if (existingSat.billboard) {
+          if (existingSat.billboard && existingSat._glyphKey !== glyphKey) {
             existingSat.billboard.image = createSatelliteGlyphCanvas(satColor, isSelected, isStation);
             existingSat.billboard.width = satLogicalSize;
             existingSat.billboard.height = satLogicalSize;
+            existingSat._glyphKey = glyphKey;
           }
           existingSat.properties = { ...sat, isSatellite: true };
         } else {
-          viewer.entities.add({
+          const addedSat = viewer.entities.add({
             id: satId,
             name: sat.name,
             position: newPos,
@@ -3090,6 +3092,7 @@ export default function CesiumGlobe({
             },
             properties: { ...sat, isSatellite: true }
           });
+          addedSat._glyphKey = glyphKey;
         }
       });
     }

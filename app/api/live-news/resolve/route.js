@@ -3,7 +3,8 @@ import LIVE_NEWS_SNAPSHOT from '@/data/liveNewsStreams.json';
 
 export const dynamic = 'force-dynamic';
 
-// Strictly verified YouTube 24/7 livestreaming news channels (owner-checked via Atom XML + oEmbed)
+// Strictly verified YouTube livestreaming news, webcam, chokepoint & space channels
+// (Note: @RT on YouTube is Road & Track magazine, NOT Russia Today; excluded to guarantee authenticity.)
 export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   // Global & Multilingual Wires
   'UCNye-wNBqNL5ZzHSJj3l8Bg', // Al Jazeera English
@@ -11,6 +12,7 @@ export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   'UCIALMKvObZNtJ6AmdCLP7Lg', // Bloomberg Television
   'UC5O114-PQNYkurlTg6hekZw', // UN Web TV / United Nations
   // Europe & UK
+  'UC16niRr50-MSBwiO3YDb3RA', // BBC News / BBC World
   'UCoMdktPbSTixAyNGwb-UYkQ', // Sky News
   'UC0vn8ISa4LKMunLbzaXLnOQ', // GB News
   'UCQfwfsi5VrQ8yKZ-UWmAEFg', // France 24 English
@@ -19,7 +21,13 @@ export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   'UCknLrEdhRCp1aegoMqRaCZg', // DW News
   'UCT4Jg8h03dD0iN3Pb5L0PMA', // DW Español
   'UCSrZ3UV4jOidv8ppoVuvW9Q', // Euronews
+  'UCwd8Byi93KbnsYmCcKLExvQ', // Negocios TV (Spain)
+  'UCBjUPsHj7bXt24SUWNoZ0zA', // TVP World (Poland)
+  'UCX-xHRN9CnoXto5gcPskANA', // UNITED24 Media (Ukraine)
   // Americas (US & Latin America)
+  'UCupvZG-5ko_eiXAupbDfxWw', // CNN (US)
+  'UCXIJgqnII2ZOINSWNOGFThA', // Fox News (US)
+  'UCx6h-dWzJ5NpAlja1YsApdg', // Newsmax (US)
   'UCJg9wBPyKMNA5sRDnvzmkdg', // LiveNOW from FOX
   'UCBi2mrWuNuyYy4gbM6fU18Q', // ABC News Live
   'UCeY0bbntWzzVIaj2z3QigXg', // NBC News NOW
@@ -29,9 +37,13 @@ export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   'UCFxHplbcoJK9m70c4VyTIxg', // MILENIO (Mexico)
   'UCvdwhh_fDyWccR42-rReZLw', // CNN Brasil
   // Middle East
+  'UCat6bC0Wrqq9Bcq7EkH_yQw', // Iran International
+  'UCIJXOvggjKtCagMfxvcCzAA', // Sky News Arabia
   'UC7fWeaHhqgM4Ry-RMpM2YYw', // TRT World
   'UCahpxixMCwoANAftn6IxkTg', // Al Arabiya
   // Asia-Pacific & Global South
+  'UCzznO4xSV8BKnUBPyswtCUw', // Arirang TV (South Korea)
+  'UC5BMQOsAB8hKUyHu9KI6yig', // KBS World (South Korea)
   'UC83jt4dlz1Gjl58fzQrrKZg', // CNA Singapore
   'UCSPEjw8F2nQDtmUKPFNF7_A', // NHK World-Japan
   'UC_gUM8rL-Lrg6O3adPW9K1g', // WION India
@@ -48,8 +60,34 @@ export const ALLOWED_LIVE_NEWS_CHANNEL_IDS = new Set([
   'UCyEJX-kSj0kOOCS7Qlq2G7g', // ARISE News Nigeria
   'UCgp4A6I8LCWrhUzn-5SbKvA', // TVC News Nigeria
   'UC8yH-uI81UUtEMDsowQyx1g', // SABC News South Africa
-  'UCKVsdeoHExltrWMuK0hOWmg'  // KTN News Kenya
+  'UCKVsdeoHExltrWMuK0hOWmg', // KTN News Kenya
+  // Verified Live Maritime, Port, Volcano, City & Space Feeds
+  'UCv0wG9OEynMBWnoH1url0ig', // Port of Rotterdam (Amazonehaven & Nieuwe Waterweg)
+  'UCBtyFLeMnYT5aGWUsDYxkyw', // Thimble Shoals Shipwatching (Norfolk Ships)
+  'UCeXH8GZyV3sVqAr45AvupOA', // USGS (Kilauea Volcano)
+  'UCaG0IHN1RMOZ4-U3wDXAkwA', // afarTV (Volcanoes & Seismic)
+  'UCos52azQNBgW63_9uDJoPDA', // Saudi Quran TV (Makkah Kaaba)
+  'UCJLjpq7pTJRbP3vtx0LxB9Q', // Taipei Travel Official (Taipei Live Cam)
+  'UCLav_kTu9PmAEChvGyrPbhQ', // WebcamSydney (Sydney Harbour)
+  'UCLA_DiR1FfKNvjuUpBHmylQ', // NASA (ISS Live)
+  'UCSUu1lih2RifWkKtDOJdsBA', // NASASpaceflight (Starbase LIVE)
+  'UC6qrG3W8SMK0jior2olka3g'  // EarthCam Live
 ]);
+
+// Verified fixed videoId mappings for multi-cam channels (owner-verified via oEmbed)
+const VERIFIED_FEED_OVERRIDES = {
+  'cam-rotterdam-amazonehaven': { channelId: 'UCv0wG9OEynMBWnoH1url0ig', videoId: 'M09NaBVPjAI', authorUrl: 'https://www.youtube.com/@port-of-rotterdam' },
+  'cam-rotterdam-waterweg': { channelId: 'UCv0wG9OEynMBWnoH1url0ig', videoId: '_KVWehizoNU', authorUrl: 'https://www.youtube.com/@port-of-rotterdam' },
+  'cam-norfolk-ships': { channelId: 'UCBtyFLeMnYT5aGWUsDYxkyw', videoId: 'Ya2ZIIw6alA', authorUrl: 'https://www.youtube.com/@ThimbleShoalsShipwatching' },
+  'cam-kilauea': { channelId: 'UCeXH8GZyV3sVqAr45AvupOA', videoId: 'JH8npQ8FhjA', authorUrl: 'https://www.youtube.com/@usgs' },
+  'cam-semeru': { channelId: 'UCaG0IHN1RMOZ4-U3wDXAkwA', videoId: 'ppo7MqNm_Zg', authorUrl: 'https://www.youtube.com/@afartv' },
+  'cam-mecca-kaaba': { channelId: 'UCos52azQNBgW63_9uDJoPDA', videoId: 'IsJTAdC3-Jw', authorUrl: 'https://www.youtube.com/@SaudiQuranTv' },
+  'cam-taipei-city': { channelId: 'UCJLjpq7pTJRbP3vtx0LxB9Q', videoId: '215ahZ_0rTg', authorUrl: 'https://www.youtube.com/@TaipeiTravelOfficial' },
+  'cam-sydney-harbour': { channelId: 'UCLav_kTu9PmAEChvGyrPbhQ', videoId: '5uZa3-RMFos', authorUrl: 'https://www.youtube.com/@WebcamSydney' },
+  'cam-iss-live': { channelId: 'UCLA_DiR1FfKNvjuUpBHmylQ', videoId: '-7rurBIgjgw', authorUrl: 'https://www.youtube.com/@NASA' },
+  'cam-starbase-live': { channelId: 'UCSUu1lih2RifWkKtDOJdsBA', videoId: 'lbT3Ysoc8Wg', authorUrl: 'https://www.youtube.com/@NASASpaceflight' },
+  'cam-earthcam-live': { channelId: 'UC6qrG3W8SMK0jior2olka3g', videoId: 'AzQ_2Vi5wWA', authorUrl: 'https://www.youtube.com/@EarthCam' }
+};
 
 const REMOTE_STREAMS_URL =
   'https://raw.githubusercontent.com/a-vip/Sovereign_Intelligence_Dashboard/main/data/liveNewsStreams.json';
@@ -59,7 +97,7 @@ const REGISTRY_CACHE_MS = 15 * 60 * 1000;
 const streamCache = new Map();
 let registryCache = { fetchedAt: 0, streams: LIVE_NEWS_SNAPSHOT?.streams || {} };
 
-const LIVE_TITLE_RX = /\b(live|en direct|en vivo|ao vivo|24\/7|livestream|بث|مباشر|newsroom)\b/i;
+const LIVE_TITLE_RX = /\b(live|en direct|en vivo|ao vivo|24\/7|livestream|بث|مباشر|newsroom|webcam|live cam)\b/i;
 
 async function getVerifiedRegistry() {
   const now = Date.now();
@@ -68,7 +106,7 @@ async function getVerifiedRegistry() {
   }
   try {
     const res = await fetch(REMOTE_STREAMS_URL, {
-      headers: { 'User-Agent': 'SovDash/2.8' },
+      headers: { 'User-Agent': 'SovDash/2.9' },
       signal: AbortSignal.timeout(2500),
       cache: 'no-store'
     });
@@ -104,6 +142,30 @@ async function verifyVideoViaOEmbed(videoId, expectedAuthorUrl = '') {
   }
 }
 
+async function resolveFromChannelLivePage(channelId, expectedAuthorUrl = '') {
+  try {
+    const res = await fetch(`https://www.youtube.com/channel/${encodeURIComponent(channelId)}/live`, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',
+        'Accept-Language': 'en-US,en;q=0.9'
+      },
+      signal: AbortSignal.timeout(5500),
+      cache: 'no-store'
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    if (!/"isLiveNow":true|"isLive":true/.test(html)) return null;
+    const m = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/);
+    if (!m) return null;
+    const vid = m[1];
+    const oe = await verifyVideoViaOEmbed(vid, expectedAuthorUrl);
+    if (!oe) return null;
+    return { videoId: vid, ...oe };
+  } catch {
+    return null;
+  }
+}
+
 async function resolveFromOfficialAtomFeed(channelId, expectedAuthorUrl = '') {
   try {
     const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`, {
@@ -113,7 +175,6 @@ async function resolveFromOfficialAtomFeed(channelId, expectedAuthorUrl = '') {
     if (!res.ok) return null;
     const xml = await res.text();
     const entries = [...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<yt:channelId>([^<]+)<\/yt:channelId>[\s\S]*?<title>([^<]+)<\/title>[\s\S]*?<\/entry>/g)];
-    // Strictly only match entries owned by channelId whose title declares a live stream
     const match = entries.find((e) => e[2] === channelId && LIVE_TITLE_RX.test(e[3]));
     if (!match) return null;
     const vid = match[1];
@@ -129,12 +190,17 @@ export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
     const channelId = String(searchParams.get('channelId') || '').trim();
-    if (!ALLOWED_LIVE_NEWS_CHANNEL_IDS.has(channelId)) {
+    const feedId = String(searchParams.get('feedId') || channelId).trim();
+    const override = VERIFIED_FEED_OVERRIDES[feedId] || null;
+    const targetChannelId = override?.channelId || channelId;
+
+    if (!override && !ALLOWED_LIVE_NEWS_CHANNEL_IDS.has(targetChannelId)) {
       return NextResponse.json({ error: 'Unknown or unsupported broadcast channelId' }, { status: 400 });
     }
 
+    const cacheKey = feedId;
     const now = Date.now();
-    const cached = streamCache.get(channelId);
+    const cached = streamCache.get(cacheKey);
     if (cached && now - cached.resolvedAt < CACHE_TTL_MS) {
       return NextResponse.json(cached, {
         headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' }
@@ -142,23 +208,29 @@ export async function GET(request) {
     }
 
     const registry = await getVerifiedRegistry();
-    const regEntry = registry[channelId] || null;
-    const expectedAuthorUrl = regEntry?.authorUrl || '';
+    const regEntry = registry[feedId] || registry[targetChannelId] || null;
+    const expectedAuthorUrl = override?.authorUrl || regEntry?.authorUrl || '';
 
     let resolved = null;
 
+    // 0. Multi-cam pinned verified feed override (verified via live oEmbed)
+    if (override?.videoId) {
+      const oe = await verifyVideoViaOEmbed(override.videoId, expectedAuthorUrl);
+      if (oe) resolved = { videoId: override.videoId, ...oe };
+    }
+
     // 1. Official YouTube Data API v3 (if key configured)
-    if (process.env.YOUTUBE_API_KEY) {
+    if (!resolved && process.env.YOUTUBE_API_KEY) {
       try {
         const ytRes = await fetch(
-          `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${encodeURIComponent(channelId)}&eventType=live&type=video&maxResults=1&key=${encodeURIComponent(process.env.YOUTUBE_API_KEY)}`,
+          `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${encodeURIComponent(targetChannelId)}&eventType=live&type=video&maxResults=1&key=${encodeURIComponent(process.env.YOUTUBE_API_KEY)}`,
           { signal: AbortSignal.timeout(4500) }
         );
         if (ytRes.ok) {
           const ytJson = await ytRes.json();
           const item = ytJson?.items?.[0];
           const vid = item?.id?.videoId;
-          if (vid && item?.snippet?.channelId === channelId) {
+          if (vid && item?.snippet?.channelId === targetChannelId) {
             const oe = await verifyVideoViaOEmbed(vid, expectedAuthorUrl);
             if (oe) resolved = { videoId: vid, ...oe };
           }
@@ -166,17 +238,20 @@ export async function GET(request) {
       } catch {}
     }
 
-    // 2. Official YouTube Atom Feed (no bot gate!) + strict owner verification via oEmbed
+    // 2. Canonical /channel/<id>/live page resolver (finds long-running 24/7 streams!)
     if (!resolved) {
-      resolved = await resolveFromOfficialAtomFeed(channelId, expectedAuthorUrl);
+      resolved = await resolveFromChannelLivePage(targetChannelId, expectedAuthorUrl);
     }
 
-    // 3. Verified Live Stream Registry + live oEmbed ownership & embeddability verification
+    // 3. Official YouTube Atom Feed + strict owner verification via oEmbed
+    if (!resolved) {
+      resolved = await resolveFromOfficialAtomFeed(targetChannelId, expectedAuthorUrl);
+    }
+
+    // 4. Verified snapshot registry + live oEmbed ownership check
     if (!resolved && regEntry?.videoId) {
       const oe = await verifyVideoViaOEmbed(regEntry.videoId, expectedAuthorUrl);
-      if (oe) {
-        resolved = { videoId: regEntry.videoId, ...oe };
-      }
+      if (oe) resolved = { videoId: regEntry.videoId, ...oe };
     }
 
     const isLive = Boolean(resolved?.videoId);
@@ -186,22 +261,23 @@ export async function GET(request) {
 
     const watchUrl = isLive
       ? `https://www.youtube.com/watch?v=${resolved.videoId}`
-      : `https://www.youtube.com/channel/${encodeURIComponent(channelId)}/live`;
+      : `https://www.youtube.com/channel/${encodeURIComponent(targetChannelId)}/live`;
 
     const payload = {
-      channelId,
+      channelId: targetChannelId,
+      feedId,
       ownerVerified: isLive,
       videoId: resolved?.videoId || null,
       title: resolved?.title || regEntry?.title || null,
       authorName: resolved?.authorName || regEntry?.authorName || null,
       authorUrl: resolved?.authorUrl || expectedAuthorUrl || null,
       isLive,
-      reason: isLive ? null : 'Stream unavailable or owner check failed.',
+      reason: isLive ? null : 'Channel is currently off-air or embed-restricted on YouTube.',
       embedUrl,
       watchUrl,
       resolvedAt: now
     };
-    streamCache.set(channelId, payload);
+    streamCache.set(cacheKey, payload);
 
     return NextResponse.json(payload, {
       headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' }

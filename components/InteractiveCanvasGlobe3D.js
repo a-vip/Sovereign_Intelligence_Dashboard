@@ -923,8 +923,10 @@ export default function InteractiveCanvasGlobe3D({
         cancelAnimationFrame(satLoopRef.current);
         satLoopRef.current = null;
       }
+      if (active && typeof renderCanvasRef.current === 'function') renderCanvasRef.current();
       return;
     }
+    if (typeof renderCanvasRef.current === 'function') renderCanvasRef.current();
     let lastDraw = 0;
     const step = (now) => {
       if (!activeRef.current) return;

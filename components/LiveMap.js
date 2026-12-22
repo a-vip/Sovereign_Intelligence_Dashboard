@@ -1371,37 +1371,61 @@ export default function LiveMap({
     return () => clearInterval(id);
   }, [isTimelinePlaying, timeWindowDays, markers, allFetchedEvents]);
 
-  // Dynamic 15-second visibility-gated telemetry polling interval for space satellites
+  // Cached satellite catalog (refetched at most every 15 min; kept cached across toggles so satellites reappear instantly)
+  const satellitesCacheRef = useRef([]);
+  const satellitesFetchedAtRef = useRef(0);
   useEffect(() => {
     if (!showSatellites) {
-      setSatellites([]);
       return;
     }
 
-    const fetchSatellites = async () => {
-      if (typeof document !== 'undefined' && document.hidden) return;
-      try {
-        const res = await fetch('/api/satellite');
-        if (res.ok) {
+    if (satellitesCacheRef.current.length > 0 && satellites.length === 0) {
+      setSatellites(satellitesCacheRef.current);
+    }
+
+    let cancelled = false;
+    const fetchSatellites = async (force = false) => {
+      if (typeof document !== 'undefined' && document.hidden && !force) return;
+      const now = Date.now();
+      if (!force && satellitesCacheRef.current.length > 0 && now - satellitesFetchedAtRef.current < 15 * 60 * 1000) {
+        return;
+      }
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await fetch('/api/satellite', { signal: AbortSignal.timeout(8000) });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
+          if (cancelled || !Array.isArray(data) || data.length === 0) return;
+          satellitesCacheRef.current = data;
+          satellitesFetchedAtRef.current = Date.now();
           setSatellites(data);
-          
-          // Keep live telemetry coordinates synchronized for clicked satellite
+
           if (selectedSatelliteRef.current) {
-            const updated = data.find(s => s.code === selectedSatelliteRef.current.code);
-            if (updated) {
-              setSelectedSatellite(updated);
-            }
+            const updated = data.find((s) => s.code === selectedSatelliteRef.current.code);
+            if (updated) setSelectedSatellite(updated);
+          }
+          return;
+        } catch (err) {
+          if (attempt === 1) {
+            console.warn('Satellite telemetry refresh failed (keeping cached satellites):', err?.message || err);
           }
         }
-      } catch (err) {
-        console.error("Failed to query orbital satellite API:", err);
       }
     };
 
-    fetchSatellites();
-    const interval = setInterval(fetchSatellites, 15000);
-    return () => clearInterval(interval);
+    fetchSatellites(satellitesCacheRef.current.length === 0);
+    const interval = setInterval(() => fetchSatellites(false), 15 * 60 * 1000);
+    const onVis = () => {
+      if (!document.hidden && satellitesCacheRef.current.length === 0) {
+        fetchSatellites(true);
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVis);
+    };
   }, [showSatellites]);
 
   // Keep a stable ref of selected satellite to prevent polling race conditions

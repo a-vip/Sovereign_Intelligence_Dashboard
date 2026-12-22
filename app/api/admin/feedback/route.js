@@ -14,10 +14,18 @@ export async function GET(request) {
     const limit = parseInt(searchParams.get('limit') || '50');
 
     const result = await getAllSuggestions(page, limit);
-    return NextResponse.json(result);
+    return NextResponse.json({ ...result, postgresConnected: true });
   } catch (error) {
-    console.error('Admin feedback GET error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.warn('Admin feedback GET DB fallback:', error?.message || error);
+    return NextResponse.json({
+      suggestions: [],
+      total: 0,
+      page: 1,
+      limit: 50,
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: 'Database quota reached; feedback queue paused until quota resets.'
+    });
   }
 }
 

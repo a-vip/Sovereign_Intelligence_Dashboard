@@ -10,9 +10,15 @@ export async function GET(request) {
 
   try {
     const anomalies = await getDiagnosticAnomalies();
-    return NextResponse.json({ success: true, anomalies });
+    return NextResponse.json({ success: true, anomalies, postgresConnected: true });
   } catch (error) {
-    console.error('Admin diagnostics GET error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.warn('Admin diagnostics GET DB fallback:', error?.message || error);
+    return NextResponse.json({
+      success: true,
+      anomalies: [],
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: 'Database quota reached; diagnostics unavailable until quota resets.'
+    });
   }
 }

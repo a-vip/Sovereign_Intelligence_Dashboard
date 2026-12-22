@@ -872,6 +872,27 @@ export default function AdminCMS({ currentUser, initialTab = 'dashboard', onClos
           </div>
         </header>
 
+          {analyticsData?.postgresConnected === false && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '8px 18px',
+                background: 'rgba(245, 158, 11, 0.14)',
+                borderBottom: '1px solid rgba(245, 158, 11, 0.4)',
+                color: 'var(--sov-amber)',
+                fontSize: '12px',
+                fontWeight: 600
+              }}
+            >
+              <AlertTriangle size={14} style={{ flexShrink: 0 }} />
+              <span>
+                Read-Only Snapshot Mode — Neon Postgres monthly quota reached (resets Jan 1). Viewing live bundled snapshots; database writes resume automatically after reset.
+              </span>
+            </div>
+          )}
+
           {/* Mobile Compact Tabs + Contextual Search/Diagnostics Controls */}
           <div
             style={{
