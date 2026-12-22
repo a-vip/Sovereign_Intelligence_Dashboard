@@ -6,6 +6,7 @@ import { drawSupplyChainStageShape, buildSupplyChainPathLonLat, drawCanvasArrowh
 import { disperseCaseLawCoords, drawCaseLawPinCanvas, matchesCaseLawQuickFilter } from './AiCaseLawMapHelper';
 import { drawEthicsLayerPinCanvas } from './EthicsLayersLegendBar';
 import { drawCanvasBetaLayers } from './BetaLayersHelper';
+import { getOrPrecomputeUnitVectors } from '@/lib/spatialUnitCache';
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;
@@ -600,7 +601,18 @@ export default function InteractiveCanvasGlobe3D({
   autoRotateRef.current = autoRotate;
   const showSatellitesRef = useRef(showSatellites);
   showSatellitesRef.current = showSatellites;
+  const heavyLayerCountRef = useRef(0);
+  heavyLayerCountRef.current =
+    (betaLayers?.enabled ? Object.values(betaLayers.enabled).filter(Boolean).length : 0) +
+    (dataCentersEnabled ? 1 : 0);
   const isDraggingRef = useRef(false);
+  const crispSnapTimerRef = useRef(null);
+  const isLowPowerRef = useRef(false);
+  if (typeof navigator !== 'undefined' && !isLowPowerRef.current) {
+    const lowCores = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+    const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+    if (lowCores || lowMem) isLowPowerRef.current = true;
+  }
   const renderCanvasRef = useRef(null);
   const tooltipActiveRef = useRef(false);
   const callbacksRef = useRef({
@@ -930,7 +942,8 @@ export default function InteractiveCanvasGlobe3D({
     let lastDraw = 0;
     const step = (now) => {
       if (!activeRef.current) return;
-      if (!document.hidden && now - lastDraw >= 42) { // ~24fps ultra-lean orbital motion
+      const satCadenceMs = heavyLayerCountRef.current >= 2 ? 56 : 42;
+      if (!document.hidden && now - lastDraw >= satCadenceMs) { // Adaptive orbital cadence when heavy layers stack
         lastDraw = now;
         const alreadySpinning = autoRotateRef.current && !isDraggingRef.current && !animFrameRef.current;
         if (isTracked && selectedSatellite && !isDraggingRef.current && !animFrameRef.current) {
@@ -1008,7 +1021,19 @@ export default function InteractiveCanvasGlobe3D({
     const height = wrapper.clientHeight;
     if (width <= 0 || height <= 0) return;
 
-    const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
+    const rawDpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
+    const activeBetaCount = betaLayers?.enabled ? Object.values(betaLayers.enabled).filter(Boolean).length : 0;
+    const heavyStackCount = activeBetaCount + (dataCentersEnabled ? 1 : 0) + (showSatellites ? 1 : 0);
+    const isMoving = Boolean(isDraggingRef.current || animFrameRef.current || (autoRotateRef.current && heavyStackCount >= 3));
+    const dpr = isMoving && (isLowPowerRef.current || heavyStackCount >= 3)
+      ? Math.min(rawDpr, isLowPowerRef.current ? 1.25 : 1.5)
+      : rawDpr;
+    if (isDraggingRef.current && dpr < rawDpr) {
+      if (crispSnapTimerRef.current) clearTimeout(crispSnapTimerRef.current);
+      crispSnapTimerRef.current = setTimeout(() => {
+        if (!isDraggingRef.current && typeof renderCanvasRef.current === 'function') renderCanvasRef.current();
+      }, 180);
+    }
     const targetW = Math.round(width * dpr);
     const targetH = Math.round(height * dpr);
     if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -1658,13 +1683,27 @@ export default function InteractiveCanvasGlobe3D({
       let colocDrawn = 0;
       const frontierToDraw = [];
 
-      for (const dc of layerCache.dataCenters.dataCenters) {
+      const dcList = layerCache.dataCenters.dataCenters;
+      const dcUnitVecs = getOrPrecomputeUnitVectors(dcList, () => {
+        if (typeof renderCanvasRef.current === 'function') requestDraw();
+      });
+
+      for (let dcIdx = 0; dcIdx < dcList.length; dcIdx++) {
+        const dc = dcList[dcIdx];
         if (typeof dc.lat !== 'number' || typeof dc.lon !== 'number') continue;
         const isFrontier = Boolean(dc.isFrontierCluster || dc.status === 'frontier' || dc.status === 'planned');
         if (dataCenterFilter === 'frontier' && !isFrontier) continue;
         if (dataCenterFilter === 'colocation' && isFrontier) continue;
 
-        const [sx, sy, z] = projLonLat(dc.lon, dc.lat);
+        let sx, sy, z;
+        if (dcUnitVecs) {
+          const b = dcIdx * 3;
+          const ux = dcUnitVecs[b];
+          if (ux !== ux) continue;
+          [sx, sy, z] = projVec(ux, dcUnitVecs[b + 1], dcUnitVecs[b + 2]);
+        } else {
+          [sx, sy, z] = projLonLat(dc.lon, dc.lat);
+        }
         if (z < 0.04 || !onScreen(sx, sy)) continue;
 
         if (isFrontier) {

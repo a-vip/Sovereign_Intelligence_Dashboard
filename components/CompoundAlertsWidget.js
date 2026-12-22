@@ -1,16 +1,29 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { X, Crosshair, ExternalLink, Lock, Layers, RefreshCw } from 'lucide-react';
+
+const DOMAIN_TABS = [
+  { id: 'all', label: 'All' },
+  { id: 'kinetic_ew', label: 'Kinetic & EW' },
+  { id: 'maritime', label: 'Maritime' },
+  { id: 'ai_infra', label: 'AI Infra' },
+  { id: 'cyber_comms', label: 'Cyber & Comms' },
+  { id: 'principals_policy', label: 'Principals & Policy' }
+];
 
 export default function CompoundAlertsWidget({
   isOpen,
   onClose,
   currentUser,
   onFocusLocation,
+  onActivateOverlays,
   onOpenUpgrade
 }) {
   const [alerts, setAlerts] = useState([]);
+  const [telemetry, setTelemetry] = useState(null);
+  const [domainCounts, setDomainCounts] = useState({});
+  const [domainFilter, setDomainFilter] = useState('all');
   const [loading, setLoading] = useState(true);
   const [updatedAt, setUpdatedAt] = useState(null);
   const [pos, setPos] = useState({ x: 36, y: 120 });
@@ -25,8 +38,8 @@ export default function CompoundAlertsWidget({
     if (typeof window !== 'undefined') {
       const mobile = window.innerWidth < 768;
       setPos({
-        x: mobile ? 10 : Math.max(24, Math.min(window.innerWidth - 450, 390)),
-        y: mobile ? 66 : 112
+        x: mobile ? 10 : Math.max(24, Math.min(window.innerWidth - 470, 390)),
+        y: mobile ? 66 : 108
       });
     }
   }, []);
@@ -38,6 +51,8 @@ export default function CompoundAlertsWidget({
       const j = await res.json();
       if (j?.success && Array.isArray(j.alerts)) {
         setAlerts(j.alerts);
+        setTelemetry(j.telemetrySummary || null);
+        setDomainCounts(j.domainCounts || {});
         setUpdatedAt(j.updatedAt || new Date().toISOString());
       }
     } catch {}
@@ -73,10 +88,15 @@ export default function CompoundAlertsWidget({
     };
   }, [dragging]);
 
+  const filteredAlerts = useMemo(() => {
+    if (domainFilter === 'all') return alerts;
+    return alerts.filter((a) => a.domainGroup === domainFilter);
+  }, [alerts, domainFilter]);
+
   if (!isOpen) return null;
 
-  const visibleAlerts = isPaidUnlocked ? alerts : alerts.slice(0, PREVIEW_CAP);
-  const lockedCount = isPaidUnlocked ? 0 : Math.max(0, alerts.length - PREVIEW_CAP);
+  const visibleAlerts = isPaidUnlocked ? filteredAlerts : filteredAlerts.slice(0, PREVIEW_CAP);
+  const lockedCount = isPaidUnlocked ? 0 : Math.max(0, filteredAlerts.length - PREVIEW_CAP);
 
   return (
     <div
@@ -85,9 +105,9 @@ export default function CompoundAlertsWidget({
         position: 'fixed',
         left: `${pos.x}px`,
         top: `${pos.y}px`,
-        width: '430px',
+        width: '450px',
         maxWidth: 'calc(100vw - 20px)',
-        maxHeight: 'min(76vh, 620px)',
+        maxHeight: 'min(78vh, 650px)',
         background: 'var(--sov-panel-bg)',
         border: '1px solid var(--sov-border)',
         borderRadius: '12px',
@@ -126,14 +146,14 @@ export default function CompoundAlertsWidget({
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
           <Layers size={14} style={{ color: '#f97316', flexShrink: 0 }} />
           <span style={{ fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.07em', fontFamily: 'var(--font-jetbrains-fallback)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            COMPOUND SIGNAL TRIGGERS ({alerts.length})
+            COMPOUND SIGNAL TRIGGERS ({filteredAlerts.length})
           </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <button
             type="button"
             onClick={fetchAlerts}
-            title="Refresh cross-layer correlation sweep"
+            title="Refresh multivariate cross-layer sweep"
             style={{ background: 'transparent', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)', borderRadius: '6px', padding: '4px 6px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
           >
             <RefreshCw size={12} />
@@ -149,30 +169,63 @@ export default function CompoundAlertsWidget({
         </div>
       </div>
 
-      {/* Subheader info */}
-      <div style={{ padding: '8px 14px', borderBottom: '1px solid var(--sov-border)', fontSize: '11px', color: 'var(--sov-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-        <span>Cross-layer convergence within 110–260 km (Bases · Fires · Chokepoints · OSINT)</span>
-        {updatedAt && (
-          <span style={{ fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '10px', flexShrink: 0 }}>
-            {new Date(updatedAt).toISOString().slice(11, 16)}Z
+      {/* Telemetry Strip + Domain Filter Pills */}
+      <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--sov-border)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div style={{ fontSize: '10.2px', color: 'var(--sov-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+          <span>
+            {telemetry
+              ? `${telemetry.events} signals · ${telemetry.frontierDataCenters} compute · ${telemetry.fires} fires · ${telemetry.gpsJamCells} GNSS · ${telemetry.militaryBases} bases`
+              : 'Multivariate convergence across Bases · Compute · Fires · GNSS · Outages · Legal'}
           </span>
-        )}
+          {updatedAt && (
+            <span style={{ fontFamily: 'var(--font-jetbrains-fallback)', fontSize: '9.5px', flexShrink: 0 }}>
+              {new Date(updatedAt).toISOString().slice(11, 16)}Z
+            </span>
+          )}
+        </div>
+        <div style={{ display: 'flex', gap: '4px', overflowX: 'auto', paddingBottom: '2px' }}>
+          {DOMAIN_TABS.map((t) => {
+            const active = domainFilter === t.id;
+            const cnt = t.id === 'all' ? alerts.length : domainCounts[t.id] || 0;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setDomainFilter(t.id)}
+                style={{
+                  background: active ? 'rgba(249,115,22,0.16)' : 'transparent',
+                  border: `1px solid ${active ? '#f97316' : 'var(--sov-border)'}`,
+                  color: active ? '#f97316' : 'var(--sov-muted)',
+                  borderRadius: '999px',
+                  padding: '2px 8px',
+                  fontSize: '9.5px',
+                  fontWeight: 700,
+                  whiteSpace: 'nowrap',
+                  cursor: 'pointer'
+                }}
+              >
+                {t.label} ({cnt})
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Scrollable Body */}
       <div style={{ padding: '10px 12px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', minHeight: 0, WebkitOverflowScrolling: 'touch' }}>
         {loading && alerts.length === 0 ? (
           <div style={{ padding: '26px', textAlign: 'center', fontSize: '12px', color: 'var(--sov-muted)' }}>
-            Correlating Military Bases, NASA FIRMS thermal hotspots, Naval Chokepoints &amp; OSINT signals...
+            Running multivariate sweep across Bases, FIRMS, GPSJam, Frontier Compute, Chokepoints, Outages &amp; Legal layers...
           </div>
         ) : visibleAlerts.length === 0 ? (
           <div style={{ padding: '24px', textAlign: 'center', fontSize: '12px', color: 'var(--sov-muted)' }}>
-            No multi-layer threshold overlaps detected right now.
+            No multi-layer threshold overlaps detected in this domain right now.
           </div>
         ) : (
           visibleAlerts.map((al) => {
-            const sevColor = al.severity >= 5 ? '#ef4444' : '#f97316';
-            const sevLabel = al.severity >= 5 ? 'S5 - CRITICAL' : 'S4 - SEVERE';
+            const sevColor = al.severity >= 5 ? '#ef4444' : al.severity === 4 ? '#f97316' : '#eab308';
+            const sevLabel = al.severity >= 5 ? 'S5 - CRITICAL' : al.severity === 4 ? 'S4 - SEVERE' : 'S3 - SIGNIFICANT';
+            const fs = al.factorScores || null;
             return (
               <div
                 key={al.id}
@@ -187,10 +240,17 @@ export default function CompoundAlertsWidget({
                   gap: '7px'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '9.5px', fontWeight: 800, padding: '2px 7px', borderRadius: '4px', background: `${sevColor}22`, color: sevColor, fontFamily: 'var(--font-jetbrains-fallback)' }}>
-                    {sevLabel} · {al.layerCount} LAYERS
-                  </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '9.5px', fontWeight: 800, padding: '2px 7px', borderRadius: '4px', background: `${sevColor}22`, color: sevColor, fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                      {sevLabel} · {al.layerCount} LAYERS
+                    </span>
+                    {typeof al.compositeScore === 'number' && (
+                      <span style={{ fontSize: '9.5px', fontWeight: 800, padding: '2px 6px', borderRadius: '4px', background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', color: 'var(--sov-text)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                        SCORE {al.compositeScore}/100
+                      </span>
+                    )}
+                  </div>
                   <span style={{ fontSize: '10px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
                     {al.location}
                   </span>
@@ -200,12 +260,34 @@ export default function CompoundAlertsWidget({
                   {al.title}
                 </div>
 
+                {/* Compact 4-factor multivariate breakdown */}
+                {fs && (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '5px' }}>
+                    {[
+                      { label: 'Conv', val: fs.convergence },
+                      { label: 'Prox', val: fs.proximity },
+                      { label: 'Rec', val: fs.recency },
+                      { label: 'Int', val: fs.intensity }
+                    ].map((m) => (
+                      <div key={m.label} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '8.8px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                          <span>{m.label}</span>
+                          <span>{m.val}</span>
+                        </div>
+                        <div style={{ height: '4px', borderRadius: '99px', background: 'rgba(148,163,184,0.2)', overflow: 'hidden' }}>
+                          <div style={{ width: `${Math.min(100, Math.max(4, m.val))}%`, height: '100%', background: sevColor }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                   {(al.layers || []).map((ly, i) => (
                     <span
                       key={`${al.id}-ly-${i}`}
                       style={{
-                        fontSize: '10px',
+                        fontSize: '9.8px',
                         padding: '2px 6px',
                         borderRadius: '4px',
                         background: 'var(--sov-panel-bg)',
@@ -227,7 +309,12 @@ export default function CompoundAlertsWidget({
                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', paddingTop: '2px' }}>
                   <button
                     type="button"
-                    onClick={() => onFocusLocation && onFocusLocation(al.lat, al.lon)}
+                    onClick={() => {
+                      if (onActivateOverlays && Array.isArray(al.recommendedOverlays)) {
+                        onActivateOverlays(al.recommendedOverlays);
+                      }
+                      if (onFocusLocation) onFocusLocation(al.lat, al.lon);
+                    }}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -242,7 +329,7 @@ export default function CompoundAlertsWidget({
                       cursor: 'pointer'
                     }}
                   >
-                    <Crosshair size={12} /> Locate
+                    <Crosshair size={12} /> Locate + Layers
                   </button>
                   {al.primaryUrl && (
                     <a
@@ -285,7 +372,7 @@ export default function CompoundAlertsWidget({
                         textDecoration: 'none'
                       }}
                     >
-                      <ExternalLink size={11} /> Base / Chokepoint Ref
+                      <ExternalLink size={11} /> Ref
                     </a>
                   )}
                 </div>
@@ -312,7 +399,7 @@ export default function CompoundAlertsWidget({
               <span>+{lockedCount} Live Correlated Convergence Alerts Locked</span>
             </div>
             <div style={{ fontSize: '11.5px', color: 'var(--sov-text)', lineHeight: 1.5 }}>
-              Upgrade to <strong>Pro Analyst</strong> or <strong>Team &amp; API</strong> to unlock all multi-layer Base + Thermal + Chokepoint triggers, custom radius geofences, and instant Slack/Telegram/webhook alerts.
+              Upgrade to <strong>Pro Analyst</strong> or <strong>Team &amp; API</strong> to unlock all multivariate Base + Compute + GNSS + Chokepoint triggers, custom radius geofences, and instant Slack/Telegram/webhook alerts.
             </div>
             <button
               type="button"

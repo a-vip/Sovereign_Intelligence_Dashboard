@@ -102,9 +102,16 @@ function LiveStreamWindow({
   onSoloAudio
 }) {
   const iframeRef = useRef(null);
+  const videoRef = useRef(null);
+  const hlsRef = useRef(null);
   const interactionRef = useRef(null);
   const [embedUrl, setEmbedUrl] = useState(null);
-  const [watchUrl, setWatchUrl] = useState(`https://www.youtube.com/channel/${win.channel.id}/live`);
+  const [hlsUrl, setHlsUrl] = useState(win.channel.streamType === 'hls' ? win.channel.hlsUrl || null : null);
+  const [watchUrl, setWatchUrl] = useState(
+    win.channel.streamType === 'hls'
+      ? win.channel.hlsUrl || win.channel.sourceUrl || ''
+      : `https://www.youtube.com/channel/${win.channel.channelId || win.channel.id}/live`
+  );
   const [streamStatusMsg, setStreamStatusMsg] = useState(null);
   const [resolving, setResolving] = useState(true);
   const [reloadTick, setReloadTick] = useState(0);
@@ -116,24 +123,48 @@ function LiveStreamWindow({
     let alive = true;
     setResolving(true);
     setStreamStatusMsg(null);
+
+    if (win.channel.streamType === 'hls' && win.channel.hlsUrl) {
+      setEmbedUrl(null);
+      setHlsUrl(win.channel.hlsUrl);
+      setWatchUrl(win.channel.sourceUrl || win.channel.hlsUrl);
+      setResolving(false);
+      return () => {
+        alive = false;
+      };
+    }
+
     const ytChannelId = win.channel.channelId || win.channel.id;
     fetch(`/api/live-news/resolve?channelId=${encodeURIComponent(ytChannelId)}&feedId=${encodeURIComponent(win.channel.id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!alive) return;
-        if (d?.isLive && d?.embedUrl && d?.ownerVerified !== false) {
+        if (d?.streamType === 'hls' && d?.hlsUrl) {
+          setEmbedUrl(null);
+          setHlsUrl(d.hlsUrl);
+          setStreamStatusMsg(null);
+        } else if (d?.isLive && d?.embedUrl && d?.ownerVerified !== false) {
+          setHlsUrl(null);
           setEmbedUrl(d.embedUrl);
           setStreamStatusMsg(null);
         } else {
           setEmbedUrl(null);
+          setHlsUrl(null);
           setStreamStatusMsg(d?.reason || `${win.channel.name} is currently off-air or embed-restricted on YouTube.`);
         }
         if (d?.watchUrl) setWatchUrl(d.watchUrl);
       })
       .catch(() => {
         if (!alive) return;
-        setEmbedUrl(null);
-        setStreamStatusMsg('Unable to verify live YouTube broadcast right now.');
+        if (win.channel.isCustom && win.channel.videoId) {
+          setHlsUrl(null);
+          setEmbedUrl(`https://www.youtube-nocookie.com/embed/${win.channel.videoId}?autoplay=1&mute=1&enablejsapi=1&rel=0&modestbranding=1`);
+          setStreamStatusMsg(null);
+        } else {
+          setEmbedUrl(null);
+          setHlsUrl(null);
+          setStreamStatusMsg('Unable to verify live YouTube broadcast right now.');
+        }
       })
       .finally(() => {
         if (alive) setResolving(false);
@@ -141,9 +172,55 @@ function LiveStreamWindow({
     return () => {
       alive = false;
     };
-  }, [win.channel.id, reloadTick, win.channel.name]);
+  }, [win.channel.id, win.channel.channelId, win.channel.hlsUrl, win.channel.streamType, win.channel.videoId, win.channel.isCustom, win.channel.sourceUrl, reloadTick, win.channel.name]);
+
+  // Attach dynamically imported hls.js for direct .m3u8 live feeds
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!hlsUrl || !videoEl || win.minimized) return;
+    let cancelled = false;
+    if (hlsRef.current) {
+      try { hlsRef.current.destroy(); } catch {}
+      hlsRef.current = null;
+    }
+    if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+      videoEl.src = hlsUrl;
+      videoEl.play().catch(() => {});
+    } else {
+      import('hls.js')
+        .then((mod) => {
+          if (cancelled || !videoRef.current) return;
+          const Hls = mod.default || mod;
+          if (Hls?.isSupported?.()) {
+            const hls = new Hls({ enableWorker: true, lowLatencyMode: true });
+            hlsRef.current = hls;
+            hls.loadSource(hlsUrl);
+            hls.attachMedia(videoRef.current);
+            hls.on(Hls.Events.MANIFEST_PARSED, () => {
+              if (!win.paused) videoRef.current?.play().catch(() => {});
+            });
+          } else {
+            setStreamStatusMsg('HLS playback is not supported in this browser.');
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setStreamStatusMsg('Failed to load HLS playback module.');
+        });
+    }
+    return () => {
+      cancelled = true;
+      if (hlsRef.current) {
+        try { hlsRef.current.destroy(); } catch {}
+        hlsRef.current = null;
+      }
+    };
+  }, [hlsUrl, win.minimized, reloadTick]);
 
   const applyAudioState = useCallback(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = Boolean(win.muted);
+      videoRef.current.volume = Math.max(0, Math.min(1, (win.volume ?? 75) / 100));
+    }
     if (!iframeRef.current) return;
     sendYtCommand(iframeRef.current, win.muted ? 'mute' : 'unMute');
     if (!win.muted) {
@@ -157,6 +234,10 @@ function LiveStreamWindow({
   }, [applyAudioState]);
 
   useEffect(() => {
+    if (videoRef.current) {
+      if (win.paused) videoRef.current.pause();
+      else videoRef.current.play().catch(() => {});
+    }
     if (!iframeRef.current) return;
     sendYtCommand(iframeRef.current, win.paused ? 'pauseVideo' : 'playVideo');
   }, [win.paused]);
@@ -376,6 +457,30 @@ function LiveStreamWindow({
           {resolving ? (
             <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', fontSize: '11px', fontFamily: 'var(--font-jetbrains-fallback)' }}>
               VERIFYING {win.channel.name.toUpperCase()} STREAM...
+            </div>
+          ) : hlsUrl ? (
+            <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+              <video
+                ref={videoRef}
+                playsInline
+                autoPlay={!win.paused}
+                muted={Boolean(win.muted)}
+                onClick={() => {
+                  setShowSettingsMenu(false);
+                  onUpdate(win.channel.id, { paused: !win.paused });
+                }}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#020617', display: 'block', cursor: 'pointer' }}
+              />
+              {win.paused && (
+                <div
+                  onClick={() => onUpdate(win.channel.id, { paused: false })}
+                  style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(2, 6, 23, 0.35)', cursor: 'pointer' }}
+                >
+                  <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(15, 23, 42, 0.85)', border: '1px solid var(--sov-accent)', color: 'var(--sov-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Play size={18} />
+                  </div>
+                </div>
+              )}
             </div>
           ) : !effectiveEmbedSrc ? (
             <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', textAlign: 'center', color: '#cbd5e1' }}>
@@ -746,7 +851,50 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
   const [regionFilter, setRegionFilter] = useState('All');
   const [query, setQuery] = useState('');
   const [anyDragging, setAnyDragging] = useState(false);
+  const [customChannels, setCustomChannels] = useState([]);
   const topZRef = useRef(9600);
+
+  const loadCustomCatalog = useCallback(() => {
+    let localPreview = [];
+    try {
+      const raw = typeof window !== 'undefined' ? localStorage.getItem('sovdash_custom_live_streams_v1') : null;
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) localPreview = parsed.filter((s) => s && s.enabled !== false);
+    } catch {}
+
+    fetch('/api/live-news/catalog', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const merged = new Map();
+        const remoteList = Array.isArray(d?.customStreams) ? d.customStreams : [];
+        for (const s of [...remoteList, ...localPreview]) {
+          if (s?.id && s.enabled !== false) merged.set(s.id, s);
+        }
+        setCustomChannels(Array.from(merged.values()));
+      })
+      .catch(() => {
+        if (localPreview.length > 0) setCustomChannels(localPreview);
+      });
+  }, []);
+
+  useEffect(() => {
+    loadCustomCatalog();
+    const onUpdated = () => loadCustomCatalog();
+    if (typeof window !== 'undefined') {
+      window.addEventListener('sovdash:custom-streams-updated', onUpdated);
+      return () => window.removeEventListener('sovdash:custom-streams-updated', onUpdated);
+    }
+  }, [loadCustomCatalog]);
+
+  useEffect(() => {
+    if (isDirectoryOpen) loadCustomCatalog();
+  }, [isDirectoryOpen, loadCustomCatalog]);
+
+  const allChannels = useMemo(() => {
+    const seen = new Set(LIVE_NEWS_CHANNELS.map((c) => c.id));
+    const extras = customChannels.filter((c) => c?.id && !seen.has(c.id));
+    return [...LIVE_NEWS_CHANNELS, ...extras];
+  }, [customChannels]);
 
   const bringToFront = useCallback((channelId) => {
     topZRef.current += 1;
@@ -833,12 +981,12 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
 
   const filteredChannels = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return LIVE_NEWS_CHANNELS.filter((c) => {
+    return allChannels.filter((c) => {
       if (regionFilter !== 'All' && c.region !== regionFilter) return false;
       if (!q) return true;
       return `${c.name} ${c.country} ${c.region}`.toLowerCase().includes(q);
     });
-  }, [regionFilter, query]);
+  }, [allChannels, regionFilter, query]);
 
   return (
     <>
@@ -869,7 +1017,7 @@ export default function LiveWorldNewsManager({ isDirectoryOpen, onCloseDirectory
               <Tv size={16} color="#ef4444" />
               <div>
                 <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.03em' }}>
-                  LIVE WORLD NEWS CHANNELS ({LIVE_NEWS_CHANNELS.length})
+                  LIVE WORLD NEWS CHANNELS ({allChannels.length})
                 </div>
                 <div style={{ fontSize: '9.5px', color: 'var(--sov-muted)' }}>
                   Click multiple channels to open simultaneous draggable &amp; snap-dockable players

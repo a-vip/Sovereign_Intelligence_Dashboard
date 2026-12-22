@@ -23,17 +23,28 @@ export async function GET() {
   try {
     await initDb();
     const customSources = await getCustomSources();
-    return NextResponse.json({
-      success: true,
-      builtInSources: RSS_SOURCES,
-      customSources,
-      curatedCatalog: CURATED_SOURCE_CATALOG
-    });
-  } catch (error) {
-    console.error('GET /api/sources error:', error);
     return NextResponse.json(
-      { success: false, error: error.message, builtInSources: RSS_SOURCES, customSources: [], curatedCatalog: CURATED_SOURCE_CATALOG },
-      { status: 500 }
+      {
+        success: true,
+        postgresConnected: true,
+        builtInSources: RSS_SOURCES,
+        customSources,
+        curatedCatalog: CURATED_SOURCE_CATALOG
+      },
+      { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } }
+    );
+  } catch (error) {
+    console.warn('GET /api/sources DB fallback:', error.message);
+    return NextResponse.json(
+      {
+        success: true,
+        postgresConnected: false,
+        readOnlySnapshot: true,
+        builtInSources: RSS_SOURCES,
+        customSources: [],
+        curatedCatalog: CURATED_SOURCE_CATALOG
+      },
+      { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } }
     );
   }
 }

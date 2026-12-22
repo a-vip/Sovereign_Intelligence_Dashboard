@@ -5257,6 +5257,22 @@ export default function LiveMap({
             setAutoRotate(false);
             setFocusCoordinate({ lat: Number(lat), lon: Number(lon), timestamp: Date.now() });
           }}
+          onActivateOverlays={(keys = []) => {
+            for (const k of keys) {
+              if (k === 'militaryBases') setBetaMilitaryBasesEnabled(true);
+              else if (k === 'fires') setBetaFiresEnabled(true);
+              else if (k === 'gpsJamming') setGpsJammingEnabled(true);
+              else if (k === 'ships') setBetaShipsEnabled(true);
+              else if (k === 'dataCenters') setDataCentersEnabled(true);
+              else if (k === 'aiRegulations') setAiRegulationsEnabled(true);
+              else if (k === 'aiCaseLaw') setAiCaseLawEnabled(true);
+              else if (k === 'outages') setBetaOutagesEnabled(true);
+              else if (k === 'censorship') setCensorshipEnabled(true);
+              else if (k === 'vips') setBetaVipsEnabled(true);
+              else if (k === 'oligarchs') setBetaOligarchsEnabled(true);
+              else if (k === 'iccWarrants') setBetaIccWarrantsEnabled(true);
+            }
+          }}
           onOpenUpgrade={() => {
             setQuotaModalState({
               mode: 'feature',

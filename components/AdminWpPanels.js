@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import {
   Activity, BarChart3, Users, Bookmark, MessageSquare, Globe2, Radio,
   Send, Plus, Trash2, RefreshCw, CheckCircle2, ExternalLink, Image as ImageIcon,
-  Save, ShieldCheck, Layers, Sliders
+  Save, ShieldCheck, Layers, Sliders, Tv, Copy, AlertTriangle
 } from 'lucide-react';
 
 function KpiCard({ icon: Icon, label, value, sub, color = 'var(--sov-accent)' }) {
@@ -608,6 +608,228 @@ export function WpTelegramView({ sampleEvent, siteSettings }) {
         <div style={{ marginTop: '6px' }}>
           <span style={{ color: '#38bdf8', textDecoration: 'underline' }}>View on Sovereign Dashboard</span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+const STREAM_REGIONS = [
+  'Global',
+  'Europe & UK',
+  'Americas',
+  'Middle East',
+  'Asia-Pacific',
+  'Africa',
+  'Maritime & Ports',
+  'Cities & Volcanoes',
+  'Space'
+];
+
+export function WpLiveStreamsView({
+  streams = [],
+  builtInCount = 60,
+  onVerify,
+  onCreate,
+  onToggle,
+  onDelete,
+  onCopyJson
+}) {
+  const [url, setUrl] = useState('');
+  const [name, setName] = useState('');
+  const [region, setRegion] = useState('Maritime & Ports');
+  const [country, setCountry] = useState('');
+  const [flag, setFlag] = useState('🌍');
+  const [color, setColor] = useState('#0ea5e9');
+  const [verifying, setVerifying] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [verification, setVerification] = useState(null);
+  const [verifyError, setVerifyError] = useState('');
+
+  const handleVerify = async () => {
+    if (!url.trim()) return;
+    setVerifying(true);
+    setVerifyError('');
+    setVerification(null);
+    const res = await onVerify(url.trim());
+    setVerifying(false);
+    if (res?.verification) {
+      setVerification(res.verification);
+      if (!name.trim()) {
+        const autoName = res.verification.authorName || res.verification.title || '';
+        if (autoName) setName(String(autoName).slice(0, 60));
+      }
+      if (!country.trim()) {
+        setCountry(res.verification.streamType === 'hls' ? 'Direct HLS Live' : 'Verified YouTube Live');
+      }
+    }
+    if (!res?.success) {
+      setVerifyError(res?.verification?.error || res?.error || 'Verification failed.');
+    }
+  };
+
+  const handleAdd = async (e) => {
+    e.preventDefault();
+    if (!url.trim() || !name.trim()) return;
+    setSaving(true);
+    const ok = await onCreate({
+      url: url.trim(),
+      name: name.trim(),
+      region,
+      country: country.trim() || 'Custom Live Feed',
+      flag: flag.trim() || '📡',
+      color
+    });
+    setSaving(false);
+    if (ok) {
+      setUrl('');
+      setName('');
+      setCountry('');
+      setVerification(null);
+      setVerifyError('');
+    }
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Tv size={16} color="#ef4444" />
+            <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--sov-text)' }}>
+              Custom Live Streams &amp; Webcams Manager
+            </span>
+          </div>
+          <div style={{ fontSize: '11.5px', color: 'var(--sov-muted)', marginTop: '3px' }}>
+            Paste any verified YouTube live channel/video URL, <code style={{ color: 'var(--sov-text)' }}>UC...</code> ID, or HTTPS <code style={{ color: 'var(--sov-text)' }}>.m3u8</code> HLS feed. Merges cleanly alongside the {builtInCount} built-in verified channels without redeployment.
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={onCopyJson}
+            style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '11px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+          >
+            <Copy size={12} /> Copy JSON Snapshot
+          </button>
+        </div>
+      </div>
+
+      {/* Add & Verify Form */}
+      <form onSubmit={handleAdd} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--sov-text)', letterSpacing: '0.03em' }}>
+          ADD &amp; VERIFY NEW LIVE STREAM
+        </div>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <input
+            type="text"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://www.youtube.com/@channel/live, watch?v=..., UC..., or https://.../stream.m3u8"
+            style={{ flex: '1 1 320px', padding: '8px 10px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '12px' }}
+          />
+          <button
+            type="button"
+            onClick={handleVerify}
+            disabled={verifying || !url.trim()}
+            style={{ padding: '8px 12px', borderRadius: '7px', border: '1px solid var(--sov-accent)', background: 'var(--sov-accent-soft)', color: 'var(--sov-accent)', fontSize: '11.5px', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+          >
+            <RefreshCw size={12} className={verifying ? 'animate-spin' : ''} />
+            <span>{verifying ? 'Checking...' : 'Verify Live Stream'}</span>
+          </button>
+        </div>
+
+        {verifyError && (
+          <div style={{ padding: '8px 10px', borderRadius: '7px', background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.4)', color: '#ef4444', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <AlertTriangle size={13} />
+            <span>{verifyError}</span>
+          </div>
+        )}
+
+        {verification && verification.valid && (
+          <div style={{ padding: '9px 11px', borderRadius: '7px', background: verification.isLive ? 'rgba(16,185,129,0.10)' : 'rgba(245,158,11,0.12)', border: `1px solid ${verification.isLive ? 'rgba(16,185,129,0.45)' : 'rgba(245,158,11,0.45)'}`, fontSize: '11px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 800, padding: '2px 7px', borderRadius: '999px', background: verification.isLive ? '#10b981' : '#f59e0b', color: '#020617', fontSize: '9.5px' }}>
+                {verification.streamType === 'hls' ? 'HLS READY' : verification.isLive ? 'LIVE NOW' : 'OFF-AIR / VOD WARNING'}
+              </span>
+              <span style={{ fontWeight: 700, color: 'var(--sov-text)' }}>
+                {verification.title || verification.authorName || 'Verified Feed'}
+              </span>
+              {verification.authorName && (
+                <span style={{ color: 'var(--sov-muted)' }}>· {verification.authorName}</span>
+              )}
+            </div>
+            {verification.warning && (
+              <div style={{ color: '#f59e0b', fontSize: '10.5px' }}>{verification.warning}</div>
+            )}
+          </div>
+        )}
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '8px' }}>
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Display Name (e.g. Istanbul · Bosphorus)" required style={{ padding: '7px 9px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '11.5px' }} />
+          <select value={region} onChange={(e) => setRegion(e.target.value)} style={{ padding: '7px 9px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '11.5px' }}>
+            {STREAM_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+          </select>
+          <input value={country} onChange={(e) => setCountry(e.target.value)} placeholder="Subtitle (e.g. Turkey · Strait Cam)" style={{ padding: '7px 9px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '11.5px' }} />
+          <div style={{ display: 'flex', gap: '6px' }}>
+            <input value={flag} onChange={(e) => setFlag(e.target.value)} placeholder="Flag" style={{ width: '58px', textAlign: 'center', padding: '7px 6px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', color: 'var(--sov-text)', fontSize: '13px' }} />
+            <input type="color" value={color} onChange={(e) => setColor(e.target.value)} title="Accent border color" style={{ width: '44px', height: '34px', padding: '2px', borderRadius: '6px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', cursor: 'pointer' }} />
+            <button type="submit" disabled={saving || !url.trim() || !name.trim()} style={{ flex: 1, padding: '7px 10px', borderRadius: '6px', border: 'none', background: 'var(--sov-accent)', color: '#020617', fontWeight: 800, fontSize: '11.5px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+              <Plus size={13} /> {saving ? 'Saving...' : 'Save'}
+            </button>
+          </div>
+        </div>
+      </form>
+
+      {/* Custom Streams List */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div style={{ fontSize: '11px', fontWeight: 800, color: 'var(--sov-muted)', letterSpacing: '0.04em' }}>
+          PINNED CUSTOM FEEDS ({streams.length})
+        </div>
+        {streams.length === 0 ? (
+          <div style={{ padding: '20px', textAlign: 'center', border: '1px dashed var(--sov-border)', borderRadius: '9px', color: 'var(--sov-muted)', fontSize: '11.5px' }}>
+            No custom feeds added yet. Add missing webcams (e.g. Istanbul Bosphorus, US Capitol, Shibuya) or direct HLS `.m3u8` ports above.
+          </div>
+        ) : (
+          streams.map((s) => (
+            <div key={s.id} style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderLeft: `3px solid ${s.color || '#38bdf8'}`, borderRadius: '8px', padding: '10px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                <span style={{ fontSize: '18px' }}>{s.flag || '📡'}</span>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--sov-text)', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                    <span>{s.name}</span>
+                    <span style={{ fontSize: '9px', fontWeight: 800, padding: '1px 6px', borderRadius: '999px', background: s.streamType === 'hls' ? 'rgba(168,85,247,0.2)' : 'rgba(239,68,68,0.18)', color: s.streamType === 'hls' ? '#c084fc' : '#f87171' }}>
+                      {String(s.streamType || 'youtube').toUpperCase()}
+                    </span>
+                    {s.persistedTo && (
+                      <span style={{ fontSize: '9px', padding: '1px 6px', borderRadius: '999px', border: '1px solid var(--sov-border)', color: 'var(--sov-muted)' }}>
+                        {s.persistedTo === 'browser_preview' ? 'Browser Preview' : s.persistedTo}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)' }}>
+                    {s.country} · {s.region}
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <button
+                  type="button"
+                  onClick={() => onToggle(s)}
+                  style={{ padding: '4px 9px', borderRadius: '5px', border: `1px solid ${s.enabled !== false ? 'rgba(16,185,129,0.5)' : 'var(--sov-border)'}`, background: s.enabled !== false ? 'rgba(16,185,129,0.14)' : 'var(--sov-panel-bg)', color: s.enabled !== false ? '#10b981' : 'var(--sov-muted)', fontSize: '10.5px', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  {s.enabled !== false ? 'Enabled' : 'Disabled'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDelete(s)}
+                  style={{ padding: '4px 7px', borderRadius: '5px', border: '1px solid rgba(239,68,68,0.4)', background: 'rgba(239,68,68,0.12)', color: '#ef4444', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                >
+                  <Trash2 size={12} />
+                </button>
+              </div>
+            </div>
+          ))
+        )}
       </div>
     </div>
   );

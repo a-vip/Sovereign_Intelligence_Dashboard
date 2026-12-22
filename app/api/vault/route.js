@@ -12,8 +12,12 @@ let dbInitialized = false;
 export async function GET() {
   try {
     if (!dbInitialized && process.env.POSTGRES_URL) {
-      await initDb();
-      dbInitialized = true;
+      try {
+        await initDb();
+        dbInitialized = true;
+      } catch {
+        dbInitialized = false;
+      }
     }
 
     const now = Date.now();
@@ -22,7 +26,12 @@ export async function GET() {
       
       if (localVault.isMock && process.env.POSTGRES_URL) {
         // Try fetching from DB if local vault is mock (production)
-        const dbDocs = await getVaultDocs();
+        let dbDocs = [];
+        try {
+          dbDocs = await getVaultDocs();
+        } catch {
+          dbDocs = [];
+        }
         if (dbDocs.length > 0) {
           // Construct a vault-like object from DB docs
           cache = {
@@ -46,7 +55,11 @@ export async function GET() {
     // Fetch DB stats if possible
     let dbStats = null;
     if (process.env.POSTGRES_URL) {
-      dbStats = await getAggregatedStats();
+      try {
+        dbStats = await getAggregatedStats();
+      } catch {
+        dbStats = null;
+      }
     }
 
     // Merge DB stats into vault metrics if available (clone distributions so cached object is never mutated in-place)
@@ -82,7 +95,7 @@ export async function GET() {
     };
 
     return NextResponse.json(lite, {
-      headers: { 'Cache-Control': 'no-store' },
+      headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' },
     });
   } catch (error) {
     console.error('Vault API error:', error);

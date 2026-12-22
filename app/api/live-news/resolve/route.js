@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import LIVE_NEWS_SNAPSHOT from '@/data/liveNewsStreams.json';
+import { listCustomLiveStreams } from '@/lib/customLiveStreamsDb';
 
 export const dynamic = 'force-dynamic';
 
@@ -192,10 +193,38 @@ export async function GET(request) {
     const channelId = String(searchParams.get('channelId') || '').trim();
     const feedId = String(searchParams.get('feedId') || channelId).trim();
     const override = VERIFIED_FEED_OVERRIDES[feedId] || null;
-    const targetChannelId = override?.channelId || channelId;
+    let targetChannelId = override?.channelId || channelId;
+    let customEntry = null;
 
     if (!override && !ALLOWED_LIVE_NEWS_CHANNEL_IDS.has(targetChannelId)) {
-      return NextResponse.json({ error: 'Unknown or unsupported broadcast channelId' }, { status: 400 });
+      const customStreams = await listCustomLiveStreams().catch(() => []);
+      customEntry = customStreams.find(
+        (s) => s.enabled !== false && (s.id === feedId || (s.channelId && s.channelId === targetChannelId))
+      ) || null;
+      if (!customEntry) {
+        return NextResponse.json({ error: 'Unknown or unsupported broadcast channelId' }, { status: 400 });
+      }
+      if (customEntry.streamType === 'hls' && customEntry.hlsUrl) {
+        return NextResponse.json(
+          {
+            channelId: customEntry.id,
+            feedId: customEntry.id,
+            streamType: 'hls',
+            ownerVerified: true,
+            isLive: true,
+            hlsUrl: customEntry.hlsUrl,
+            watchUrl: customEntry.sourceUrl || customEntry.hlsUrl,
+            title: customEntry.name,
+            authorName: customEntry.authorName || customEntry.country,
+            authorUrl: customEntry.authorUrl || null,
+            embedUrl: null,
+            reason: null,
+            resolvedAt: Date.now()
+          },
+          { headers: { 'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300' } }
+        );
+      }
+      targetChannelId = customEntry.channelId || targetChannelId;
     }
 
     const cacheKey = feedId;
@@ -209,7 +238,7 @@ export async function GET(request) {
 
     const registry = await getVerifiedRegistry();
     const regEntry = registry[feedId] || registry[targetChannelId] || null;
-    const expectedAuthorUrl = override?.authorUrl || regEntry?.authorUrl || '';
+    const expectedAuthorUrl = override?.authorUrl || customEntry?.authorUrl || regEntry?.authorUrl || '';
 
     let resolved = null;
 
@@ -217,6 +246,12 @@ export async function GET(request) {
     if (override?.videoId) {
       const oe = await verifyVideoViaOEmbed(override.videoId, expectedAuthorUrl);
       if (oe) resolved = { videoId: override.videoId, ...oe };
+    }
+
+    // 0B. Custom pinned YouTube video ID from AdminCMS
+    if (!resolved && customEntry?.videoId) {
+      const oe = await verifyVideoViaOEmbed(customEntry.videoId, expectedAuthorUrl);
+      if (oe) resolved = { videoId: customEntry.videoId, ...oe };
     }
 
     // 1. Official YouTube Data API v3 (if key configured)

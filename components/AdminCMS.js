@@ -27,14 +27,16 @@ import {
   Stethoscope,
   MessageSquare,
   Users,
-  Bot
+  Bot,
+  Tv
 } from 'lucide-react';
 import AdminAiConsole from './AdminAiConsole';
 import {
   WpDashboardView,
   WpAnalyticsSiteKitView,
   WpSocialSourcesView,
-  WpTelegramView
+  WpTelegramView,
+  WpLiveStreamsView
 } from './AdminWpPanels';
 
 const CATEGORIES = ['Conflict', 'Humanitarian', 'Disaster', 'Economic', 'Surveillance', 'Political'];
@@ -45,6 +47,7 @@ const TABS = [
   { id: 'dashboard', label: 'Dashboard', section: 'OVERVIEW', icon: LayoutDashboard },
   { id: 'sitekit', label: 'Analytics & Site Kit', section: 'OVERVIEW', icon: BarChart3 },
   { id: 'social', label: 'X / OSINT Feeds', section: 'DISPATCH', icon: Radio },
+  { id: 'streams', label: 'Live Streams & Cams', section: 'DISPATCH', icon: Tv },
   { id: 'telegram', label: 'Telegram Broadcast', section: 'DISPATCH', icon: Send },
   { id: 'events', label: 'Map Events', section: 'REGISTRY', icon: Globe2 },
   { id: 'rss', label: 'RSS Wire', section: 'REGISTRY', icon: Rss },
@@ -64,6 +67,8 @@ export default function AdminCMS({ currentUser, initialTab = 'dashboard', onClos
   const [analyticsData, setAnalyticsData] = useState(null);
   const [siteSettings, setSiteSettings] = useState(null);
   const [socialSources, setSocialSources] = useState([]);
+  const [customStreams, setCustomStreams] = useState([]);
+  const [builtInStreamsCount, setBuiltInStreamsCount] = useState(60);
   const [syncingSocial, setSyncingSocial] = useState(false);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -177,6 +182,27 @@ export default function AdminCMS({ currentUser, initialTab = 'dashboard', onClos
         return;
       }
 
+      if (activeTab === 'streams') {
+        const res = await fetch('/api/admin/live-streams', { headers: authHdr });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        let localPreview = [];
+        try {
+          const raw = localStorage.getItem('sovdash_custom_live_streams_v1');
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(parsed)) localPreview = parsed;
+        } catch {}
+        const merged = new Map();
+        for (const s of [...(json.streams || []), ...localPreview]) {
+          if (s?.id) merged.set(s.id, s);
+        }
+        const list = Array.from(merged.values());
+        setCustomStreams(list);
+        setBuiltInStreamsCount(json.builtInCount || 60);
+        setTotal(list.length);
+        return;
+      }
+
       let url;
       if (activeTab === 'events') url = `/api/admin/events?page=${page}&limit=${limit}&search=${encodeURIComponent(debouncedSearch)}`;
       else if (activeTab === 'rss') url = `/api/admin/rss?page=${page}&limit=${limit}&search=${encodeURIComponent(debouncedSearch)}`;
@@ -279,6 +305,84 @@ export default function AdminCMS({ currentUser, initialTab = 'dashboard', onClos
     if (res.ok) {
       showToast(`Removed @${src.handle}`);
       fetchData();
+    }
+  };
+
+  const syncLocalPreviewStreams = (list) => {
+    try {
+      const previewOnly = list.filter((x) => x.persistedTo === 'browser_preview');
+      localStorage.setItem('sovdash_custom_live_streams_v1', JSON.stringify(previewOnly));
+      window.dispatchEvent(new Event('sovdash:custom-streams-updated'));
+    } catch {}
+  };
+
+  const handleVerifyLiveStream = async (url) => {
+    const res = await fetch('/api/admin/live-streams?action=verify', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ url })
+    });
+    return res.json();
+  };
+
+  const handleCreateLiveStream = async (payload) => {
+    const res = await fetch('/api/admin/live-streams', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload)
+    });
+    const j = await res.json();
+    if (!res.ok || !j.success) {
+      showToast(j.error || 'Could not save stream', 'error');
+      return false;
+    }
+    const newItem = { ...j.stream, persistedTo: j.persistedTo };
+    const nextList = [newItem, ...customStreams.filter((x) => x.id !== newItem.id)];
+    setCustomStreams(nextList);
+    setTotal(nextList.length);
+    syncLocalPreviewStreams(nextList);
+    showToast(j.notice || `Added ${newItem.name} (${j.persistedTo})`, j.persistedTo === 'browser_preview' ? 'info' : 'success');
+    return true;
+  };
+
+  const handleToggleLiveStream = async (src) => {
+    const nextEnabled = src.enabled === false;
+    if (src.persistedTo !== 'browser_preview') {
+      const res = await fetch('/api/admin/live-streams', {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify({ id: src.id, enabled: nextEnabled })
+      });
+      if (!res.ok) {
+        showToast('Failed to update stream status', 'error');
+        return;
+      }
+    }
+    const nextList = customStreams.map((x) => (x.id === src.id ? { ...x, enabled: nextEnabled } : x));
+    setCustomStreams(nextList);
+    syncLocalPreviewStreams(nextList);
+    showToast(`${src.name} ${nextEnabled ? 'enabled' : 'disabled'}`);
+  };
+
+  const handleDeleteLiveStream = async (src) => {
+    if (!confirm(`Remove "${src.name}" from custom live streams?`)) return;
+    if (src.persistedTo !== 'browser_preview') {
+      await fetch(`/api/admin/live-streams?id=${encodeURIComponent(src.id)}`, { method: 'DELETE', headers }).catch(() => {});
+    }
+    const nextList = customStreams.filter((x) => x.id !== src.id);
+    setCustomStreams(nextList);
+    setTotal(nextList.length);
+    syncLocalPreviewStreams(nextList);
+    showToast(`Removed ${src.name}`);
+  };
+
+  const handleCopyStreamsJson = async () => {
+    const payload = JSON.stringify({ updatedAt: new Date().toISOString(), streams: customStreams }, null, 2);
+    try {
+      await navigator.clipboard.writeText(payload);
+      showToast('Copied customLiveStreams.json to clipboard');
+    } catch {
+      showToast('Copy failed — check browser clipboard permissions', 'error');
     }
   };
 
@@ -1055,6 +1159,16 @@ export default function AdminCMS({ currentUser, initialTab = 'dashboard', onClos
               onToggle={handleToggleSocialSource}
               onUpdate={handleUpdateSocialSource}
               onDelete={handleDeleteSocialSource}
+            />
+          ) : activeTab === 'streams' ? (
+            <WpLiveStreamsView
+              streams={customStreams}
+              builtInCount={builtInStreamsCount}
+              onVerify={handleVerifyLiveStream}
+              onCreate={handleCreateLiveStream}
+              onToggle={handleToggleLiveStream}
+              onDelete={handleDeleteLiveStream}
+              onCopyJson={handleCopyStreamsJson}
             />
           ) : activeTab === 'telegram' ? (
             <WpTelegramView sampleEvent={data?.[0]} siteSettings={siteSettings} />

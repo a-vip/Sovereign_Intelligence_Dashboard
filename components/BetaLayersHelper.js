@@ -813,36 +813,111 @@ export function drawCanvasBetaLayers({
     }
   }
 
-  // 2. NASA FIRMS Worldwide Active Fires (cached offscreen sprite)
+  // 2. NASA FIRMS Worldwide Active Fires (cached offscreen sprite + low-zoom clustering)
   if (en.fires && Array.isArray(betaLayers.fires)) {
     const fireSprite = createBetaBillboardCanvas('fire', '#f97316');
     const fireSize = 18;
     const fireHalf = fireSize / 2;
-    for (const f of betaLayers.fires) {
-      const [sx, sy, vis] = projectPoint(Number(f.lon), Number(f.lat));
-      if (!vis) continue;
-      if (fireSprite) {
-        ctx.drawImage(fireSprite, sx - fireHalf, sy - fireHalf, fireSize, fireSize);
-      } else {
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3.1, 0, Math.PI * 2);
-        ctx.fillStyle = '#f97316';
-        ctx.fill();
-      }
+    const useFireCluster = zoom < 1.75 && betaLayers.fires.length > 130;
 
-      hitPoints.push({
-        x: sx,
-        y: sy,
-        r: 8.5,
-        priority: 12,
-        tooltipType: 'generic',
-        title: `🔥 ${f.title || 'Active Fire'}`,
-        getDetails: () => ({
-          Date: String(f.date || '').slice(0, 10) || 'Recent',
-          ...(f.frp ? { 'Radiative Power': `${f.frp} MW` } : {})
-        }),
-        getPayload: () => buildBetaEventPayload('fire', f)
-      });
+    if (useFireCluster) {
+      const cellPx = 22;
+      const buckets = new Map();
+      for (const f of betaLayers.fires) {
+        const [sx, sy, vis] = projectPoint(Number(f.lon), Number(f.lat));
+        if (!vis) continue;
+        const key = `${Math.floor(sx / cellPx)},${Math.floor(sy / cellPx)}`;
+        let b = buckets.get(key);
+        if (!b) {
+          b = { count: 0, sumX: 0, sumY: 0, maxFrp: 0, lead: f };
+          buckets.set(key, b);
+        }
+        b.count += 1;
+        b.sumX += sx;
+        b.sumY += sy;
+        const frp = Number(f.frp || 0);
+        if (frp >= b.maxFrp) {
+          b.maxFrp = frp;
+          b.lead = f;
+        }
+      }
+      for (const b of buckets.values()) {
+        const cx = b.sumX / b.count;
+        const cy = b.sumY / b.count;
+        if (b.count < 2) {
+          if (fireSprite) ctx.drawImage(fireSprite, cx - fireHalf, cy - fireHalf, fireSize, fireSize);
+          hitPoints.push({
+            x: cx,
+            y: cy,
+            r: 8.5,
+            priority: 12,
+            tooltipType: 'generic',
+            title: `🔥 ${b.lead.title || 'Active Fire'}`,
+            getDetails: () => ({
+              Date: String(b.lead.date || '').slice(0, 10) || 'Recent',
+              ...(b.lead.frp ? { 'Radiative Power': `${b.lead.frp} MW` } : {})
+            }),
+            getPayload: () => buildBetaEventPayload('fire', b.lead)
+          });
+        } else {
+          const r = Math.min(13, 8 + Math.log2(b.count) * 1.4);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(249, 115, 22, 0.88)';
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#fff7ed';
+          ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 9px ui-sans-serif, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(b.count), cx, cy + 0.5);
+          ctx.restore();
+          hitPoints.push({
+            x: cx,
+            y: cy,
+            r: r + 2,
+            priority: 12,
+            tooltipType: 'generic',
+            title: `🔥 ${b.count} Thermal Hotspots Cluster`,
+            getDetails: () => ({
+              Hotspots: `${b.count} clustered fires`,
+              'Peak FRP': `${Math.round(b.maxFrp)} MW`,
+              Tip: 'Zoom in to inspect individual hotspots'
+            }),
+            getPayload: () => buildBetaEventPayload('fire', b.lead)
+          });
+        }
+      }
+    } else {
+      for (const f of betaLayers.fires) {
+        const [sx, sy, vis] = projectPoint(Number(f.lon), Number(f.lat));
+        if (!vis) continue;
+        if (fireSprite) {
+          ctx.drawImage(fireSprite, sx - fireHalf, sy - fireHalf, fireSize, fireSize);
+        } else {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = '#f97316';
+          ctx.fill();
+        }
+
+        hitPoints.push({
+          x: sx,
+          y: sy,
+          r: 8.5,
+          priority: 12,
+          tooltipType: 'generic',
+          title: `🔥 ${f.title || 'Active Fire'}`,
+          getDetails: () => ({
+            Date: String(f.date || '').slice(0, 10) || 'Recent',
+            ...(f.frp ? { 'Radiative Power': `${f.frp} MW` } : {})
+          }),
+          getPayload: () => buildBetaEventPayload('fire', f)
+        });
+      }
     }
   }
 
@@ -910,13 +985,10 @@ export function drawCanvasBetaLayers({
     }
   }
 
-  // 5. Global Military, VIP & Civil Aircraft (Live Dead-Reckoned Positions + Quantized Cached Sprites!)
+  // 5. Global Military, VIP & Civil Aircraft (Live Dead-Reckoned + Low-Zoom Civil Clustering; Mil/VIP NEVER clustered!)
   if (en.aircraft && Array.isArray(betaLayers.aircraft)) {
     const nowMs = Date.now();
-    for (const ac of betaLayers.aircraft) {
-      const livePos = propagateAircraftPosition(ac, nowMs);
-      const [sx, sy, vis] = projectPoint(livePos.lon, livePos.lat);
-      if (!vis) continue;
+    const drawSingleAircraft = (ac, sx, sy, livePos) => {
       const isVip = ac.subtype === 'vip_gov';
       const isMil = ac.subtype === 'military' || ac.subtype === 'recon_isr';
       const sprite = createBetaBillboardCanvas('aircraft', ac.color || '#22d3ee', Number(ac.heading) || 0, {
@@ -927,7 +999,6 @@ export function drawCanvasBetaLayers({
         const aHalf = aSize / 2;
         ctx.drawImage(sprite, sx - aHalf, sy - aHalf, aSize, aSize);
       }
-
       const acFlag = ac.countryFlag ? `${ac.countryFlag} ` : '';
       hitPoints.push({
         x: sx,
@@ -945,6 +1016,80 @@ export function drawCanvasBetaLayers({
         }),
         getPayload: () => buildBetaEventPayload('aircraft', { ...ac, lat: livePos.lat, lon: livePos.lon })
       });
+    };
+
+    const clusterCivil = zoom < 1.9 && betaLayers.aircraft.length > 110;
+    const civilBuckets = clusterCivil ? new Map() : null;
+    const priorityAircraft = [];
+
+    for (const ac of betaLayers.aircraft) {
+      const livePos = propagateAircraftPosition(ac, nowMs);
+      const [sx, sy, vis] = projectPoint(livePos.lon, livePos.lat);
+      if (!vis) continue;
+      const isVip = ac.subtype === 'vip_gov';
+      const isMil = ac.subtype === 'military' || ac.subtype === 'recon_isr';
+
+      // Military & VIP aircraft ALWAYS render individually unclustered on top
+      if (isVip || isMil || !clusterCivil) {
+        priorityAircraft.push({ ac, sx, sy, livePos });
+        continue;
+      }
+
+      const key = `${Math.floor(sx / 26)},${Math.floor(sy / 26)}`;
+      let b = civilBuckets.get(key);
+      if (!b) {
+        b = { items: [], sumX: 0, sumY: 0 };
+        civilBuckets.set(key, b);
+      }
+      b.items.push({ ac, sx, sy, livePos });
+      b.sumX += sx;
+      b.sumY += sy;
+    }
+
+    if (civilBuckets) {
+      for (const b of civilBuckets.values()) {
+        if (b.items.length < 3) {
+          for (const it of b.items) drawSingleAircraft(it.ac, it.sx, it.sy, it.livePos);
+        } else {
+          const cx = b.sumX / b.items.length;
+          const cy = b.sumY / b.items.length;
+          const lead = b.items[0];
+          const label = `✈ ${b.items.length}`;
+          ctx.save();
+          ctx.font = '800 9px ui-sans-serif, system-ui, sans-serif';
+          const pillW = Math.max(28, ctx.measureText(label).width + 10);
+          ctx.fillStyle = 'rgba(14, 165, 233, 0.88)';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(cx - pillW / 2, cy - 8, pillW, 16, 8);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#020617';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, cx, cy + 0.5);
+          ctx.restore();
+
+          hitPoints.push({
+            x: cx,
+            y: cy,
+            r: Math.max(12, pillW / 2),
+            priority: 12,
+            tooltipType: 'generic',
+            title: `✈️ ${b.items.length} Civil / Cargo Tracks`,
+            getDetails: () => ({
+              Sample: `${lead.ac.callsign}${lead.ac.aircraftType ? ` (${lead.ac.aircraftType})` : ''}`,
+              Tip: 'Zoom in past 1.9x to inspect individual aircraft'
+            }),
+            getPayload: () => buildBetaEventPayload('aircraft', { ...lead.ac, lat: lead.livePos.lat, lon: lead.livePos.lon })
+          });
+        }
+      }
+    }
+
+    for (const p of priorityAircraft) {
+      drawSingleAircraft(p.ac, p.sx, p.sy, p.livePos);
     }
   }
 
