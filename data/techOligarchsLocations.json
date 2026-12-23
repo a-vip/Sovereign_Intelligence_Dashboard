@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T00:31:42.511Z",
+  "updatedAt": "2026-12-23T11:31:35.350Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 14,
+  "confirmedCount": 10,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -20,21 +20,21 @@
       "cityCountry": "San Francisco, USA",
       "displayLocation": "OpenAI HQ, San Francisco, USA",
       "locationName": "OpenAI HQ, San Francisco, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 21 December (base: OpenAI HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "OpenAI Developer Community",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVmszaElxUG1CNlBOMko4YVZpRXZwSFFzOU1RT05pQV9KNUNhREdPQWNIVkFjajl5WC1HWkRSbW9mWmJ2Y3J1TDE1NGMwc3VLU1ZHUmtEV1I4WTBpeDVQSzdGSGpEYndoSnZxY0llTXJ5UUZzVHhSTE9YbmNQSHNjTXZzajU1Tlk3alhBeg?oc=5",
-      "headline": "Sam altman should step down alongside his cfo",
-      "evidenceSummary": "OpenAI Developer Community release (21 Dec): Sam altman should step down alongside his cfo.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-21T05:29:42.000Z",
-      "reportedAt": "2026-12-21T05:29:42.000Z",
-      "verifiedAt": "2026-12-23T00:31:40.459Z"
+      "sourceType": "Default",
+      "sourceName": "openai.com",
+      "sourceUrl": "https://openai.com/news/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2026-12-23T11:31:33.209Z",
+      "verifiedAt": "2026-12-23T11:31:33.209Z"
     },
     {
       "id": "tech-amodei",
@@ -51,21 +51,21 @@
       "cityCountry": "San Francisco, USA",
       "displayLocation": "Anthropic HQ, San Francisco, USA",
       "locationName": "Anthropic HQ, San Francisco, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.7905,
       "lon": -122.4005,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Anthropic HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUktuOXd6bjE1eXVCY1ZXQ21jaUstTlU3RjFoSldrQzNfTW5MTjhWMmQwOHJvUG44b2tYSHFETmRKWHpnUDZRWHIwYlV4MzFMXzk0MzJVMmFZUUhkS2ljQUpERkdPaV9Wem1sandKRFhBSi1ya194UXRoSDBwR2U2VjRB?oc=5",
-      "headline": "Dario Amodei told staff Sam Altman wasn't a good guy, former Anthropic researcher says",
-      "evidenceSummary": "Business Insider report (18 Dec): Dario Amodei told staff Sam Altman wasn't a good guy, former Anthropic researcher says.",
+      "sourceType": "Default",
+      "sourceName": "anthropic.com",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-18T18:04:00.000Z",
-      "reportedAt": "2026-12-18T18:04:00.000Z",
-      "verifiedAt": "2026-12-23T00:31:40.460Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-23T11:31:33.209Z",
+      "verifiedAt": "2026-12-23T11:31:33.209Z"
     },
     {
       "id": "tech-huang",
@@ -89,14 +89,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: NVIDIA Voyager Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "WSJ",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPbGFueW5sUXk3NkN0cjh1RmFjRmRCUmlMZWRNV1FydTREdEt0alh4YWdRMFpuczdiZ3BqbjRLd2JGX3d4c2sxdE42VEZQTjBndHdDMG9sSmRwSmktY0ZpZXBEX3FCQ25NSXBiZGQ1eXBXVVZnamxOOUJlM3d3bjBDOUxGZUwxcjV3VFh0UHhCSnktbzUtNzMyaGNWb2piLXhBdjEtWg?oc=5",
-      "headline": "Nvidia CEO Jensen Huang Says He’s ‘100% Back,’ Commits to Prevent Chip Smuggling",
-      "evidenceSummary": "WSJ report (22 Dec): Nvidia CEO Jensen Huang Says He’s ‘100% Back,’ Commits to Prevent Chip Smuggling.",
+      "sourceName": "Semafor",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9tT2NhZDNaQmNWRXQ4QUxhREVZM3h3dUNXVnc5RVhXZUxhMmI0ekZZUkk5N1hlcjAtV0x5YUQ5WVNHMTliMXZjZFJjSElmYzktM0hBOXUzWUd2WWh5OURpWXliNzNhV2R4cl9ORElVcFVaM0FKS2RfTTlDM3RkSzA?oc=5",
+      "headline": "Jensen Huang breaks silence, addresses succession plan",
+      "evidenceSummary": "Semafor report (22 Dec): Jensen Huang breaks silence, addresses succession plan.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T13:24:00.000Z",
-      "reportedAt": "2026-12-22T13:24:00.000Z",
-      "verifiedAt": "2026-12-23T00:31:40.460Z"
+      "confirmedAt": "2026-12-22T22:50:00.000Z",
+      "reportedAt": "2026-12-22T22:50:00.000Z",
+      "verifiedAt": "2026-12-23T11:31:33.209Z"
     },
     {
       "id": "tech-musk",
@@ -120,14 +120,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR1h6VDRvVk82R1duS1VFcWYtNHk4eTFRVFdGM3BOaWIyUUZ3bm4xa3dpcUpFMGVrdzUxbGxsMkU3dnJTOXJmWjZ0TUtjU0paZGN4V2VjM2UxT2FRQXVwR1FtcnRibVI4Zk5sMHRmbnYzem9iejBQRmNvcnp2dkVDak85MTdoc2tzS3B0SDRGZFZwazlJ?oc=5",
-      "headline": "Elon Musk Says ‘Yeah, That's Real’ After Texts Resurface Showing Bill Gates Held a $500 Million Bet Against Tesla While Pitching Him on Philanthropy",
-      "evidenceSummary": "Yahoo Finance report (18 Dec): Elon Musk Says ‘Yeah, That's Real’ After Texts Resurface Showing Bill Gates Held a $500 Million Bet Against Tesla While Pitching Him on Philanthropy.",
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVW9XdEtDbVpMTFNwVHRRUFJSNFZURkRYbmx3dHpfZDJ3UXdiX2M4T0xMQ244cmM2S0lEMktuXzJ2RU44d1Z2XzdENEl1ZWM3b1dDRVZrNGhXR0hJUE5janBPQmFBUDdQbnkzVDAwTjAwbU1XTTI3UUxJT3lxWDNkdksteF9palAyaXR4aDVJaTlmZnhkTVgxa0EzR3BfTVZoNHA5MXJaMGFtQTFwM18wcTFJV3dOOGZXUzQ0TUdLYw?oc=5",
+      "headline": "Elon Musk says SpaceX and he will donate incremental shares monthly",
+      "evidenceSummary": "Reuters report (18 Dec): Elon Musk says SpaceX and he will donate incremental shares monthly.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-18T16:00:08.000Z",
-      "reportedAt": "2026-12-18T16:00:08.000Z",
-      "verifiedAt": "2026-12-23T00:31:40.460Z"
+      "confirmedAt": "2026-12-18T02:38:00.000Z",
+      "reportedAt": "2026-12-18T02:38:00.000Z",
+      "verifiedAt": "2026-12-23T11:31:33.209Z"
     },
     {
       "id": "tech-hassabis",
@@ -144,21 +144,21 @@
       "cityCountry": "London, UK",
       "displayLocation": "Google DeepMind King’s Cross HQ, London, UK",
       "locationName": "Google DeepMind King’s Cross HQ, London, UK",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 51.532,
       "lon": -0.1233,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 18 December (base: Google DeepMind King’s Cross HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "blog.google",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IRU5DYzBFU2EzLTFTTEdfSlJTSlhOVlJpaHpVVWF4T2hVUkI1aHltR2x3RnlzOVA2WTA0UkItSTJGRWROTnJFVnk4Uk45NTFzQ2RnLXVB?oc=5",
-      "headline": "Demis Hassabis",
-      "evidenceSummary": "blog.google release (18 Dec): Demis Hassabis.",
+      "sourceType": "Default",
+      "sourceName": "deepmind.google",
+      "sourceUrl": "https://deepmind.google/discover/blog/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-18T08:00:00.000Z",
-      "reportedAt": "2026-12-18T08:00:00.000Z",
-      "verifiedAt": "2026-12-23T00:31:40.460Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-23T11:31:33.210Z",
+      "verifiedAt": "2026-12-23T11:31:33.210Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:40.460Z",
-      "verifiedAt": "2026-12-23T00:31:40.460Z"
+      "reportedAt": "2026-12-23T11:31:33.210Z",
+      "verifiedAt": "2026-12-23T11:31:33.210Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Hindustan Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOYktSMGJCaUJxVndJSUdkMHluY3BzbDY0S011dFBrdEZtZ2Iyb1diYjZqRnJjbllLZGU3b2cyekpaNGJqWGJGMzVXYUdUWUZXV0NuTTZ2Mi1UNG4tQkswUG9PczNUUWJZS25fMWRuUFUyc1hudXdOT3FqWmN3a21FZWpqd05vUGIyVk9CMDBnZjkxYnlJWHR1VU1kdVlVaGxHRkNRLXlFWkxyM0psR3haTEpVU0ZBT0Z6ODN6WlNKSEdqbl9NWGlUWXhBWjRuQjF0cVNrSlBqN0pkaFRkSVk3Q0ozZm8yTGpmeUZMT3o3al9zMzdfQXU2Qng5eXpHbUxCSUNWSGZLMEhPTzVnWmpQTlZaZ9IBmAJBVV95cUxOTEtnSXBoUnVnX0kzbTBlZXhSemwzczh3LTdOTE0xUzloRzcwZEhiZDZ5d0NHREJ2V1d2ZVlOWFRsbTFXakhEaVY2MmdYQkRWZWM2WkZURFVyUHNublZ6b0N4aFFvWXNwVkJTTEpWZjRKd09QSlNUZEhadTg3OHRoOE1vZWg3OXRkTDhXWUh1TXR6NGhFbk12d3BjY2steTBsM19hRUJtOXdyQ3BkcF9ZQkRQN2FmOUJ2cGxSYmxHZ2pHTEdqb2ZhcWFlV2J2dmdRcWJzQnowZjdXWFRzNXlBVGJULTZlN2pwVkxGa0dCX0JvS2FpY092WmV0SVBDVnFKS29lbnl4SWxlU3lPRURGcnlCam9zcmtt?oc=5",
-      "headline": "Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times",
-      "evidenceSummary": "Hindustan Times report (22 Dec): Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times.",
+      "sourceName": "Yahoo Tech",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQU25BYnB6QlhtakhjVXNwSlhEVlhzNWY2NFQ0bEF0ZTBDVWhmRTJWY05CNUtocWhLX1JpbG95V18yZ2wxSG9vTXdsVmo1MXdJcUJsTVRRS05tdE5nMjZVQzVjcTN6UUVqVS0zQ1UyX09FYkxKcVcySFRVR0JINkwxeUFsZTBsdjlGNHRQUmtRM0dKUWczNnV1QjB3?oc=5",
+      "headline": "Microsoft CEO Satya Nadella Warns AI Is Tilting the Cyber Battle Toward Attackers",
+      "evidenceSummary": "Yahoo Tech report (21 Dec): Microsoft CEO Satya Nadella Warns AI Is Tilting the Cyber Battle Toward Attackers.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T10:02:30.000Z",
-      "reportedAt": "2026-12-22T10:02:30.000Z",
-      "verifiedAt": "2026-12-23T00:31:40.812Z"
+      "confirmedAt": "2026-12-21T02:45:00.000Z",
+      "reportedAt": "2026-12-21T02:45:00.000Z",
+      "verifiedAt": "2026-12-23T11:31:33.664Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T10:05:00.000Z",
       "reportedAt": "2026-12-18T10:05:00.000Z",
-      "verifiedAt": "2026-12-23T00:31:40.950Z"
+      "verifiedAt": "2026-12-23T11:31:33.743Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:40.969Z",
-      "verifiedAt": "2026-12-23T00:31:40.969Z"
+      "reportedAt": "2026-12-23T11:31:33.751Z",
+      "verifiedAt": "2026-12-23T11:31:33.751Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:40.991Z",
-      "verifiedAt": "2026-12-23T00:31:40.991Z"
+      "reportedAt": "2026-12-23T11:31:33.765Z",
+      "verifiedAt": "2026-12-23T11:31:33.765Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:41.010Z",
-      "verifiedAt": "2026-12-23T00:31:41.010Z"
+      "reportedAt": "2026-12-23T11:31:33.765Z",
+      "verifiedAt": "2026-12-23T11:31:33.765Z"
     },
     {
       "id": "tech-karp",
@@ -365,17 +365,17 @@
       "locationMode": "verified_in_capital",
       "lat": 39.7392,
       "lon": -104.9903,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 19 December (base: Palantir HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: Palantir HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTkYxeXlPZGYybHpLbnNaTW9MbG1OZHBweFpuMFlaR1lIV1VsMk9pNml4UkhOeDRHRzdWY0t5ZTk3b2xHSkNoRVZfOWhKdlN3SGxuWkJzQzItd1VpakhSVGoyRFJlUmRYN2xWVTI3NmlVSVpscDdfWUt3bWUxQUllWHZqYVhaXzV3bG1nN2tiWDl6MmE4ZHRwVFpLNEZYcFAw?oc=5",
-      "headline": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't.",
-      "evidenceSummary": "Yahoo Finance report (19 Dec): Palantir's Stock Is Back Where It Started 2026. Its Business Isn't..",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-19T23:24:02.000Z",
-      "reportedAt": "2026-12-19T23:24:02.000Z",
-      "verifiedAt": "2026-12-23T00:31:41.042Z"
+      "sourceName": "Business Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTVlEYUl1OU1kNFhfTE5HTFctNzAyUjB3YUV4Wnh1UXlYOWhoSlZ2YW1uTkN4OGtFR3d0SW9BdkZhaTBtQmxpOFBBbl9SRkItQk0zTUZBR25VRkN3X3ZJM2xENUJKMld3RXBrc2oxc1pkUnZjNjhSOHM4ZEQ3Y2dxenlYdzY4dFBNRE1TWg?oc=5",
+      "headline": "Palantir CEO Alex Karp says whoever invented social dinners 'should be imprisoned for life'",
+      "evidenceSummary": "Business Insider report (21 Dec): Palantir CEO Alex Karp says whoever invented social dinners 'should be imprisoned for life'.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-21T15:51:00.000Z",
+      "reportedAt": "2026-12-21T15:51:00.000Z",
+      "verifiedAt": "2026-12-23T11:31:33.790Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:41.275Z",
-      "verifiedAt": "2026-12-23T00:31:41.275Z"
+      "reportedAt": "2026-12-23T11:31:34.161Z",
+      "verifiedAt": "2026-12-23T11:31:34.161Z"
     },
     {
       "id": "tech-luckey",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-16T15:33:13.000Z",
       "reportedAt": "2026-12-16T15:33:13.000Z",
-      "verifiedAt": "2026-12-23T00:31:41.438Z"
+      "verifiedAt": "2026-12-23T11:31:34.233Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-23T00:31:41.461Z"
+      "verifiedAt": "2026-12-23T11:31:34.258Z"
     },
     {
       "id": "tech-liang",
@@ -493,13 +493,13 @@
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "South China Morning Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRjhqV1FDTjF2Sl9XdFRYaHY2WVpld3RnSE0ybkcwOU1UR1VuWVlIaHFJc0tYUFdmempoNmlzT291VFkzNFVXMElQNnI2WTdLa0VaaE9Oa2Rsc3dKbkgxZjlrLUxEMm5Ud3dZNG1NaGl0bDlLeDVhdTdiTzlzckhYTElmeDFvdGRPVWgwTjNGSlNKV1FMLThvYWhydC1pWE5OQ1AxWmxMSHdVY3BLMXN1S3FYaC1ad2dFTjhNSU9MRlRSQQ?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRjhqV1FDTjF2Sl9XdFRYaHY2WVpld3RnSE0ybkcwOU1UR1VuWVlIaHFJc0tYUFdmempoNmlzT291VFkzNFVXMElQNnI2WTdLa0VaaE9Oa2Rsc3dKbkgxZjlrLUxEMm5Ud3dZNG1NaGl0bDlLeDVhdTdiTzlzckhYTElmeDFvdGRPVWgwTjNGSlNKV1FMLThvYWhydC1pWE5OQ1AxWmxMSHdVY3BLMXN1S3FYaC1ad2dFTjhNSU9MRlRSQdIBwgFBVV95cUxOaGJfQk1OR2EzYlJwblNfV2RyMzNoQWNiUjBJbXZhMTBmWXlyV1Z1XzROX3AtbkQ5WVlvSXVZbzFuR0NpSmNYLVUyUWNySTZJa3hPU2ctVklRRWNnM0gtWmtXd01qS0h5djFHbG00ak44Ui00dnhja2NZZkIzb05PRkx2QUFxbW8wOUVBX0lEaDVDNHg4enJmN2lGZkp2M1p6UHZhOUxVRlFvdWQtNEhvbE5vVFdZMEdQcXRvOHFuVzNQUQ?oc=5",
       "headline": "US commerce chief says trade team spared CXMT and DeepSeek from blacklist",
       "evidenceSummary": "South China Morning Post report (18 Dec): US commerce chief says trade team spared CXMT and DeepSeek from blacklist.",
       "confidence": "Low",
       "confirmedAt": "2026-12-18T06:00:07.000Z",
       "reportedAt": "2026-12-18T06:00:07.000Z",
-      "verifiedAt": "2026-12-23T00:31:41.490Z"
+      "verifiedAt": "2026-12-23T11:31:34.284Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:41.513Z",
-      "verifiedAt": "2026-12-23T00:31:41.513Z"
+      "reportedAt": "2026-12-23T11:31:34.328Z",
+      "verifiedAt": "2026-12-23T11:31:34.328Z"
     },
     {
       "id": "tech-robinli",
@@ -555,13 +555,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBhSTRKc29pbGpyNFJweUJMdEI5XzJTaTJ0anR3eEhhaEdlbXliSUl5UjQxc1B6VDlYdG9JRkRxUTZFS25fOVp0YVZYeWdIb2w4SmkzVFl3TGJUb1JQS1RLejV2Zw?oc=5",
-      "headline": "Li Chaoheng（Wedding Photographer in Changge）_Baiduwiki",
-      "evidenceSummary": "百度百科 release (22 Dec): Li Chaoheng（Wedding Photographer in Changge）_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA4ZmxGdGRPdWRYMllDcHZiLVYxZHZFdW9TQk53Qm8zbWdoelFWTEpXT1dOM0RsQ2x6MDUzT3IxTFZPcGRMRlp5QzVmdWU3Y2xHQUNtUHhtRVhGR3djc0p4QTFHdw?oc=5",
+      "headline": "Li Guoliang（professional esports player）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (22 Dec): Li Guoliang（professional esports player）_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T10:41:58.000Z",
-      "reportedAt": "2026-12-22T10:41:58.000Z",
-      "verifiedAt": "2026-12-23T00:31:41.526Z"
+      "confirmedAt": "2026-12-22T18:17:20.000Z",
+      "reportedAt": "2026-12-22T18:17:20.000Z",
+      "verifiedAt": "2026-12-23T11:31:34.341Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:41.662Z",
-      "verifiedAt": "2026-12-23T00:31:41.662Z"
+      "reportedAt": "2026-12-23T11:31:34.633Z",
+      "verifiedAt": "2026-12-23T11:31:34.633Z"
     },
     {
       "id": "tech-ccwei",
@@ -609,21 +609,21 @@
       "cityCountry": "Hsinchu, Taiwan",
       "displayLocation": "TSMC Fab 12 HQ, Hsinchu, Taiwan",
       "locationName": "TSMC Fab 12 HQ, Hsinchu, Taiwan",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 24.7736,
       "lon": 121.0102,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: TSMC Fab 12 HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "TSMC",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE81dGMzcHkwTnZHX2w0SzlOUV9vRVprMHpINlJiRGNlQkthZDlKZFVsYjZUdHRXZDJUbkhqdWZDczY0OVFvR0JMNXFISjRPZw?oc=5",
-      "headline": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
-      "evidenceSummary": "TSMC release (17 Dec): TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas.",
+      "sourceType": "Default",
+      "sourceName": "pr.tsmc.com",
+      "sourceUrl": "https://pr.tsmc.com/english/latest-news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-17T12:00:00.000Z",
-      "reportedAt": "2026-12-17T12:00:00.000Z",
-      "verifiedAt": "2026-12-23T00:31:41.836Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-23T11:31:34.644Z",
+      "verifiedAt": "2026-12-23T11:31:34.644Z"
     },
     {
       "id": "tech-fouquet",
@@ -647,14 +647,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg.com",
+      "sourceName": "Bloomberg",
       "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUWVSV25hQXRLWURZdk5GUUZETGVxdFplbDRlZXV3dy0yd0JpTm5IcjAzcUFKYzBaQzJfYy1PaG9lOHFZaEhuVjNiOUp3YTVUMUkxYjQ5ekROTU1NSGpxMDdhMW5sUlF0U05fQnlDODdoQmpuNG5nYkNqdDE0aWRMdkRxaEoxampCbFBPN0VCX0JCMUxNZ2RvVGFHQnMydFktVm1EZHVtMVFId2U0aXlLZjJSc1M?oc=5",
       "headline": "ASML Warns New US Export Curbs May Worsen Global Chip Shortages",
-      "evidenceSummary": "Bloomberg.com report (22 Dec): ASML Warns New US Export Curbs May Worsen Global Chip Shortages.",
+      "evidenceSummary": "Bloomberg report (22 Dec): ASML Warns New US Export Curbs May Worsen Global Chip Shortages.",
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T11:46:43.000Z",
       "reportedAt": "2026-12-22T11:46:43.000Z",
-      "verifiedAt": "2026-12-23T00:31:41.867Z"
+      "verifiedAt": "2026-12-23T11:31:34.650Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:41.950Z",
-      "verifiedAt": "2026-12-23T00:31:41.950Z"
+      "reportedAt": "2026-12-23T11:31:34.655Z",
+      "verifiedAt": "2026-12-23T11:31:34.655Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:41.999Z",
-      "verifiedAt": "2026-12-23T00:31:41.999Z"
+      "reportedAt": "2026-12-23T11:31:34.806Z",
+      "verifiedAt": "2026-12-23T11:31:34.806Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:42.047Z",
-      "verifiedAt": "2026-12-23T00:31:42.047Z"
+      "reportedAt": "2026-12-23T11:31:34.918Z",
+      "verifiedAt": "2026-12-23T11:31:34.918Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T00:31:42.079Z",
-      "verifiedAt": "2026-12-23T00:31:42.079Z"
+      "reportedAt": "2026-12-23T11:31:34.927Z",
+      "verifiedAt": "2026-12-23T11:31:34.927Z"
     }
   ]
 }
