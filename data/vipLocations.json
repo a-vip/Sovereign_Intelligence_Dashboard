@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T19:02:28.668Z",
+  "updatedAt": "2026-12-24T00:26:01.990Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 29,
@@ -28,13 +28,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "The White House",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONGpaU2I4Nk82ZmYydmNfT2RFZ0w3Yy1INHE2RGdaTUxobGZjdGN1cDN1ZElyakhmd2x4N2ZFcWZGQjJqSmFGdnRvUnVEelh2TXFVcEJKcy1WS24zZjZ2WmcxeS1RSjQ5VWtpYzg4dDNvVVoyNjJONWRVR3hoVU9xS2FKVFI4YmNISXg0VWwwVjBrcTVCMHpfc3p1SzBmU3RsZlBj?oc=5",
-      "headline": "President Trump Greets the Prime Minister of the State of Israel",
-      "evidenceSummary": "The White House release (23 Dec): President Trump Greets the Prime Minister of the State of Israel.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQaXplQ3hwWmRmT1BiSUpfcmZQYmFzVXg3YU4yVDhkTmI3VmZuaXh4TFlfZDNjc29hbC1VSE1scWh0WFAydkRfUFpDOVVMTVVhVG9HMGxzeGYzRGZ4ZzJvMzJKOWhZWTV4QWcyVmhWLWNFbUd4a3hubEFmUXNvbW51MDRKNHROUXNudE8tc0FpVlhMamtwY3B5MFhxUzlMVWlxUTVsMVRUMS1weWx3azFUd3U4ZEFwYTJNMDRUT29tVTM1ZnN3SWptTVg5bEZnTFFmd2J3dDBtWi1hY055cTR5S1hSTWJjbHQ1Y0l6cDByNWU?oc=5",
+      "headline": "President Trump Signs Farm Bill Into Law, Delivering Historic Victory for American Farmers, Ranchers, and Agriculture",
+      "evidenceSummary": "The White House release (23 Dec): President Trump Signs Farm Bill Into Law, Delivering Historic Victory for American Farmers, Ranchers, and Agriculture.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T11:40:23.000Z",
-      "reportedAt": "2026-12-23T11:40:23.000Z",
-      "verifiedAt": "2026-12-23T19:02:22.442Z"
+      "confirmedAt": "2026-12-23T22:11:25.000Z",
+      "reportedAt": "2026-12-23T22:11:25.000Z",
+      "verifiedAt": "2026-12-24T00:25:55.580Z"
     },
     {
       "id": "vip-uk",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 51.5034,
       "lon": -0.1276,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: 10 Downing Street).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: 10 Downing Street).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "The Independent",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQTRHT2dkTzNWYmdyNTBFWFJRN2RQOUZ0d2g2N3lxTlFiUkljUWkzS3BuMDZrMTFrXzlLaHlUb3RqT2VqLWpESzI4Y0xmaHRZSENoeF9MMHNvZ0RialVaVDFKampUeEJOYnNCdjNYTGtzQjZvVC1sek1qT0R3RlBqY3JKWVVZLS1PTkEzZWFhNjJvdkNmZ2JiVFlQZlZqWGNPMUprZzVmUlM?oc=5",
-      "headline": "Less than half of voters back Andy Burnham’s plans to replace the House of Lords with elected Senate",
-      "evidenceSummary": "The Independent report (21 Dec): Less than half of voters back Andy Burnham’s plans to replace the House of Lords with elected Senate.",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOU2Z2Q0VqbXQ0TUw0YlZiNXh1Qi1wckJ0M3NVdF8tVERhRF9vaFU1RnZEaEFHSkc3UE5qVmlBYnctaElQWjBZQTFaT2NHZ3paUkRhZF85MnR1OE5lOFBwWlBZYU5DeGpabjVIcndIZlRJWk1RbXlLSTdONGtaU2h6Yk5OMGloTUpaUjJkRWRkbVF5WFV2cTVzU3ljRV9GRFZDVC14elJjMEc4R01iUGYxWldCTDQ?oc=5",
+      "headline": "Andy Burnham Says Restricting Smartphones for Kids Will Help Parents",
+      "evidenceSummary": "Bloomberg.com report (22 Dec): Andy Burnham Says Restricting Smartphones for Kids Will Help Parents.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-21T15:01:00.000Z",
-      "reportedAt": "2026-12-21T15:01:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:22.573Z"
+      "confirmedAt": "2026-12-22T11:55:57.000Z",
+      "reportedAt": "2026-12-22T11:55:57.000Z",
+      "verifiedAt": "2026-12-24T00:25:55.627Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "High",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-23T19:02:22.576Z"
+      "verifiedAt": "2026-12-24T00:25:55.630Z"
     },
     {
       "id": "vip-de",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 52.52,
       "lon": 13.3694,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Federal Chancellery).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Federal Chancellery).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "DW.com",
       "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT01ycXNZM3licXJzTlcwTk8zWEVpbWUxa1VWZXNmcDh0NXJLWXpjdGFGMGdxU1ZOd2otLUsxMUNwenRkeFBCWWpXejRVM3ltcTdfY2U0VnlaaVo3cmF5RlRRaWFFd1AySVljSW55dXV3UzhPaWZwaUpJaVlyaFBaVHhYS0YtUkFrTjk1VGE0LXUzUThGRlE4?oc=5",
       "headline": "Merz rejects joint federal-state working group on banning AfD, says states can act alone",
-      "evidenceSummary": "DW.com report (22 Dec): Merz rejects joint federal-state working group on banning AfD, says states can act alone.",
+      "evidenceSummary": "DW.com report (23 Dec): Merz rejects joint federal-state working group on banning AfD, says states can act alone.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T22:48:56.000Z",
-      "reportedAt": "2026-12-22T22:48:56.000Z",
-      "verifiedAt": "2026-12-23T19:02:22.580Z"
+      "confirmedAt": "2026-12-23T04:55:44.000Z",
+      "reportedAt": "2026-12-23T04:55:44.000Z",
+      "verifiedAt": "2026-12-24T00:25:55.633Z"
     },
     {
       "id": "vip-it",
@@ -149,7 +149,7 @@
       "lat": 41.9012,
       "lon": 12.48,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: Palazzo Chigi).",
-      "nextScheduledText": "Next: Reported schedule (16 December) — President Meloni’s address to the Chamber of Deputies ahead of the European Council meeting of 17-18 December",
+      "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Governo.it",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZnZySjlMWFJQTi05YTlRc3h0NUxlZjdGc0p6UlNDZWpROGRFS2hMdG5wVGowNG5MNm80eHF0YWFldm9MU29HVmdSeWFyMjVRelhYVjdOb0gzREpyaVp5akZEblBGWnpHOUpvYlE2Zk04WGVSZ0pYWVY1bS1rUUdQWmxneXE2UkYxSkVUejdiVHY0TTRJb3FOUWZqbGxBUnVXQ21GSEN6QzIyQldSVUxYeHh4R1VQZ0RTZjJJ?oc=5",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T08:00:00.000Z",
       "reportedAt": "2026-12-22T08:00:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:22.582Z"
+      "verifiedAt": "2026-12-24T00:25:55.635Z"
     },
     {
       "id": "vip-eu",
@@ -175,21 +175,21 @@
       "cityCountry": "Brussels, Belgium",
       "displayLocation": "Berlaymont Building, Brussels, Belgium",
       "locationName": "Berlaymont Building, Brussels, Belgium",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 50.8438,
       "lon": 4.3826,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 21 December (base: Berlaymont Building).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "EEAS",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVnZ6ejQwcERncUJYNFZ6eGZZbllZN1l0QV9xUEhfN2hONndkSExNTE12U1pKSkk3b3ZzZjFaVXlhbjhMRk0wdE1oNE9NRmk3SmpaRG5UMjVNQlkxYzlLLVJHMm1ZcWF6RDFEOWxvcEFrNEFCVXdubkMxWUVhUkZ1U0Q3YXhYOUozYzVXTVBTejJCWW83cWN0QmNOdnd5ZEpzd0l0SjVIdEFMSk1oZk5yLVFvbGlVVFZNZ1BJSWhjZm1wQU45TVhKUXZXcjE?oc=5",
-      "headline": "Statement by President von der Leyen at the G20 Summit – Session I: Growth and Deregulation",
-      "evidenceSummary": "EEAS release (21 Dec): Statement by President von der Leyen at the G20 Summit – Session I: Growth and Deregulation.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-21T05:47:51.000Z",
-      "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-23T19:02:22.584Z"
+      "sourceType": "Default",
+      "sourceName": "ec.europa.eu",
+      "sourceUrl": "https://ec.europa.eu/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2026-12-24T00:25:55.637Z",
+      "verifiedAt": "2026-12-24T00:25:55.637Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T05:40:35.000Z",
       "reportedAt": "2026-12-23T05:40:35.000Z",
-      "verifiedAt": "2026-12-23T19:02:23.540Z"
+      "verifiedAt": "2026-12-24T00:25:56.600Z"
     },
     {
       "id": "vip-ru",
@@ -244,14 +244,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 20 December (base: The Kremlin).",
       "nextScheduledText": "Next: Reported schedule (19 December) — On December 21–22, Vladimir Putin will take part in an informal meeting of the CIS leaders and a meeting of the Supreme Eurasian Economic Council in St Petersburg",
       "sourceType": "News",
-      "sourceName": "Kyiv Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB0Z0FkdFlqNXRubkNtTGJMSndnWGFOcnVmcHlJTXV4ZHF3VXRyVGtIZWxRTzZfaVNWTDRZTEdzWURGQWhqLUZ6V2xMUQ?oc=5",
-      "headline": "Kremlin Says Putin Warned Trump His G20 Appearance Would Spark Tension",
-      "evidenceSummary": "Kyiv Post report (20 Dec): Kremlin Says Putin Warned Trump His G20 Appearance Would Spark Tension.",
+      "sourceName": "Anadolu Ajansı",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMzlJSFRyUEMzR3YwMFNpc051NnVyZ1BoWkVMMTFLdWFvWEZ1bHhmckd3ejJtSXNqSWdMSm51RDFvUGMyZnV1ZVNMQlZHcXVHaGpKRVJVN2dFeExCSWM4VkpZOE4yYk5odTAxd2FMb2ZQRnRNdm9aZmVBZHpIdHFpSEVldldyaDBfVTJmYzZRT1d5R25VVHFQdTFZSF82bFQtMXZYcjQ1UlBleXhnQ290Wlp1dGY1Q01UTWxUNnNxVGs?oc=5",
+      "headline": "Putin warned Trump of tensions over Russian leader's G20 participation, Kremlin says",
+      "evidenceSummary": "Anadolu Ajansı report (20 Dec): Putin warned Trump of tensions over Russian leader's G20 participation, Kremlin says.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-20T12:06:30.000Z",
-      "reportedAt": "2026-12-20T12:06:30.000Z",
-      "verifiedAt": "2026-12-23T19:02:23.576Z"
+      "confirmedAt": "2026-12-20T10:41:04.000Z",
+      "reportedAt": "2026-12-20T10:41:04.000Z",
+      "verifiedAt": "2026-12-24T00:25:56.643Z"
     },
     {
       "id": "vip-cn",
@@ -264,25 +264,25 @@
       "country": "China",
       "countryCode": "cn",
       "seatVenue": "Zhongnanhai",
-      "venueName": null,
+      "venueName": "Zhongnanhai",
       "cityCountry": "Beijing, China",
-      "displayLocation": "Beijing, China",
-      "locationName": "Beijing, China",
-      "locationPrecision": "city",
+      "displayLocation": "Zhongnanhai, Beijing, China",
+      "locationName": "Zhongnanhai, Beijing, China",
+      "locationPrecision": "seat_inferred",
       "locationMode": "verified_in_capital",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "lastSeenText": "Last seen returning to in Beijing, China on 17 December; city-level location (event time unspecified).",
+      "lat": 39.911,
+      "lon": 116.3806,
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 18 December (base: Zhongnanhai).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "驻斐济大使馆",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9VMHBZYWl3QUJub0YzTzZwMTdfUUZFSmlzUmlPY0IwUDh5clVhUVZLWnZlbDB6Yjl4aVhsYTFWOG12aWg0Sy1kU2JuNDB5cFhJM3BudWJIczhWMkZ6R2NsUEZSREl0MXZsYUR2cUJVblA5S1RvRGlrQVZR?oc=5",
-      "headline": "Xi Jinping Returns to Beijing after Attendance at the 21st G20 Summit",
-      "evidenceSummary": "驻斐济大使馆 release (17 Dec): Xi Jinping Returns to Beijing after Attendance at the 21st G20 Summit.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-17T07:33:00.000Z",
-      "reportedAt": "2026-12-17T07:33:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:23.585Z"
+      "sourceName": "中华人民共和国外交部",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Jek9weHhzN2YwcmdaM2VIWjJJQjFlU3hkc0VVOEpzaE9MWmc0YXpiMWo1WnlnTTV5bDlXWnNJTWg1bjdvS2lPbkxESzhwcHpkSUhNV1piOEdmT3hnbGhiTEItTHRFMHExQXh0M0ZFOVF4UjJTeGc?oc=5",
+      "headline": "Chinese Ambassador to The Gambia Xiao Yewen Delivers President Xi Jinping’s Congratulatory Message to President Adama Barrow on His Re-election_Ministry of Foreign Affairs of the People's Republic of China",
+      "evidenceSummary": "中华人民共和国外交部 release (18 Dec): Chinese Ambassador to The Gambia Xiao Yewen Delivers President Xi Jinping’s Congratulatory Message to President Adama Barrow on His Re-election_Ministry of Foreign Affairs of the People's Republic of China.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-18T10:24:00.000Z",
+      "reportedAt": "2026-12-18T10:24:00.000Z",
+      "verifiedAt": "2026-12-24T00:25:56.648Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:32:00.000Z",
       "reportedAt": "2026-12-22T09:32:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:23.592Z"
+      "verifiedAt": "2026-12-24T00:25:56.657Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T07:57:00.000Z",
       "reportedAt": "2026-12-23T07:57:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:23.595Z"
+      "verifiedAt": "2026-12-24T00:25:56.663Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:23.603Z",
-      "verifiedAt": "2026-12-23T19:02:23.603Z"
+      "reportedAt": "2026-12-24T00:25:56.670Z",
+      "verifiedAt": "2026-12-24T00:25:56.670Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T14:15:00.000Z",
       "reportedAt": "2026-12-23T14:15:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.101Z"
+      "verifiedAt": "2026-12-24T00:25:57.150Z"
     },
     {
       "id": "vip-au",
@@ -427,17 +427,17 @@
       "locationMode": "verified_in_capital",
       "lat": -35.3081,
       "lon": 149.1244,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Parliament House).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Parliament House).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Euronews.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaHREUUsyMVYzYmVnQ2xNRTdvUnhPeXhVQjRPb3hqODd6dW9nWm9EMnhhZjhuZlBwQlhESEg2SkJ6SUpEOFYtV2piU1pRbVFYendfVGVPX3Vidy1kdm5QMDFsQkZjeG9xQmJYdVhwbkwxdXc4dTZHMDctUGphdks3ejQtWW45NFZFU2hPR2FvTUd5bE1KeDEwNHVDV1VHYnBNMjgtd0F0M0g0cjZhc3ItWF84VmJFNEowTkFkTEFWVQ?oc=5",
-      "headline": "Video. Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'",
-      "evidenceSummary": "Euronews.com report (22 Dec): Video. Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'.",
+      "sourceName": "Yahoo News Canada",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc3JQZ2F1TDB3SXE4Ykt4T0pOSXEtTlA1RDVMTUFlZFRYZUhmX3d0YVoxa2czekJfdDV2Z2RPWVRPX0xRdDl1b2ZuMTlPTDhZUjFUT0I0NEl2TGpTeWoyYWlpWlN5Rm9iNmowUUJYRGlqNGlFZjFnT1pIcTVCZEl6UTFuQnBaWHJoOUE?oc=5",
+      "headline": "Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'",
+      "evidenceSummary": "Yahoo News Canada report (23 Dec): Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T09:01:20.000Z",
-      "reportedAt": "2026-12-22T09:01:20.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.106Z"
+      "confirmedAt": "2026-12-23T07:55:00.000Z",
+      "reportedAt": "2026-12-23T07:55:00.000Z",
+      "verifiedAt": "2026-12-24T00:25:57.180Z"
     },
     {
       "id": "vip-ua",
@@ -458,17 +458,17 @@
       "locationMode": "verified_in_capital",
       "lat": 50.4443,
       "lon": 30.529,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 21 December (base: Bankova Street (Presidential Office)).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: Bankova Street (Presidential Office)).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Офіційне інтернет-представництво Президента України",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOXRIY3ozYzZqXzN3NVZWOEUtdjdIODg2dDNGNk9LZFBoT1hrRmkzMWRmZVNCTWRZQmFURnZTNUh0bzJFYjhzR0ljU3RuTkFRckxTeGxORVN5TnFxQVA2cC1PNzg1aGoyMzZ0bVVYbF9ydmxnMXpYUGxMa0x3dHEtMmxnLTJ6bHRxVXNzZGU1UWI1b2VqMGZaam5vdUxHT3lxbHBnR0hPOA?oc=5",
-      "headline": "Volodymyr Zelenskyy and Mark Rutte Discussed Diplomatic Efforts and Strengthening Ukraine’s Air Defense - Офіційне інтернет-представництво Президента України",
-      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (21 Dec): Volodymyr Zelenskyy and Mark Rutte Discussed Diplomatic Efforts and Strengthening Ukraine’s Air Defense - Офіційне інтернет-представництво Президента України.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdGZ6SHc2d1ZQOWNHUV96d01zWWsxS3dSTzhMQUM1VjZ6RWVtQldVU2k3MXc2Q3VaVmVVS09iUnpVSzNjSC1IQWN1MmJDdnlDcExhdXZmY0RyTGJaS0YwTVhzLU9vV3ZvSTY2ZU5ZTVJEQWRGTndCOEdUeERndG9iVXNpeF81RERMNTl0a1NVYzJfRGo3dmFqZ21vcE90a01XSU1lbDJaQQ?oc=5",
+      "headline": "Volodymyr Zelenskyy Spoke with Pope Leo XIV — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
+      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (23 Dec): Volodymyr Zelenskyy Spoke with Pope Leo XIV — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-21T19:34:00.000Z",
-      "reportedAt": "2026-12-21T19:34:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.127Z"
+      "confirmedAt": "2026-12-23T18:11:00.000Z",
+      "reportedAt": "2026-12-23T18:11:00.000Z",
+      "verifiedAt": "2026-12-24T00:25:57.199Z"
     },
     {
       "id": "vip-il",
@@ -489,17 +489,17 @@
       "locationMode": "verified_in_capital",
       "lat": 31.7784,
       "lon": 35.2034,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: Prime Minister’s Office).",
-      "nextScheduledText": "Next: Reported schedule (22 December) — New Israeli PM Gadi Eisenkot to meet Donald Trump for first time on Tuesday",
-      "sourceType": "Official",
-      "sourceName": "Embassies.gov.il",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVVpCbzVsWXU2dGwyejRidTlFcnNWUnFZV3prb1NJS1VOM3Zyd001dEFxbzlZcWhDc1dadGF0d2t0dUp2VjlXWmpjQldtYzctOE1DRExNaE5zbWZtU3JRb3RQMUYtTDBzSTlySjNvSlFDb2ZtbGJMSjFGSjhkQXFTdEVodnROaUYzS0RtcldFNTR1WXpJZjNlVkYwR2UtdkM2eS1VM0paQUM?oc=5",
-      "headline": "Prime Minister Gadi Eisenkot departs for a meeting with U.S. President Donald Trump",
-      "evidenceSummary": "Embassies.gov.il release (23 Dec): Prime Minister Gadi Eisenkot departs for a meeting with U.S. President Donald Trump.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Prime Minister’s Office).",
+      "nextScheduledText": "Next: Reported schedule (23 December) — Trump meets new Israeli PM Eisenkot for the first time to discuss Middle East security",
+      "sourceType": "News",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRTdWNGhJYjFkZnRHUm9LUldfY2Q3QlZMajlkUmZoRnNudHJJWGI1eEt1QUZXOTdOMzFsVHZ3ZTcyVmlub3BHS05UcGxvczZwNVlGc09LQi1jT0JaaTI5ejZfS2RfUWd2NzJYVEQtRktBckhuZEI2SW5yUVFSLTdBbmttamRNUnhC?oc=5",
+      "headline": "Trump, After Meeting With Israel’s Eisenkot, Warns Iran to ‘Behave’",
+      "evidenceSummary": "The New York Times report (23 Dec): Trump, After Meeting With Israel’s Eisenkot, Warns Iran to ‘Behave’.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T07:25:31.000Z",
-      "reportedAt": "2026-12-23T07:25:31.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.181Z"
+      "confirmedAt": "2026-12-23T13:32:00.000Z",
+      "reportedAt": "2026-12-23T13:32:00.000Z",
+      "verifiedAt": "2026-12-24T00:25:57.202Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:24.191Z",
-      "verifiedAt": "2026-12-23T19:02:24.191Z"
+      "reportedAt": "2026-12-24T00:25:57.210Z",
+      "verifiedAt": "2026-12-24T00:25:57.210Z"
     },
     {
       "id": "vip-ae",
@@ -560,8 +560,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:24.261Z",
-      "verifiedAt": "2026-12-23T19:02:24.261Z"
+      "reportedAt": "2026-12-24T00:25:57.322Z",
+      "verifiedAt": "2026-12-24T00:25:57.322Z"
     },
     {
       "id": "vip-ir",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:24.639Z",
-      "verifiedAt": "2026-12-23T19:02:24.639Z"
+      "reportedAt": "2026-12-24T00:25:57.663Z",
+      "verifiedAt": "2026-12-24T00:25:57.663Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T09:30:45.000Z",
       "reportedAt": "2026-12-21T09:30:45.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.642Z"
+      "verifiedAt": "2026-12-24T00:25:57.685Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:24.677Z",
-      "verifiedAt": "2026-12-23T19:02:24.677Z"
+      "reportedAt": "2026-12-24T00:25:57.738Z",
+      "verifiedAt": "2026-12-24T00:25:57.738Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T18:20:00.000Z",
       "reportedAt": "2026-12-21T18:20:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.690Z"
+      "verifiedAt": "2026-12-24T00:25:57.746Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T14:18:50.000Z",
       "reportedAt": "2026-12-23T14:18:50.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.787Z"
+      "verifiedAt": "2026-12-24T00:25:57.786Z"
     },
     {
       "id": "vip-cl",
@@ -747,7 +747,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T13:17:14.000Z",
       "reportedAt": "2026-12-18T13:17:14.000Z",
-      "verifiedAt": "2026-12-23T19:02:24.851Z"
+      "verifiedAt": "2026-12-24T00:25:57.934Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:25.076Z",
-      "verifiedAt": "2026-12-23T19:02:25.076Z"
+      "reportedAt": "2026-12-24T00:25:58.151Z",
+      "verifiedAt": "2026-12-24T00:25:58.151Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-19T12:00:00.000Z",
       "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.163Z"
+      "verifiedAt": "2026-12-24T00:25:58.172Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:17:33.000Z",
       "reportedAt": "2026-12-23T18:17:33.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.208Z"
+      "verifiedAt": "2026-12-24T00:25:58.207Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.243Z"
+      "verifiedAt": "2026-12-24T00:25:58.264Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:25.265Z",
-      "verifiedAt": "2026-12-23T19:02:25.265Z"
+      "reportedAt": "2026-12-24T00:25:58.293Z",
+      "verifiedAt": "2026-12-24T00:25:58.293Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-17T08:00:00.000Z",
       "reportedAt": "2026-12-17T08:00:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.300Z"
+      "verifiedAt": "2026-12-24T00:25:58.316Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T01:53:52.000Z",
       "reportedAt": "2026-12-18T01:53:52.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.533Z"
+      "verifiedAt": "2026-12-24T00:25:58.601Z"
     },
     {
       "id": "vip-id",
@@ -985,17 +985,17 @@
       "locationMode": "verified_in_capital",
       "lat": -6.1702,
       "lon": 106.824,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Merdeka Palace).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Merdeka Palace).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Jakarta Globe",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQczRYSXdVTUtXV1dmRFNoOG53WkR1dXhvUm1LQTUwRHQyaVlCcG51N21rSl9CbUx1R1p3cFE0QXRwVVB2QnBWbEJkQjc1X2RvMVZrWC05ZVZMa0k3Qnd2WkNOaWZXMVF6b1d4aExlYkpuR1RxU1pzWDlpUmc4aU9vaHJhX0hkbG9vWHdoMlUyX2o5XzA?oc=5",
-      "headline": "Prabowo Defends Retaining Jokowi-Era Ministers in His Cabinet",
-      "evidenceSummary": "Jakarta Globe report (23 Dec): Prabowo Defends Retaining Jokowi-Era Ministers in His Cabinet.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNUZ1aDNtb0pzVTFhejkzRUlfTGd4bEJnU29qbmhTRkZkckVEaTNOLTg3Qm1vc1AwV3hlUHNma2lpdk5fcUFCLUFidVlscTZGbDNyTHAyc2VpTzNjWjZheFpFWXJzdVNVQUFYNWFyUDRqQTRsRnhZLUc1NkpPd1pxN1RnT29rZjFtOHd2aTZCUVE2Q2JXOG03Umgxb1JoYWJrZFE?oc=5",
+      "headline": "Prabowo Says He Turned Down $1 Billion Bribe in First Month as President",
+      "evidenceSummary": "Jakarta Globe report (22 Dec): Prabowo Says He Turned Down $1 Billion Bribe in First Month as President.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-23T16:52:00.000Z",
-      "reportedAt": "2026-12-23T16:52:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.651Z"
+      "confirmedAt": "2026-12-22T15:44:00.000Z",
+      "reportedAt": "2026-12-22T15:44:00.000Z",
+      "verifiedAt": "2026-12-24T00:25:58.687Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:25.709Z",
-      "verifiedAt": "2026-12-23T19:02:25.709Z"
+      "reportedAt": "2026-12-24T00:25:58.691Z",
+      "verifiedAt": "2026-12-24T00:25:58.691Z"
     },
     {
       "id": "vip-my",
@@ -1054,10 +1054,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNazJ3UmZmUWxRZVlMYzFEWHNpVl85b0xaQi1Td01fblBpSUVqMGNBc21WSHQ1R1ZYcHdlZE1wQkdNdFY3UkRIbGktZGplZ3ZSNHJiY09OVmVheENfYVpGTEtmdTlGMUFnTThael80R25iM1V6ellsMWFRTVlHbm5EendnUFJIRktSRGQ2ZDdlelBNTzZuZ2VyY0F3SXlOUjdSWEJzV1RlWmN0NW82ZlHSAbMBQVVfeXFMTW0xaHd2M2FpcGI2bEFZSVpOUzZlUkdfclFiYlp4Zjg3blZ1N2xVSFZ6c1U3bU5GYzRDUl9HT2Q5eElzZnlaX2ZRdnAtcFJGYmVQMWZ0N196YzJ1UWNVMFA0aGdyZXI3Mkl6QzIwS3pMV0xVOGtLcm5MM1phbkx3YzJETjViYkRZZ05KLWRQcDlFenM1dGVBTDkzQktueDZYMndMYkdrcHVaWG4yUmQzNlFKdVk?oc=5",
       "headline": "Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’",
       "evidenceSummary": "Al Jazeera report (21 Dec): Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.714Z"
+      "verifiedAt": "2026-12-24T00:25:58.699Z"
     },
     {
       "id": "vip-sg",
@@ -1074,21 +1074,21 @@
       "cityCountry": "Singapore",
       "displayLocation": "The Istana, Singapore",
       "locationName": "The Istana, Singapore",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 1.3521,
       "lon": 103.8198,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 17 December (base: The Istana).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "pmo.gov.sg",
-      "sourceUrl": "https://www.pmo.gov.sg/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "Official",
+      "sourceName": "Prime Minister of Canada",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObjFvY0Q5UVhzWDRlRlgwOTg2aUJFcDdFR20yN01NU2ZRQmdzckktb2kxaWFMVG9yLXFmemhIVFFTM1BCVzJpa0FlME1oMTdrZWNpcnZsTWVyemVDUU1FUzZnWHNhYmN6WkgtalF2MWJRN2pOVVFFYW1mYUIwQWROT0hmT3N5WXNiYzE2TGY3dldFQ004S3RFNmlic1NyMlJzRFlUQnZRWUtvUUdGb2ZIekpMQjVUQQ?oc=5",
+      "headline": "Prime Minister Carney meets with Prime Minister of Singapore Lawrence Wong",
+      "evidenceSummary": "Prime Minister of Canada release (17 Dec): Prime Minister Carney meets with Prime Minister of Singapore Lawrence Wong.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:25.738Z",
-      "verifiedAt": "2026-12-23T19:02:25.738Z"
+      "confirmedAt": "2026-12-17T01:49:12.000Z",
+      "reportedAt": "2026-12-17T01:49:12.000Z",
+      "verifiedAt": "2026-12-24T00:25:58.740Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T04:23:41.000Z",
       "reportedAt": "2026-12-18T04:23:41.000Z",
-      "verifiedAt": "2026-12-23T19:02:25.788Z"
+      "verifiedAt": "2026-12-24T00:25:58.798Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T22:13:00.000Z",
       "reportedAt": "2026-12-21T22:13:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:26.088Z"
+      "verifiedAt": "2026-12-24T00:25:59.046Z"
     },
     {
       "id": "vip-pk",
@@ -1180,8 +1180,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:26.099Z",
-      "verifiedAt": "2026-12-23T19:02:26.099Z"
+      "reportedAt": "2026-12-24T00:25:59.090Z",
+      "verifiedAt": "2026-12-24T00:25:59.090Z"
     },
     {
       "id": "vip-bd",
@@ -1212,7 +1212,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T06:30:01.000Z",
       "reportedAt": "2026-12-23T06:30:01.000Z",
-      "verifiedAt": "2026-12-23T19:02:26.148Z"
+      "verifiedAt": "2026-12-24T00:25:59.198Z"
     }
   ]
 }

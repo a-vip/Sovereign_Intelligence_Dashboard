@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T19:02:28.668Z",
+  "updatedAt": "2026-12-24T00:26:01.990Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 13,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T05:29:42.000Z",
       "reportedAt": "2026-12-21T05:29:42.000Z",
-      "verifiedAt": "2026-12-23T19:02:26.631Z"
+      "verifiedAt": "2026-12-24T00:25:59.697Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T18:04:00.000Z",
       "reportedAt": "2026-12-18T18:04:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:26.632Z"
+      "verifiedAt": "2026-12-24T00:25:59.698Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T22:50:00.000Z",
       "reportedAt": "2026-12-22T22:50:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:26.632Z"
+      "verifiedAt": "2026-12-24T00:25:59.698Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T02:38:00.000Z",
       "reportedAt": "2026-12-18T02:38:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:26.632Z"
+      "verifiedAt": "2026-12-24T00:25:59.698Z"
     },
     {
       "id": "tech-hassabis",
@@ -158,7 +158,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T08:00:00.000Z",
       "reportedAt": "2026-12-18T08:00:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:26.633Z"
+      "verifiedAt": "2026-12-24T00:25:59.698Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:26.633Z",
-      "verifiedAt": "2026-12-23T19:02:26.633Z"
+      "reportedAt": "2026-12-24T00:25:59.698Z",
+      "verifiedAt": "2026-12-24T00:25:59.698Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZVpoOUdiX252N3JzZkxyNUlFc3l3N2J5Tk5mblJFUk52cW9XcnRLWEdzbnkyU0U5YUxySUdUdXdqMGNLRVBTRWhiT2RqNk9wMFhTYXpfekxneHB4YTNGMnBodTgzUDhSN3RidC10TnhVTWVPRjhlclRMMTY1N3ljZ1ZSM2pZMXBKNkVodEVpcUVQRlg3b3l3?oc=5",
-      "headline": "Jamie Dimon Compared AI Labs to Arsonists — Now Microsoft’s Satya Nadella Warns of a ‘Permanent Tax on the World’",
-      "evidenceSummary": "Yahoo Finance report (21 Dec): Jamie Dimon Compared AI Labs to Arsonists — Now Microsoft’s Satya Nadella Warns of a ‘Permanent Tax on the World’.",
+      "sourceName": "Hindustan Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOYktSMGJCaUJxVndJSUdkMHluY3BzbDY0S011dFBrdEZtZ2Iyb1diYjZqRnJjbllLZGU3b2cyekpaNGJqWGJGMzVXYUdUWUZXV0NuTTZ2Mi1UNG4tQkswUG9PczNUUWJZS25fMWRuUFUyc1hudXdOT3FqWmN3a21FZWpqd05vUGIyVk9CMDBnZjkxYnlJWHR1VU1kdVlVaGxHRkNRLXlFWkxyM0psR3haTEpVU0ZBT0Z6ODN6WlNKSEdqbl9NWGlUWXhBWjRuQjF0cVNrSlBqN0pkaFRkSVk3Q0ozZm8yTGpmeUZMT3o3al9zMzdfQXU2Qng5eXpHbUxCSUNWSGZLMEhPTzVnWmpQTlZaZ9IBmAJBVV95cUxOTEtnSXBoUnVnX0kzbTBlZXhSemwzczh3LTdOTE0xUzloRzcwZEhiZDZ5d0NHREJ2V1d2ZVlOWFRsbTFXakhEaVY2MmdYQkRWZWM2WkZURFVyUHNublZ6b0N4aFFvWXNwVkJTTEpWZjRKd09QSlNUZEhadTg3OHRoOE1vZWg3OXRkTDhXWUh1TXR6NGhFbk12d3BjY2steTBsM19hRUJtOXdyQ3BkcF9ZQkRQN2FmOUJ2cGxSYmxHZ2pHTEdqb2ZhcWFlV2J2dmdRcWJzQnowZjdXWFRzNXlBVGJULTZlN2pwVkxGa0dCX0JvS2FpY092WmV0SVBDVnFKS29lbnl4SWxlU3lPRURGcnlCam9zcmtt?oc=5",
+      "headline": "Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times",
+      "evidenceSummary": "Hindustan Times report (22 Dec): Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-21T04:13:00.000Z",
-      "reportedAt": "2026-12-21T04:13:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:27.017Z"
+      "confirmedAt": "2026-12-22T10:02:30.000Z",
+      "reportedAt": "2026-12-22T10:02:30.000Z",
+      "verifiedAt": "2026-12-24T00:26:00.069Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:27.121Z"
+      "verifiedAt": "2026-12-24T00:26:00.154Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:27.172Z",
-      "verifiedAt": "2026-12-23T19:02:27.172Z"
+      "reportedAt": "2026-12-24T00:26:00.224Z",
+      "verifiedAt": "2026-12-24T00:26:00.224Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:27.179Z",
-      "verifiedAt": "2026-12-23T19:02:27.179Z"
+      "reportedAt": "2026-12-24T00:26:00.241Z",
+      "verifiedAt": "2026-12-24T00:26:00.241Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:27.187Z",
-      "verifiedAt": "2026-12-23T19:02:27.187Z"
+      "reportedAt": "2026-12-24T00:26:00.285Z",
+      "verifiedAt": "2026-12-24T00:26:00.285Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T15:51:00.000Z",
       "reportedAt": "2026-12-21T15:51:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:27.237Z"
+      "verifiedAt": "2026-12-24T00:26:00.319Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:27.493Z",
-      "verifiedAt": "2026-12-23T19:02:27.493Z"
+      "reportedAt": "2026-12-24T00:26:00.579Z",
+      "verifiedAt": "2026-12-24T00:26:00.579Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:27.605Z",
-      "verifiedAt": "2026-12-23T19:02:27.605Z"
+      "reportedAt": "2026-12-24T00:26:00.668Z",
+      "verifiedAt": "2026-12-24T00:26:00.668Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-23T19:02:27.682Z"
+      "verifiedAt": "2026-12-24T00:26:00.747Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T06:00:07.000Z",
       "reportedAt": "2026-12-18T06:00:07.000Z",
-      "verifiedAt": "2026-12-23T19:02:27.694Z"
+      "verifiedAt": "2026-12-24T00:26:00.751Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:27.736Z",
-      "verifiedAt": "2026-12-23T19:02:27.736Z"
+      "reportedAt": "2026-12-24T00:26:00.804Z",
+      "verifiedAt": "2026-12-24T00:26:00.804Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T10:12:32.000Z",
       "reportedAt": "2026-12-23T10:12:32.000Z",
-      "verifiedAt": "2026-12-23T19:02:27.766Z"
+      "verifiedAt": "2026-12-24T00:26:00.909Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:27.939Z",
-      "verifiedAt": "2026-12-23T19:02:27.939Z"
+      "reportedAt": "2026-12-24T00:26:00.982Z",
+      "verifiedAt": "2026-12-24T00:26:00.982Z"
     },
     {
       "id": "tech-ccwei",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-17T12:00:00.000Z",
       "reportedAt": "2026-12-17T12:00:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:28.055Z"
+      "verifiedAt": "2026-12-24T00:26:01.071Z"
     },
     {
       "id": "tech-fouquet",
@@ -644,17 +644,17 @@
       "locationMode": "verified_in_capital",
       "lat": 51.406,
       "lon": 5.4125,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: ASML Veldhoven Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance Singapore",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORlRSaHYxNW5GNU83aThidmpVUnNneFl2MXBmVlVRUm5VY3R5eDViSmlCS3J2Y0hOQjVkY3p5RGxTcHdld25LOHlIcGxsSENWNlozSmpQSmN3SlZDdnRia09YUXV0OWlpc1V6T3ZKdGt3aFJTSjF2QTBGeHBNcWtZbkJHMURoZUYwZlE?oc=5",
-      "headline": "ASML sends blunt warning as Congress targets its China business",
-      "evidenceSummary": "Yahoo Finance Singapore report (23 Dec): ASML sends blunt warning as Congress targets its China business.",
+      "sourceName": "Tom's Hardware",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNR1ZmMTEtSXFCdEkwMkpHY3FpVGlkcEVLY25zN0hZXy1ySC1jZmV5dXVyYTdWYUF5N0VwVEdvSGVlX0UtWTQyWFVKUzVqb3NBenhZaGZ2WC1BOEFFTnRNazZfN29zX3A1cFRHcGtyVnFFZi1JbWh6cDJMY3FtLVdqSWZGdjFJYW1YMHM5Rk9qdkRUZS1HN0pFN2pYU3ZYVUp0bWYzQmIzNXJ5N1p2Qjl3TV9CeDBuYlZvR1pvdnl3OHMtdU05SUh2WUZBd1VvTTNRZVZ0ZTcwUS0wX1ExYy1pREhsUlJJSFpjSzBlcFphU2daSDJLbFZhbHd0T2V0VjhBUXZiM2g0QUxuRWhJX0JLMkVPYUU3WGotanln?oc=5",
+      "headline": "ASML and EU condemn new US bans on chipmaking equipment for China — warn servicing curbs could worsen chip shortages and put IP at risk",
+      "evidenceSummary": "Tom's Hardware report (22 Dec): ASML and EU condemn new US bans on chipmaking equipment for China — warn servicing curbs could worsen chip shortages and put IP at risk.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T15:37:00.000Z",
-      "reportedAt": "2026-12-23T15:37:00.000Z",
-      "verifiedAt": "2026-12-23T19:02:28.097Z"
+      "confirmedAt": "2026-12-22T13:20:00.000Z",
+      "reportedAt": "2026-12-22T13:20:00.000Z",
+      "verifiedAt": "2026-12-24T00:26:01.108Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:28.111Z",
-      "verifiedAt": "2026-12-23T19:02:28.111Z"
+      "reportedAt": "2026-12-24T00:26:01.179Z",
+      "verifiedAt": "2026-12-24T00:26:01.179Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:28.226Z",
-      "verifiedAt": "2026-12-23T19:02:28.226Z"
+      "reportedAt": "2026-12-24T00:26:01.271Z",
+      "verifiedAt": "2026-12-24T00:26:01.271Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:28.246Z",
-      "verifiedAt": "2026-12-23T19:02:28.246Z"
+      "reportedAt": "2026-12-24T00:26:01.410Z",
+      "verifiedAt": "2026-12-24T00:26:01.410Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-23T19:02:28.246Z",
-      "verifiedAt": "2026-12-23T19:02:28.246Z"
+      "reportedAt": "2026-12-24T00:26:01.422Z",
+      "verifiedAt": "2026-12-24T00:26:01.422Z"
     }
   ]
 }
