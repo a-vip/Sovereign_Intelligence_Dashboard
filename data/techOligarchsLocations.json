@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T00:26:01.990Z",
+  "updatedAt": "2026-12-24T11:33:19.727Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 13,
@@ -31,10 +31,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVmszaElxUG1CNlBOMko4YVZpRXZwSFFzOU1RT05pQV9KNUNhREdPQWNIVkFjajl5WC1HWkRSbW9mWmJ2Y3J1TDE1NGMwc3VLU1ZHUmtEV1I4WTBpeDVQSzdGSGpEYndoSnZxY0llTXJ5UUZzVHhSTE9YbmNQSHNjTXZzajU1Tlk3alhBeg?oc=5",
       "headline": "Sam altman should step down alongside his cfo",
       "evidenceSummary": "OpenAI Developer Community release (21 Dec): Sam altman should step down alongside his cfo.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-21T05:29:42.000Z",
       "reportedAt": "2026-12-21T05:29:42.000Z",
-      "verifiedAt": "2026-12-24T00:25:59.697Z"
+      "verifiedAt": "2026-12-24T11:33:17.823Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T18:04:00.000Z",
       "reportedAt": "2026-12-18T18:04:00.000Z",
-      "verifiedAt": "2026-12-24T00:25:59.698Z"
+      "verifiedAt": "2026-12-24T11:33:17.824Z"
     },
     {
       "id": "tech-huang",
@@ -86,17 +86,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.3708,
       "lon": -122.0375,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: NVIDIA Voyager Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: NVIDIA Voyager Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Semafor",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9tT2NhZDNaQmNWRXQ4QUxhREVZM3h3dUNXVnc5RVhXZUxhMmI0ekZZUkk5N1hlcjAtV0x5YUQ5WVNHMTliMXZjZFJjSElmYzktM0hBOXUzWUd2WWh5OURpWXliNzNhV2R4cl9ORElVcFVaM0FKS2RfTTlDM3RkSzA?oc=5",
-      "headline": "Jensen Huang breaks silence, addresses succession plan",
-      "evidenceSummary": "Semafor report (22 Dec): Jensen Huang breaks silence, addresses succession plan.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQT0x5RnItenZ6dFVHTFBnblUzNFpjd3RBNEotN2NNYjNWbUdFZ1J4NFZ3NFg1dUV3V3RBMHZLQjFjc2VzaDJTMHZMQjA5WDI2U0lXTFVVME9IdVlQLUlYcFY3VEpiZ19ya2FOWlgzeUVtc3dXcUJaZ1A5b1MtMjUxOXQ1eDVQV002OGpGRFJXazFkenBvV0hQbGVqUQ?oc=5",
+      "headline": "PwC boss downed whiskey with Jensen Huang, appeared to slur during speech — sparking concern over Nvidia auditing process",
+      "evidenceSummary": "Yahoo Finance report (23 Dec): PwC boss downed whiskey with Jensen Huang, appeared to slur during speech — sparking concern over Nvidia auditing process.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T22:50:00.000Z",
-      "reportedAt": "2026-12-22T22:50:00.000Z",
-      "verifiedAt": "2026-12-24T00:25:59.698Z"
+      "confirmedAt": "2026-12-23T17:54:10.000Z",
+      "reportedAt": "2026-12-23T17:54:10.000Z",
+      "verifiedAt": "2026-12-24T11:33:17.824Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T02:38:00.000Z",
       "reportedAt": "2026-12-18T02:38:00.000Z",
-      "verifiedAt": "2026-12-24T00:25:59.698Z"
+      "verifiedAt": "2026-12-24T11:33:17.824Z"
     },
     {
       "id": "tech-hassabis",
@@ -158,7 +158,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T08:00:00.000Z",
       "reportedAt": "2026-12-18T08:00:00.000Z",
-      "verifiedAt": "2026-12-24T00:25:59.698Z"
+      "verifiedAt": "2026-12-24T11:33:17.825Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:25:59.698Z",
-      "verifiedAt": "2026-12-24T00:25:59.698Z"
+      "reportedAt": "2026-12-24T11:33:17.825Z",
+      "verifiedAt": "2026-12-24T11:33:17.825Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T10:02:30.000Z",
       "reportedAt": "2026-12-22T10:02:30.000Z",
-      "verifiedAt": "2026-12-24T00:26:00.069Z"
+      "verifiedAt": "2026-12-24T11:33:18.211Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-24T00:26:00.154Z"
+      "verifiedAt": "2026-12-24T11:33:18.234Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:00.224Z",
-      "verifiedAt": "2026-12-24T00:26:00.224Z"
+      "reportedAt": "2026-12-24T11:33:18.311Z",
+      "verifiedAt": "2026-12-24T11:33:18.311Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:00.241Z",
-      "verifiedAt": "2026-12-24T00:26:00.241Z"
+      "reportedAt": "2026-12-24T11:33:18.322Z",
+      "verifiedAt": "2026-12-24T11:33:18.322Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:00.285Z",
-      "verifiedAt": "2026-12-24T00:26:00.285Z"
+      "reportedAt": "2026-12-24T11:33:18.342Z",
+      "verifiedAt": "2026-12-24T11:33:18.342Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T15:51:00.000Z",
       "reportedAt": "2026-12-21T15:51:00.000Z",
-      "verifiedAt": "2026-12-24T00:26:00.319Z"
+      "verifiedAt": "2026-12-24T11:33:18.389Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:00.579Z",
-      "verifiedAt": "2026-12-24T00:26:00.579Z"
+      "reportedAt": "2026-12-24T11:33:18.673Z",
+      "verifiedAt": "2026-12-24T11:33:18.673Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:00.668Z",
-      "verifiedAt": "2026-12-24T00:26:00.668Z"
+      "reportedAt": "2026-12-24T11:33:18.755Z",
+      "verifiedAt": "2026-12-24T11:33:18.755Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-24T00:26:00.747Z"
+      "verifiedAt": "2026-12-24T11:33:18.780Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T06:00:07.000Z",
       "reportedAt": "2026-12-18T06:00:07.000Z",
-      "verifiedAt": "2026-12-24T00:26:00.751Z"
+      "verifiedAt": "2026-12-24T11:33:18.783Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:00.804Z",
-      "verifiedAt": "2026-12-24T00:26:00.804Z"
+      "reportedAt": "2026-12-24T11:33:18.792Z",
+      "verifiedAt": "2026-12-24T11:33:18.792Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T10:12:32.000Z",
       "reportedAt": "2026-12-23T10:12:32.000Z",
-      "verifiedAt": "2026-12-24T00:26:00.909Z"
+      "verifiedAt": "2026-12-24T11:33:18.867Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:00.982Z",
-      "verifiedAt": "2026-12-24T00:26:00.982Z"
+      "reportedAt": "2026-12-24T11:33:19.052Z",
+      "verifiedAt": "2026-12-24T11:33:19.052Z"
     },
     {
       "id": "tech-ccwei",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-17T12:00:00.000Z",
       "reportedAt": "2026-12-17T12:00:00.000Z",
-      "verifiedAt": "2026-12-24T00:26:01.071Z"
+      "verifiedAt": "2026-12-24T11:33:19.134Z"
     },
     {
       "id": "tech-fouquet",
@@ -644,17 +644,17 @@
       "locationMode": "verified_in_capital",
       "lat": 51.406,
       "lon": 5.4125,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: ASML Veldhoven Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Tom's Hardware",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNR1ZmMTEtSXFCdEkwMkpHY3FpVGlkcEVLY25zN0hZXy1ySC1jZmV5dXVyYTdWYUF5N0VwVEdvSGVlX0UtWTQyWFVKUzVqb3NBenhZaGZ2WC1BOEFFTnRNazZfN29zX3A1cFRHcGtyVnFFZi1JbWh6cDJMY3FtLVdqSWZGdjFJYW1YMHM5Rk9qdkRUZS1HN0pFN2pYU3ZYVUp0bWYzQmIzNXJ5N1p2Qjl3TV9CeDBuYlZvR1pvdnl3OHMtdU05SUh2WUZBd1VvTTNRZVZ0ZTcwUS0wX1ExYy1pREhsUlJJSFpjSzBlcFphU2daSDJLbFZhbHd0T2V0VjhBUXZiM2g0QUxuRWhJX0JLMkVPYUU3WGotanln?oc=5",
-      "headline": "ASML and EU condemn new US bans on chipmaking equipment for China — warn servicing curbs could worsen chip shortages and put IP at risk",
-      "evidenceSummary": "Tom's Hardware report (22 Dec): ASML and EU condemn new US bans on chipmaking equipment for China — warn servicing curbs could worsen chip shortages and put IP at risk.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdEdvUVlFYURIS3pXdV9DaVFEMTlOdktFODZPbEluTGhCR2dLUnRLTUlrSWU1aU1za0s1am91SmdmcHFQMElEcUltaGxLMVBhU0dpQVRnVkQtaDZBZldRNHdfblBxZnFFbC1ycU02djY2OGxzSnZad0xBYXVndTV2WVVFU0FTN3FNY3plc1BOU0tocHc5VThrNV9Vby1FeDZ1?oc=5",
+      "headline": "ASML Holding (NasdaqGS:ASML) After Congress Passed China AI Chip Export Curbs",
+      "evidenceSummary": "Yahoo Finance report (24 Dec): ASML Holding (NasdaqGS:ASML) After Congress Passed China AI Chip Export Curbs.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T13:20:00.000Z",
-      "reportedAt": "2026-12-22T13:20:00.000Z",
-      "verifiedAt": "2026-12-24T00:26:01.108Z"
+      "confirmedAt": "2026-12-24T10:09:48.000Z",
+      "reportedAt": "2026-12-24T10:09:48.000Z",
+      "verifiedAt": "2026-12-24T11:33:19.164Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:01.179Z",
-      "verifiedAt": "2026-12-24T00:26:01.179Z"
+      "reportedAt": "2026-12-24T11:33:19.174Z",
+      "verifiedAt": "2026-12-24T11:33:19.174Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:01.271Z",
-      "verifiedAt": "2026-12-24T00:26:01.271Z"
+      "reportedAt": "2026-12-24T11:33:19.282Z",
+      "verifiedAt": "2026-12-24T11:33:19.282Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:01.410Z",
-      "verifiedAt": "2026-12-24T00:26:01.410Z"
+      "reportedAt": "2026-12-24T11:33:19.319Z",
+      "verifiedAt": "2026-12-24T11:33:19.319Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T00:26:01.422Z",
-      "verifiedAt": "2026-12-24T00:26:01.422Z"
+      "reportedAt": "2026-12-24T11:33:19.386Z",
+      "verifiedAt": "2026-12-24T11:33:19.386Z"
     }
   ]
 }
