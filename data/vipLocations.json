@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-24T11:33:19.727Z",
+  "updatedAt": "2026-12-24T18:48:37.206Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 28,
+  "confirmedCount": 29,
   "verifiedTravelCount": 1,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T22:11:40.000Z",
       "reportedAt": "2026-12-23T22:11:40.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.113Z"
+      "verifiedAt": "2026-12-24T18:48:31.557Z"
     },
     {
       "id": "vip-uk",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 51.5034,
       "lon": -0.1276,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: 10 Downing Street).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: 10 Downing Street).",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Bloomberg.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOU2Z2Q0VqbXQ0TUw0YlZiNXh1Qi1wckJ0M3NVdF8tVERhRF9vaFU1RnZEaEFHSkc3UE5qVmlBYnctaElQWjBZQTFaT2NHZ3paUkRhZF85MnR1OE5lOFBwWlBZYU5DeGpabjVIcndIZlRJWk1RbXlLSTdONGtaU2h6Yk5OMGloTUpaUjJkRWRkbVF5WFV2cTVzU3ljRV9GRFZDVC14elJjMEc4R01iUGYxWldCTDQ?oc=5",
-      "headline": "Andy Burnham Says Restricting Smartphones for Kids Will Help Parents",
-      "evidenceSummary": "Bloomberg.com report (22 Dec): Andy Burnham Says Restricting Smartphones for Kids Will Help Parents.",
+      "sourceType": "Official",
+      "sourceName": "GOV.UK",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE92LVpPazBXZ3I2MTJtbE93eVNSclRaOHdYb25qaFd3b2lyVi1qTVp1TUtrSWtMcC1aTW1BZDZ2YXhBWkk1NFk0bTRMVE5aWE5LcE5jX3p3YU5aZWVuVFVfU1A1VXc2ZzRmYWJKZW9RT0RmTDJ5bVZzSUlleGhOOTg?oc=5",
+      "headline": "PM Andy Burnham's Christmas Message 2026",
+      "evidenceSummary": "GOV.UK release (24 Dec): PM Andy Burnham's Christmas Message 2026.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T11:55:57.000Z",
-      "reportedAt": "2026-12-22T11:55:57.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.167Z"
+      "confirmedAt": "2026-12-24T00:04:58.000Z",
+      "reportedAt": "2026-12-24T00:04:58.000Z",
+      "verifiedAt": "2026-12-24T18:48:31.594Z"
     },
     {
       "id": "vip-fr",
@@ -87,7 +87,7 @@
       "lat": 48.8566,
       "lon": 2.3522,
       "lastSeenText": "Last seen at Élysée Palace on 22 December; event time unspecified.",
-      "nextScheduledText": "Next: Reported schedule (21 December) — Macron to visit French UN peacekeepers in Lebanon: sources",
+      "nextScheduledText": "Next: Reported schedule (21 December) — France’s Macron to visit peacekeepers as tension rises in Lebanon",
       "sourceType": "News",
       "sourceName": "France 24",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaHdDZFRGbG1mTHk4ejIwQloxM0RmU3MxbnNPRHZId09FYkRxeElFQUNNYUFoVGZ6bEJHQnVmT2RlemFHcXdSLXpPaFczaWlKdktmM3FaMDdnTWVqSUtLellXMm1mMktrcENkb2tTOXBqSW9iRGdVZFB5OXdrX2lEWQ?oc=5",
@@ -96,7 +96,7 @@
       "confidence": "High",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.171Z"
+      "verifiedAt": "2026-12-24T18:48:31.597Z"
     },
     {
       "id": "vip-de",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 52.52,
       "lon": 13.3694,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Federal Chancellery).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Federal Chancellery).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "DW.com",
       "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT01ycXNZM3licXJzTlcwTk8zWEVpbWUxa1VWZXNmcDh0NXJLWXpjdGFGMGdxU1ZOd2otLUsxMUNwenRkeFBCWWpXejRVM3ltcTdfY2U0VnlaaVo3cmF5RlRRaWFFd1AySVljSW55dXV3UzhPaWZwaUpJaVlyaFBaVHhYS0YtUkFrTjk1VGE0LXUzUThGRlE4?oc=5",
       "headline": "Merz rejects joint federal-state working group on banning AfD, says states can act alone",
-      "evidenceSummary": "DW.com report (22 Dec): Merz rejects joint federal-state working group on banning AfD, says states can act alone.",
+      "evidenceSummary": "DW.com report (23 Dec): Merz rejects joint federal-state working group on banning AfD, says states can act alone.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T18:41:54.000Z",
-      "reportedAt": "2026-12-22T18:41:54.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.175Z"
+      "confirmedAt": "2026-12-23T04:55:44.000Z",
+      "reportedAt": "2026-12-23T04:55:44.000Z",
+      "verifiedAt": "2026-12-24T18:48:31.599Z"
     },
     {
       "id": "vip-it",
@@ -140,25 +140,25 @@
       "country": "Italy",
       "countryCode": "it",
       "seatVenue": "Palazzo Chigi",
-      "venueName": "Palazzo Chigi",
+      "venueName": null,
       "cityCountry": "Rome, Italy",
-      "displayLocation": "Palazzo Chigi, Rome, Italy",
-      "locationName": "Palazzo Chigi, Rome, Italy",
-      "locationPrecision": "seat_inferred",
+      "displayLocation": "Rome, Italy",
+      "locationName": "Rome, Italy",
+      "locationPrecision": "city",
       "locationMode": "verified_in_capital",
-      "lat": 41.9012,
-      "lon": 12.48,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: Palazzo Chigi).",
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "lastSeenText": "Last seen visiting in Rome, Italy on 24 December; city-level location (event time unspecified).",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "Governo.it",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZnZySjlMWFJQTi05YTlRc3h0NUxlZjdGc0p6UlNDZWpROGRFS2hMdG5wVGowNG5MNm80eHF0YWFldm9MU29HVmdSeWFyMjVRelhYVjdOb0gzREpyaVp5akZEblBGWnpHOUpvYlE2Zk04WGVSZ0pYWVY1bS1rUUdQWmxneXE2UkYxSkVUejdiVHY0TTRJb3FOUWZqbGxBUnVXQ21GSEN6QzIyQldSVUxYeHh4R1VQZ0RTZjJJ?oc=5",
-      "headline": "President Meloni presents honours to the first responders to the explosion in Via dei Gordiani in Rome",
-      "evidenceSummary": "Governo.it release (22 Dec): President Meloni presents honours to the first responders to the explosion in Via dei Gordiani in Rome.",
+      "sourceType": "News",
+      "sourceName": "ANSA",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPTE1yQjUwSURhbGt0N3BKM1JNT2lYa0RaQTNYb3FvQWp0UHBCWDhnZHZkQmZpUjdvYVNlT28zUFdwYmZQWGxLSl8teUJhT2FBTzlORjR2alFqVUlhQzh5S1FiaGJvMmpMUi0wa1NCRm9Yb1BEbllKbVF4eVlZWGhabVZma3JKaXo1dmNqTV83TUFoUjBkVmItT3BKZHc0TVpEYjEtaWptbGhiR0c0UW9GbHV6X3BTUVV5bW16bElFc0pJYWFWak0xc2lQZGp0NFdWLTQtUmw3MThFaXlYYVF2T2FRYjBYV0xIV1pFMEMtMlZpYWhVZzVoSFVWMNIBgAJBVV95cUxNV295T0lKblMzaVg0Tm9Uc3BMbFd3Sncxc3pHRHRKclNaZ1FSMXZHbW5pX0E5ZjRZU0dndHpLVS1TbldDdTd4ZWI1TXRvMkZLWFJ4NXBsVWVreHJtLTVWMVlUdzNJNXM0MEpMLThPa19KREtycGRSVDZEUWlaZnBraHhFbmx4blZkRnBvNl9obVZ2SWlKUmI3Q1k3bUNuVE82VUtiSzduMlVrNlVyMEY0OFlfRTgyZ2NkNURJOVRNcGJnN2xMRlVpQ3NzM3dVN2lpRXV3dmpyNWhrSDZYbm82MV9PUlZJWGlYTVdFdkNzRVY5eDJQMkhTc184ME1ZcXJ3?oc=5",
+      "headline": "Meloni visits Italian troops in Bosnia, says defending peace always comes at a cost",
+      "evidenceSummary": "ANSA report (24 Dec): Meloni visits Italian troops in Bosnia, says defending peace always comes at a cost.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T08:00:00.000Z",
-      "reportedAt": "2026-12-22T08:00:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.178Z"
+      "confirmedAt": "2026-12-24T13:57:00.000Z",
+      "reportedAt": "2026-12-24T13:57:00.000Z",
+      "verifiedAt": "2026-12-24T18:48:31.601Z"
     },
     {
       "id": "vip-eu",
@@ -179,17 +179,17 @@
       "locationMode": "verified_in_capital",
       "lat": 50.8438,
       "lon": 4.3826,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 20 December (base: Berlaymont Building).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 21 December (base: Berlaymont Building).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "Audiovisual Service",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ZZUxOT291MGpjRkxfRGdNZS1kbDlCbm9Jb1pEdXluZ0Z5ZS05c1JYNkozQ28xbHUxVW04N0xaWUFBUjVkMlRHa0pPY2tCeXZRU0g5RGVaQ094TDRta0ZNUno3S3VYTEgtb1FQUmt4dw?oc=5",
-      "headline": "Participation of Ursula von der Leyen, President of the European Commission, in the G20 Summit, in USA",
-      "evidenceSummary": "Audiovisual Service release (20 Dec): Participation of Ursula von der Leyen, President of the European Commission, in the G20 Summit, in USA.",
+      "sourceName": "EEAS",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVnZ6ejQwcERncUJYNFZ6eGZZbllZN1l0QV9xUEhfN2hONndkSExNTE12U1pKSkk3b3ZzZjFaVXlhbjhMRk0wdE1oNE9NRmk3SmpaRG5UMjVNQlkxYzlLLVJHMm1ZcWF6RDFEOWxvcEFrNEFCVXdubkMxWUVhUkZ1U0Q3YXhYOUozYzVXTVBTejJCWW83cWN0QmNOdnd5ZEpzd0l0SjVIdEFMSk1oZk5yLVFvbGlVVFZNZ1BJSWhjZm1wQU45TVhKUXZXcjE?oc=5",
+      "headline": "Statement by President von der Leyen at the G20 Summit – Session I: Growth and Deregulation",
+      "evidenceSummary": "EEAS release (21 Dec): Statement by President von der Leyen at the G20 Summit – Session I: Growth and Deregulation.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-20T03:55:41.000Z",
-      "reportedAt": "2026-12-20T03:55:41.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.180Z"
+      "confirmedAt": "2026-12-21T05:47:51.000Z",
+      "reportedAt": "2026-12-21T05:47:51.000Z",
+      "verifiedAt": "2026-12-24T18:48:31.602Z"
     },
     {
       "id": "vip-un",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.7489,
       "lon": -73.968,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: UN Headquarters).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: UN Headquarters).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "UN Media",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lYjZPS2w4TjNiN0s5WFp6cVZPMnpXcWJnLU1Hd1pWOV9LNm1IcE1HUnJFU3k5bUExVjlOQk40NlpQSEtjUkxPMUd1enozR01ZTUJUQm1XNkFHd3NZeGU4YThfOA?oc=5",
-      "headline": "BARBADOS / GUTERRES ARRIVAL PRESSER",
-      "evidenceSummary": "UN Media release (23 Dec): BARBADOS / GUTERRES ARRIVAL PRESSER.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1CZEZTR0pNbThSa0hfZ1pzZ1lDME0xMmlHLXpIZVVWS3Q3UGlBT2RJaS1HbVhOTVNnVHdBbG4wdUQ1dEY0cWZ4dGVGTkxCM2llWC1zSWxGWVBCTm5sT0hVWVpQMA?oc=5",
+      "headline": "BARBADOS / GUTERRES AI SUMMIT PRESSER",
+      "evidenceSummary": "UN Media release (24 Dec): BARBADOS / GUTERRES AI SUMMIT PRESSER.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T05:40:35.000Z",
-      "reportedAt": "2026-12-23T05:40:35.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.868Z"
+      "confirmedAt": "2026-12-24T13:40:18.000Z",
+      "reportedAt": "2026-12-24T13:40:18.000Z",
+      "verifiedAt": "2026-12-24T18:48:32.246Z"
     },
     {
       "id": "vip-ru",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 55.752,
       "lon": 37.6175,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 20 December (base: The Kremlin).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The Kremlin).",
       "nextScheduledText": "Next: Reported schedule (19 December) — On December 21–22, Vladimir Putin will take part in an informal meeting of the CIS leaders and a meeting of the Supreme Eurasian Economic Council in St Petersburg",
-      "sourceType": "News",
-      "sourceName": "Kyiv Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB0Z0FkdFlqNXRubkNtTGJMSndnWGFOcnVmcHlJTXV4ZHF3VXRyVGtIZWxRTzZfaVNWTDRZTEdzWURGQWhqLUZ6V2xMUQ?oc=5",
-      "headline": "Kremlin Says Putin Warned Trump His G20 Appearance Would Spark Tension",
-      "evidenceSummary": "Kyiv Post report (20 Dec): Kremlin Says Putin Warned Trump His G20 Appearance Would Spark Tension.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-20T12:06:30.000Z",
-      "reportedAt": "2026-12-20T12:06:30.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.884Z"
+      "sourceType": "Official",
+      "sourceName": "Президент России",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IcHBOMDFEVUlDNkxGVmcwNmFvc3RKbXlmazlsMTFSR0d1ZDE0X2Y2eDJ2WDA2MzJuN0xteEhEWlY2MWZuWVRiR2JiNFFFZUt6dEJqN0t2cU4yRVp0?oc=5",
+      "headline": "Vladimir Putin had a telephone conversation with Semyon Kharkovsky",
+      "evidenceSummary": "Президент России release (24 Dec): Vladimir Putin had a telephone conversation with Semyon Kharkovsky.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-24T17:35:41.000Z",
+      "reportedAt": "2026-12-24T17:35:41.000Z",
+      "verifiedAt": "2026-12-24T18:48:32.268Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T14:32:00.000Z",
       "reportedAt": "2026-12-21T14:32:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.890Z"
+      "verifiedAt": "2026-12-24T18:48:32.276Z"
     },
     {
       "id": "vip-in",
@@ -303,17 +303,17 @@
       "locationMode": "verified_in_capital",
       "lat": 28.6143,
       "lon": 77.1994,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: 7, Lok Kalyan Marg).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: 7, Lok Kalyan Marg).",
       "nextScheduledText": "Next: Reported schedule (21 December) — Prime Minister Shri Narendra Modi addresses media ahead of the start of the Winter Session of Parliament",
       "sourceType": "Official",
       "sourceName": "Press Information Bureau",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9nZEY3WnRfd3BMeFFIQjBFN3RIUUF3QVRQQUVmYWRTRXZBR0kzZjE4bTN2Z0dyRDBiYzk1TUhfQVo2YTZ2ZmNsZHh6eXVzUEFyR2JsOE1WSGhVTFJOYUZtcWlUNEUtc0FEbHotWHQtTkJ2azdPaG5iZk5pVG42QQ?oc=5",
-      "headline": "Shri Shivraj Singh Chouhan Highlights Modi Government’s Achievements in Agriculture, Horticulture and Farmers’ Welfare in Lok Sabha",
-      "evidenceSummary": "Press Information Bureau release (22 Dec): Shri Shivraj Singh Chouhan Highlights Modi Government’s Achievements in Agriculture, Horticulture and Farmers’ Welfare in Lok Sabha.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1fRkYxVFBYcjZ4SmZzRDgyMThySk9wNVQtNVJwTV93eWhxUFlpYVFJNGc1VDRpME9nbGZtTG9jMUZrZkIwYnlDV1B0ZzdvREMzZVRWWExaSUYyNFlFNE1nbVhyclU1Z0J1SEFVaHkxNGZob1phdUhPV0F3Yw?oc=5",
+      "headline": "Prime Minister Narendra Modi disburses ₹2,400 crore under Pradhan Mantri Viksit Bharat Rozgar Yojana",
+      "evidenceSummary": "Press Information Bureau release (24 Dec): Prime Minister Narendra Modi disburses ₹2,400 crore under Pradhan Mantri Viksit Bharat Rozgar Yojana.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T09:32:00.000Z",
-      "reportedAt": "2026-12-22T09:32:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.899Z"
+      "confirmedAt": "2026-12-24T14:40:46.000Z",
+      "reportedAt": "2026-12-24T14:40:46.000Z",
+      "verifiedAt": "2026-12-24T18:48:32.283Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T07:57:00.000Z",
       "reportedAt": "2026-12-23T07:57:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:14.906Z"
+      "verifiedAt": "2026-12-24T18:48:32.339Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:14.914Z",
-      "verifiedAt": "2026-12-24T11:33:14.914Z"
+      "reportedAt": "2026-12-24T18:48:32.345Z",
+      "verifiedAt": "2026-12-24T18:48:32.345Z"
     },
     {
       "id": "vip-ca",
@@ -396,17 +396,17 @@
       "locationMode": "verified_in_capital",
       "lat": 45.4236,
       "lon": -75.7009,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: Office of the Prime Minister).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Office of the Prime Minister).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Prime Minister of Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVGpMVUduNmctVFR2NUpmYk43UHpNTjFzaHY2a3l0MEJBdC1zYnczZzRIdWZPdXcwYmtISnpJMjk2N1Y3YXFCdk1DSHVoUTNLb0oxYzVUNzZVb2hReTB1amc2dlU4SDBlSVNmcmVjWjZVS3VoZWJIWHEyQlRwUG9ibEZFdnVWTk9UYkVMRHdmQzJuVVRWSU9zWHBpRFd3MldTXzh0QQ?oc=5",
-      "headline": "Prime Minister Carney's message to members of the Canadian Armed Forces",
-      "evidenceSummary": "Prime Minister of Canada release (23 Dec): Prime Minister Carney's message to members of the Canadian Armed Forces.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeVlzR3dRaHJaXzNQUExtbnNaSUZ4cUFWd2NqYWt1NjNlNHFrcmZ2czdtcnZpcDQ2QmVpczBIY2JuWGJGSnhrQU1BdDY5MGQ4YmJmZ0Z1Z282cnB3OXhOTV9WT3BvT0JHeUk1RnNGV2hkbFBMNk1qUWpJdEdfa3RydDNLNWRyTURIeVE?oc=5",
+      "headline": "Prime Minister Carney's message on Christmas",
+      "evidenceSummary": "Prime Minister of Canada release (24 Dec): Prime Minister Carney's message on Christmas.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T14:15:00.000Z",
-      "reportedAt": "2026-12-23T14:15:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.381Z"
+      "confirmedAt": "2026-12-24T14:05:24.000Z",
+      "reportedAt": "2026-12-24T14:05:24.000Z",
+      "verifiedAt": "2026-12-24T18:48:32.788Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:01:20.000Z",
       "reportedAt": "2026-12-22T09:01:20.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.419Z"
+      "verifiedAt": "2026-12-24T18:48:32.820Z"
     },
     {
       "id": "vip-ua",
@@ -458,17 +458,17 @@
       "locationMode": "verified_in_capital",
       "lat": 50.4443,
       "lon": 30.529,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: Bankova Street (Presidential Office)).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Bankova Street (Presidential Office)).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Офіційне інтернет-представництво Президента України",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdGZ6SHc2d1ZQOWNHUV96d01zWWsxS3dSTzhMQUM1VjZ6RWVtQldVU2k3MXc2Q3VaVmVVS09iUnpVSzNjSC1IQWN1MmJDdnlDcExhdXZmY0RyTGJaS0YwTVhzLU9vV3ZvSTY2ZU5ZTVJEQWRGTndCOEdUeERndG9iVXNpeF81RERMNTl0a1NVYzJfRGo3dmFqZ21vcE90a01XSU1lbDJaQQ?oc=5",
-      "headline": "Volodymyr Zelenskyy Spoke with Pope Leo XIV — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
-      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (23 Dec): Volodymyr Zelenskyy Spoke with Pope Leo XIV — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRk4tSFBudUdIRHk4b0JiWW1hQnEtZTh1Q2p3QXM1S1RYbUw3VVZfV0stV2xrZC1wNzB5OEZ0VUNoT3BVWnlQNE1FV2gxSWJra0l2azR2d1VLcFg5Ums1OWZucDUtOXR6S2RpTWM3dW1yWWUxdmFZRWk2MnZaVDg2cndhQ3lnWncxcmNzYU00UF93WjZFNWJmQi1xaGNHeHMtc1laNnU2UQ?oc=5",
+      "headline": "Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
+      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (24 Dec): Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T18:11:00.000Z",
-      "reportedAt": "2026-12-23T18:11:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.421Z"
+      "confirmedAt": "2026-12-24T13:28:00.000Z",
+      "reportedAt": "2026-12-24T13:28:00.000Z",
+      "verifiedAt": "2026-12-24T18:48:32.828Z"
     },
     {
       "id": "vip-il",
@@ -490,16 +490,16 @@
       "lat": 31.7784,
       "lon": 35.2034,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: Prime Minister’s Office).",
-      "nextScheduledText": "Next: Reported schedule (23 December) — Trump meets new Israeli PM Eisenkot for the first time to discuss Middle East security",
+      "nextScheduledText": "Next: Reported schedule (22 December) — Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first face-to-face talks",
       "sourceType": "Official",
-      "sourceName": "Embassies.gov.il",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVVpCbzVsWXU2dGwyejRidTlFcnNWUnFZV3prb1NJS1VOM3Zyd001dEFxbzlZcWhDc1dadGF0d2t0dUp2VjlXWmpjQldtYzctOE1DRExNaE5zbWZtU3JRb3RQMUYtTDBzSTlySjNvSlFDb2ZtbGJMSjFGSjhkQXFTdEVodnROaUYzS0RtcldFNTR1WXpJZjNlVkYwR2UtdkM2eS1VM0paQUM?oc=5",
-      "headline": "Prime Minister Gadi Eisenkot departs for a meeting with U.S. President Donald Trump",
-      "evidenceSummary": "Embassies.gov.il release (23 Dec): Prime Minister Gadi Eisenkot departs for a meeting with U.S. President Donald Trump.",
+      "sourceName": "GOV.IL",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPajhPZDhMaWFhQW9xcDV6ZlQxZDVldi1MeHRsQkNfcHQxcU1NLU9NV0luMGFQX3V3a2dMMFNwS0JpWnRLekhRc3ItNEIxLWIwRnB0ajNKTWFxdGozWG9KcUJnWHVVMjh6SkNiMmZLdHFJNkdFaXZBaUNrZml6WXZHZkJyY2liakpsd3g0cnNUMmluUmUyMUJ6Y2Q0dUx5aEVTZ1gtLXdTVlFjMjlLcXNESkpqUXF2ODhKeFRSbFc4YkRaQUhOUFZOUGVxaTBZZW5RQnJkbQ?oc=5",
+      "headline": "PM Eisenkot to present U.S. President Trump with a personal gift on the occasion of their first meeting",
+      "evidenceSummary": "GOV.IL release (23 Dec): PM Eisenkot to present U.S. President Trump with a personal gift on the occasion of their first meeting.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T07:25:31.000Z",
-      "reportedAt": "2026-12-23T07:25:31.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.447Z"
+      "confirmedAt": "2026-12-23T09:19:08.000Z",
+      "reportedAt": "2026-12-23T09:19:08.000Z",
+      "verifiedAt": "2026-12-24T18:48:32.879Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:15.471Z",
-      "verifiedAt": "2026-12-24T11:33:15.471Z"
+      "reportedAt": "2026-12-24T18:48:32.885Z",
+      "verifiedAt": "2026-12-24T18:48:32.885Z"
     },
     {
       "id": "vip-ae",
@@ -560,8 +560,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:15.481Z",
-      "verifiedAt": "2026-12-24T11:33:15.481Z"
+      "reportedAt": "2026-12-24T18:48:32.899Z",
+      "verifiedAt": "2026-12-24T18:48:32.899Z"
     },
     {
       "id": "vip-ir",
@@ -578,21 +578,21 @@
       "cityCountry": "Tehran, Iran",
       "displayLocation": "Presidential Office, Tehran, Iran",
       "locationName": "Presidential Office, Tehran, Iran",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 35.6892,
       "lon": 51.389,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: Presidential Office).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "president.ir",
-      "sourceUrl": "https://www.president.ir/en",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:15.894Z",
-      "verifiedAt": "2026-12-24T11:33:15.894Z"
+      "sourceType": "Official",
+      "sourceName": "ریاست جمهوری",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBhNDFaX1ZWbEtUclFTT0d0RFBhV2ZWOFJRYXl0S2xKR0lCZ29RdFlJNmZIeENsNlFpdVhhRmZSR013RHZW?oc=5",
+      "headline": "President Pezeshkian sets closer EAEU ties as priority for Iran’s economic diplomacy",
+      "evidenceSummary": "ریاست جمهوری release (22 Dec): President Pezeshkian sets closer EAEU ties as priority for Iran’s economic diplomacy.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-22T08:00:00.000Z",
+      "reportedAt": "2026-12-22T08:00:00.000Z",
+      "verifiedAt": "2026-12-24T18:48:33.338Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T09:30:45.000Z",
       "reportedAt": "2026-12-21T09:30:45.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.931Z"
+      "verifiedAt": "2026-12-24T18:48:33.347Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:15.935Z",
-      "verifiedAt": "2026-12-24T11:33:15.935Z"
+      "reportedAt": "2026-12-24T18:48:33.350Z",
+      "verifiedAt": "2026-12-24T18:48:33.350Z"
     },
     {
       "id": "vip-mx",
@@ -682,10 +682,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR25STEJQaFVvd2kzc0J3V290b2xOdWdwRGZOQnhPRS1vNWF6SlZtczQ2Qm0xbHEzU0ZTZDlPZ3NVRVg0c3pPSS1lX1V2cEktOWoyVTM4STRwd3ZyMkdRSW50QXZ5bHA4U0c1bW9IY29rbkpNRjAwMXFsZ28zdFVxYXJ3MUJwY1IzclRyRWxhQ2IxZkdnZzBreFpWUmhjLXhR?oc=5",
       "headline": "Mexican President Claudia Sheinbaum warns against military action in Cuba as U.S. pressure ramps up",
       "evidenceSummary": "CBS News report (21 Dec): Mexican President Claudia Sheinbaum warns against military action in Cuba as U.S. pressure ramps up.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-21T18:20:00.000Z",
       "reportedAt": "2026-12-21T18:20:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.945Z"
+      "verifiedAt": "2026-12-24T18:48:33.374Z"
     },
     {
       "id": "vip-ar",
@@ -706,17 +706,17 @@
       "locationMode": "verified_in_capital",
       "lat": -34.6083,
       "lon": -58.3712,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Casa Rosada).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Casa Rosada).",
       "nextScheduledText": "Next: Reported schedule (21 December) — Argentine Economy Flatlines Ahead of Milei’s Reelection Bid",
       "sourceType": "News",
-      "sourceName": "Buenos Aires Herald",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaVE4TzRSYkVkOGx1NzMtaDhqcWxsVEw3V0lvZEQzSmo0MVV1NVZxX2tNY2c1UmdNVFBnUDNoS1FseFB4RFhRdzZkNGVGYzlQRnJqdjJFeUpubktCemVxb2ZkZ1hOdUJDZllQOTNZamZvQmg1aEpWcnpYNGdsdXV6clNkZHQwQk0tUGpsaGV4SjdtcUdrejRCS3g0VklrUk1OSmoyUEpLR3E4blFtQ1NldWlkOF9VbENLZktpNTQ1VS0xT1hw?oc=5",
-      "headline": "Milei talks corruption, Malvinas, and $LIBRA in viral interview with opposition journalist",
-      "evidenceSummary": "Buenos Aires Herald report (23 Dec): Milei talks corruption, Malvinas, and $LIBRA in viral interview with opposition journalist.",
+      "sourceName": "The Independent",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSXZObzdROEtCaVBtdW1lSm1ZWC1xdFF5WFJISHZrT1pNWXpvaHZkTFpjMzlFUUhfQ2t1UzdDN3lGLVBhaGNTQ2hNbVFxUlZhZDU4S2FfX0l4V25aN09pQmJyZnhPeFpxSkRkZWh4V1VhendKR01QbUtzZzhwd2g0R2U3VmV6TGlNMFN0X0xRX0dTSF95cnJibXV0OFRydXV4OGpZei1TWmlJUEszbVE?oc=5",
+      "headline": "Javier Milei says Donald Trump will help Argentina seize the Falklands from ‘weakening’ UK",
+      "evidenceSummary": "The Independent report (24 Dec): Javier Milei says Donald Trump will help Argentina seize the Falklands from ‘weakening’ UK.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T23:12:52.000Z",
-      "reportedAt": "2026-12-23T23:12:52.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.958Z"
+      "confirmedAt": "2026-12-24T13:57:00.000Z",
+      "reportedAt": "2026-12-24T13:57:00.000Z",
+      "verifiedAt": "2026-12-24T18:48:33.377Z"
     },
     {
       "id": "vip-cl",
@@ -747,7 +747,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T13:17:14.000Z",
       "reportedAt": "2026-12-18T13:17:14.000Z",
-      "verifiedAt": "2026-12-24T11:33:15.980Z"
+      "verifiedAt": "2026-12-24T18:48:33.429Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:16.336Z",
-      "verifiedAt": "2026-12-24T11:33:16.336Z"
+      "reportedAt": "2026-12-24T18:48:33.792Z",
+      "verifiedAt": "2026-12-24T18:48:33.792Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-19T12:00:00.000Z",
       "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:16.373Z"
+      "verifiedAt": "2026-12-24T18:48:33.807Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:17:33.000Z",
       "reportedAt": "2026-12-23T18:17:33.000Z",
-      "verifiedAt": "2026-12-24T11:33:16.405Z"
+      "verifiedAt": "2026-12-24T18:48:33.823Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:16.461Z"
+      "verifiedAt": "2026-12-24T18:48:33.844Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:16.465Z",
-      "verifiedAt": "2026-12-24T11:33:16.465Z"
+      "reportedAt": "2026-12-24T18:48:33.865Z",
+      "verifiedAt": "2026-12-24T18:48:33.865Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:16.471Z",
-      "verifiedAt": "2026-12-24T11:33:16.471Z"
+      "reportedAt": "2026-12-24T18:48:33.885Z",
+      "verifiedAt": "2026-12-24T18:48:33.885Z"
     },
     {
       "id": "vip-rw",
@@ -954,17 +954,17 @@
       "locationMode": "verified_in_capital",
       "lat": -1.9441,
       "lon": 30.0619,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 18 December (base: Urugwiro Village).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Urugwiro Village).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "Embassy of Rwanda in USA",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ0lyNVpNU0dPRC1vSEliWHhSdmE1MjZ2M09sSnl6RFg1d1U0bWtNSGVNYm5reGd4eTI5QW1yMjlLZnpsSFFHWkNfMk1POHFxNkYtMHBoMVd5RThXVnFIMlBNN21RVG5jM0w4ay1ocHAySExOSExiSVROamVkNk5Cb2hyX1FPLXVsZEo4aHduRUkyNVdvbF83d1ZzWVR2MDZaTVdSblFSMA?oc=5",
-      "headline": "President Kagame in conversation with H.R. McMaster",
-      "evidenceSummary": "Embassy of Rwanda in USA release (18 Dec): President Kagame in conversation with H.R. McMaster.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-18T01:53:52.000Z",
-      "reportedAt": "2026-12-18T01:53:52.000Z",
-      "verifiedAt": "2026-12-24T11:33:16.734Z"
+      "sourceName": "ngororero.gov.rw",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNQWUtRVJYOGVIMmtmc2tfTGt4YVZLYUhGNkF5NEtteTN6Nkg1LWhhZ1M1QlU1LUlLVGlYdlF3WWI4TS1VVG9TM2FtVkhMZzFXMFVHYTdHSERqVWhJTXN5MnRQcm94VWZxRVdqTGVZQkRQcl9MaHlRRUVFSUZZYmVMTFd1SE16ZzVKS1UwV2NDSGdMdVRFeWY0dzVxYmowMVlrb0VFaUdnZHdCU09qeVBCZF9DS0JhQVdIdEVJbElhRktTdkNkeDFNcUxOTlBrYjAzR3J6c3J5SQ?oc=5",
+      "headline": "Ngororero: Amarushanwa y'umurenge Kagame Cup ni umwanya wo kwimakaza imiyoborere myiza",
+      "evidenceSummary": "ngororero.gov.rw release (24 Dec): Ngororero: Amarushanwa y'umurenge Kagame Cup ni umwanya wo kwimakaza imiyoborere myiza.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-24T15:43:52.000Z",
+      "reportedAt": "2026-12-24T15:43:52.000Z",
+      "verifiedAt": "2026-12-24T18:48:34.241Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T16:52:00.000Z",
       "reportedAt": "2026-12-23T16:52:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:16.811Z"
+      "verifiedAt": "2026-12-24T18:48:34.257Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:16.894Z",
-      "verifiedAt": "2026-12-24T11:33:16.894Z"
+      "reportedAt": "2026-12-24T18:48:34.313Z",
+      "verifiedAt": "2026-12-24T18:48:34.313Z"
     },
     {
       "id": "vip-my",
@@ -1057,7 +1057,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-24T11:33:16.920Z"
+      "verifiedAt": "2026-12-24T18:48:34.326Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:16.924Z",
-      "verifiedAt": "2026-12-24T11:33:16.924Z"
+      "reportedAt": "2026-12-24T18:48:34.337Z",
+      "verifiedAt": "2026-12-24T18:48:34.337Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T04:23:41.000Z",
       "reportedAt": "2026-12-18T04:23:41.000Z",
-      "verifiedAt": "2026-12-24T11:33:16.976Z"
+      "verifiedAt": "2026-12-24T18:48:34.384Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T22:13:00.000Z",
       "reportedAt": "2026-12-21T22:13:00.000Z",
-      "verifiedAt": "2026-12-24T11:33:17.184Z"
+      "verifiedAt": "2026-12-24T18:48:34.645Z"
     },
     {
       "id": "vip-pk",
@@ -1180,8 +1180,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T11:33:17.241Z",
-      "verifiedAt": "2026-12-24T11:33:17.241Z"
+      "reportedAt": "2026-12-24T18:48:34.684Z",
+      "verifiedAt": "2026-12-24T18:48:34.684Z"
     },
     {
       "id": "vip-bd",
@@ -1210,9 +1210,9 @@
       "headline": "Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM",
       "evidenceSummary": "The Daily Star report (24 Dec): Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-24T10:32:40.000Z",
-      "reportedAt": "2026-12-24T10:32:40.000Z",
-      "verifiedAt": "2026-12-24T11:33:17.284Z"
+      "confirmedAt": "2026-12-24T16:42:15.000Z",
+      "reportedAt": "2026-12-24T16:42:15.000Z",
+      "verifiedAt": "2026-12-24T18:48:34.756Z"
     }
   ]
 }
