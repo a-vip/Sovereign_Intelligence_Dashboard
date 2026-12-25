@@ -13,33 +13,33 @@ import { ExternalLink, Loader2, ChevronDown, ChevronRight, Check, X, Search } fr
 
 const REPO_URL = 'https://github.com/a-vip/lex-machina';
 
-/** SovDash jurisdiction slug → Lex Machina v5.0 instrument paths (90+ jurisdictions, data-center law & 30 court cases). */
+/** SovDash jurisdiction slug → Lex Machina v8.0 instrument paths (255+ instruments, 141 court cases, 106+ jurisdictions). */
 export const LEX_INSTRUMENTS_BY_JURISDICTION = {
-  eu: ['eu/ai-act', 'eu/ai-act-implementing-2026', 'eu/gdpr', 'eu/dsa', 'eu/dma', 'eu/dga', 'eu/data-act', 'eu/product-liability', 'eu/datacenter/eed-2023', 'eu/datacenter/sustainability-reg-2024', 'eu/cyber/cra', 'eu/cyber/cra-guidance-2026', 'eu/cyber/nis2', 'eu/cyber/dora', 'eu/cyber/cer', 'caselaw/cjeu/schufa-c-634-21', 'caselaw/cjeu/schrems-v-meta-c-446-21', 'caselaw/cjeu/lindenapotheke-c-21-23', 'caselaw/cjeu/dun-bradstreet-c-203-22', 'caselaw/eu/ai-data-privacy-enforcement-2024-2026', 'caselaw/cjeu/ai-act-preliminary-references'],
-  us: ['national/us/nist-ai-rmf', 'national/us/state-ai-laws', 'national/us/california-privacy-ai', 'national/us/take-it-down-and-companions', 'national/us/bis-ai-export-controls', 'national/us/ny-utah-illinois-ai', 'national/us/dod-3000-09', 'caselaw/us/ai-companions-and-safety', 'caselaw/us/ai-radicalisation-and-section-230', 'caselaw/us/ai-cybersecurity-and-scraping', 'caselaw/us/nyt-v-openai-2025', 'caselaw/us/lokken-v-unitedhealth-ai-2025', 'caselaw/global/ai-datacenter-energy-water-litigation', 'caselaw/us/ai-copyright-and-liability'],
-  'us-ca': ['national/us/california-privacy-ai', 'national/us/take-it-down-and-companions', 'national/us/state-ai-laws', 'caselaw/us/ai-companions-and-safety', 'caselaw/us/ai-copyright-and-liability'],
+  eu: ['eu/ai-act', 'eu/gpai-code-of-practice', 'eu/ai-act-implementing-2026', 'eu/gdpr', 'eu/dsa', 'eu/dma', 'eu/dga', 'eu/data-act', 'eu/product-liability', 'eu/datacenter/eed-2023', 'eu/datacenter/sustainability-reg-2024', 'eu/cyber/cra', 'eu/cyber/cra-guidance-2026', 'eu/cyber/nis2', 'eu/cyber/dora', 'eu/cyber/cer', 'caselaw/cjeu/schufa-c-634-21', 'caselaw/cjeu/schrems-v-meta-c-446-21', 'caselaw/cjeu/lindenapotheke-c-21-23', 'caselaw/cjeu/dun-bradstreet-c-203-22', 'caselaw/eu/ai-data-privacy-enforcement-2024-2026', 'caselaw/cjeu/ai-act-preliminary-references'],
+  us: ['national/us/ny-raise-act', 'national/us/nist-ai-rmf', 'national/us/state-ai-laws', 'national/us/california-privacy-ai', 'national/us/take-it-down-and-companions', 'national/us/bis-ai-export-controls', 'national/us/ny-utah-illinois-ai', 'national/us/dod-3000-09', 'caselaw/us/thomson-reuters-v-ross-3rd-cir-2026', 'caselaw/us/bartz-v-anthropic-settlement-2026', 'caselaw/us/kadrey-v-meta-2025-2026', 'caselaw/us/raw-story-v-openai-2nd-cir-2026', 'caselaw/us/umg-suno-udio-ai-music-2025-2026', 'caselaw/us/ai-companions-and-safety', 'caselaw/us/ai-radicalisation-and-section-230', 'caselaw/us/ai-cybersecurity-and-scraping', 'caselaw/us/nyt-v-openai-2025', 'caselaw/us/lokken-v-unitedhealth-ai-2025', 'caselaw/global/ai-datacenter-energy-water-litigation', 'caselaw/us/ai-copyright-and-liability'],
+  'us-ca': ['national/us/california-privacy-ai', 'national/us/take-it-down-and-companions', 'national/us/state-ai-laws', 'caselaw/us/bartz-v-anthropic-settlement-2026', 'caselaw/us/kadrey-v-meta-2025-2026', 'caselaw/us/ai-companions-and-safety', 'caselaw/us/ai-copyright-and-liability'],
   'us-co': ['national/us/state-ai-laws', 'national/us/nist-ai-rmf'],
   'us-tx': ['national/us/state-ai-laws', 'national/us/nist-ai-rmf'],
-  'us-ny': ['national/us/ny-utah-illinois-ai', 'national/us/nist-ai-rmf', 'caselaw/us/nyt-v-openai-2025', 'caselaw/us/ai-copyright-and-liability'],
-  gb: ['national/uk/ai-governance', 'national/uk/dpa-and-online-safety', 'caselaw/uk/getty-v-stability-ai-2025', 'caselaw/uk/bridges-v-south-wales-police', 'coe/ai-convention'],
-  uk: ['national/uk/ai-governance', 'national/uk/dpa-and-online-safety', 'caselaw/uk/getty-v-stability-ai-2025', 'caselaw/uk/bridges-v-south-wales-police', 'coe/ai-convention'],
-  cn: ['national/cn/cac-ai-measures', 'national/cn/pipl-dsl-data-laws'],
+  'us-ny': ['national/us/ny-raise-act', 'national/us/ny-utah-illinois-ai', 'national/us/nist-ai-rmf', 'caselaw/us/raw-story-v-openai-2nd-cir-2026', 'caselaw/us/nyt-v-openai-2025', 'caselaw/us/umg-suno-udio-ai-music-2025-2026', 'caselaw/us/ai-copyright-and-liability'],
+  gb: ['national/uk/ai-governance', 'national/uk/dpa-and-online-safety', 'caselaw/gb/ico-v-clearview-ai-2025', 'caselaw/uk/getty-v-stability-ai-2025', 'caselaw/uk/bridges-v-south-wales-police', 'coe/ai-convention'],
+  uk: ['national/uk/ai-governance', 'national/uk/dpa-and-online-safety', 'caselaw/gb/ico-v-clearview-ai-2025', 'caselaw/uk/getty-v-stability-ai-2025', 'caselaw/uk/bridges-v-south-wales-police', 'coe/ai-convention'],
+  cn: ['national/cn/cac-ai-measures', 'national/cn/pipl-dsl-data-laws', 'caselaw/cn/beijing-internet-court-ai-2025-2026'],
   sg: ['national/sg/agentic-ai-governance', 'national/sg/pdpa-and-ai', 'national/datacenter/global-dc-laws', 'intl/oecd-unesco-asean-ai'],
   kr: ['national/kr/ai-basic-act', 'national/kr/pipa-privacy'],
   jp: ['national/jp/ai-promotion-act', 'national/jp/appi-privacy'],
   br: ['national/br/lgpd-privacy', 'national/br/ai-bill-pl2338'],
-  in: ['national/in/dpdp-and-ai', 'standards/iso-iec-42001'],
+  in: ['national/in/dpdp-rules-2025-and-ai', 'national/in/dpdp-and-ai', 'caselaw/in/ani-media-v-openai-delhi-hc-2026', 'standards/iso-iec-42001'],
   ca: ['national/ca/privacy-and-ai', 'caselaw/global/ai-hallucination-and-chatbot-liability', 'coe/ai-convention'],
-  au: ['national/au/privacy-and-ai', 'standards/iso-iec-42001'],
+  au: ['national/au/national-ai-plan-and-mou', 'national/au/privacy-and-ai', 'standards/iso-iec-42001'],
   nz: ['national/nz/privacy-and-ai', 'intl/oecd-unesco-asean-ai'],
-  vn: ['national/vn/ai-and-data-law', 'intl/oecd-unesco-asean-ai'],
+  vn: ['national/vn/ai-law-134-2025', 'national/vn/ai-and-data-law', 'intl/oecd-unesco-asean-ai'],
   id: ['national/id/pdp-and-ai', 'intl/oecd-unesco-asean-ai'],
   my: ['national/my/pdpa-and-ai', 'intl/oecd-unesco-asean-ai'],
   ph: ['national/ph/privacy-and-ai', 'intl/oecd-unesco-asean-ai'],
   th: ['national/th/pdpa-and-ai', 'intl/oecd-unesco-asean-ai'],
-  tw: ['national/tw/ai-and-privacy'],
+  tw: ['national/tw/ai-basic-act-2026', 'national/tw/ai-and-privacy'],
   cl: ['national/cl/data-and-ai'],
-  pe: ['national/pe/ai-law-31814'],
+  pe: ['national/pe/ai-decree-115-2025', 'national/pe/ai-law-31814'],
   co: ['national/latam/ai-and-privacy'],
   mx: ['national/latam/ai-and-privacy'],
   ar: ['national/latam/ai-and-privacy'],
@@ -47,7 +47,7 @@ export const LEX_INSTRUMENTS_BY_JURISDICTION = {
   uy: ['national/latam-extra/uy-ec-pa-do-py'],
   ec: ['national/latam-extra/uy-ec-pa-do-py'],
   ch: ['national/ch/fadp-and-ai', 'coe/ai-convention'],
-  it: ['national/eu-member-states/national-ai-laws', 'caselaw/eu/ai-data-privacy-enforcement-2024-2026', 'eu/ai-act', 'eu/gdpr'],
+  it: ['national/it/ai-law-132-2025', 'national/eu-member-states/national-ai-laws', 'caselaw/eu/ai-data-privacy-enforcement-2024-2026', 'eu/ai-act', 'eu/gdpr'],
   fr: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/la-quadrature-du-net-c-511-18'],
   de: ['national/eu-member-states/national-ai-laws', 'national/datacenter/global-dc-laws', 'caselaw/de/gema-v-openai-2025', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/lindenapotheke-c-21-23', 'caselaw/cjeu/breyer-c-582-14', 'caselaw/cjeu/schufa-c-634-21'],
   es: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/google-spain-c-131-12'],
@@ -55,7 +55,7 @@ export const LEX_INSTRUMENTS_BY_JURISDICTION = {
   ie: ['national/eu-member-states/national-ai-laws', 'caselaw/global/ai-datacenter-energy-water-litigation', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/schrems-ii-c-311-18', 'caselaw/cjeu/digital-rights-ireland-c-293-12'],
   at: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/schrems-v-meta-c-446-21', 'caselaw/cjeu/dun-bradstreet-c-203-22', 'caselaw/cjeu/oesterreichische-post-c-300-21'],
   pl: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr', 'caselaw/cjeu/ai-act-preliminary-references'],
-  dk: ['national/europe-extra/ai-and-deepfake-laws', 'eu/ai-act', 'eu/gdpr'],
+  dk: ['national/dk/deepfake-copyright-act', 'national/europe-extra/ai-and-deepfake-laws', 'eu/ai-act', 'eu/gdpr'],
   se: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr'],
   fi: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr'],
   ee: ['national/eu-member-states/national-ai-laws', 'eu/ai-act', 'eu/gdpr'],
@@ -89,21 +89,26 @@ export const LEX_INSTRUMENTS_BY_JURISDICTION = {
 
 export const LEX_DEFAULT_INSTRUMENTS = [
   'eu/ai-act',
+  'eu/gpai-code-of-practice',
+  'national/us/ny-raise-act',
+  'national/it/ai-law-132-2025',
+  'national/vn/ai-law-134-2025',
+  'national/in/dpdp-rules-2025-and-ai',
+  'national/tw/ai-basic-act-2026',
   'eu/datacenter/eed-2023',
   'eu/gdpr',
   'national/us/take-it-down-and-companions',
-  'national/in/dpdp-and-ai',
   'national/uk/dpa-and-online-safety',
   'national/kr/ai-basic-act',
-  'national/datacenter/global-dc-laws',
   'ihl/tpnw',
   'ihl/ccw-convention',
+  'caselaw/us/thomson-reuters-v-ross-3rd-cir-2026',
+  'caselaw/us/bartz-v-anthropic-settlement-2026',
+  'caselaw/in/ani-media-v-openai-delhi-hc-2026',
+  'caselaw/us/raw-story-v-openai-2nd-cir-2026',
   'caselaw/us/ai-companions-and-safety',
-  'caselaw/us/ai-radicalisation-and-section-230',
-  'caselaw/global/ai-datacenter-energy-water-litigation',
   'caselaw/uk/getty-v-stability-ai-2025',
-  'caselaw/cjeu/schrems-v-meta-c-446-21',
-  'caselaw/cjeu/dun-bradstreet-c-203-22'
+  'caselaw/cjeu/schrems-v-meta-c-446-21'
 ];
 
 export async function callLex(tool, args) {
@@ -334,6 +339,31 @@ export function LexMachinaVerifyButton({ text }) {
         </div>
       ))}
 
+      {d.confidence_calibration && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', paddingTop: '2px' }}>
+          <span style={chip(d.confidence_calibration.abstention_recommended ? '#ef4444' : '#10b981')}>
+            {String(d.confidence_calibration.tier || 'CALIBRATED').replace(/_/g, ' ')}
+          </span>
+          {d.plain_english_summary && (
+            <span style={{ fontSize: '10.5px', color: 'var(--sov-muted)' }}>{d.plain_english_summary}</span>
+          )}
+        </div>
+      )}
+
+      {Array.isArray(d.claim_level_audit) && d.claim_level_audit.length > 0 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', borderTop: '1px solid var(--sov-border)', paddingTop: '5px' }}>
+          <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--sov-muted)' }}>ATOMIC CLAIM-LEVEL AUDIT ({d.claim_level_audit.length})</span>
+          {d.claim_level_audit.slice(0, 6).map((cl, i) => (
+            <div key={`cl${i}`} style={{ display: 'flex', alignItems: 'flex-start', gap: '5px', fontSize: '10.5px' }}>
+              <span style={chip(verdictColor(cl.status === 'SUPPORTED_BY_PRIMARY' ? 'VERIFIED' : (cl.status === 'CONTRADICTED_OR_STALE' ? 'REVOKED' : 'PENDING')))}>
+                {String(cl.status || '').replace(/_/g, ' ')}
+              </span>
+              <span style={{ color: 'var(--sov-text)', lineHeight: 1.35 }}>{String(cl.claim_text || '').slice(0, 140)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
       {state.trace && <McpTraceStrip traces={[state.trace]} />}
     </div>
   );
@@ -368,7 +398,9 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
   const [catalog, setCatalog] = useState({}); // path -> instrument meta
   const [instrument, setInstrument] = useState(instrumentPaths[0]);
   const [article, setArticle] = useState(defaultArticle || (instrumentPaths[0] === 'eu/ai-act' ? '50' : '1'));
-  const [mode, setMode] = useState('text'); // text | applicability | redline | search
+  const [mode, setMode] = useState('text'); // text | applicability | redline | search | compare | tracker
+  const [compareTopic, setCompareTopic] = useState('frontier_compute');
+  const [copiedCite, setCopiedCite] = useState(false);
   const [corpusQuery, setCorpusQuery] = useState('');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
@@ -426,6 +458,19 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
             query: q,
             ...(jurisdiction ? { jurisdiction } : {})
           });
+        } else if (nextMode === 'compare') {
+          const base = String(jurisdiction || 'eu').toLowerCase();
+          const peers = Array.from(new Set([base, 'eu', 'us-ca', 'us-ny', 'kr'])).slice(0, 4);
+          json = await callLex('compare_jurisdictions', {
+            jurisdictions: peers,
+            ...(compareTopic ? { topic: compareTopic } : {}),
+            as_of_date: new Date().toISOString().slice(0, 10)
+          });
+        } else if (nextMode === 'tracker') {
+          json = await callLex('get_policy_tracker_status', {
+            ...(jurisdiction ? { country: jurisdiction } : {}),
+            limit: 15
+          });
         } else if (nextMode === 'applicability') {
           json = await callLex('check_applicability', {
             instrument_path: instrument,
@@ -453,7 +498,7 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         setLoading(false);
       }
     },
-    [instrument, provision, mode, versions, substantiveVersions, corpusQuery, jurisdiction]
+    [instrument, provision, mode, versions, substantiveVersions, corpusQuery, jurisdiction, compareTopic]
   );
 
   const inputStyle = {
@@ -489,9 +534,9 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
           <div style={{ fontSize: '11px', color: 'var(--sov-muted)', maxWidth: '640px', lineHeight: 1.45 }}>
             Verbatim statutory text, in-force status and legislative redlines served live by the{' '}
             <a href={REPO_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--sov-accent)' }}>
-              Lex Machina MCP server
+              Lex Machina v8.0 MCP server
             </a>{' '}
-            — 80 primary AI, privacy, cyber, CCW/TPNW/IHL statutes &amp; 15 landmark court cases across 60+ global jurisdictions with SHA-256 provenance. The same server works in Claude, Cursor and any MCP client.
+            — 255+ primary AI, privacy, cyber &amp; IHL instruments, 141 landmark cases, 673 Global Policy Tracker entries &amp; 28 verified fact checks across 106+ jurisdictions with SHA-256 provenance. Explainable BM25F + Query Decomposition + Claim-Level Verification.
           </div>
         </div>
         <span style={chip('#38bdf8')}>MODEL CONTEXT PROTOCOL</span>
@@ -554,6 +599,12 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
         >
           Legislative redline
         </button>
+        <button type="button" style={btn(mode === 'compare' && !!result)} onClick={() => run('compare')}>
+          Compare
+        </button>
+        <button type="button" style={btn(mode === 'tracker' && !!result)} onClick={() => run('tracker')}>
+          Policy tracker
+        </button>
         {loading && <Loader2 size={14} className="animate-spin" style={{ color: 'var(--sov-accent)' }} />}
       </div>
 
@@ -561,8 +612,23 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
 
       {result && mode === 'search' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          {result.confidence_calibration && (
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center', fontSize: '10.5px' }}>
+              <span style={chip(result.confidence_calibration.abstention_recommended ? '#ef4444' : '#10b981')}>
+                {String(result.confidence_calibration.tier || 'CALIBRATED').replace(/_/g, ' ')}
+              </span>
+              <span style={{ color: 'var(--sov-muted)' }}>{result.confidence_calibration.human_advisory}</span>
+            </div>
+          )}
+          {Array.isArray(result.decomposed_sub_queries) && result.decomposed_sub_queries.length > 0 && (
+            <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', fontSize: '10px' }}>
+              {result.decomposed_sub_queries.map((sq, i) => (
+                <span key={i} style={chip('#a78bfa')}>SUB-Q: {sq}</span>
+              ))}
+            </div>
+          )}
           <div style={{ fontSize: '10.5px', color: 'var(--sov-muted)' }}>
-            Matched {(result.results || result.hits || []).length} primary clauses / cases for &ldquo;{corpusQuery}&rdquo;
+            Matched {(result.results || result.hits || []).length} primary clauses / cases for &ldquo;{corpusQuery}&rdquo; ({result.engine || 'Hybrid BM25F'})
           </div>
           <div style={{ maxHeight: '300px', overflow: 'auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {(result.results || result.hits || []).slice(0, 12).map((hit, idx) => (
@@ -578,25 +644,92 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
                   gap: '4px'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '11px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', fontSize: '11px', flexWrap: 'wrap' }}>
                   <strong style={{ color: 'var(--sov-accent)' }}>{hit.instrument_path || hit.path || 'Instrument'}</strong>
-                  {hit.provision && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (hit.instrument_path) setInstrument(hit.instrument_path);
-                        const num = String(hit.provision).match(/\d+/)?.[0];
-                        if (num) setArticle(num);
-                      }}
-                      style={{ ...btn(false), fontSize: '9.5px', padding: '2px 7px' }}
-                    >
-                      Load {hit.provision}
-                    </button>
-                  )}
+                  <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center' }}>
+                    {hit.rrf_score !== undefined && <span style={chip('#38bdf8')}>RRF {hit.rrf_score}</span>}
+                    {hit.ranking_explanation?.bm25f_rank && <span style={chip('#64748b')}>BM25F #{hit.ranking_explanation.bm25f_rank}</span>}
+                    {hit.treatment_status && <span style={chip(hit.treatment_status === 'revoked_or_lapsed' ? '#ef4444' : '#10b981')}>{String(hit.treatment_status).replace(/_/g, ' ')}</span>}
+                    {hit.authority_weight && <span style={chip('#f59e0b')}>w={hit.authority_weight}</span>}
+                    {hit.provision && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (hit.instrument_path) setInstrument(hit.instrument_path);
+                          const num = String(hit.provision).match(/\d+/)?.[0];
+                          if (num) setArticle(num);
+                        }}
+                        style={{ ...btn(false), fontSize: '9.5px', padding: '2px 7px' }}
+                      >
+                        Load {hit.provision}
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div style={{ fontSize: '11.5px', color: 'var(--sov-text)', lineHeight: 1.45 }}>
                   {hit.snippet || hit.excerpt || hit.title || JSON.stringify(hit).slice(0, 220)}
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {result && mode === 'compare' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', overflowX: 'auto' }}>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span style={{ fontSize: '10.5px', color: 'var(--sov-muted)' }}>Topic:</span>
+            <select value={compareTopic} onChange={(e) => setCompareTopic(e.target.value)} style={{ ...inputStyle, width: '180px' }}>
+              <option value="frontier_compute">Frontier Compute</option>
+              <option value="copyright">Copyright / TDM</option>
+              <option value="deepfakes">Deepfakes</option>
+              <option value="data_centers">Data Centers</option>
+              <option value="companions">AI Companions</option>
+              <option value="ihl">IHL / Weapons</option>
+              <option value="">All Topics</option>
+            </select>
+            <button type="button" style={btn(false)} onClick={() => run('compare')}>Refresh matrix</button>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '8px' }}>
+            {(result.matrix || []).map((col, idx) => (
+              <div key={idx} style={{ padding: '9px', borderRadius: '8px', background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', fontSize: '11px' }}>
+                <div style={{ fontWeight: 700, color: 'var(--sov-accent)', marginBottom: '4px' }}>
+                  {String(col.query || '').toUpperCase()} ({col.primary_statutes_count} laws · {col.caselaw_count} cases)
+                </div>
+                <div style={{ color: 'var(--sov-muted)', marginBottom: '4px' }}>
+                  Tracker: {col.policy_tracker_total || 0} entries
+                </div>
+                {(col.primary_statutes || []).slice(0, 3).map((s, si) => (
+                  <div key={si} style={{ marginBottom: '3px' }}>• {s.short_title}</div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {result && mode === 'tracker' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
+          <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', fontSize: '10.5px' }}>
+            <span style={chip('#38bdf8')}>TOTAL: {result.matched_count ?? 0}</span>
+            {Object.entries(result.matched_by_status || {}).map(([st, cnt]) => (
+              <span key={st} style={chip(st === 'in_effect' ? '#10b981' : (st === 'revoked_or_lapsed' ? '#ef4444' : '#f59e0b'))}>
+                {st.replace(/_/g, ' ')}: {cnt}
+              </span>
+            ))}
+          </div>
+          <div style={{ maxHeight: '300px', overflow: 'auto', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            {(result.regulations || []).slice(0, 12).map((reg, idx) => (
+              <div key={idx} style={{ padding: '8px 10px', borderRadius: '7px', background: 'var(--sov-panel-bg)', border: '1px solid var(--sov-border)', fontSize: '11px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
+                  <strong>{reg.title}</strong>
+                  <span style={chip(reg.status === 'in_effect' ? '#10b981' : (reg.status === 'revoked_or_lapsed' ? '#ef4444' : '#f59e0b'))}>{reg.status}</span>
+                </div>
+                <div style={{ color: 'var(--sov-muted)', fontSize: '10px', marginTop: '2px' }}>
+                  {reg.country}{reg.sub_jurisdiction ? ` · ${reg.sub_jurisdiction}` : ''} · {reg.legal_force || 'Policy'} · {reg.date || '—'}
+                </div>
+                {reg.bitemporal_audit_note && <div style={{ color: '#f59e0b', fontSize: '10px', marginTop: '2px' }}>{reg.bitemporal_audit_note}</div>}
+                {reg.source_url && <a href={reg.source_url} target="_blank" rel="noreferrer" style={{ color: 'var(--sov-accent)', fontSize: '10px' }}>Official Source ↗</a>}
               </div>
             ))}
           </div>
@@ -618,6 +751,18 @@ function LexMachinaExplorerInner({ jurisdiction = '', defaultArticle = '' }) {
                 ELI <ExternalLink size={10} />
               </a>
             )}
+            <button
+              type="button"
+              style={{ ...btn(false), fontSize: '9.5px', padding: '1px 7px' }}
+              onClick={() => {
+                const cite = `${meta?.short_title || result.instrument_path}, ${result.resolved_provision || provision} (${result.stage || 'latest'}) [SHA-256:${String(result.sha256 || '').slice(0, 12)}]`;
+                navigator.clipboard?.writeText(cite).catch(() => {});
+                setCopiedCite(true);
+                setTimeout(() => setCopiedCite(false), 1500);
+              }}
+            >
+              {copiedCite ? 'Copied ✓' : 'Copy citation'}
+            </button>
           </div>
           <pre
             style={{
