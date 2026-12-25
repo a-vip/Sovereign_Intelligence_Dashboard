@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25T11:35:23.100Z",
+  "updatedAt": "2026-12-25T18:45:02.484Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 28,
-  "verifiedTravelCount": 1,
+  "confirmedCount": 27,
+  "verifiedTravelCount": 0,
   "items": [
     {
       "id": "vip-us",
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T23:42:31.000Z",
       "reportedAt": "2026-12-24T23:42:31.000Z",
-      "verifiedAt": "2026-12-25T11:35:17.259Z"
+      "verifiedAt": "2026-12-25T18:44:57.019Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-25T11:35:17.347Z"
+      "verifiedAt": "2026-12-25T18:44:57.078Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-25T11:35:17.349Z"
+      "verifiedAt": "2026-12-25T18:44:57.081Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T04:55:44.000Z",
       "reportedAt": "2026-12-23T04:55:44.000Z",
-      "verifiedAt": "2026-12-25T11:35:17.352Z"
+      "verifiedAt": "2026-12-25T18:44:57.085Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:17.353Z"
+      "verifiedAt": "2026-12-25T18:44:57.087Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T05:47:51.000Z",
       "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-25T11:35:17.354Z"
+      "verifiedAt": "2026-12-25T18:44:57.089Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T12:00:00.000Z",
       "reportedAt": "2026-12-23T12:00:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.345Z"
+      "verifiedAt": "2026-12-25T18:44:57.733Z"
     },
     {
       "id": "vip-ru",
@@ -242,7 +242,7 @@
       "lat": 55.752,
       "lon": 37.6175,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The Kremlin).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (19 December) — On December 21–22, Vladimir Putin will take part in an informal meeting of the CIS leaders and a meeting of the Supreme Eurasian Economic Council in St Petersburg",
       "sourceType": "Official",
       "sourceName": "Президент России",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IcHBOMDFEVUlDNkxGVmcwNmFvc3RKbXlmazlsMTFSR0d1ZDE0X2Y2eDJ2WDA2MzJuN0xteEhEWlY2MWZuWVRiR2JiNFFFZUt6dEJqN0t2cU4yRVp0?oc=5",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:35:41.000Z",
       "reportedAt": "2026-12-24T17:35:41.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.371Z"
+      "verifiedAt": "2026-12-25T18:44:57.772Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T14:32:00.000Z",
       "reportedAt": "2026-12-21T14:32:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.378Z"
+      "verifiedAt": "2026-12-25T18:44:57.779Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T14:40:46.000Z",
       "reportedAt": "2026-12-24T14:40:46.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.383Z"
+      "verifiedAt": "2026-12-25T18:44:57.787Z"
     },
     {
       "id": "vip-jp",
@@ -341,10 +341,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNLTFvdWFOZi13enBack9pV3BOeW9CS3RRNkN5T0UwWHB5ZlE2Ql9oZnpsVVF4RGVkQldsLXV1U0IxRUI1RzdvZEhCbzJYcGhNSXg5d3ByTlNEZU1BazNVQjRRSXhseDFjN05NTDhaZklyTkxEc2M4T292dUVfQ2JCdVhqbzVRZw?oc=5",
       "headline": "Takaichi expected to accomplish major legislative goals with parliament session’s end",
       "evidenceSummary": "The Japan Times report (23 Dec): Takaichi expected to accomplish major legislative goals with parliament session’s end.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-23T07:57:00.000Z",
       "reportedAt": "2026-12-23T07:57:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.385Z"
+      "verifiedAt": "2026-12-25T18:44:57.798Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:18.392Z",
-      "verifiedAt": "2026-12-25T11:35:18.392Z"
+      "reportedAt": "2026-12-25T18:44:57.803Z",
+      "verifiedAt": "2026-12-25T18:44:57.803Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.866Z"
+      "verifiedAt": "2026-12-25T18:44:58.216Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T07:55:00.000Z",
       "reportedAt": "2026-12-23T07:55:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.872Z"
+      "verifiedAt": "2026-12-25T18:44:58.256Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.911Z"
+      "verifiedAt": "2026-12-25T18:44:58.270Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T00:22:46.000Z",
       "reportedAt": "2026-12-25T00:22:46.000Z",
-      "verifiedAt": "2026-12-25T11:35:18.919Z"
+      "verifiedAt": "2026-12-25T18:44:58.316Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:18.936Z",
-      "verifiedAt": "2026-12-25T11:35:18.936Z"
+      "reportedAt": "2026-12-25T18:44:58.337Z",
+      "verifiedAt": "2026-12-25T18:44:58.337Z"
     },
     {
       "id": "vip-ae",
@@ -560,8 +560,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:19.033Z",
-      "verifiedAt": "2026-12-25T11:35:19.033Z"
+      "reportedAt": "2026-12-25T18:44:58.433Z",
+      "verifiedAt": "2026-12-25T18:44:58.433Z"
     },
     {
       "id": "vip-ir",
@@ -586,13 +586,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBFeTF2QVppaFdCN1FfUlR5MV9aX3lQMnNKQ1M5VnhsQXpLVm1zNVBuN0JpTjl0VldOR0VqdlZoRlpBSlpG?oc=5",
-      "headline": "Diplomacy cannot succeed under threats, sanctions: President Pezeshkian",
-      "evidenceSummary": "ریاست جمهوری release (24 Dec): Diplomacy cannot succeed under threats, sanctions: President Pezeshkian.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9YYUlFR0NjZ0FyZF9MV2JVUHg3eFpTTHdfc3BuYlhoaDNxMU1iaXo1UEhUVEZzWFVIdnJEN19DNndFWUxp?oc=5",
+      "headline": "Islam, Christianity view peace as divine gift, human responsibility: President Pezeshkian",
+      "evidenceSummary": "ریاست جمهوری release (24 Dec): Islam, Christianity view peace as divine gift, human responsibility: President Pezeshkian.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T16:08:24.000Z",
-      "reportedAt": "2026-12-24T16:08:24.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.331Z"
+      "confirmedAt": "2026-12-24T21:15:43.000Z",
+      "reportedAt": "2026-12-24T21:15:43.000Z",
+      "verifiedAt": "2026-12-25T18:44:58.668Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T09:30:45.000Z",
       "reportedAt": "2026-12-21T09:30:45.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.350Z"
+      "verifiedAt": "2026-12-25T18:44:58.748Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:19.393Z",
-      "verifiedAt": "2026-12-25T11:35:19.393Z"
+      "reportedAt": "2026-12-25T18:44:58.758Z",
+      "verifiedAt": "2026-12-25T18:44:58.758Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.397Z"
+      "verifiedAt": "2026-12-25T18:44:58.766Z"
     },
     {
       "id": "vip-ar",
@@ -706,17 +706,17 @@
       "locationMode": "verified_in_capital",
       "lat": -34.6083,
       "lon": -58.3712,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Casa Rosada).",
-      "nextScheduledText": null,
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Casa Rosada).",
+      "nextScheduledText": "Next: Reported schedule (21 December) — Argentine Economy Flatlines Ahead of Milei’s Reelection Bid",
       "sourceType": "News",
-      "sourceName": "The Telegraph",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZm5BamVmS25MVE5nSmtibVp4dTAxVDJxWUdqQ3dhTGlDT0FxWkpvZzA1TG1ydjFNUmZNQ0pSR3QyYVo5UHllT2tsVktGU1pYSGRaMHpzMnRjUGwxb0UteGZmb0ZyazVmN2VEVjJHcGFEUFE1WC1OaDNxM1F2ZU00UER0LW51cXh6QnlvWFZWTXhPSDh4LUFSMTRYLWxwTUlITjF3?oc=5",
-      "headline": "Milei triggers walkout after mocking Left-wing MPs in parliament",
-      "evidenceSummary": "The Telegraph report (23 Dec): Milei triggers walkout after mocking Left-wing MPs in parliament.",
+      "sourceName": "The Independent",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSXZObzdROEtCaVBtdW1lSm1ZWC1xdFF5WFJISHZrT1pNWXpvaHZkTFpjMzlFUUhfQ2t1UzdDN3lGLVBhaGNTQ2hNbVFxUlZhZDU4S2FfX0l4V25aN09pQmJyZnhPeFpxSkRkZWh4V1VhendKR01QbUtzZzhwd2g0R2U3VmV6TGlNMFN0X0xRX0dTSF95cnJibXV0OFRydXV4OGpZei1TWmlJUEszbVE?oc=5",
+      "headline": "Burnham hits back at Milei over Falklands threat",
+      "evidenceSummary": "The Independent report (24 Dec): Burnham hits back at Milei over Falklands threat.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T11:49:00.000Z",
-      "reportedAt": "2026-12-23T11:49:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.430Z"
+      "confirmedAt": "2026-12-24T21:46:00.000Z",
+      "reportedAt": "2026-12-24T21:46:00.000Z",
+      "verifiedAt": "2026-12-25T18:44:58.879Z"
     },
     {
       "id": "vip-cl",
@@ -733,21 +733,21 @@
       "cityCountry": "Santiago, Chile",
       "displayLocation": "La Moneda Palace, Santiago, Chile",
       "locationName": "La Moneda Palace, Santiago, Chile",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": -33.4429,
       "lon": -70.6539,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: La Moneda Palace).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Bloomberg.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxON1V2UGZFNHJYeHV0djVaSkFDTUhNaHBhd09rd29rWHJ6aFZmYk40VWlHRzN6YmNaT24td3FwSzFPeGZOUk1vSUJhUDRsNTJfakFKZzRxMU9WWVVFb0hZRmgtTkJLdWs0WWc5c21lR1RjVXh1OTFzRUQyaVZneFpIekNYNjV3NjdKWGFoVWlnTGtvQjdhWmlUSWdzZmx4el9TOE5kZ1FwS19qRFZzdU9Kek93V1M?oc=5",
-      "headline": "Chile’s Kast Changes Cabinet Again as Economic Woes Mount",
-      "evidenceSummary": "Bloomberg.com report (18 Dec): Chile’s Kast Changes Cabinet Again as Economic Woes Mount.",
+      "sourceType": "Default",
+      "sourceName": "gob.cl",
+      "sourceUrl": "https://www.gob.cl/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-18T13:17:14.000Z",
-      "reportedAt": "2026-12-18T13:17:14.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.484Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-25T18:44:58.882Z",
+      "verifiedAt": "2026-12-25T18:44:58.882Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:19.747Z",
-      "verifiedAt": "2026-12-25T11:35:19.747Z"
+      "reportedAt": "2026-12-25T18:44:59.092Z",
+      "verifiedAt": "2026-12-25T18:44:59.092Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-19T12:00:00.000Z",
       "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.821Z"
+      "verifiedAt": "2026-12-25T18:44:59.184Z"
     },
     {
       "id": "vip-ng",
@@ -822,25 +822,25 @@
       "country": "Nigeria",
       "countryCode": "ng",
       "seatVenue": "Aso Rock Presidential Villa",
-      "venueName": null,
-      "cityCountry": "Lagos, Nigeria",
-      "displayLocation": "Lagos, Nigeria",
-      "locationName": "Lagos, Nigeria",
-      "locationPrecision": "city",
-      "locationMode": "verified_travel",
-      "lat": 6.5244,
-      "lon": 3.3792,
-      "lastSeenText": "Last seen arriving in Lagos, Nigeria on 23 December; city-level location (event time unspecified).",
+      "venueName": "Aso Rock Presidential Villa",
+      "cityCountry": "Abuja, Nigeria",
+      "displayLocation": "Aso Rock Presidential Villa, Abuja, Nigeria",
+      "locationName": "Aso Rock Presidential Villa, Abuja, Nigeria",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
+      "lat": 9.0579,
+      "lon": 7.4951,
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: Aso Rock Presidential Villa).",
       "nextScheduledText": "Next: Reported schedule (23 December) — Nigeria's Obi accuses Tinubu of tolerating violence ahead of key January vote",
       "sourceType": "Official",
       "sourceName": "The State House, Abuja",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSXVZZkNfQ1loSzk4eHZqeFBZX3lJNzhnN3F6RV8tWk91STJIQ0hDcUpLakZUSFhQV0NZQkFZMEt0cU9TdFpxeWdzdElnYkxwa09PSUVrX0pkaC0zdF9sMzJnYkF1eUhJRmFlQkppUkVCeUJQU2hzWFRxQnM3ZlYtR1BpNndCWEFyc0ZhVHJLWGxQSXNVaXk3STNsR2c?oc=5",
-      "headline": "PRESIDENT TINUBU ARRIVES IN LAGOS FOR CHRISTMAS AND NEW YEAR HOLIDAYS",
-      "evidenceSummary": "The State House, Abuja release (23 Dec): PRESIDENT TINUBU ARRIVES IN LAGOS FOR CHRISTMAS AND NEW YEAR HOLIDAYS.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVUJMTzBrcDEydWpGQ251RVVVYS1UWkFBN0lEUEdzYV9QYy1WMnJjMjRrVzJfT1JVaUZEWjRpMGhvTmhfLXFNeTVfQVlaVWhsQ1lNNGZqd0x2UHZWeGNJOHphanktMVo3RFVuRWxWOFgyODhzQms5VTlmN2toeHR5ZGxVY3RxUVVRNEpoVEI2Ql8wUWlvRjV0eUpKdTBLcWxjLTQxQ0huZUdkcU0?oc=5",
+      "headline": "PRESIDENT TINUBU CONGRATULATES BUDGET MINISTER ATIKU BAGUDU ON HIS 65TH BIRTHDAY",
+      "evidenceSummary": "The State House, Abuja release (25 Dec): PRESIDENT TINUBU CONGRATULATES BUDGET MINISTER ATIKU BAGUDU ON HIS 65TH BIRTHDAY.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T18:17:33.000Z",
-      "reportedAt": "2026-12-23T18:17:33.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.839Z"
+      "confirmedAt": "2026-12-25T18:14:11.000Z",
+      "reportedAt": "2026-12-25T18:14:11.000Z",
+      "verifiedAt": "2026-12-25T18:44:59.232Z"
     },
     {
       "id": "vip-eg",
@@ -868,10 +868,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPT2FVbHRFc3VsN3NqMUdELVlFTVNaZEhWeFZQWGx4LXZZVUpyYmxIemN5VGw5RWdrY2IzdVl3bEY2dDdualNWWGFpVGMtZ0VSTXJtY1BCdEFXNUROQXhGaHpvbVpmQlotWEdYUGNEWm9Zb2lENkFnTG9nMjdRWG9meTFxUFlzU0lncUhxU0pibXBTU043QkNEOV9HNV9BcW56X01kTk5pU1p4OU5tTm53T1VfdktHTlVSSnRmelRIejhaVzdaTUNmSmYySnl5VVFXZm43QTJwM1lzM1dONFlIMkVFVXhxU1NRYnNSc0ItLXRteE5STlVOVkhtN2E2NmRjX2Uycw?oc=5",
       "headline": "President El-Sisi Meets the Minister of Education and Officials",
       "evidenceSummary": "الموقع الرسمي لرئاسة الجمهورية release (22 Dec): President El-Sisi Meets the Minister of Education and Officials.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:19.858Z"
+      "verifiedAt": "2026-12-25T18:44:59.238Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:19.860Z",
-      "verifiedAt": "2026-12-25T11:35:19.860Z"
+      "reportedAt": "2026-12-25T18:44:59.258Z",
+      "verifiedAt": "2026-12-25T18:44:59.258Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:19.874Z",
-      "verifiedAt": "2026-12-25T11:35:19.874Z"
+      "reportedAt": "2026-12-25T18:44:59.383Z",
+      "verifiedAt": "2026-12-25T18:44:59.383Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T15:43:52.000Z",
       "reportedAt": "2026-12-24T15:43:52.000Z",
-      "verifiedAt": "2026-12-25T11:35:20.121Z"
+      "verifiedAt": "2026-12-25T18:44:59.451Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:54:00.000Z",
       "reportedAt": "2026-12-24T21:54:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:20.253Z"
+      "verifiedAt": "2026-12-25T18:44:59.583Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:20.305Z",
-      "verifiedAt": "2026-12-25T11:35:20.305Z"
+      "reportedAt": "2026-12-25T18:44:59.691Z",
+      "verifiedAt": "2026-12-25T18:44:59.691Z"
     },
     {
       "id": "vip-my",
@@ -1057,7 +1057,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-25T11:35:20.324Z"
+      "verifiedAt": "2026-12-25T18:44:59.713Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:20.342Z",
-      "verifiedAt": "2026-12-25T11:35:20.342Z"
+      "reportedAt": "2026-12-25T18:44:59.749Z",
+      "verifiedAt": "2026-12-25T18:44:59.749Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:20.348Z",
-      "verifiedAt": "2026-12-25T11:35:20.348Z"
+      "reportedAt": "2026-12-25T18:44:59.834Z",
+      "verifiedAt": "2026-12-25T18:44:59.834Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T22:13:00.000Z",
       "reportedAt": "2026-12-21T22:13:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:20.529Z"
+      "verifiedAt": "2026-12-25T18:44:59.933Z"
     },
     {
       "id": "vip-pk",
@@ -1180,8 +1180,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:20.639Z",
-      "verifiedAt": "2026-12-25T11:35:20.639Z"
+      "reportedAt": "2026-12-25T18:45:00.020Z",
+      "verifiedAt": "2026-12-25T18:45:00.020Z"
     },
     {
       "id": "vip-bd",
@@ -1202,17 +1202,17 @@
       "locationMode": "verified_in_capital",
       "lat": 23.8103,
       "lon": 90.4125,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Prime Minister’s Office).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Prime Minister’s Office).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "The Daily Star",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNG9lQVgwUk51WDlrcXV2UkZROFloODJNMV9majhFT2dBaHNiaHRpTUF0ZUdVaVVnTlFqWGV4SU9JcTM1ZDk2akZJZVRRUHIwTkE0SUZoTVN5VVdOVUNKN3U0c2g3ajZ4VzlxVDlYaTFMS2xDRTNIalc0UGxmUU81TWdqVDlJSnot?oc=5",
       "headline": "Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM",
-      "evidenceSummary": "The Daily Star report (24 Dec): Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM.",
+      "evidenceSummary": "The Daily Star report (23 Dec): Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-24T16:42:15.000Z",
-      "reportedAt": "2026-12-24T16:42:15.000Z",
-      "verifiedAt": "2026-12-25T11:35:20.732Z"
+      "confirmedAt": "2026-12-23T06:30:01.000Z",
+      "reportedAt": "2026-12-23T06:30:01.000Z",
+      "verifiedAt": "2026-12-25T18:45:00.043Z"
     }
   ]
 }

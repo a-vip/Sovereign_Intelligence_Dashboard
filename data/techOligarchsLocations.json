@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:35:23.100Z",
+  "updatedAt": "2026-12-25T18:45:02.484Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 11,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:05:00.000Z",
       "reportedAt": "2026-12-24T13:05:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:21.205Z"
+      "verifiedAt": "2026-12-25T18:45:00.496Z"
     },
     {
       "id": "tech-amodei",
@@ -51,21 +51,21 @@
       "cityCountry": "San Francisco, USA",
       "displayLocation": "Anthropic HQ, San Francisco, USA",
       "locationName": "Anthropic HQ, San Francisco, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.7905,
       "lon": -122.4005,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Anthropic HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUktuOXd6bjE1eXVCY1ZXQ21jaUstTlU3RjFoSldrQzNfTW5MTjhWMmQwOHJvUG44b2tYSHFETmRKWHpnUDZRWHIwYlV4MzFMXzk0MzJVMmFZUUhkS2ljQUpERkdPaV9Wem1sandKRFhBSi1ya194UXRoSDBwR2U2VjRB?oc=5",
-      "headline": "Dario Amodei told staff Sam Altman wasn't a good guy, former Anthropic researcher says",
-      "evidenceSummary": "Business Insider report (18 Dec): Dario Amodei told staff Sam Altman wasn't a good guy, former Anthropic researcher says.",
+      "sourceType": "Default",
+      "sourceName": "anthropic.com",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-18T18:04:00.000Z",
-      "reportedAt": "2026-12-18T18:04:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:21.205Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-25T18:45:00.496Z",
+      "verifiedAt": "2026-12-25T18:45:00.496Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:32:53.000Z",
       "reportedAt": "2026-12-24T13:32:53.000Z",
-      "verifiedAt": "2026-12-25T11:35:21.205Z"
+      "verifiedAt": "2026-12-25T18:45:00.497Z"
     },
     {
       "id": "tech-musk",
@@ -113,21 +113,21 @@
       "cityCountry": "Austin, Texas, USA",
       "displayLocation": "Gigafactory Texas, Austin, Texas, USA",
       "locationName": "Gigafactory Texas, Austin, Texas, USA",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "x.ai",
-      "sourceUrl": "https://x.ai/news",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:21.206Z",
-      "verifiedAt": "2026-12-25T11:35:21.206Z"
+      "sourceType": "News",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQaVN5UWxfVEpsWFA2NWlSMDNBZ3RYY3AyZzliNEU2UkVxZC1TTlZwOHhDMkdjMnFEbHBWM2Z1bkhIMlppdlpMUW9TXzEzeXZGMmxMYmJsbUxaQ2d1azFnSUZrQ3pSblg1b3NxUTl5TWRic3ZqMHU2S05RVm5QUndNWm0tSkQ0VDVCNi1pellIcXdOaDR4dUlNX2Fn?oc=5",
+      "headline": "Elon Musk says he's bankrolled his father since the '90s — with one condition that was broken",
+      "evidenceSummary": "Yahoo Finance report (25 Dec): Elon Musk says he's bankrolled his father since the '90s — with one condition that was broken.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-25T14:00:00.000Z",
+      "reportedAt": "2026-12-25T14:00:00.000Z",
+      "verifiedAt": "2026-12-25T18:45:00.497Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:21.206Z",
-      "verifiedAt": "2026-12-25T11:35:21.206Z"
+      "reportedAt": "2026-12-25T18:45:00.498Z",
+      "verifiedAt": "2026-12-25T18:45:00.498Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:21.206Z",
-      "verifiedAt": "2026-12-25T11:35:21.206Z"
+      "reportedAt": "2026-12-25T18:45:00.498Z",
+      "verifiedAt": "2026-12-25T18:45:00.498Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T07:10:46.000Z",
       "reportedAt": "2026-12-24T07:10:46.000Z",
-      "verifiedAt": "2026-12-25T11:35:21.527Z"
+      "verifiedAt": "2026-12-25T18:45:00.842Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:21.611Z"
+      "verifiedAt": "2026-12-25T18:45:00.936Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:21.658Z",
-      "verifiedAt": "2026-12-25T11:35:21.658Z"
+      "reportedAt": "2026-12-25T18:45:00.960Z",
+      "verifiedAt": "2026-12-25T18:45:00.960Z"
     },
     {
       "id": "tech-bezos",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T22:30:55.000Z",
       "reportedAt": "2026-12-24T22:30:55.000Z",
-      "verifiedAt": "2026-12-25T11:35:21.696Z"
+      "verifiedAt": "2026-12-25T18:45:00.976Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:21.735Z",
-      "verifiedAt": "2026-12-25T11:35:21.735Z"
+      "reportedAt": "2026-12-25T18:45:01.010Z",
+      "verifiedAt": "2026-12-25T18:45:01.010Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T07:08:00.000Z",
       "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-25T11:35:21.779Z"
+      "verifiedAt": "2026-12-25T18:45:01.077Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.039Z",
-      "verifiedAt": "2026-12-25T11:35:22.039Z"
+      "reportedAt": "2026-12-25T18:45:01.319Z",
+      "verifiedAt": "2026-12-25T18:45:01.319Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.068Z",
-      "verifiedAt": "2026-12-25T11:35:22.068Z"
+      "reportedAt": "2026-12-25T18:45:01.416Z",
+      "verifiedAt": "2026-12-25T18:45:01.416Z"
     },
     {
       "id": "tech-mensch",
@@ -465,10 +465,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBmQzBHdzVPY2ZRcFNJd1BvdlNGMVFER1lUblNoN1Fvak1NS1pEcF9YSkwwcEgtcEc4UHJSU3NkcXI5TXU0VG5Dd2xqSFF1RlVzVzdUOA?oc=5",
       "headline": "Mistral Discovery: Open Science Research Team",
       "evidenceSummary": "Mistral AI release (22 Dec): Mistral Discovery: Open Science Research Team.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-25T11:35:22.109Z"
+      "verifiedAt": "2026-12-25T18:45:01.435Z"
     },
     {
       "id": "tech-liang",
@@ -498,8 +498,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.166Z",
-      "verifiedAt": "2026-12-25T11:35:22.166Z"
+      "reportedAt": "2026-12-25T18:45:01.464Z",
+      "verifiedAt": "2026-12-25T18:45:01.464Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.179Z",
-      "verifiedAt": "2026-12-25T11:35:22.179Z"
+      "reportedAt": "2026-12-25T18:45:01.494Z",
+      "verifiedAt": "2026-12-25T18:45:01.494Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T10:12:32.000Z",
       "reportedAt": "2026-12-23T10:12:32.000Z",
-      "verifiedAt": "2026-12-25T11:35:22.228Z"
+      "verifiedAt": "2026-12-25T18:45:01.638Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.442Z",
-      "verifiedAt": "2026-12-25T11:35:22.442Z"
+      "reportedAt": "2026-12-25T18:45:01.793Z",
+      "verifiedAt": "2026-12-25T18:45:01.793Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.453Z",
-      "verifiedAt": "2026-12-25T11:35:22.453Z"
+      "reportedAt": "2026-12-25T18:45:01.838Z",
+      "verifiedAt": "2026-12-25T18:45:01.838Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-25T11:35:22.503Z"
+      "verifiedAt": "2026-12-25T18:45:01.848Z"
     },
     {
       "id": "tech-son",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T13:10:43.000Z",
       "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-25T11:35:22.512Z"
+      "verifiedAt": "2026-12-25T18:45:01.921Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.621Z",
-      "verifiedAt": "2026-12-25T11:35:22.621Z"
+      "reportedAt": "2026-12-25T18:45:01.948Z",
+      "verifiedAt": "2026-12-25T18:45:01.948Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.711Z",
-      "verifiedAt": "2026-12-25T11:35:22.711Z"
+      "reportedAt": "2026-12-25T18:45:02.079Z",
+      "verifiedAt": "2026-12-25T18:45:02.079Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T11:35:22.730Z",
-      "verifiedAt": "2026-12-25T11:35:22.730Z"
+      "reportedAt": "2026-12-25T18:45:02.092Z",
+      "verifiedAt": "2026-12-25T18:45:02.092Z"
     }
   ]
 }
