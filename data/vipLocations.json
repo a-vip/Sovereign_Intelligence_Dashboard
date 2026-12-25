@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:48:37.206Z",
+  "updatedAt": "2026-12-25T00:17:49.514Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 29,
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 38.8977,
       "lon": -77.0365,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: The White House).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The White House).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "The White House",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQzNmZGNlRV8taDNnRHVMUmhwWGdXUmNfU1hfSFNCNFRBNjYtZ2szNTJhcjltTlp4NzA3cmdya1hLT3FqNW1od2dWWWNaLVgwX0syX3ZvWTlrVGY5RjdnMkVvWm1OcHVDb0g1U21iNUxOZkJ6UHYtN051Vnpta3VJd2RJYmRrZFV2aXdWRjZmSF9PRFVBUEE?oc=5",
-      "headline": "President Trump Participates in Signing Time, Dec. 23, 2026",
-      "evidenceSummary": "The White House release (23 Dec): President Trump Participates in Signing Time, Dec. 23, 2026.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObncyZkNWbkVYSEo4N1VkWnlMSXpDWmh1WjJISVFqQ3dVMF9sSHNrUUFiRnVkd01mY2tYdXZKQVlubGNSdW1XWDlCOHRDS2NLNzZHUG11N05YTE9aUjVmUENTNVBOQm1kNGloZzkwblAzZTdSNjNZVUpGNWtCc0d3aUpoUXFtNzdXRXN3QXIxVGpuRVZkTTB0a2w5YnhoT3JqSnZXRlVtM0hTWmQ3M0JoQnd2MVotQQ?oc=5",
+      "headline": "WHAT THEY ARE SAYING: President Trump Signs Historic Farm Bill into Law",
+      "evidenceSummary": "The White House release (24 Dec): WHAT THEY ARE SAYING: President Trump Signs Historic Farm Bill into Law.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T22:11:40.000Z",
-      "reportedAt": "2026-12-23T22:11:40.000Z",
-      "verifiedAt": "2026-12-24T18:48:31.557Z"
+      "confirmedAt": "2026-12-24T17:18:47.000Z",
+      "reportedAt": "2026-12-24T17:18:47.000Z",
+      "verifiedAt": "2026-12-25T00:17:43.768Z"
     },
     {
       "id": "vip-uk",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 51.5034,
       "lon": -0.1276,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: 10 Downing Street).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: 10 Downing Street).",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "GOV.UK",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE92LVpPazBXZ3I2MTJtbE93eVNSclRaOHdYb25qaFd3b2lyVi1qTVp1TUtrSWtMcC1aTW1BZDZ2YXhBWkk1NFk0bTRMVE5aWE5LcE5jX3p3YU5aZWVuVFVfU1A1VXc2ZzRmYWJKZW9RT0RmTDJ5bVZzSUlleGhOOTg?oc=5",
-      "headline": "PM Andy Burnham's Christmas Message 2026",
-      "evidenceSummary": "GOV.UK release (24 Dec): PM Andy Burnham's Christmas Message 2026.",
+      "sourceType": "News",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOU2Z2Q0VqbXQ0TUw0YlZiNXh1Qi1wckJ0M3NVdF8tVERhRF9vaFU1RnZEaEFHSkc3UE5qVmlBYnctaElQWjBZQTFaT2NHZ3paUkRhZF85MnR1OE5lOFBwWlBZYU5DeGpabjVIcndIZlRJWk1RbXlLSTdONGtaU2h6Yk5OMGloTUpaUjJkRWRkbVF5WFV2cTVzU3ljRV9GRFZDVC14elJjMEc4R01iUGYxWldCTDQ?oc=5",
+      "headline": "Andy Burnham Says Restricting Smartphones for Kids Will Help Parents",
+      "evidenceSummary": "Bloomberg.com report (22 Dec): Andy Burnham Says Restricting Smartphones for Kids Will Help Parents.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T00:04:58.000Z",
-      "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-24T18:48:31.594Z"
+      "confirmedAt": "2026-12-22T11:55:57.000Z",
+      "reportedAt": "2026-12-22T11:55:57.000Z",
+      "verifiedAt": "2026-12-25T00:17:43.817Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "High",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-24T18:48:31.597Z"
+      "verifiedAt": "2026-12-25T00:17:43.820Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T04:55:44.000Z",
       "reportedAt": "2026-12-23T04:55:44.000Z",
-      "verifiedAt": "2026-12-24T18:48:31.599Z"
+      "verifiedAt": "2026-12-25T00:17:43.824Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:31.601Z"
+      "verifiedAt": "2026-12-25T00:17:43.826Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T05:47:51.000Z",
       "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-24T18:48:31.602Z"
+      "verifiedAt": "2026-12-25T00:17:43.828Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:40:18.000Z",
       "reportedAt": "2026-12-24T13:40:18.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.246Z"
+      "verifiedAt": "2026-12-25T00:17:44.839Z"
     },
     {
       "id": "vip-ru",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:35:41.000Z",
       "reportedAt": "2026-12-24T17:35:41.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.268Z"
+      "verifiedAt": "2026-12-25T00:17:44.878Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-21T14:32:00.000Z",
       "reportedAt": "2026-12-21T14:32:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.276Z"
+      "verifiedAt": "2026-12-25T00:17:44.887Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T14:40:46.000Z",
       "reportedAt": "2026-12-24T14:40:46.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.283Z"
+      "verifiedAt": "2026-12-25T00:17:44.896Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T07:57:00.000Z",
       "reportedAt": "2026-12-23T07:57:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.339Z"
+      "verifiedAt": "2026-12-25T00:17:44.898Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:32.345Z",
-      "verifiedAt": "2026-12-24T18:48:32.345Z"
+      "reportedAt": "2026-12-25T00:17:44.908Z",
+      "verifiedAt": "2026-12-25T00:17:44.908Z"
     },
     {
       "id": "vip-ca",
@@ -404,9 +404,9 @@
       "headline": "Prime Minister Carney's message on Christmas",
       "evidenceSummary": "Prime Minister of Canada release (24 Dec): Prime Minister Carney's message on Christmas.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T14:05:24.000Z",
-      "reportedAt": "2026-12-24T14:05:24.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.788Z"
+      "confirmedAt": "2026-12-24T17:40:00.000Z",
+      "reportedAt": "2026-12-24T17:40:00.000Z",
+      "verifiedAt": "2026-12-25T00:17:45.322Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:01:20.000Z",
       "reportedAt": "2026-12-22T09:01:20.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.820Z"
+      "verifiedAt": "2026-12-25T00:17:45.365Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.828Z"
+      "verifiedAt": "2026-12-25T00:17:45.393Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T09:19:08.000Z",
       "reportedAt": "2026-12-23T09:19:08.000Z",
-      "verifiedAt": "2026-12-24T18:48:32.879Z"
+      "verifiedAt": "2026-12-25T00:17:45.404Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:32.885Z",
-      "verifiedAt": "2026-12-24T18:48:32.885Z"
+      "reportedAt": "2026-12-25T00:17:45.422Z",
+      "verifiedAt": "2026-12-25T00:17:45.422Z"
     },
     {
       "id": "vip-ae",
@@ -560,8 +560,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:32.899Z",
-      "verifiedAt": "2026-12-24T18:48:32.899Z"
+      "reportedAt": "2026-12-25T00:17:45.425Z",
+      "verifiedAt": "2026-12-25T00:17:45.425Z"
     },
     {
       "id": "vip-ir",
@@ -582,17 +582,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.6892,
       "lon": 51.389,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: Presidential Office).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Presidential Office).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBhNDFaX1ZWbEtUclFTT0d0RFBhV2ZWOFJRYXl0S2xKR0lCZ29RdFlJNmZIeENsNlFpdVhhRmZSR013RHZW?oc=5",
-      "headline": "President Pezeshkian sets closer EAEU ties as priority for Iran’s economic diplomacy",
-      "evidenceSummary": "ریاست جمهوری release (22 Dec): President Pezeshkian sets closer EAEU ties as priority for Iran’s economic diplomacy.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBFeTF2QVppaFdCN1FfUlR5MV9aX3lQMnNKQ1M5VnhsQXpLVm1zNVBuN0JpTjl0VldOR0VqdlZoRlpBSlpG?oc=5",
+      "headline": "Diplomacy cannot succeed under threats, sanctions: President Pezeshkian",
+      "evidenceSummary": "ریاست جمهوری release (24 Dec): Diplomacy cannot succeed under threats, sanctions: President Pezeshkian.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T08:00:00.000Z",
-      "reportedAt": "2026-12-22T08:00:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.338Z"
+      "confirmedAt": "2026-12-24T16:08:24.000Z",
+      "reportedAt": "2026-12-24T16:08:24.000Z",
+      "verifiedAt": "2026-12-25T00:17:45.784Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T09:30:45.000Z",
       "reportedAt": "2026-12-21T09:30:45.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.347Z"
+      "verifiedAt": "2026-12-25T00:17:45.862Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:33.350Z",
-      "verifiedAt": "2026-12-24T18:48:33.350Z"
+      "reportedAt": "2026-12-25T00:17:45.866Z",
+      "verifiedAt": "2026-12-25T00:17:45.866Z"
     },
     {
       "id": "vip-mx",
@@ -675,17 +675,17 @@
       "locationMode": "verified_in_capital",
       "lat": 19.4326,
       "lon": -99.131,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: Palacio Nacional).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Palacio Nacional).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "CBS News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR25STEJQaFVvd2kzc0J3V290b2xOdWdwRGZOQnhPRS1vNWF6SlZtczQ2Qm0xbHEzU0ZTZDlPZ3NVRVg0c3pPSS1lX1V2cEktOWoyVTM4STRwd3ZyMkdRSW50QXZ5bHA4U0c1bW9IY29rbkpNRjAwMXFsZ28zdFVxYXJ3MUJwY1IzclRyRWxhQ2IxZkdnZzBreFpWUmhjLXhR?oc=5",
-      "headline": "Mexican President Claudia Sheinbaum warns against military action in Cuba as U.S. pressure ramps up",
-      "evidenceSummary": "CBS News report (21 Dec): Mexican President Claudia Sheinbaum warns against military action in Cuba as U.S. pressure ramps up.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-21T18:20:00.000Z",
-      "reportedAt": "2026-12-21T18:20:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.374Z"
+      "sourceName": "Mexico News Daily",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNZmdIc2FuWEk2N3h6ZlFfTy1STzdwRjRqUEY4T3JSaGJYSnF4TjBsdFdjZlIxcy1zTzhJeG41d0ZnMzJUUVRvYkNzMlBNeXRUYjdnOWxDa1JZQVczU1pLQzFWZWJFMGxvX2NlRXdOb0RXc3JVSlZZVkIzTlNmV0JVZ2hzNFhpUURSRHR2VFp1TGVFalJUMjFHVnFubW45ajBRNTM3dUZvQmZfZ28?oc=5",
+      "headline": "Interoceanic Train will reopen to passengers in mid-2027, Sheinbaum says",
+      "evidenceSummary": "Mexico News Daily report (24 Dec): Interoceanic Train will reopen to passengers in mid-2027, Sheinbaum says.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-24T19:48:45.000Z",
+      "reportedAt": "2026-12-24T19:48:45.000Z",
+      "verifiedAt": "2026-12-25T00:17:45.874Z"
     },
     {
       "id": "vip-ar",
@@ -711,12 +711,12 @@
       "sourceType": "News",
       "sourceName": "The Independent",
       "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSXZObzdROEtCaVBtdW1lSm1ZWC1xdFF5WFJISHZrT1pNWXpvaHZkTFpjMzlFUUhfQ2t1UzdDN3lGLVBhaGNTQ2hNbVFxUlZhZDU4S2FfX0l4V25aN09pQmJyZnhPeFpxSkRkZWh4V1VhendKR01QbUtzZzhwd2g0R2U3VmV6TGlNMFN0X0xRX0dTSF95cnJibXV0OFRydXV4OGpZei1TWmlJUEszbVE?oc=5",
-      "headline": "Javier Milei says Donald Trump will help Argentina seize the Falklands from ‘weakening’ UK",
-      "evidenceSummary": "The Independent report (24 Dec): Javier Milei says Donald Trump will help Argentina seize the Falklands from ‘weakening’ UK.",
+      "headline": "Burnham hits back at Milei over Falklands threat",
+      "evidenceSummary": "The Independent report (24 Dec): Burnham hits back at Milei over Falklands threat.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T13:57:00.000Z",
-      "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.377Z"
+      "confirmedAt": "2026-12-24T21:46:00.000Z",
+      "reportedAt": "2026-12-24T21:46:00.000Z",
+      "verifiedAt": "2026-12-25T00:17:45.897Z"
     },
     {
       "id": "vip-cl",
@@ -747,7 +747,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T13:17:14.000Z",
       "reportedAt": "2026-12-18T13:17:14.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.429Z"
+      "verifiedAt": "2026-12-25T00:17:45.962Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:33.792Z",
-      "verifiedAt": "2026-12-24T18:48:33.792Z"
+      "reportedAt": "2026-12-25T00:17:46.267Z",
+      "verifiedAt": "2026-12-25T00:17:46.267Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-19T12:00:00.000Z",
       "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.807Z"
+      "verifiedAt": "2026-12-25T00:17:46.291Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:17:33.000Z",
       "reportedAt": "2026-12-23T18:17:33.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.823Z"
+      "verifiedAt": "2026-12-25T00:17:46.328Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:33.844Z"
+      "verifiedAt": "2026-12-25T00:17:46.335Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:33.865Z",
-      "verifiedAt": "2026-12-24T18:48:33.865Z"
+      "reportedAt": "2026-12-25T00:17:46.337Z",
+      "verifiedAt": "2026-12-25T00:17:46.337Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:33.885Z",
-      "verifiedAt": "2026-12-24T18:48:33.885Z"
+      "reportedAt": "2026-12-25T00:17:46.428Z",
+      "verifiedAt": "2026-12-25T00:17:46.428Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T15:43:52.000Z",
       "reportedAt": "2026-12-24T15:43:52.000Z",
-      "verifiedAt": "2026-12-24T18:48:34.241Z"
+      "verifiedAt": "2026-12-25T00:17:46.649Z"
     },
     {
       "id": "vip-id",
@@ -985,17 +985,17 @@
       "locationMode": "verified_in_capital",
       "lat": -6.1702,
       "lon": 106.824,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Merdeka Palace).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Merdeka Palace).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Jakarta Globe",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQczRYSXdVTUtXV1dmRFNoOG53WkR1dXhvUm1LQTUwRHQyaVlCcG51N21rSl9CbUx1R1p3cFE0QXRwVVB2QnBWbEJkQjc1X2RvMVZrWC05ZVZMa0k3Qnd2WkNOaWZXMVF6b1d4aExlYkpuR1RxU1pzWDlpUmc4aU9vaHJhX0hkbG9vWHdoMlUyX2o5XzA?oc=5",
-      "headline": "Prabowo Defends Retaining Jokowi-Era Ministers in His Cabinet",
-      "evidenceSummary": "Jakarta Globe report (23 Dec): Prabowo Defends Retaining Jokowi-Era Ministers in His Cabinet.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-23T16:52:00.000Z",
-      "reportedAt": "2026-12-23T16:52:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:34.257Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUUd4d2ZpU0Y3czdKbjlydkNpOEdPTXpHNml1OURPSXhkSTRjNmNObzREbmZfeXE4WWZkTWxCdnZYQVR1MUxMczk4ZTVmOTd3cy1raUtQalBkWkQyaWpXXzJ4VUxoSnNkSTdsSlhYSlpNbEctRWt2emo1MUpzLXVKbnlPYS1GNEZ0VmVJblFGaWh3WTRRNjdKME9oT3ViNXc?oc=5",
+      "headline": "Prabowo Holds Christmas Eve Cabinet Meetings at His Private Residence",
+      "evidenceSummary": "Jakarta Globe report (24 Dec): Prabowo Holds Christmas Eve Cabinet Meetings at His Private Residence.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-24T21:54:00.000Z",
+      "reportedAt": "2026-12-24T21:54:00.000Z",
+      "verifiedAt": "2026-12-25T00:17:46.705Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:34.313Z",
-      "verifiedAt": "2026-12-24T18:48:34.313Z"
+      "reportedAt": "2026-12-25T00:17:46.774Z",
+      "verifiedAt": "2026-12-25T00:17:46.774Z"
     },
     {
       "id": "vip-my",
@@ -1057,7 +1057,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-24T18:48:34.326Z"
+      "verifiedAt": "2026-12-25T00:17:46.858Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:34.337Z",
-      "verifiedAt": "2026-12-24T18:48:34.337Z"
+      "reportedAt": "2026-12-25T00:17:46.888Z",
+      "verifiedAt": "2026-12-25T00:17:46.888Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T04:23:41.000Z",
       "reportedAt": "2026-12-18T04:23:41.000Z",
-      "verifiedAt": "2026-12-24T18:48:34.384Z"
+      "verifiedAt": "2026-12-25T00:17:46.911Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T22:13:00.000Z",
       "reportedAt": "2026-12-21T22:13:00.000Z",
-      "verifiedAt": "2026-12-24T18:48:34.645Z"
+      "verifiedAt": "2026-12-25T00:17:47.077Z"
     },
     {
       "id": "vip-pk",
@@ -1180,8 +1180,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-24T18:48:34.684Z",
-      "verifiedAt": "2026-12-24T18:48:34.684Z"
+      "reportedAt": "2026-12-25T00:17:47.100Z",
+      "verifiedAt": "2026-12-25T00:17:47.100Z"
     },
     {
       "id": "vip-bd",
@@ -1212,7 +1212,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T16:42:15.000Z",
       "reportedAt": "2026-12-24T16:42:15.000Z",
-      "verifiedAt": "2026-12-24T18:48:34.756Z"
+      "verifiedAt": "2026-12-25T00:17:47.170Z"
     }
   ]
 }
