@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-25T00:17:49.514Z",
+  "updatedAt": "2026-12-25T11:35:23.100Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 12,
+  "confirmedCount": 11,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:05:00.000Z",
       "reportedAt": "2026-12-24T13:05:00.000Z",
-      "verifiedAt": "2026-12-25T00:17:47.666Z"
+      "verifiedAt": "2026-12-25T11:35:21.205Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-18T18:04:00.000Z",
       "reportedAt": "2026-12-18T18:04:00.000Z",
-      "verifiedAt": "2026-12-25T00:17:47.666Z"
+      "verifiedAt": "2026-12-25T11:35:21.205Z"
     },
     {
       "id": "tech-huang",
@@ -86,17 +86,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.3708,
       "lon": -122.0375,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: NVIDIA Voyager Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: NVIDIA Voyager Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Semafor",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9tT2NhZDNaQmNWRXQ4QUxhREVZM3h3dUNXVnc5RVhXZUxhMmI0ekZZUkk5N1hlcjAtV0x5YUQ5WVNHMTliMXZjZFJjSElmYzktM0hBOXUzWUd2WWh5OURpWXliNzNhV2R4cl9ORElVcFVaM0FKS2RfTTlDM3RkSzA?oc=5",
-      "headline": "Jensen Huang breaks silence, addresses succession plan",
-      "evidenceSummary": "Semafor report (22 Dec): Jensen Huang breaks silence, addresses succession plan.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQN1B2LWRMWUVab3piMEY2Q0Fwd3lsZFJTOEZVbXpaTHF2R2htX1FwdHBmcWxkUDNPUmNpUWtNQlAxMFJrMmQyNllDdTgyZ09yOUlyQVV5OXdTb2x6MHFYZzRPM1pjbmtNVlNTMmpFTExCS3QzcHJLYlZ2VWpuUzkzSC1MUmItS0NzeW1Ed3RkeTNBRnVUUTF2RXdaWTdkSU1SRWxsMGtqM2pEOGJhVzZsbDBnalVpQ1BOZ3BiVjN3T29HSHowd2l0c1diZHZLLTdtWXpia3lkYzZDUkh1S2xSNG01U2NOMi1hR3dRZWdESHNfZw?oc=5",
+      "headline": "Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking",
+      "evidenceSummary": "Yahoo Finance report (24 Dec): Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T22:50:00.000Z",
-      "reportedAt": "2026-12-22T22:50:00.000Z",
-      "verifiedAt": "2026-12-25T00:17:47.666Z"
+      "confirmedAt": "2026-12-24T13:32:53.000Z",
+      "reportedAt": "2026-12-24T13:32:53.000Z",
+      "verifiedAt": "2026-12-25T11:35:21.205Z"
     },
     {
       "id": "tech-musk",
@@ -113,21 +113,21 @@
       "cityCountry": "Austin, Texas, USA",
       "displayLocation": "Gigafactory Texas, Austin, Texas, USA",
       "locationName": "Gigafactory Texas, Austin, Texas, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: Gigafactory Texas).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVW9XdEtDbVpMTFNwVHRRUFJSNFZURkRYbmx3dHpfZDJ3UXdiX2M4T0xMQ244cmM2S0lEMktuXzJ2RU44d1Z2XzdENEl1ZWM3b1dDRVZrNGhXR0hJUE5janBPQmFBUDdQbnkzVDAwTjAwbU1XTTI3UUxJT3lxWDNkdksteF9palAyaXR4aDVJaTlmZnhkTVgxa0EzR3BfTVZoNHA5MXJaMGFtQTFwM18wcTFJV3dOOGZXUzQ0TUdLYw?oc=5",
-      "headline": "Elon Musk says SpaceX and he will donate incremental shares monthly",
-      "evidenceSummary": "Reuters report (18 Dec): Elon Musk says SpaceX and he will donate incremental shares monthly.",
+      "sourceType": "Default",
+      "sourceName": "x.ai",
+      "sourceUrl": "https://x.ai/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-18T02:38:00.000Z",
-      "reportedAt": "2026-12-18T02:38:00.000Z",
-      "verifiedAt": "2026-12-25T00:17:47.666Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-25T11:35:21.206Z",
+      "verifiedAt": "2026-12-25T11:35:21.206Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:47.667Z",
-      "verifiedAt": "2026-12-25T00:17:47.667Z"
+      "reportedAt": "2026-12-25T11:35:21.206Z",
+      "verifiedAt": "2026-12-25T11:35:21.206Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:47.667Z",
-      "verifiedAt": "2026-12-25T00:17:47.667Z"
+      "reportedAt": "2026-12-25T11:35:21.206Z",
+      "verifiedAt": "2026-12-25T11:35:21.206Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Hindustan Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOYktSMGJCaUJxVndJSUdkMHluY3BzbDY0S011dFBrdEZtZ2Iyb1diYjZqRnJjbllLZGU3b2cyekpaNGJqWGJGMzVXYUdUWUZXV0NuTTZ2Mi1UNG4tQkswUG9PczNUUWJZS25fMWRuUFUyc1hudXdOT3FqWmN3a21FZWpqd05vUGIyVk9CMDBnZjkxYnlJWHR1VU1kdVlVaGxHRkNRLXlFWkxyM0psR3haTEpVU0ZBT0Z6ODN6WlNKSEdqbl9NWGlUWXhBWjRuQjF0cVNrSlBqN0pkaFRkSVk3Q0ozZm8yTGpmeUZMT3o3al9zMzdfQXU2Qng5eXpHbUxCSUNWSGZLMEhPTzVnWmpQTlZaZ9IBmAJBVV95cUxOTEtnSXBoUnVnX0kzbTBlZXhSemwzczh3LTdOTE0xUzloRzcwZEhiZDZ5d0NHREJ2V1d2ZVlOWFRsbTFXakhEaVY2MmdYQkRWZWM2WkZURFVyUHNublZ6b0N4aFFvWXNwVkJTTEpWZjRKd09QSlNUZEhadTg3OHRoOE1vZWg3OXRkTDhXWUh1TXR6NGhFbk12d3BjY2steTBsM19hRUJtOXdyQ3BkcF9ZQkRQN2FmOUJ2cGxSYmxHZ2pHTEdqb2ZhcWFlV2J2dmdRcWJzQnowZjdXWFRzNXlBVGJULTZlN2pwVkxGa0dCX0JvS2FpY092WmV0SVBDVnFKS29lbnl4SWxlU3lPRURGcnlCam9zcmtt?oc=5",
-      "headline": "Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times",
-      "evidenceSummary": "Hindustan Times report (22 Dec): Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times.",
+      "sourceName": "NDTV",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxON0ZvZnI3N0xvczQ0OWVhOG9sd3ozN0pyYW9NVVZESkFCMnpVcnpuRUxNUWFDVFhLcDZ2ZUpuTFhiQklpbTA1MmhHNGZfRVZlNkc0dnZHTUxoYmVMZGRIeVpTakFhRkhXYUZDRU1HRFU4RHVoUFlqX0cxZTF3bFZmT2tLdzJBMDgzbHJ1ck1BczlVUjVJb0tyNjNkaG1aazRLbDlWY3IyMG1WZEpwd0k0aElFNnhSc1lSc2xZ0gHDAUFVX3lxTE1McnNDVGtSdXc0c3hxWVNLbDd3RDRzYlpQc1BkSkQyNnpMb3dqLVZGcjJldGNHTGZxcWRfV0pMQTJ5VEtycEJmTEtLNW91RlVMMUFBWHpUSjI5UENTRjJLYmhidVU4N245WGtOTHdSeFc0dXU1WkZrLTE0SHBDQ3R0aFlsUjBPRjVLNkgxalFqZzJCak80eWd5TGtBSEV3dTJfU2tING1SVGl0MUpIZDJoVnJlbnEzY2hnRndNWU5YVk5WZw?oc=5",
+      "headline": "Hackers Can Start Fires But Can't Control Them, Warns Satya Nadella",
+      "evidenceSummary": "NDTV report (24 Dec): Hackers Can Start Fires But Can't Control Them, Warns Satya Nadella.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-22T10:02:30.000Z",
-      "reportedAt": "2026-12-22T10:02:30.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.004Z"
+      "confirmedAt": "2026-12-24T07:10:46.000Z",
+      "reportedAt": "2026-12-24T07:10:46.000Z",
+      "verifiedAt": "2026-12-25T11:35:21.527Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.110Z"
+      "verifiedAt": "2026-12-25T11:35:21.611Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:48.147Z",
-      "verifiedAt": "2026-12-25T00:17:48.147Z"
+      "reportedAt": "2026-12-25T11:35:21.658Z",
+      "verifiedAt": "2026-12-25T11:35:21.658Z"
     },
     {
       "id": "tech-bezos",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T22:30:55.000Z",
       "reportedAt": "2026-12-24T22:30:55.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.167Z"
+      "verifiedAt": "2026-12-25T11:35:21.696Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:48.174Z",
-      "verifiedAt": "2026-12-25T00:17:48.174Z"
+      "reportedAt": "2026-12-25T11:35:21.735Z",
+      "verifiedAt": "2026-12-25T11:35:21.735Z"
     },
     {
       "id": "tech-karp",
@@ -365,17 +365,17 @@
       "locationMode": "verified_in_capital",
       "lat": 39.7392,
       "lon": -104.9903,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Palantir HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Palantir HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Barron's",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSVY2dGJEOVQ1QzVsWDQ5cG5HSnN5R3NkNm55WlljeTNMcnRNVzVzSXp1dy1sUmhQZlZ4WDA1UThJbFhBMm13djAtaHNjMkJ1VmdJUUc4Q2tQNS1kbm53RjJ3R3NnVHhvaGhybW1ubFpZa2NtVnZqZ3hkVkxNdGlkNXJ0NHI0Zw?oc=5",
-      "headline": "Why Palantir Stock Is Roaring Back After a Rocky 2026",
-      "evidenceSummary": "Barron's report (24 Dec): Why Palantir Stock Is Roaring Back After a Rocky 2026.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaWVEUVV6R29rWmNlWDdQN1RSb0RzLS1RZWlaaWhyMjd0Q29Zcl9DeW45OFd0OWFIQ0VfZTcweWQtcDBZYjFzaGZwYWR5c0t2VXBjcGYyOEdTS3ZmN0xCbFVIQlRYRDE2ZDV0bllCUHZDZWVFUGdpOHZHUzFhakVuRVdHU3puLXdlMlVwT3EzMlJyREFEMGdraU9JSGdBamFhNFc0?oc=5",
+      "headline": "Palantir (PLTR) Backs Customer Specific AI Models With Data Sovereignty",
+      "evidenceSummary": "Yahoo Finance report (25 Dec): Palantir (PLTR) Backs Customer Specific AI Models With Data Sovereignty.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T16:25:00.000Z",
-      "reportedAt": "2026-12-24T16:25:00.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.181Z"
+      "confirmedAt": "2026-12-25T07:08:00.000Z",
+      "reportedAt": "2026-12-25T07:08:00.000Z",
+      "verifiedAt": "2026-12-25T11:35:21.779Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:48.473Z",
-      "verifiedAt": "2026-12-25T00:17:48.473Z"
+      "reportedAt": "2026-12-25T11:35:22.039Z",
+      "verifiedAt": "2026-12-25T11:35:22.039Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:48.573Z",
-      "verifiedAt": "2026-12-25T00:17:48.573Z"
+      "reportedAt": "2026-12-25T11:35:22.068Z",
+      "verifiedAt": "2026-12-25T11:35:22.068Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.587Z"
+      "verifiedAt": "2026-12-25T11:35:22.109Z"
     },
     {
       "id": "tech-liang",
@@ -485,21 +485,21 @@
       "cityCountry": "Hangzhou, China",
       "displayLocation": "DeepSeek HQ, Hangzhou, China",
       "locationName": "DeepSeek HQ, Hangzhou, China",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 30.2741,
       "lon": 120.1551,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 18 December (base: DeepSeek HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "South China Morning Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRjhqV1FDTjF2Sl9XdFRYaHY2WVpld3RnSE0ybkcwOU1UR1VuWVlIaHFJc0tYUFdmempoNmlzT291VFkzNFVXMElQNnI2WTdLa0VaaE9Oa2Rsc3dKbkgxZjlrLUxEMm5Ud3dZNG1NaGl0bDlLeDVhdTdiTzlzckhYTElmeDFvdGRPVWgwTjNGSlNKV1FMLThvYWhydC1pWE5OQ1AxWmxMSHdVY3BLMXN1S3FYaC1ad2dFTjhNSU9MRlRSQdIBwgFBVV95cUxOaGJfQk1OR2EzYlJwblNfV2RyMzNoQWNiUjBJbXZhMTBmWXlyV1Z1XzROX3AtbkQ5WVlvSXVZbzFuR0NpSmNYLVUyUWNySTZJa3hPU2ctVklRRWNnM0gtWmtXd01qS0h5djFHbG00ak44Ui00dnhja2NZZkIzb05PRkx2QUFxbW8wOUVBX0lEaDVDNHg4enJmN2lGZkp2M1p6UHZhOUxVRlFvdWQtNEhvbE5vVFdZMEdQcXRvOHFuVzNQUQ?oc=5",
-      "headline": "US commerce chief says trade team spared CXMT and DeepSeek from blacklist",
-      "evidenceSummary": "South China Morning Post report (18 Dec): US commerce chief says trade team spared CXMT and DeepSeek from blacklist.",
+      "sourceType": "Default",
+      "sourceName": "deepseek.com",
+      "sourceUrl": "https://www.deepseek.com/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-18T06:00:07.000Z",
-      "reportedAt": "2026-12-18T06:00:07.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.641Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-25T11:35:22.166Z",
+      "verifiedAt": "2026-12-25T11:35:22.166Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:48.645Z",
-      "verifiedAt": "2026-12-25T00:17:48.645Z"
+      "reportedAt": "2026-12-25T11:35:22.179Z",
+      "verifiedAt": "2026-12-25T11:35:22.179Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T10:12:32.000Z",
       "reportedAt": "2026-12-23T10:12:32.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.674Z"
+      "verifiedAt": "2026-12-25T11:35:22.228Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:48.864Z",
-      "verifiedAt": "2026-12-25T00:17:48.864Z"
+      "reportedAt": "2026-12-25T11:35:22.442Z",
+      "verifiedAt": "2026-12-25T11:35:22.442Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:48.951Z",
-      "verifiedAt": "2026-12-25T00:17:48.951Z"
+      "reportedAt": "2026-12-25T11:35:22.453Z",
+      "verifiedAt": "2026-12-25T11:35:22.453Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-25T00:17:48.990Z"
+      "verifiedAt": "2026-12-25T11:35:22.503Z"
     },
     {
       "id": "tech-son",
@@ -671,21 +671,21 @@
       "cityCountry": "Tokyo, Japan",
       "displayLocation": "SoftBank Takeshiba HQ, Tokyo, Japan",
       "locationName": "SoftBank Takeshiba HQ, Tokyo, Japan",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 35.6619,
       "lon": 139.76,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: SoftBank Takeshiba HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "group.softbank",
-      "sourceUrl": "https://group.softbank/en/news/press",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:49.001Z",
-      "verifiedAt": "2026-12-25T00:17:49.001Z"
+      "sourceType": "News",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQamtabUFyVVZkZFpFUy1HX1UyZi1lbUVoVUxNYm1oRnBqM0xlYXhWeFZOMWpsNHdnUFBYdjJtRDN6VUIxRW81WGVfaXJrckNjWnZkd0xoZkhDbmJfdUhEVzItS2U1WVl6SkxaeHlDQVhiOEx2alNuamtrbWZtTVJFWEtZVF9aZnZ3bW4yakJ1NDdFd1V5eXBqVDQ2UQ?oc=5",
+      "headline": "SoftBank CEO Masayoshi Son Sees AI Industry Growing 50-Fold By 2040, Says Arm Holdings Has ‘Great Opportunity’ In Chips",
+      "evidenceSummary": "Yahoo Finance report (23 Dec): SoftBank CEO Masayoshi Son Sees AI Industry Growing 50-Fold By 2040, Says Arm Holdings Has ‘Great Opportunity’ In Chips.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-23T13:10:43.000Z",
+      "reportedAt": "2026-12-23T13:10:43.000Z",
+      "verifiedAt": "2026-12-25T11:35:22.512Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:49.124Z",
-      "verifiedAt": "2026-12-25T00:17:49.124Z"
+      "reportedAt": "2026-12-25T11:35:22.621Z",
+      "verifiedAt": "2026-12-25T11:35:22.621Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:49.132Z",
-      "verifiedAt": "2026-12-25T00:17:49.132Z"
+      "reportedAt": "2026-12-25T11:35:22.711Z",
+      "verifiedAt": "2026-12-25T11:35:22.711Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T00:17:49.164Z",
-      "verifiedAt": "2026-12-25T00:17:49.164Z"
+      "reportedAt": "2026-12-25T11:35:22.730Z",
+      "verifiedAt": "2026-12-25T11:35:22.730Z"
     }
   ]
 }
