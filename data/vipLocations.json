@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-26T05:58:56.393Z",
+  "updatedAt": "2026-12-26T14:56:03.876Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 30,
+  "confirmedCount": 28,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T23:42:31.000Z",
       "reportedAt": "2026-12-24T23:42:31.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.239Z"
+      "verifiedAt": "2026-12-26T14:55:58.063Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.276Z"
+      "verifiedAt": "2026-12-26T14:55:58.098Z"
     },
     {
       "id": "vip-fr",
@@ -87,7 +87,7 @@
       "lat": 48.8566,
       "lon": 2.3522,
       "lastSeenText": "Last seen at Élysée Palace on 22 December; event time unspecified.",
-      "nextScheduledText": "Next: Reported schedule (21 December) — France’s Macron to visit peacekeepers as tension rises in Lebanon",
+      "nextScheduledText": "Next: Reported schedule (21 December) — Macron to visit French UN peacekeepers in Lebanon: sources",
       "sourceType": "News",
       "sourceName": "France 24",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaHdDZFRGbG1mTHk4ejIwQloxM0RmU3MxbnNPRHZId09FYkRxeElFQUNNYUFoVGZ6bEJHQnVmT2RlemFHcXdSLXpPaFczaWlKdktmM3FaMDdnTWVqSUtLellXMm1mMktrcENkb2tTOXBqSW9iRGdVZFB5OXdrX2lEWQ?oc=5",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.278Z"
+      "verifiedAt": "2026-12-26T14:55:58.100Z"
     },
     {
       "id": "vip-de",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 52.52,
       "lon": 13.3694,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Federal Chancellery).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Federal Chancellery).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "DW.com",
       "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT01ycXNZM3licXJzTlcwTk8zWEVpbWUxa1VWZXNmcDh0NXJLWXpjdGFGMGdxU1ZOd2otLUsxMUNwenRkeFBCWWpXejRVM3ltcTdfY2U0VnlaaVo3cmF5RlRRaWFFd1AySVljSW55dXV3UzhPaWZwaUpJaVlyaFBaVHhYS0YtUkFrTjk1VGE0LXUzUThGRlE4?oc=5",
       "headline": "Merz rejects joint federal-state working group on banning AfD, says states can act alone",
-      "evidenceSummary": "DW.com report (23 Dec): Merz rejects joint federal-state working group on banning AfD, says states can act alone.",
+      "evidenceSummary": "DW.com report (22 Dec): Merz rejects joint federal-state working group on banning AfD, says states can act alone.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-23T04:55:44.000Z",
-      "reportedAt": "2026-12-23T04:55:44.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.280Z"
+      "confirmedAt": "2026-12-22T18:41:54.000Z",
+      "reportedAt": "2026-12-22T18:41:54.000Z",
+      "verifiedAt": "2026-12-26T14:55:58.102Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.282Z"
+      "verifiedAt": "2026-12-26T14:55:58.104Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T05:47:51.000Z",
       "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.284Z"
+      "verifiedAt": "2026-12-26T14:55:58.105Z"
     },
     {
       "id": "vip-un",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.7489,
       "lon": -73.968,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: UN Headquarters).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: UN Headquarters).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "UN Web TV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5wRnVwVHFkbUd1WE8wTnc3MWN3ektoQ3FfR2F6WndNOHNEd0dZajAwSWJCZHZrWDNYVE5DSTA5MGpBV1VxQ1VDSzctR0RIWE9SUzMzQVZDaw?oc=5",
-      "headline": "António Guterres (UN Secretary-General) on World Peace during Holiday Season - Media Stakeout",
-      "evidenceSummary": "UN Web TV release (23 Dec): António Guterres (UN Secretary-General) on World Peace during Holiday Season - Media Stakeout.",
+      "sourceName": "Welcome to the United Nations",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE43OFNTYnNFclZYVEZlbDNyM2ZCV3drRVR6eks1Q2VMQUN4WmlrSDZQQndOTDNSZXFvWmh2SjdqM0FfVDk4UnlrQQ?oc=5",
+      "headline": "guterres.jpg",
+      "evidenceSummary": "Welcome to the United Nations release (26 Dec): guterres.jpg.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T12:00:00.000Z",
-      "reportedAt": "2026-12-23T12:00:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.831Z"
+      "confirmedAt": "2026-12-26T02:02:16.000Z",
+      "reportedAt": "2026-12-26T02:02:16.000Z",
+      "verifiedAt": "2026-12-26T14:55:58.733Z"
     },
     {
       "id": "vip-ru",
@@ -242,7 +242,7 @@
       "lat": 55.752,
       "lon": 37.6175,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The Kremlin).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (23 December) — On December 24, Vladimir Putin will preside over a meeting of the State Council to discuss efforts aimed at preserving the country's historical and cultural heritage",
       "sourceType": "Official",
       "sourceName": "Президент России",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IcHBOMDFEVUlDNkxGVmcwNmFvc3RKbXlmazlsMTFSR0d1ZDE0X2Y2eDJ2WDA2MzJuN0xteEhEWlY2MWZuWVRiR2JiNFFFZUt6dEJqN0t2cU4yRVp0?oc=5",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:35:41.000Z",
       "reportedAt": "2026-12-24T17:35:41.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.851Z"
+      "verifiedAt": "2026-12-26T14:55:58.755Z"
     },
     {
       "id": "vip-cn",
@@ -268,21 +268,21 @@
       "cityCountry": "Beijing, China",
       "displayLocation": "Zhongnanhai, Beijing, China",
       "locationName": "Zhongnanhai, Beijing, China",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 39.911,
       "lon": 116.3806,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Zhongnanhai).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "willemstad.china-consulate.gov.cn",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTXNOWWxDRm1QRmM5eDhVb2xpNDg0SF9pRklZU0hRaHVHMzlRZXhTeW0xSlF3WXI4VjI2YlpUMUNpTWZZYTlPRFRHaFZzYTllVWRUZE12azkzXzF5bUhDYkN6VXgtd3M0M1JfZjRWdDhSUEhSdGdQR01rZ0pkRTgtTlJ4LUx0VUE?oc=5",
-      "headline": "Xi Jinping Congratulates Adama Barrow on His Reelection as President of the Republic of The Gambia - willemstad.china-consulate.gov.cn",
-      "evidenceSummary": "willemstad.china-consulate.gov.cn release (24 Dec): Xi Jinping Congratulates Adama Barrow on His Reelection as President of the Republic of The Gambia - willemstad.china-consulate.gov.cn.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-24T23:03:38.000Z",
-      "reportedAt": "2026-12-24T23:03:38.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.859Z"
+      "sourceType": "Default",
+      "sourceName": "english.www.gov.cn",
+      "sourceUrl": "https://english.www.gov.cn/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2026-12-26T14:55:58.762Z",
+      "verifiedAt": "2026-12-26T14:55:58.762Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T18:39:35.000Z",
       "reportedAt": "2026-12-25T18:39:35.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.868Z"
+      "verifiedAt": "2026-12-26T14:55:58.764Z"
     },
     {
       "id": "vip-jp",
@@ -334,17 +334,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.673,
       "lon": 139.7429,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Kantei (Prime Minister’s Office)).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Kantei (Prime Minister’s Office)).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "The Japan Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNLTFvdWFOZi13enBack9pV3BOeW9CS3RRNkN5T0UwWHB5ZlE2Ql9oZnpsVVF4RGVkQldsLXV1U0IxRUI1RzdvZEhCbzJYcGhNSXg5d3ByTlNEZU1BazNVQjRRSXhseDFjN05NTDhaZklyTkxEc2M4T292dUVfQ2JCdVhqbzVRZw?oc=5",
-      "headline": "Takaichi expected to accomplish major legislative goals with parliament session’s end",
-      "evidenceSummary": "The Japan Times report (23 Dec): Takaichi expected to accomplish major legislative goals with parliament session’s end.",
+      "sourceName": "Malay Mail",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQblZuTHF4em5NNGthQUV0TGJWRWtGTjJ1SHdVVWFNbzFGSldVSDdGUWI4d0U0UmRlcnJvejZRTzkyOHhEZ2RNYkdQd2hmd202VTZGMm9xS08tMC1GcUtjSVhlOHJBc2d4MFVfMVA5OUpLR1JVOEl5cTZleDI2dkd6Q3FoVGIwSnNheGRnNS1rUnJtNHRCaDNZcXNhZ0xHUzl1TWwzWl9GckZGRFNiZnFtN0ROeENadEhjYnBEd1dYZlZUejBOekVkVTYtMDN2M0tuaU1HSDBORGo2ajB5Tk1JYmJObnRrUVXSAewBQVVfeXFMUFI4d2JLMS0tR2pOODNXeEp2ckpUc2NzMXBVT1B3VzBHZFVCa0pkcW4zR0NoM3VvTG1Jd2NWY0hLa0F6d25raEJmcEJvWmswOElhYTNQWkNGU1UxelNuRzYwcWs4NFZqSG9IcExIbHM5MVc5Y05ub3J2RmRHejVzdjhRbnp4bXNabGs0OVlFS1B4UkF3RDBHdUxfRDRtb0QtaGt3ZjdKM0s1SXZqZk1sTVZBU2RXa0Z0S3ZIbllDQ3kxVjNnNnRzT3BYbVdVbExjYk0zckxmek0yVXVIRUxKam9HWVREY2FpR05sVko?oc=5",
+      "headline": "Japan’s Cabinet approves record budget for 2027 as Takaichi boosts defence amid regional frictions",
+      "evidenceSummary": "Malay Mail report (25 Dec): Japan’s Cabinet approves record budget for 2027 as Takaichi boosts defence amid regional frictions.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T07:57:00.000Z",
-      "reportedAt": "2026-12-23T07:57:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:51.873Z"
+      "confirmedAt": "2026-12-25T05:34:28.000Z",
+      "reportedAt": "2026-12-25T05:34:28.000Z",
+      "verifiedAt": "2026-12-26T14:55:58.771Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:51.876Z",
-      "verifiedAt": "2026-12-26T05:58:51.876Z"
+      "reportedAt": "2026-12-26T14:55:58.847Z",
+      "verifiedAt": "2026-12-26T14:55:58.847Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.294Z"
+      "verifiedAt": "2026-12-26T14:55:59.246Z"
     },
     {
       "id": "vip-au",
@@ -430,14 +430,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Parliament House).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo News Singapore",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNYkwxb3g0MzFkakZZUmxTUDAyTFp4eVJxZTNWYlFXaEpScnZweG1Sb09lelRueU8tcDMtUHF3dHgtSkJWbGdJeDJBa2xwdXRvMU1tUmRGdzJrSTFYOHU0MVBzbGJSZ1pPRGVFR2xyWjY4NDgwY3drZjFod3J3NnBFRXpQQ3Q0TkswR3c?oc=5",
-      "headline": "Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'",
-      "evidenceSummary": "Yahoo News Singapore report (23 Dec): Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-23T07:55:00.000Z",
-      "reportedAt": "2026-12-23T07:55:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.305Z"
+      "sourceName": "Euronews.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaHREUUsyMVYzYmVnQ2xNRTdvUnhPeXhVQjRPb3hqODd6dW9nWm9EMnhhZjhuZlBwQlhESEg2SkJ6SUpEOFYtV2piU1pRbVFYendfVGVPX3Vidy1kdm5QMDFsQkZjeG9xQmJYdVhwbkwxdXc4dTZHMDctUGphdks3ejQtWW45NFZFU2hPR2FvTUd5bE1KeDEwNHVDV1VHYnBNMjgtd0F0M0g0cjZhc3ItWF84VmJFNEowTkFkTEFWVQ?oc=5",
+      "headline": "Video. Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'",
+      "evidenceSummary": "Euronews.com report (23 Dec): Video. Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-23T07:55:42.000Z",
+      "reportedAt": "2026-12-23T07:55:42.000Z",
+      "verifiedAt": "2026-12-26T14:55:59.250Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.325Z"
+      "verifiedAt": "2026-12-26T14:55:59.266Z"
     },
     {
       "id": "vip-il",
@@ -489,17 +489,17 @@
       "locationMode": "verified_in_capital",
       "lat": 31.7784,
       "lon": 35.2034,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: Prime Minister’s Office).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Prime Minister’s Office).",
       "nextScheduledText": "Next: Reported schedule (22 December) — Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first face-to-face talks",
-      "sourceType": "Official",
-      "sourceName": "GOV.IL",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBrZTZXWGpQUlprTVR1bXYybmYta3FGUlJzR2RtTnZpMkMxZFNpY25pM1dwOWZyT0xJQU5BSXNwX2dIeGY4LWkxRUhGXzhMSWJianhRYmtfc3hxN3hET3c?oc=5",
-      "headline": "Prime Minister Gadi Eisenkot's Christmas Greetings",
-      "evidenceSummary": "GOV.IL release (25 Dec): Prime Minister Gadi Eisenkot's Christmas Greetings.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-25T00:22:46.000Z",
-      "reportedAt": "2026-12-25T00:22:46.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.349Z"
+      "sourceType": "News",
+      "sourceName": "Al Jazeera",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQS3FUczJ5QTVMZGFScmg1MVB6dG9EdEgtTW1uVloteVcwSlNVQzZ2U0hWeXhqSU1OZkFJb28xYkZaWFdIVHlFZHd4NVF0alhzamVtcFhFVzJ6MTF5UEVXS0E5NlpRZkR2WGgya1dMeWhiVTRDRGtybFBoTk9KUXlfQnpCVTlGNkZkVVJtczR5MEVKeW5UVjBOM2t1MFN0VkpHNVh6dGhzUEcyOUtl0gGyAUFVX3lxTFA5T0hJcXJIZWoyWEY3NXotM0ZEbFRxUHVOaDZTMDBCRGpUX2RIZmVoMndENHE1eEpYemQ4VDZReUprWVYyc1QzN3NPdEp5M2U5eFRpUHM4WThUNTBHZjNMMVIyRXMzZENBY0Nmd0h6MlZUeDFuamJaUWV5WFRTREVTWkNqLUhJdHlueDJjNElvSTdVQXRBUDFfWlZmamR4TFhKT0p2eGM4SkduYzVZeUxkUUE?oc=5",
+      "headline": "Trump meets Israel’s Eisenkot, says he has ‘no immediate plan’ on Iran",
+      "evidenceSummary": "Al Jazeera report (23 Dec): Trump meets Israel’s Eisenkot, says he has ‘no immediate plan’ on Iran.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-23T08:23:27.000Z",
+      "reportedAt": "2026-12-23T08:23:27.000Z",
+      "verifiedAt": "2026-12-26T14:55:59.272Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:52.374Z",
-      "verifiedAt": "2026-12-26T05:58:52.374Z"
+      "reportedAt": "2026-12-26T14:55:59.330Z",
+      "verifiedAt": "2026-12-26T14:55:59.330Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T20:48:28.000Z",
       "reportedAt": "2026-12-25T20:48:28.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.378Z"
+      "verifiedAt": "2026-12-26T14:55:59.423Z"
     },
     {
       "id": "vip-ir",
@@ -582,17 +582,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.6892,
       "lon": 51.389,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Presidential Office).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: Presidential Office).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9YYUlFR0NjZ0FyZF9MV2JVUHg3eFpTTHdfc3BuYlhoaDNxMU1iaXo1UEhUVEZzWFVIdnJEN19DNndFWUxp?oc=5",
-      "headline": "Islam, Christianity view peace as divine gift, human responsibility: President Pezeshkian",
-      "evidenceSummary": "ریاست جمهوری release (24 Dec): Islam, Christianity view peace as divine gift, human responsibility: President Pezeshkian.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5mZHJZbW9jYzVnd0JMT2NmQTFhS3V3WUFndkJLRmhKSU1tUXhUTVNuUlM3R2xJM0pHamotY0ZLOXVPZmU1?oc=5",
+      "headline": "National unity key to overcoming Iran’s critical circumstances: President Pezeshkian",
+      "evidenceSummary": "ریاست جمهوری release (26 Dec): National unity key to overcoming Iran’s critical circumstances: President Pezeshkian.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T21:15:43.000Z",
-      "reportedAt": "2026-12-24T21:15:43.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.762Z"
+      "confirmedAt": "2026-12-26T06:28:38.000Z",
+      "reportedAt": "2026-12-26T06:28:38.000Z",
+      "verifiedAt": "2026-12-26T14:55:59.772Z"
     },
     {
       "id": "vip-tr",
@@ -613,17 +613,17 @@
       "locationMode": "verified_in_capital",
       "lat": 39.931,
       "lon": 32.7995,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 21 December (base: Presidential Complex (Beştepe)).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 26 December (base: Presidential Complex (Beştepe)).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Hürriyet Daily News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSWhRem5iWEtfeEVkMGdDemd2RU9IMGg1dWt5N0hFOTRQRzJhcWxFS1J0c3BkenQtUGNZUm8yTjVsbkZrRUQzcnNYcGYxbkliWmowdGtuRHNKLVFya0pkNEVsZUQtaTFUOEljY0VlRXBCX0N3NTA4V0k5R0Fqa3VCYWt2dzd3SjRXN3BRTGdFZlkzUQ?oc=5",
-      "headline": "Erdoğan says new charter must shed ‘coup residue’",
-      "evidenceSummary": "Hürriyet Daily News report (21 Dec): Erdoğan says new charter must shed ‘coup residue’.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUlhmQ3AwY3N2XzU1U09iUUJOT2hRMWZCYXh3akhUZ2VvVTdyVk1hWVg0Q1h3S1BlVktFUUhHVmdVMkVJRnlENkZydDNpRkVlWlhJcF8zT09SUXZTeFhRNXlsVnhrdmhSUVVHYXJkbE5iR1VSQnVlc051R3NNclZac3paaGQ3RnUyMnJSaVo2SFpvMGh6MzNfNFROR2k2OXlo?oc=5",
+      "headline": "Erdoğan unveils housing and infrastructure plans for İzmir",
+      "evidenceSummary": "Hürriyet Daily News report (26 Dec): Erdoğan unveils housing and infrastructure plans for İzmir.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-21T09:30:45.000Z",
-      "reportedAt": "2026-12-21T09:30:45.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.781Z"
+      "confirmedAt": "2026-12-26T09:32:46.000Z",
+      "reportedAt": "2026-12-26T09:32:46.000Z",
+      "verifiedAt": "2026-12-26T14:55:59.793Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:52.789Z",
-      "verifiedAt": "2026-12-26T05:58:52.789Z"
+      "reportedAt": "2026-12-26T14:55:59.804Z",
+      "verifiedAt": "2026-12-26T14:55:59.804Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.824Z"
+      "verifiedAt": "2026-12-26T14:55:59.850Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:46:00.000Z",
       "reportedAt": "2026-12-24T21:46:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:52.835Z"
+      "verifiedAt": "2026-12-26T14:55:59.872Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:52.888Z",
-      "verifiedAt": "2026-12-26T05:58:52.888Z"
+      "reportedAt": "2026-12-26T14:55:59.899Z",
+      "verifiedAt": "2026-12-26T14:55:59.899Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:53.183Z",
-      "verifiedAt": "2026-12-26T05:58:53.183Z"
+      "reportedAt": "2026-12-26T14:56:00.259Z",
+      "verifiedAt": "2026-12-26T14:56:00.259Z"
     },
     {
       "id": "vip-za",
@@ -795,21 +795,21 @@
       "cityCountry": "Pretoria, South Africa",
       "displayLocation": "Union Buildings, Pretoria, South Africa",
       "locationName": "Union Buildings, Pretoria, South Africa",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": -25.7402,
       "lon": 28.212,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 19 December (base: Union Buildings).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "South African Government",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX3YycE12VlE3YWNOUHVWNlphZEhURElmYWc4M20wcDRZeHk4ZV81Ylg5TEdDQ2h2VVlHTm94cVFUXzdkeXFtZW93cV9tSzJvRS1BR2x1cHlFRUhadXlncjB1NnFqMUNGMXlZRFg2NmJDcHRRN1BJU2RVblNpeWNMdHRTMl9LcDBqN0Q3Tm56XzRCbWoyOUpvWUk0a1p2VGI0N19XYlNTVWxWdW01ZjJDQU9zU2pVbU0?oc=5",
-      "headline": "President Cyril Ramaphosa expresses condolences on the passing of the Most Rev. Makhulu.",
-      "evidenceSummary": "South African Government release (19 Dec): President Cyril Ramaphosa expresses condolences on the passing of the Most Rev. Makhulu..",
+      "sourceType": "Default",
+      "sourceName": "thepresidency.gov.za",
+      "sourceUrl": "https://www.thepresidency.gov.za/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-19T12:00:00.000Z",
-      "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.214Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-26T14:56:00.272Z",
+      "verifiedAt": "2026-12-26T14:56:00.272Z"
     },
     {
       "id": "vip-ng",
@@ -830,17 +830,17 @@
       "locationMode": "verified_in_capital",
       "lat": 9.0579,
       "lon": 7.4951,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: Aso Rock Presidential Villa).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: Aso Rock Presidential Villa).",
       "nextScheduledText": "Next: Reported schedule (23 December) — Nigeria's Obi accuses Tinubu of tolerating violence ahead of key January vote",
       "sourceType": "Official",
       "sourceName": "The State House, Abuja",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQeE0ybW9jYnVnNkhQVi16Q1NGYmcxbEJSbXpuV1JYM0ZIUnVTNjlQV1hROC04QVZWc2Qxa3haQkQ5bDRvWFVXeDVUbElCak1oOGdyRVd0QUd4dWNhamQ3UWlsX181Z1NXN3lOdzRYYUd0LUpHUG0xbHpDeHNtZS05UjBR?oc=5",
-      "headline": "PRESIDENT TINUBU FELICITATES JAMES ABIODUN FALEKE",
-      "evidenceSummary": "The State House, Abuja release (25 Dec): PRESIDENT TINUBU FELICITATES JAMES ABIODUN FALEKE.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdzhxSDlPeDRxX2tjd0hobmJZc2h4RDhISkZVTEUtNGZ6RVNOaXBULV9zSXlBQjcxUWx3dnJXdWpWME1DT05qb1d1VVZQRk1LdUNOWmJkNEJSQWdxaklXbHBEdFpDN3gzT3hRTUJLd05SalJEQWd2WGwzM09zQ0Q4MGFBVkMyQ3JfamhCZ0dKclFtalp1bXJacA?oc=5",
+      "headline": "​PRESIDENT TINUBU CONGRATULATES OTUNBA BIMBO ASHIRU ON HIS BIRTHDAY",
+      "evidenceSummary": "The State House, Abuja release (26 Dec): ​PRESIDENT TINUBU CONGRATULATES OTUNBA BIMBO ASHIRU ON HIS BIRTHDAY.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-25T18:44:19.000Z",
-      "reportedAt": "2026-12-25T18:44:19.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.230Z"
+      "confirmedAt": "2026-12-26T12:03:35.000Z",
+      "reportedAt": "2026-12-26T12:03:35.000Z",
+      "verifiedAt": "2026-12-26T14:56:00.315Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.239Z"
+      "verifiedAt": "2026-12-26T14:56:00.318Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:53.256Z",
-      "verifiedAt": "2026-12-26T05:58:53.256Z"
+      "reportedAt": "2026-12-26T14:56:00.350Z",
+      "verifiedAt": "2026-12-26T14:56:00.350Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T08:00:00.000Z",
       "reportedAt": "2026-12-21T08:00:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.314Z"
+      "verifiedAt": "2026-12-26T14:56:00.356Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T15:43:52.000Z",
       "reportedAt": "2026-12-24T15:43:52.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.529Z"
+      "verifiedAt": "2026-12-26T14:56:00.692Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:54:00.000Z",
       "reportedAt": "2026-12-24T21:54:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.598Z"
+      "verifiedAt": "2026-12-26T14:56:00.760Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:53.710Z",
-      "verifiedAt": "2026-12-26T05:58:53.710Z"
+      "reportedAt": "2026-12-26T14:56:00.848Z",
+      "verifiedAt": "2026-12-26T14:56:00.848Z"
     },
     {
       "id": "vip-my",
@@ -1051,13 +1051,13 @@
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Al Jazeera",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNazJ3UmZmUWxRZVlMYzFEWHNpVl85b0xaQi1Td01fblBpSUVqMGNBc21WSHQ1R1ZYcHdlZE1wQkdNdFY3UkRIbGktZGplZ3ZSNHJiY09OVmVheENfYVpGTEtmdTlGMUFnTThael80R25iM1V6ellsMWFRTVlHbm5EendnUFJIRktSRGQ2ZDdlelBNTzZuZ2VyY0F3SXlOUjdSWEJzV1RlWmN0NW82ZlHSAbMBQVVfeXFMTW0xaHd2M2FpcGI2bEFZSVpOUzZlUkdfclFiYlp4Zjg3blZ1N2xVSFZ6c1U3bU5GYzRDUl9HT2Q5eElzZnlaX2ZRdnAtcFJGYmVQMWZ0N196YzJ1UWNVMFA0aGdyZXI3Mkl6QzIwS3pMV0xVOGtLcm5MM1phbkx3YzJETjViYkRZZ05KLWRQcDlFenM1dGVBTDkzQktueDZYMndMYkdrcHVaWG4yUmQzNlFKdVk?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNazJ3UmZmUWxRZVlMYzFEWHNpVl85b0xaQi1Td01fblBpSUVqMGNBc21WSHQ1R1ZYcHdlZE1wQkdNdFY3UkRIbGktZGplZ3ZSNHJiY09OVmVheENfYVpGTEtmdTlGMUFnTThael80R25iM1V6ellsMWFRTVlHbm5EendnUFJIRktSRGQ2ZDdlelBNTzZuZ2VyY0F3SXlOUjdSWEJzV1RlWmN0NW82ZlE?oc=5",
       "headline": "Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’",
       "evidenceSummary": "Al Jazeera report (21 Dec): Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’.",
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.715Z"
+      "verifiedAt": "2026-12-26T14:56:00.855Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:53.745Z",
-      "verifiedAt": "2026-12-26T05:58:53.745Z"
+      "reportedAt": "2026-12-26T14:56:00.882Z",
+      "verifiedAt": "2026-12-26T14:56:00.882Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T05:58:53.759Z",
-      "verifiedAt": "2026-12-26T05:58:53.759Z"
+      "reportedAt": "2026-12-26T14:56:00.933Z",
+      "verifiedAt": "2026-12-26T14:56:00.933Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T22:13:00.000Z",
       "reportedAt": "2026-12-21T22:13:00.000Z",
-      "verifiedAt": "2026-12-26T05:58:53.928Z"
+      "verifiedAt": "2026-12-26T14:56:01.166Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-26T05:58:54.019Z"
+      "verifiedAt": "2026-12-26T14:56:01.202Z"
     },
     {
       "id": "vip-bd",
@@ -1202,17 +1202,17 @@
       "locationMode": "verified_in_capital",
       "lat": 23.8103,
       "lon": 90.4125,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Prime Minister’s Office).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Prime Minister’s Office).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "The Daily Star",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNG9lQVgwUk51WDlrcXV2UkZROFloODJNMV9majhFT2dBaHNiaHRpTUF0ZUdVaVVnTlFqWGV4SU9JcTM1ZDk2akZJZVRRUHIwTkE0SUZoTVN5VVdOVUNKN3U0c2g3ajZ4VzlxVDlYaTFMS2xDRTNIalc0UGxmUU81TWdqVDlJSnot?oc=5",
       "headline": "Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM",
-      "evidenceSummary": "The Daily Star report (23 Dec): Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM.",
+      "evidenceSummary": "The Daily Star report (25 Dec): Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-23T06:30:01.000Z",
-      "reportedAt": "2026-12-23T06:30:01.000Z",
-      "verifiedAt": "2026-12-26T05:58:54.052Z"
+      "confirmedAt": "2026-12-25T06:39:49.000Z",
+      "reportedAt": "2026-12-25T06:39:49.000Z",
+      "verifiedAt": "2026-12-26T14:56:01.243Z"
     }
   ]
 }
