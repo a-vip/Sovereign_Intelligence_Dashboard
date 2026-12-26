@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:45:02.484Z",
+  "updatedAt": "2026-12-26T00:05:20.890Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 11,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:05:00.000Z",
       "reportedAt": "2026-12-24T13:05:00.000Z",
-      "verifiedAt": "2026-12-25T18:45:00.496Z"
+      "verifiedAt": "2026-12-26T00:05:19.074Z"
     },
     {
       "id": "tech-amodei",
@@ -64,8 +64,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:00.496Z",
-      "verifiedAt": "2026-12-25T18:45:00.496Z"
+      "reportedAt": "2026-12-26T00:05:19.075Z",
+      "verifiedAt": "2026-12-26T00:05:19.075Z"
     },
     {
       "id": "tech-huang",
@@ -94,9 +94,9 @@
       "headline": "Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking",
       "evidenceSummary": "Yahoo Finance report (24 Dec): Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T13:32:53.000Z",
-      "reportedAt": "2026-12-24T13:32:53.000Z",
-      "verifiedAt": "2026-12-25T18:45:00.497Z"
+      "confirmedAt": "2026-12-24T15:48:03.000Z",
+      "reportedAt": "2026-12-24T15:48:03.000Z",
+      "verifiedAt": "2026-12-26T00:05:19.075Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T14:00:00.000Z",
       "reportedAt": "2026-12-25T14:00:00.000Z",
-      "verifiedAt": "2026-12-25T18:45:00.497Z"
+      "verifiedAt": "2026-12-26T00:05:19.075Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:00.498Z",
-      "verifiedAt": "2026-12-25T18:45:00.498Z"
+      "reportedAt": "2026-12-26T00:05:19.076Z",
+      "verifiedAt": "2026-12-26T00:05:19.076Z"
     },
     {
       "id": "tech-pichai",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:00.498Z",
-      "verifiedAt": "2026-12-25T18:45:00.498Z"
+      "reportedAt": "2026-12-26T00:05:19.076Z",
+      "verifiedAt": "2026-12-26T00:05:19.076Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "NDTV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxON0ZvZnI3N0xvczQ0OWVhOG9sd3ozN0pyYW9NVVZESkFCMnpVcnpuRUxNUWFDVFhLcDZ2ZUpuTFhiQklpbTA1MmhHNGZfRVZlNkc0dnZHTUxoYmVMZGRIeVpTakFhRkhXYUZDRU1HRFU4RHVoUFlqX0cxZTF3bFZmT2tLdzJBMDgzbHJ1ck1BczlVUjVJb0tyNjNkaG1aazRLbDlWY3IyMG1WZEpwd0k0aElFNnhSc1lSc2xZ0gHDAUFVX3lxTE1McnNDVGtSdXc0c3hxWVNLbDd3RDRzYlpQc1BkSkQyNnpMb3dqLVZGcjJldGNHTGZxcWRfV0pMQTJ5VEtycEJmTEtLNW91RlVMMUFBWHpUSjI5UENTRjJLYmhidVU4N245WGtOTHdSeFc0dXU1WkZrLTE0SHBDQ3R0aFlsUjBPRjVLNkgxalFqZzJCak80eWd5TGtBSEV3dTJfU2tING1SVGl0MUpIZDJoVnJlbnEzY2hnRndNWU5YVk5WZw?oc=5",
-      "headline": "Hackers Can Start Fires But Can't Control Them, Warns Satya Nadella",
-      "evidenceSummary": "NDTV report (24 Dec): Hackers Can Start Fires But Can't Control Them, Warns Satya Nadella.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-24T07:10:46.000Z",
-      "reportedAt": "2026-12-24T07:10:46.000Z",
-      "verifiedAt": "2026-12-25T18:45:00.842Z"
+      "sourceName": "Hindustan Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOYktSMGJCaUJxVndJSUdkMHluY3BzbDY0S011dFBrdEZtZ2Iyb1diYjZqRnJjbllLZGU3b2cyekpaNGJqWGJGMzVXYUdUWUZXV0NuTTZ2Mi1UNG4tQkswUG9PczNUUWJZS25fMWRuUFUyc1hudXdOT3FqWmN3a21FZWpqd05vUGIyVk9CMDBnZjkxYnlJWHR1VU1kdVlVaGxHRkNRLXlFWkxyM0psR3haTEpVU0ZBT0Z6ODN6WlNKSEdqbl9NWGlUWXhBWjRuQjF0cVNrSlBqN0pkaFRkSVk3Q0ozZm8yTGpmeUZMT3o3al9zMzdfQXU2Qng5eXpHbUxCSUNWSGZLMEhPTzVnWmpQTlZaZ9IBmAJBVV95cUxOTEtnSXBoUnVnX0kzbTBlZXhSemwzczh3LTdOTE0xUzloRzcwZEhiZDZ5d0NHREJ2V1d2ZVlOWFRsbTFXakhEaVY2MmdYQkRWZWM2WkZURFVyUHNublZ6b0N4aFFvWXNwVkJTTEpWZjRKd09QSlNUZEhadTg3OHRoOE1vZWg3OXRkTDhXWUh1TXR6NGhFbk12d3BjY2steTBsM19hRUJtOXdyQ3BkcF9ZQkRQN2FmOUJ2cGxSYmxHZ2pHTEdqb2ZhcWFlV2J2dmdRcWJzQnowZjdXWFRzNXlBVGJULTZlN2pwVkxGa0dCX0JvS2FpY092WmV0SVBDVnFKS29lbnl4SWxlU3lPRURGcnlCam9zcmtt?oc=5",
+      "headline": "Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times",
+      "evidenceSummary": "Hindustan Times report (22 Dec): Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses | Hindustan Times.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-22T10:02:30.000Z",
+      "reportedAt": "2026-12-22T10:02:30.000Z",
+      "verifiedAt": "2026-12-26T00:05:19.383Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-25T18:45:00.936Z"
+      "verifiedAt": "2026-12-26T00:05:19.488Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:00.960Z",
-      "verifiedAt": "2026-12-25T18:45:00.960Z"
+      "reportedAt": "2026-12-26T00:05:19.516Z",
+      "verifiedAt": "2026-12-26T00:05:19.516Z"
     },
     {
       "id": "tech-bezos",
@@ -299,21 +299,21 @@
       "cityCountry": "Miami, Florida, USA",
       "displayLocation": "Blue Origin / Miami HQ, Miami, Florida, USA",
       "locationName": "Blue Origin / Miami HQ, Miami, Florida, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 25.7907,
       "lon": -80.13,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Blue Origin / Miami HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQR3VuWXp5bXFmVDQ3X21lVFlqeDQwLVBZSzRSaUtaY2JvWXpqNFRkcEJMcFpSS0ZCVkYxbVF1ODJyTENQVl90NGJXNXd6cHRBS2E5MkxrVml2RDFveUlpc2s0MXdkektVX2NaYVQ3T2JXYnVvQVpKZS1QalUtdXVRS2I3cmx6U0t5NmRIUDhRWnViLU9YUG1SYzZiYnRUaDR2YmxXMXppaUVadw?oc=5",
-      "headline": "Diego Boneta Reveals the Wildest Moments From Jeff Bezos’ Star-Studded Christmas Party",
-      "evidenceSummary": "Yahoo report (24 Dec): Diego Boneta Reveals the Wildest Moments From Jeff Bezos’ Star-Studded Christmas Party.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-24T22:30:55.000Z",
-      "reportedAt": "2026-12-24T22:30:55.000Z",
-      "verifiedAt": "2026-12-25T18:45:00.976Z"
+      "sourceType": "Default",
+      "sourceName": "aboutamazon.com",
+      "sourceUrl": "https://www.aboutamazon.com/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2026-12-26T00:05:19.557Z",
+      "verifiedAt": "2026-12-26T00:05:19.557Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.010Z",
-      "verifiedAt": "2026-12-25T18:45:01.010Z"
+      "reportedAt": "2026-12-26T00:05:19.575Z",
+      "verifiedAt": "2026-12-26T00:05:19.575Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T07:08:00.000Z",
       "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-25T18:45:01.077Z"
+      "verifiedAt": "2026-12-26T00:05:19.598Z"
     },
     {
       "id": "tech-thiel",
@@ -392,21 +392,21 @@
       "cityCountry": "Los Angeles, California, USA",
       "displayLocation": "Founders Fund Office, Los Angeles, California, USA",
       "locationName": "Founders Fund Office, Los Angeles, California, USA",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 34.0522,
       "lon": -118.2437,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Founders Fund Office).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "foundersfund.com",
-      "sourceUrl": "https://foundersfund.com/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "News",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeDkyV0VNbFR1clNwRkExZklkNHRjbk1iejJ0aHJfcy0zcExaVGptMUJFSk5xOE5XM21NNWhlbWJ3RWNJWFlpVlJNdENYY0VKWkx1a1Y1dGVNZlFSc1I4bzdTQjZDdjZLUVUteDg2NWtVV0RqRmlsc19fdHpvVV81cTBRYkFtdjd0ZERBS1luX3RyS2MwM2t4RWpvcGFYWGo1SkxF?oc=5",
+      "headline": "Coinbase CEO Brian Armstrong Reveals How Elon Musk, Peter Thiel and Paul Graham Find Startup Ideas",
+      "evidenceSummary": "Yahoo Finance report (25 Dec): Coinbase CEO Brian Armstrong Reveals How Elon Musk, Peter Thiel and Paul Graham Find Startup Ideas.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.319Z",
-      "verifiedAt": "2026-12-25T18:45:01.319Z"
+      "confirmedAt": "2026-12-25T21:30:05.000Z",
+      "reportedAt": "2026-12-25T21:30:05.000Z",
+      "verifiedAt": "2026-12-26T00:05:19.874Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.416Z",
-      "verifiedAt": "2026-12-25T18:45:01.416Z"
+      "reportedAt": "2026-12-26T00:05:19.937Z",
+      "verifiedAt": "2026-12-26T00:05:19.937Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-25T18:45:01.435Z"
+      "verifiedAt": "2026-12-26T00:05:19.947Z"
     },
     {
       "id": "tech-liang",
@@ -498,8 +498,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.464Z",
-      "verifiedAt": "2026-12-25T18:45:01.464Z"
+      "reportedAt": "2026-12-26T00:05:19.963Z",
+      "verifiedAt": "2026-12-26T00:05:19.963Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.494Z",
-      "verifiedAt": "2026-12-25T18:45:01.494Z"
+      "reportedAt": "2026-12-26T00:05:19.999Z",
+      "verifiedAt": "2026-12-26T00:05:19.999Z"
     },
     {
       "id": "tech-robinli",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.0569,
       "lon": 116.3075,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: Baidu Campus).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: Baidu Campus).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE03cExJNHFuNUI5U0dtOGcxdXhnRmFpN01wWEMyYTRIREN3ZHRKRVhfMy10YVlPcUJmNjdNc0d4UVRXYVl4TkVCWHZ6emhJbjJQM1JEMHZDRklkeE13TnJPUkoxNjBJVk0?oc=5",
-      "headline": "Li Na Studio_Baiduwiki",
-      "evidenceSummary": "百度百科 release (23 Dec): Li Na Studio_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5QWUpLcURvMlpMZUFweVJudEQyVEFRNEszUUo2ZXZxZVg0TjA5TEhhcDVZaWljUmU4QnpHS0JSWlhFMlMtcHZPNVlETkpGYUVJVXBxZTROWEo3QUFFMUk1WFEzYw?oc=5",
+      "headline": "Li Shenghui（Engineering Department Manager at Guangdong Xuanlang Optical Technology Co., Ltd.）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (25 Dec): Li Shenghui（Engineering Department Manager at Guangdong Xuanlang Optical Technology Co., Ltd.）_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-23T10:12:32.000Z",
-      "reportedAt": "2026-12-23T10:12:32.000Z",
-      "verifiedAt": "2026-12-25T18:45:01.638Z"
+      "confirmedAt": "2026-12-25T09:22:07.000Z",
+      "reportedAt": "2026-12-25T09:22:07.000Z",
+      "verifiedAt": "2026-12-26T00:05:20.084Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.793Z",
-      "verifiedAt": "2026-12-25T18:45:01.793Z"
+      "reportedAt": "2026-12-26T00:05:20.264Z",
+      "verifiedAt": "2026-12-26T00:05:20.264Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.838Z",
-      "verifiedAt": "2026-12-25T18:45:01.838Z"
+      "reportedAt": "2026-12-26T00:05:20.265Z",
+      "verifiedAt": "2026-12-26T00:05:20.265Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-25T18:45:01.848Z"
+      "verifiedAt": "2026-12-26T00:05:20.301Z"
     },
     {
       "id": "tech-son",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T13:10:43.000Z",
       "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-25T18:45:01.921Z"
+      "verifiedAt": "2026-12-26T00:05:20.311Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:01.948Z",
-      "verifiedAt": "2026-12-25T18:45:01.948Z"
+      "reportedAt": "2026-12-26T00:05:20.448Z",
+      "verifiedAt": "2026-12-26T00:05:20.448Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:02.079Z",
-      "verifiedAt": "2026-12-25T18:45:02.079Z"
+      "reportedAt": "2026-12-26T00:05:20.534Z",
+      "verifiedAt": "2026-12-26T00:05:20.534Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-25T18:45:02.092Z",
-      "verifiedAt": "2026-12-25T18:45:02.092Z"
+      "reportedAt": "2026-12-26T00:05:20.572Z",
+      "verifiedAt": "2026-12-26T00:05:20.572Z"
     }
   ]
 }
