@@ -1,10 +1,440 @@
 {
-  "updatedAt": "2026-12-26T01:46:43.189Z",
+  "updatedAt": "2026-12-26T08:38:02.446Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "0535ab7cb4d2b3b174d94bd66c72bbd5",
+      "title": "Packers LB Zaire Franklin says his family was threatened after play with Bears RB Kyle Monangai",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5kozvtydi2o",
+      "source": "@AP",
+      "timestamp": "2026-12-26T08:30:11.000Z",
+      "original_post_time": "2026-12-26T08:30:11.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Chicago, USA",
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihbhccnujbz4pw7vd2zeu3ra65vymqk6ikx5c32eiryclujwe4k5i@jpeg",
+          "caption": "Packers LB Zaire Franklin says his family was threatened after play with Bears RB Kyle Monangai"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/3Y41Fvc",
+        "sourceChannel": "x_osint",
+        "summary": "Green Bay Packers linebacker Zaire Franklin says his family was threatened after he was involved in a play that resulted in a knee injury for Chicago Bears running back Kyle Monangai.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihbhccnujbz4pw7vd2zeu3ra65vymqk6ikx5c32eiryclujwe4k5i@jpeg",
+            "caption": "Packers LB Zaire Franklin says his family was threatened after play with Bears RB Kyle Monangai"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-855c8c7105ba6fbfddec5b0ef68bae68",
+      "title": "Western public opinion towards AI defined by distrust, survey finds",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+      "source": "The Guardian AI & Society",
+      "timestamp": "2026-12-26T08:08:11.000Z",
+      "original_post_time": "2026-12-26T08:08:11.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "Transatlantic poll reveals high demand for regulation amid pessimistic attitude towards the technology Western Europeans and Americans are overwhelmingly sceptical of artificial intelligence, deeply distrustful of the companies building it and united in demanding tighter restrictions and slower development, according to an international survey. The YouGov poll, conducted in…",
+        "source": "The Guardian AI & Society",
+        "sid": "guardian-ai",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://i.guim.co.uk/img/media/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/master/2503.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=6718bd58d8072954b845caf6fb60e413",
+            "caption": "Western public opinion towards AI defined by distrust, survey finds"
+          },
+          {
+            "type": "image",
+            "url": "https://i.guim.co.uk/img/media/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/master/2503.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=a09819fb205d815e1e2acf2ec4c49a4e",
+            "caption": "Western public opinion towards AI defined by distrust, survey finds"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/master/2503.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=6718bd58d8072954b845caf6fb60e413",
+          "caption": "Western public opinion towards AI defined by distrust, survey finds"
+        },
+        {
+          "type": "image",
+          "url": "https://i.guim.co.uk/img/media/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/master/2503.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=a09819fb205d815e1e2acf2ec4c49a4e",
+          "caption": "Western public opinion towards AI defined by distrust, survey finds"
+        }
+      ]
+    },
+    {
+      "id": "a73f76fe06f0b26933e19ae1e1a869f6",
+      "title": "Ethiopia calls Sudan border conflict alarming, denies attacks came from its territory",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5knn27slr2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T08:05:05.000Z",
+      "original_post_time": "2026-12-26T08:05:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Addis Ababa, Ethiopia",
+      "lat": 9.0054,
+      "lon": 38.7636,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Ethiopia calls Sudan border conflict alarming, denies attacks came from its territory"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4ahvACV",
+        "sourceChannel": "x_osint",
+        "summary": "Ethiopia said on Saturday that it was concerned by the escalating ​conflict along its western border between ‌the Sudanese Armed Forces and the paramilitary Rapid Support Forces (RSF).",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+            "caption": "Ethiopia calls Sudan border conflict alarming, denies attacks came from its territory"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "5dcc59c31bf41ac3df28c1d54c1eb9e7",
+      "title": "Avalanche, falling boulder kill seven in Indian Kashmir after heavy snowfall",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5knekkj3d2h",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T08:00:21.000Z",
+      "original_post_time": "2026-12-26T08:00:21.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Denver, USA",
+      "lat": 39.7392,
+      "lon": -104.9903,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
+          "caption": "Avalanche, falling boulder kill seven in Indian Kashmir after heavy snowfall"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4B6QUqs",
+        "sourceChannel": "x_osint",
+        "summary": "An avalanche killed at least three people in Indian Kashmir ​on Saturday, while a falling boulder ‌struck a vehicle and killed four others, as heavy snowfall disrupted highway and airport ​operations in the region.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi@jpeg",
+            "caption": "Avalanche, falling boulder kill seven in Indian Kashmir after heavy snowfall"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "d6a244a63bfb1fdcbceab99d9756fecd",
+      "title": "Feyenoord name Pascal Jansen as new coach",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5klonm3b72q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T07:30:12.000Z",
+      "original_post_time": "2026-12-26T07:30:12.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Amsterdam, Netherlands",
+      "lat": 52.3676,
+      "lon": 4.9041,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreictxvte57tot7lxcix367pdnldn7pzu4vunxqxsvzwio577hhhbh4@jpeg",
+          "caption": "Feyenoord name Pascal Jansen as new coach"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3WNtWG3",
+        "sourceChannel": "x_osint",
+        "summary": "Dutch club Feyenoord named Pascal Jansen as their new coach, ​10 days after Giovanni van ‌Bronckhorst resigned after an 11-match winless run.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreictxvte57tot7lxcix367pdnldn7pzu4vunxqxsvzwio577hhhbh4@jpeg",
+            "caption": "Feyenoord name Pascal Jansen as new coach"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "b047916b5adabf33c2c95ed8fab83245",
+      "title": "From desert skies to Gulf buyers, Libya's falcons offer lifeline to hard-up workers",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5kkkpmrvg2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T07:10:06.000Z",
+      "original_post_time": "2026-12-26T07:10:06.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Tripoli, Libya",
+      "lat": 32.8872,
+      "lon": 13.1913,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidejlfsmifjbcj7oapfm4u5jo4zyuma3trlvjhdmtn3xjzn5etpi4@jpeg",
+          "caption": "From desert skies to Gulf buyers, Libya's falcons offer lifeline to hard-up workers"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4DmxRKr",
+        "sourceChannel": "x_osint",
+        "summary": "As the cooling air and quickening winds signal the approach of autumn in eastern Libya, Marei Al-Fakhri, a 45-year-old government employee, heads into the open desert to trap migrating falcons.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidejlfsmifjbcj7oapfm4u5jo4zyuma3trlvjhdmtn3xjzn5etpi4@jpeg",
+            "caption": "From desert skies to Gulf buyers, Libya's falcons offer lifeline to hard-up workers"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "829ad4f1a5ac03cc00de0d0fb5c0627a",
+      "title": "Indonesia denies planning to buy S-400 air defence from Turkey",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5kjz7rvva2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T07:00:19.000Z",
+      "original_post_time": "2026-12-26T07:00:19.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Jakarta, Indonesia",
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreieznlna5jsro5txcjiooquj4f3ihubhsehhxytw6cvdyolj3a5jxm@jpeg",
+          "caption": "Indonesia denies planning to buy S-400 air defence from Turkey"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4lpXT97",
+        "sourceChannel": "x_osint",
+        "summary": "Indonesia said on Saturday it was not planning to acquire Russian-made S-400 air-defence systems from Turkey, denying a Reuters report on the transfer, which would resolve a long-running dispute Ankara has had with the ​US.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreieznlna5jsro5txcjiooquj4f3ihubhsehhxytw6cvdyolj3a5jxm@jpeg",
+            "caption": "Indonesia denies planning to buy S-400 air defence from Turkey"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f248d6e9ea00a22d031d4e64c6044901",
+      "title": "Christmas family time: LeBron and Bronny James guard each other in another NBA first",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5kjyy7luh2b",
+      "source": "@AP",
+      "timestamp": "2026-12-26T07:00:11.000Z",
+      "original_post_time": "2026-12-26T07:00:11.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Los Angeles, USA",
+      "lat": 34.0522,
+      "lon": -118.2437,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreigqszee6qfut44222cyndr2zfonq376hedwvyllvqxwxctdcyepea@jpeg",
+          "caption": "Christmas family time: LeBron and Bronny James guard each other in another NBA first"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4m5GVNx",
+        "sourceChannel": "x_osint",
+        "summary": "Nobody has ever done family time on Christmas quite like LeBron and Bronny James did. The father and son made another slice of NBA history when they played against each other for the first time over a handful of possessions late in the Philadelphia 76ers’ 126-104 victory over the Los Angeles Lakers.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreigqszee6qfut44222cyndr2zfonq376hedwvyllvqxwxctdcyepea@jpeg",
+            "caption": "Christmas family time: LeBron and Bronny James guard each other in another NBA first"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-460c3be8cb72ed383bf5da720b587398",
+      "title": "At Huawei EV partner Seres, AI is both a selling point and a barrier to going global",
+      "url": "https://www.scmp.com/tech/big-tech/article/3379387/huawei-ev-partner-seres-ai-both-selling-point-and-barrier-going-global",
+      "source": "South China Morning Post Tech",
+      "timestamp": "2026-12-26T06:38:09.000Z",
+      "original_post_time": "2026-12-26T06:38:09.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "details": {
+        "summary": "China wants to harness “new quality productive forces” to upgrade its vast industrial base. Last month, I saw this attempted upgrading close-up during a tour of a sprawling car factory in the southwestern Chinese city of Chongqing, where Chinese carmaker Seres Group and domestic tech giant Huawei Technologies are applying artificial intelligence and robotics to transform the…",
+        "source": "South China Morning Post Tech",
+        "sid": "scmp-tech",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "b745bac68d69a0ab23af6c366174688a",
+      "title": "Boko Haram attack kills 56 Chadian soldiers, army statement says",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ki27tvb42g",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T06:25:05.000Z",
+      "original_post_time": "2026-12-26T06:25:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Abuja, Nigeria",
+      "lat": 9.0765,
+      "lon": 7.3986,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
+          "caption": "Boko Haram attack kills 56 Chadian soldiers, army statement says"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/49C5D0L",
+        "sourceChannel": "x_osint",
+        "summary": "An ​attack by ‌Boko Haram militants ​killed ​56 Chadian soldiers ⁠and ​injured 145 ​others, the army said ​in ​a statement late ‌Friday, ⁠one of the deadliest ​recent ​cross-border ⁠attacks by ​the ​Nigeria-based ⁠jihadist group.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
+            "caption": "Boko Haram attack kills 56 Chadian soldiers, army statement says"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2307a5c57916b2a60e682e2ab79eabbf",
+      "title": "NFL roundup: Josh Allen's late TD strike lifts Bills past Broncos",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5kg3p7hzr2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T05:50:07.000Z",
+      "original_post_time": "2026-12-26T05:50:07.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Denver, USA",
+      "lat": 39.7392,
+      "lon": -104.9903,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihhypyvq3sqer4u7la4swbufzkgdfqjpjo2yjj3y5vxioo4p6mley@jpeg",
+          "caption": "NFL roundup: Josh Allen's late TD strike lifts Bills past Broncos"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4BbUXSI",
+        "sourceChannel": "x_osint",
+        "summary": "Josh Allen hit DJ Moore for a 46-yard touchdown pass with 1:10 remaining, and the visiting Buffalo Bills rallied to beat the Denver Broncos 24-20 on Friday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihhypyvq3sqer4u7la4swbufzkgdfqjpjo2yjj3y5vxioo4p6mley@jpeg",
+            "caption": "NFL roundup: Josh Allen's late TD strike lifts Bills past Broncos"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "7c15267fde27458800ab9a79ee4f74eb",
+      "title": "11 injured in Kyiv as Russian missiles strike residential building, critical infrastructure shortly after Christmas ceasefire ends",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5k3mqlpkc2z",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-26T02:42:48.589Z",
+      "original_post_time": "2026-12-26T02:42:48.589Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/russia-launches-ballistic-missile-at-kyiv-shortly-after-christmas-ceasefire-ends/",
+        "sourceChannel": "x_osint",
+        "summary": "The attacks come just one hour after a Christmas ceasefire negotiated by the U.S. expired at 11:01 p.m. on Dec. 25, 48 hours after it began.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibqjvo4777a2pqzehcagdl554bhps25mqry5nqpnlz3kwrcdftrdi@jpeg",
+            "caption": "11 injured in Kyiv as Russian missiles strike residential building, critical infrastructure shortly after Christmas ceasefire ends"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibqjvo4777a2pqzehcagdl554bhps25mqry5nqpnlz3kwrcdftrdi@jpeg",
+          "caption": "11 injured in Kyiv as Russian missiles strike residential building, critical infrastructure shortly after Christmas ceasefire ends"
+        }
+      ]
+    },
     {
       "id": "ee7afd4bcfce5749936abe0abc62c56c",
       "title": "Kyiv mayor says city hit by missiles after Christmas ceasefire",
@@ -178,6 +608,13 @@
       "location": "Moscow, Russia",
       "lat": 55.7558,
       "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibqjvo4777a2pqzehcagdl554bhps25mqry5nqpnlz3kwrcdftrdi@jpeg",
+          "caption": "Russia launches ballistic missiles at Kyiv shortly after Christmas ceasefire ends"
+        }
+      ],
       "details": {
         "source": "@KyivIndependent",
         "socialHandle": "@KyivIndependent",
@@ -192,14 +629,28 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibqjvo4777a2pqzehcagdl554bhps25mqry5nqpnlz3kwrcdftrdi@jpeg",
-          "caption": "Russia launches ballistic missiles at Kyiv shortly after Christmas ceasefire ends"
-        }
-      ]
+      }
+    },
+    {
+      "id": "3b505aa75eb22dd2f81d6f83fb46ab9e",
+      "title": "Just moments after the ceasefire ended, Russian forces mounted a major ballistic missile attack on Ukraine’s capital, Kyiv, hitting power infrastructure.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBKbnpDT1NobUs0MmkwdzRxWmRfdUw2UlZqTTNTZWhIaDByZlhCOGJMamFtQ0tSUlFxTVdXa2NxSzFYbVpZVXZwRFZDcVdCeS02YjNMcUpvT0dsZEQ0TkhreVhTYmc1Zw?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2026-12-26T00:04:26.000Z",
+      "original_post_time": "2026-12-26T00:04:26.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "Just moments after the ceasefire ended, Russian forces mounted a major ballistic missile attack on Ukraine’s capital, Kyiv, hitting power infrastructure. Reported via @Osinttechnical in Moscow, Russia.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
     },
     {
       "id": "04c19c151039e1b787cf8e30021aa6fb",
@@ -538,6 +989,13 @@
       "location": "Pretoria, South Africa",
       "lat": -25.7479,
       "lon": 28.2293,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "A lightning strike kills 6 and injures 11 at a soccer tournament in South Africa"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -552,14 +1010,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
-          "caption": "A lightning strike kills 6 and injures 11 at a soccer tournament in South Africa"
-        }
-      ]
+      }
     },
     {
       "id": "usgs-us7000u8jv",
@@ -1935,8 +2386,32 @@
           "color": "#10b981",
           "causalIntent": "Safety & Governance",
           "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/25/fe667b63-26ab-4d88-81dc-38649e1b4a09_ac8ebb04.jpg",
+            "caption": "US-China AI rivalry spreads to training data as American suppliers exit market"
+          },
+          {
+            "type": "image",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/25/fe667b63-26ab-4d88-81dc-38649e1b4a09_ac8ebb04.jpg?itok=hhV37fP3&v=1798180023",
+            "caption": "US-China AI rivalry spreads to training data as American suppliers exit market (South China Morning Post Tech)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/25/fe667b63-26ab-4d88-81dc-38649e1b4a09_ac8ebb04.jpg",
+          "caption": "US-China AI rivalry spreads to training data as American suppliers exit market"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/25/fe667b63-26ab-4d88-81dc-38649e1b4a09_ac8ebb04.jpg?itok=hhV37fP3&v=1798180023",
+          "caption": "US-China AI rivalry spreads to training data as American suppliers exit market (South China Morning Post Tech)"
         }
-      }
+      ]
     },
     {
       "id": "ddc2f29a592f1c4facc05cb686f9f74f",
@@ -21400,463 +21875,61 @@
         "media": [],
         "domainPillar": "Conflict Intelligence"
       }
-    },
-    {
-      "id": "rss-929d9adedac9bd19f44b55c13f8665d7",
-      "title": "Chinese AI developers tailor models to domestic chips as US curbs tighten",
-      "url": "https://www.scmp.com/tech/tech-war/article/3378811/chinese-ai-developers-tailor-models-domestic-chips-us-curbs-tighten",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-21T06:00:10.000Z",
-      "original_post_time": "2026-12-21T06:00:10.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/21/eaac7606-feba-4d00-932e-d53b92d1cf9e_5479fbfc.jpg",
-          "caption": "Chinese AI developers tailor models to domestic chips as US curbs tighten"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/21/eaac7606-feba-4d00-932e-d53b92d1cf9e_5479fbfc.jpg?itok=sWSXPOpJ&v=1797829261",
-          "caption": "Chinese AI developers tailor models to domestic chips as US curbs tighten (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "Chinese AI developers are increasingly tailoring their models and software to squeeze maximum performance out of home-grown chips, deepening their adaptation to local hardware as the US tightens export curbs on advanced chips amid rising scrutiny of Nvidia. Recent updates from leading developers including DeepSeek and MiniMax show Chinese firms fine-tuning how their AI systems…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/21/eaac7606-feba-4d00-932e-d53b92d1cf9e_5479fbfc.jpg",
-            "caption": "Chinese AI developers tailor models to domestic chips as US curbs tighten"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/21/eaac7606-feba-4d00-932e-d53b92d1cf9e_5479fbfc.jpg?itok=sWSXPOpJ&v=1797829261",
-            "caption": "Chinese AI developers tailor models to domestic chips as US curbs tighten (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "605a53b7bd06def0123d1e7bf0bdf577",
-      "title": "Drone attacks reported across southern Russia, Krasnodar advises children to stay home from school",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n55tzdag422x",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T05:54:44.009Z",
-      "original_post_time": "2026-12-21T05:54:44.009Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreifigwzctsg33ma4mjos5fzvfam65dwjnmogjjbazk4pedurdc3j7u@jpeg",
-          "caption": "Drone attacks reported across southern Russia, Krasnodar advises children to stay home from school"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/drone-attacks-reported-across-southern-russia-krasnodar-advises-children-to-stay-home-from-school/",
-        "sourceChannel": "x_osint",
-        "summary": "Krasnodar officials urged parents to keep their children home during the drone alert. Schools stayed open, but attendance was optional.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreifigwzctsg33ma4mjos5fzvfam65dwjnmogjjbazk4pedurdc3j7u@jpeg",
-            "caption": "Drone attacks reported across southern Russia, Krasnodar advises children to stay home from school"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "9d4309cd9d38a266436080e4f2c00f07",
-      "title": "NYC hospital fires doctor after dozens of pregnant patients were prescribed drugs without consent",
-      "url": "https://bsky.app/profile/apnews.com/post/3n55nmlu6bi24",
-      "source": "@AP",
-      "timestamp": "2026-12-21T04:00:14.000Z",
-      "original_post_time": "2026-12-21T04:00:14.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "New York, USA",
-      "lat": 40.758,
-      "lon": -73.9855,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiblhsu7pfiuffuudjgphhrhioqazqmvsbchtl65qgr6uwlva7uhz4@jpeg",
-          "caption": "NYC hospital fires doctor after dozens of pregnant patients were prescribed drugs without consent"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4a4KEnk",
-        "sourceChannel": "x_osint",
-        "summary": "A New York City hospital serving a low-income community has fired a doctor after state health inspectors found dozens of pregnant patients were prescribed medications without being informed of potential risks or asked for their consent.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiblhsu7pfiuffuudjgphhrhioqazqmvsbchtl65qgr6uwlva7uhz4@jpeg",
-            "caption": "NYC hospital fires doctor after dozens of pregnant patients were prescribed drugs without consent"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "d3a98838627fdc43cf6104968791cb5f",
-      "title": "The Russian Armed Forces have unveiled the first in a new network of fixed, tower mounted VHF/UHF-band folded-dipole surveillance radars, designated “Kholm” and meant to detect low-altitude aerial targets - like Ukrainian one-way attack...",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBKU3ZCQWp6Y2hDNGtjVlZ4NmZWc0w3NGRuTXhEOUk3M1FfUE43NWprR2FCUy13LXhLdVlKSThvLXNWR2FnOFJuWFVJbFV2TUpOejlqMEVkTjYwa2pQZlNiSEtrNA?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-21T03:37:12.000Z",
-      "original_post_time": "2026-12-21T03:37:12.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "The Russian Armed Forces have unveiled the first in a new network of fixed, tower mounted VHF/UHF-band folded-dipole surveillance radars, designated “Kholm” and meant to detect low-altitude aerial targets - like Ukrainian one-way attack drones and cruise",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "7e0cb1c25400f81bc0c3d9bf3fd307bb",
-      "title": "Some of the damage to the Ukrainian F-16s being repaired at Sabena Engineering in Belgium.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9MRUdUbXBzOUljYVBmTV8wQUVjX2d5SXZrQm9ncE0ybnY4WmpJMDZ6Q1dzUnppcXpIczNWaEx1NVlyMzlLMTRBVzdsUG9lWGgyVC1wQVdfVlZRMXJSWmVwa3BDSQ?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-21T03:10:03.000Z",
-      "original_post_time": "2026-12-21T03:10:03.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "Some of the damage to the Ukrainian F-16s being repaired at Sabena Engineering in Belgium. Reported via @sentdefender in Kyiv, Ukraine.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "5ba1667c8f82c2b5fb0de674d0486b53",
-      "title": "Bo Nix sparks another late stunner, lifting the Broncos past the Raiders 31-30",
-      "url": "https://bsky.app/profile/apnews.com/post/3n55kbbxnwv22",
-      "source": "@AP",
-      "timestamp": "2026-12-21T03:00:13.000Z",
-      "original_post_time": "2026-12-21T03:00:13.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Denver, USA",
-      "lat": 39.7392,
-      "lon": -104.9903,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibqtplfshxmi5lh6ysbm7o6smyxuzstilaqvqsqft73x42mpptiyq@jpeg",
-          "caption": "Bo Nix sparks another late stunner, lifting the Broncos past the Raiders 31-30"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4u4M0rj",
-        "sourceChannel": "x_osint",
-        "summary": "Bo Nix is the master of the fourth-quarter comeback and he did it again by leading Denver on an 86-yard winning touchdown drive.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibqtplfshxmi5lh6ysbm7o6smyxuzstilaqvqsqft73x42mpptiyq@jpeg",
-            "caption": "Bo Nix sparks another late stunner, lifting the Broncos past the Raiders 31-30"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "rss-a7e2cab67782bfd1595ab8aa02c86dd2",
-      "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
-      "url": "https://www.channelnewsasia.com/asia/malaysia-cybersecurity-military-armed-forces-ai-threats-6728806",
-      "source": "Channel NewsAsia Tech & Policy",
-      "timestamp": "2026-12-21T02:44:52.000Z",
-      "original_post_time": "2026-12-21T02:44:52.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Kuala Lumpur, Malaysia",
-      "lat": 3.139,
-      "lon": 101.6869,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://dam.mediacorp.sg/image/upload/s--nmfW7Cmb--/c_crop,h_1111,w_1975,x_13,y_1/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/12/16/istock-2235335137.jpg?itok=6OXuuDMS",
-          "caption": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns"
-        }
-      ],
-      "details": {
-        "summary": "The armed forces said earlier that it had detected nearly 200,000 attempted cyberattacks targeting its systems this year.",
-        "source": "Channel NewsAsia Tech & Policy",
-        "sid": "cna-asia",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://dam.mediacorp.sg/image/upload/s--nmfW7Cmb--/c_crop,h_1111,w_1975,x_13,y_1/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/mediacorp/cna/image/2026/12/16/istock-2235335137.jpg?itok=6OXuuDMS",
-            "caption": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns"
-          }
-        ]
-      }
-    },
-    {
-      "id": "81a4ba1d8f4cecdd38e096840559834e",
-      "title": "Rams eliminate Cowboys from playoff race with 30-23 victory led by Blake Corum, Matthew Stafford",
-      "url": "https://bsky.app/profile/apnews.com/post/3n55iozhdq32k",
-      "source": "@AP",
-      "timestamp": "2026-12-21T02:32:06.000Z",
-      "original_post_time": "2026-12-21T02:32:06.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Los Angeles, USA",
-      "lat": 34.0522,
-      "lon": -118.2437,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihdjj367j7qi7ystcvqvalp2par3kzz5tlq4jo33yjyec2j5xwfhq@jpeg",
-          "caption": "Rams eliminate Cowboys from playoff race with 30-23 victory led by Blake Corum, Matthew Stafford"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4jTJdxN",
-        "sourceChannel": "x_osint",
-        "summary": "Blake Corum rushed for 150 yards and a touchdown, Matthew Stafford threw scoring passes to Kyren Williams and Konata Mumpfield in the second half, and the Los Angeles Rams eliminated the Dallas Cowboys from playoff contention with a 30-23 victory.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihdjj367j7qi7ystcvqvalp2par3kzz5tlq4jo33yjyec2j5xwfhq@jpeg",
-            "caption": "Rams eliminate Cowboys from playoff race with 30-23 victory led by Blake Corum, Matthew Stafford"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "59d07e71d01eca974b54591e3d669f84",
-      "title": "Pope Leo XIV urges Russia, Ukraine to honor holiday ceasefires",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n55ikywhmk2x",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T02:29:52.275Z",
-      "original_post_time": "2026-12-21T02:29:52.275Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibbxcvxnjxk4vqlid4mkxhlftqsluq4kxvvbp4mfn32a7aveg77qm@jpeg",
-          "caption": "Pope Leo XIV urges Russia, Ukraine to honor holiday ceasefires"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/pope-leo-xiv-urges-russia-ukraine-to-honor-holiday-ceasefires/",
-        "sourceChannel": "x_osint",
-        "summary": "Russia and Ukraine agreed to a similar ceasefire over Orthodox Easter in April 2026. However, Ukraine's General Staff reported 10,721 Russian violations during the 32-hour truce.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibbxcvxnjxk4vqlid4mkxhlftqsluq4kxvvbp4mfn32a7aveg77qm@jpeg",
-            "caption": "Pope Leo XIV urges Russia, Ukraine to honor holiday ceasefires"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "62b92565514245673d41fd276d4eb3a9",
-      "title": "Aftermath of yesterday's Russian KAB glide-bomb strikes on the bridge connecting Slovyansk with the neighbouring town of Bylbasivka, along the Slovyansk - Barvinkove Road.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBvYm5LLVZVUWJGNVZ0WjFoZzBKMG82ajdSeHlBZzg4b2huUmdTeTctVFljSUdZVHJWT21maktmWXd1NHJFank5N0FldkJjUFdYRURPNXZWQ3gtZzBnMXR1ZExsOA?oc=5",
-      "source": "@AMK_Mapping_",
-      "timestamp": "2026-12-21T02:26:07.000Z",
-      "original_post_time": "2026-12-21T02:26:07.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "details": {
-        "source": "@AMK_Mapping_",
-        "socialHandle": "@AMK_Mapping_",
-        "sourceChannel": "x_osint",
-        "summary": "This was one of the main supply routes for Ukrainian formations stationed in the Sl",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-ededc32b377f6f52d1f9bed96dc1ce13",
-      "title": "US Senate passes chip export controls amid Nvidia scandal",
-      "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-21T01:46:28.000Z",
-      "original_post_time": "2026-12-21T01:46:28.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-16T223020Z_1918226891_RC2UCZ9WTK05_RTRMADP_3_NVIDIA-CEO-LUTNICK-CHINA-1797813528.jpg?resize=1920%2C1440",
-          "caption": "US Senate passes chip export controls amid Nvidia scandal"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-16T223020Z_1918226891_RC2UCZ9WTK05_RTRMADP_3_NVIDIA-CEO-LUTNICK-CHINA-1797813528.jpg?resize=1920%2C1080",
-          "caption": "US Senate passes chip export controls amid Nvidia scandal"
-        }
-      ],
-      "details": {
-        "summary": "The bills would give Congress power over advanced chip exports and impose new rules ⁠on businesses to track their chips.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-16T223020Z_1918226891_RC2UCZ9WTK05_RTRMADP_3_NVIDIA-CEO-LUTNICK-CHINA-1797813528.jpg?resize=1920%2C1440",
-            "caption": "US Senate passes chip export controls amid Nvidia scandal"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-16T223020Z_1918226891_RC2UCZ9WTK05_RTRMADP_3_NVIDIA-CEO-LUTNICK-CHINA-1797813528.jpg?resize=1920%2C1080",
-            "caption": "US Senate passes chip export controls amid Nvidia scandal"
-          }
-        ]
-      }
-    },
-    {
-      "id": "517b46793f7370acadea8f6416b8ae9e",
-      "title": "Oil prices rise on supply worries stoked by Middle East attacks",
-      "url": "https://bsky.app/profile/reuters.com/post/3n55fapymyq2o",
-      "source": "@Reuters",
-      "timestamp": "2026-12-21T01:30:26.000Z",
-      "original_post_time": "2026-12-21T01:30:26.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Tehran, Iran",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia5d7k5n2bpymhummx2ysdmiejcop2iometkwrifhsbfefsn6pid4@jpeg",
-          "caption": "Oil prices rise on supply worries stoked by Middle East attacks"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4AwXMfX",
-        "sourceChannel": "x_osint",
-        "summary": "Oil prices rose in early trade on Monday on persistent concerns about attacks on oil and gas facilities and tankers ​by Iran and Yemen’s Iran-aligned Houthis.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia5d7k5n2bpymhummx2ysdmiejcop2iometkwrifhsbfefsn6pid4@jpeg",
-            "caption": "Oil prices rise on supply worries stoked by Middle East attacks"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "017adf59bfd1a749fa5418c87ffa3408",
-      "title": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback",
-      "url": "https://bsky.app/profile/reuters.com/post/3n55eodjwss24",
-      "source": "@Reuters",
-      "timestamp": "2026-12-21T01:20:09.000Z",
-      "original_post_time": "2026-12-21T01:20:09.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Tokyo, Japan",
-      "lat": 35.6895,
-      "lon": 139.6917,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4m10oPi",
-        "sourceChannel": "x_osint",
-        "summary": "Palliser Capital has called on Japan's Hirose Electric to use its cash more effectively, including by conducting a share buyback of 200 billion yen ($1.24 billion) ​by March 2029, a presentation reviewed by Reuters showed.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-            "caption": "Activist Palliser says Hirose Electric shares undervalued, proposes $1.24 billion buyback"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "855c8c7105ba6fbfddec5b0ef68bae68",
+      "title": "Western public opinion towards AI defined by distrust, survey finds",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+      "source": "The Guardian AI & Society",
+      "sid": "guardian-ai",
+      "location": "United States",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-26T08:08:11.000Z",
+      "summary": "Transatlantic poll reveals high demand for regulation amid pessimistic attitude towards the technology Western Europeans and Americans are overwhelmingly sceptical of artificial intelligence, deeply distrustful of the companies building it and united in demanding tighter restrictions and slower development, according to an international survey. The YouGov poll, conducted in…"
+    },
+    {
+      "id": "460c3be8cb72ed383bf5da720b587398",
+      "title": "At Huawei EV partner Seres, AI is both a selling point and a barrier to going global",
+      "url": "https://www.scmp.com/tech/big-tech/article/3379387/huawei-ev-partner-seres-ai-both-selling-point-and-barrier-going-global",
+      "source": "South China Morning Post Tech",
+      "sid": "scmp-tech",
+      "location": "Beijing, China",
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-26T06:38:09.000Z",
+      "summary": "China wants to harness “new quality productive forces” to upgrade its vast industrial base. Last month, I saw this attempted upgrading close-up during a tour of a sprawling car factory in the southwestern Chinese city of Chongqing, where Chinese carmaker Seres Group and domestic tech giant Huawei Technologies are applying artificial intelligence and robotics to transform the…"
+    },
     {
       "id": "85ef2fcf0e5823f64291de72f3389461",
       "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
@@ -27436,58 +27509,6 @@
       "isAcademic": false,
       "published_at": "2026-12-21T20:27:31.000Z",
       "summary": "Authority says citizens' information was protected, just days after a cyberattack on Spain's rail operator."
-    },
-    {
-      "id": "f7f547b823bd0b6b8ef0e7b88dcb39bf",
-      "title": "Democrats call on DOJ to probe Nvidia acquisition of Hugging Face",
-      "url": "https://www.politico.com/live-updates/2026/12/21/congress/democrats-call-on-doj-to-probe-nvidia-acquisition-of-hugging-face-01223072",
-      "source": "Politico Tech",
-      "sid": "politico-tech",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Economic",
-      "severity": 3,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D6",
-        "id": "socioeconomic-environmental",
-        "label": "Socioeconomic & Environmental",
-        "shortLabel": "Socioecon & Energy",
-        "color": "#facc15",
-        "causalIntent": "Structural / Economic",
-        "timing": "Pre- & Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-21T20:01:22.000Z",
-      "summary": "Four senators want the Justice Department to scrutinize the proposed deal to identify potential antitrust concerns."
-    },
-    {
-      "id": "0cd2ee7a90b4d7c3ae8758f2f34480ea",
-      "title": "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
-      "url": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains",
-      "source": "Dark Reading Threat Intel",
-      "sid": "darkreading",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-21T19:31:58.000Z",
-      "summary": "The threat actors behind AuroraEx, a cryptocurrency investment scam, have found new ways to steal funds from unsuspecting victims."
     }
   ]
 }
