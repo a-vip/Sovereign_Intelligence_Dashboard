@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:10:01.942Z",
+  "updatedAt": "2026-12-26T23:42:14.711Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 12,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:05:00.000Z",
       "reportedAt": "2026-12-24T13:05:00.000Z",
-      "verifiedAt": "2026-12-26T20:09:59.991Z"
+      "verifiedAt": "2026-12-26T23:42:12.814Z"
     },
     {
       "id": "tech-amodei",
@@ -64,8 +64,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:09:59.991Z",
-      "verifiedAt": "2026-12-26T20:09:59.991Z"
+      "reportedAt": "2026-12-26T23:42:12.814Z",
+      "verifiedAt": "2026-12-26T23:42:12.814Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:32:53.000Z",
       "reportedAt": "2026-12-24T13:32:53.000Z",
-      "verifiedAt": "2026-12-26T20:09:59.992Z"
+      "verifiedAt": "2026-12-26T23:42:12.814Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-26T14:28:00.000Z",
       "reportedAt": "2026-12-26T14:28:00.000Z",
-      "verifiedAt": "2026-12-26T20:09:59.992Z"
+      "verifiedAt": "2026-12-26T23:42:12.814Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:09:59.992Z",
-      "verifiedAt": "2026-12-26T20:09:59.992Z"
+      "reportedAt": "2026-12-26T23:42:12.815Z",
+      "verifiedAt": "2026-12-26T23:42:12.815Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T01:02:29.000Z",
       "reportedAt": "2026-12-26T01:02:29.000Z",
-      "verifiedAt": "2026-12-26T20:09:59.992Z"
+      "verifiedAt": "2026-12-26T23:42:12.815Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 26 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "NDTV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxON0ZvZnI3N0xvczQ0OWVhOG9sd3ozN0pyYW9NVVZESkFCMnpVcnpuRUxNUWFDVFhLcDZ2ZUpuTFhiQklpbTA1MmhHNGZfRVZlNkc0dnZHTUxoYmVMZGRIeVpTakFhRkhXYUZDRU1HRFU4RHVoUFlqX0cxZTF3bFZmT2tLdzJBMDgzbHJ1ck1BczlVUjVJb0tyNjNkaG1aazRLbDlWY3IyMG1WZEpwd0k0aElFNnhSc1lSc2xZ0gHDAUFVX3lxTE1McnNDVGtSdXc0c3hxWVNLbDd3RDRzYlpQc1BkSkQyNnpMb3dqLVZGcjJldGNHTGZxcWRfV0pMQTJ5VEtycEJmTEtLNW91RlVMMUFBWHpUSjI5UENTRjJLYmhidVU4N245WGtOTHdSeFc0dXU1WkZrLTE0SHBDQ3R0aFlsUjBPRjVLNkgxalFqZzJCak80eWd5TGtBSEV3dTJfU2tING1SVGl0MUpIZDJoVnJlbnEzY2hnRndNWU5YVk5WZw?oc=5",
-      "headline": "Hackers Can Start Fires But Can't Control Them, Warns Satya Nadella",
-      "evidenceSummary": "NDTV report (24 Dec): Hackers Can Start Fires But Can't Control Them, Warns Satya Nadella.",
+      "sourceName": "TechRadar",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQWWxEWHN0OFQwNnpiNWxXSUtrdEJJUWtubFp6UG1WT285SENLQlR5VEtmV0xCdVlvYVgwSlVRRGp3ejlrTzZ5UElGa0pzbnNQT1dHZWpzdTE2Z2hVN0ZDR3NoYVdJZzdCNzRFZWRUTGV2UWd6Mk1kWjJQcmVfWDJySkRRVEk3SlZwdW1rMWFMQXhaVS04SktUbUQ3WVFLZC03VEUyNHA2Umc0cXlGMDRlQVF0MFVCM1JkUHVLQ1R5aVpVdVNreXNpcml6R085VVJkRHprSXRBOS1NSnJWYXNKbUdHUlBJTE9UZEVTT2N0ZEk2Z0prXzkzTk5yaWoxMlNrMUJsOUgwWEc5c3B5NnhEOGVmZ3dIZDVhLVRKeDhEODFGYVVKNXo4WHRkdEI?oc=5",
+      "headline": "'As AI advances, are we breaking more things than we’re building?' Microsoft CEO Satya Nadella calls for cybersecurity experts to get cheaper AI access to help fight back",
+      "evidenceSummary": "TechRadar report (26 Dec): 'As AI advances, are we breaking more things than we’re building?' Microsoft CEO Satya Nadella calls for cybersecurity experts to get cheaper AI access to help fight back.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T07:10:46.000Z",
-      "reportedAt": "2026-12-24T07:10:46.000Z",
-      "verifiedAt": "2026-12-26T20:10:00.340Z"
+      "confirmedAt": "2026-12-26T21:05:00.000Z",
+      "reportedAt": "2026-12-26T21:05:00.000Z",
+      "verifiedAt": "2026-12-26T23:42:13.155Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-26T20:10:00.448Z"
+      "verifiedAt": "2026-12-26T23:42:13.212Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:00.470Z",
-      "verifiedAt": "2026-12-26T20:10:00.470Z"
+      "reportedAt": "2026-12-26T23:42:13.264Z",
+      "verifiedAt": "2026-12-26T23:42:13.264Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:00.514Z",
-      "verifiedAt": "2026-12-26T20:10:00.514Z"
+      "reportedAt": "2026-12-26T23:42:13.279Z",
+      "verifiedAt": "2026-12-26T23:42:13.279Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:00.521Z",
-      "verifiedAt": "2026-12-26T20:10:00.521Z"
+      "reportedAt": "2026-12-26T23:42:13.358Z",
+      "verifiedAt": "2026-12-26T23:42:13.358Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T07:08:00.000Z",
       "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-26T20:10:00.530Z"
+      "verifiedAt": "2026-12-26T23:42:13.364Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-26T20:10:00.812Z"
+      "verifiedAt": "2026-12-26T23:42:13.656Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:00.941Z",
-      "verifiedAt": "2026-12-26T20:10:00.941Z"
+      "reportedAt": "2026-12-26T23:42:13.733Z",
+      "verifiedAt": "2026-12-26T23:42:13.733Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-26T20:10:00.984Z"
+      "verifiedAt": "2026-12-26T23:42:13.742Z"
     },
     {
       "id": "tech-liang",
@@ -498,8 +498,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:01.017Z",
-      "verifiedAt": "2026-12-26T20:10:01.017Z"
+      "reportedAt": "2026-12-26T23:42:13.755Z",
+      "verifiedAt": "2026-12-26T23:42:13.755Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:01.046Z",
-      "verifiedAt": "2026-12-26T20:10:01.046Z"
+      "reportedAt": "2026-12-26T23:42:13.781Z",
+      "verifiedAt": "2026-12-26T23:42:13.781Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T06:00:06.000Z",
       "reportedAt": "2026-12-25T06:00:06.000Z",
-      "verifiedAt": "2026-12-26T20:10:01.062Z"
+      "verifiedAt": "2026-12-26T23:42:13.882Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:01.275Z",
-      "verifiedAt": "2026-12-26T20:10:01.275Z"
+      "reportedAt": "2026-12-26T23:42:14.064Z",
+      "verifiedAt": "2026-12-26T23:42:14.064Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:01.345Z",
-      "verifiedAt": "2026-12-26T20:10:01.345Z"
+      "reportedAt": "2026-12-26T23:42:14.116Z",
+      "verifiedAt": "2026-12-26T23:42:14.116Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-26T20:10:01.373Z"
+      "verifiedAt": "2026-12-26T23:42:14.128Z"
     },
     {
       "id": "tech-son",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T13:10:43.000Z",
       "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-26T20:10:01.411Z"
+      "verifiedAt": "2026-12-26T23:42:14.140Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:01.494Z",
-      "verifiedAt": "2026-12-26T20:10:01.494Z"
+      "reportedAt": "2026-12-26T23:42:14.231Z",
+      "verifiedAt": "2026-12-26T23:42:14.231Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:01.523Z",
-      "verifiedAt": "2026-12-26T20:10:01.523Z"
+      "reportedAt": "2026-12-26T23:42:14.329Z",
+      "verifiedAt": "2026-12-26T23:42:14.329Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T20:10:01.573Z",
-      "verifiedAt": "2026-12-26T20:10:01.573Z"
+      "reportedAt": "2026-12-26T23:42:14.347Z",
+      "verifiedAt": "2026-12-26T23:42:14.347Z"
     }
   ]
 }
