@@ -1,10 +1,584 @@
 {
-  "updatedAt": "2026-12-25T21:37:07.985Z",
+  "updatedAt": "2026-12-26T01:46:43.189Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "ee7afd4bcfce5749936abe0abc62c56c",
+      "title": "Kyiv mayor says city hit by missiles after Christmas ceasefire",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5jxlbogom2o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T01:30:24.000Z",
+      "original_post_time": "2026-12-26T01:30:24.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibvkvgevwi66q6slyjniu2i2ujzs5fo3jjqlz4hzhtcyq2ufhhnca@jpeg",
+          "caption": "Kyiv mayor says city hit by missiles after Christmas ceasefire"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4k9FFq0",
+        "sourceChannel": "x_osint",
+        "summary": "Ukraine's capital was attacked by missiles after a 48-hour ​Christmas ceasefire ended, Mayor Vitali Klitschko said on Saturday, urging residents ‌to stay in shelters.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibvkvgevwi66q6slyjniu2i2ujzs5fo3jjqlz4hzhtcyq2ufhhnca@jpeg",
+            "caption": "Kyiv mayor says city hit by missiles after Christmas ceasefire"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2ae653d3cab4e39026adadbef0a99766",
+      "title": "US warship spotted off Cuba as fears of military strike mount",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5jwyydrba2g",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T01:20:10.000Z",
+      "original_post_time": "2026-12-26T01:20:10.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreib37tbsaj4o34xv7q4x5q5dkckkpjyrf6lxif6sjelteajri3koa4@jpeg",
+          "caption": "US warship spotted off Cuba as fears of military strike mount"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kxoXBp",
+        "sourceChannel": "x_osint",
+        "summary": "The US navy warship Hershel \"Woody\" Williams was spotted over the Christmas holiday off the coast of Cuba by ​passengers on a cruise ship as fears of a possible US military strike grip ‌the communist-run island.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreib37tbsaj4o34xv7q4x5q5dkckkpjyrf6lxif6sjelteajri3koa4@jpeg",
+            "caption": "US warship spotted off Cuba as fears of military strike mount"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "deecd30f7134a03f350d944ce2a23500",
+      "title": "China's lab-grown diamond boom, fading demand squeeze global industry",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5jwh2rwbg2s",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T01:10:09.000Z",
+      "original_post_time": "2026-12-26T01:10:09.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihxfshyyl5nn3q2fnpnly4fehothpdpj2t7kk4qxc2oih23nbimqe@jpeg",
+          "caption": "China's lab-grown diamond boom, fading demand squeeze global industry"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4ufBVrL",
+        "sourceChannel": "x_osint",
+        "summary": "China is upending the global diamond industry from both ends, churning out vast quantities of cheap lab-grown stones while ​Chinese buyers turn away from natural diamonds, squeezing producers and undermining a luxury business built on scarcity.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihxfshyyl5nn3q2fnpnly4fehothpdpj2t7kk4qxc2oih23nbimqe@jpeg",
+            "caption": "China's lab-grown diamond boom, fading demand squeeze global industry"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "c42c643321b1535fcfe56a35d42243f7",
+      "title": "Zach Ertz shut out of catches after needing only 1 to set Eagles' career franchise record with 590",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5jvvmpsdq2t",
+      "source": "@AP",
+      "timestamp": "2026-12-26T01:00:24.000Z",
+      "original_post_time": "2026-12-26T01:00:24.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Houston, USA",
+      "lat": 29.7604,
+      "lon": -95.3698,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiaxu6gohkdq4kjtwurhlzh5dxn43fjaxmy6kv26pif5iuybkj2xjq@jpeg",
+          "caption": "Zach Ertz shut out of catches after needing only 1 to set Eagles' career franchise record with 590"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/49K2lsb",
+        "sourceChannel": "x_osint",
+        "summary": "Zach Ertz needed one catch to set the Philadelphia Eagles' franchise record for career receptions, but he didn't even get a target in a 17-13 loss to the Houston Texans.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiaxu6gohkdq4kjtwurhlzh5dxn43fjaxmy6kv26pif5iuybkj2xjq@jpeg",
+            "caption": "Zach Ertz shut out of catches after needing only 1 to set Eagles' career franchise record with 590"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "92315232f257389409835507f0906858",
+      "title": "At least 19 KC-135R Stratotankers and KC-46A Pegasus from several airbases on the West Coast of the United States, including more from Fairchild Air Force Base in Washington and Travis Air Force Base in California, have departed in the...",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9GbDdzbjVjN0lpS3M0UjNXc2EzcmRRLWl1Y0d0YThoTmF6am02Z3pTLXdOZ2h2QlZDZHBVNU9zQlBkaDBqUjROQnN4WnN2VnhNSVdGLTc5U2lXLVk4VW9nSEJydw?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-26T00:30:00.000Z",
+      "original_post_time": "2026-12-26T00:30:00.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "At least 19 KC-135R Stratotankers and KC-46A Pegasus from several airbases on the West Coast of the United States, including more from Fairchild Air Force Base in Washington and Travis Air Force Base in California, have departed in the last few hours or w",
+        "media": [],
+        "domainPillar": "Cyber & Espionage"
+      }
+    },
+    {
+      "id": "e6ad497fbfdcc3de740d651089211ceb",
+      "title": "Russia launches ballistic missiles at Kyiv shortly after Christmas ceasefire ends",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5jty75csk2x",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-26T00:26:03.016Z",
+      "original_post_time": "2026-12-26T00:26:03.016Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/russia-launches-ballistic-missile-at-kyiv-shortly-after-christmas-ceasefire-ends/",
+        "sourceChannel": "x_osint",
+        "summary": "The attacks come just one hour after a Christmas ceasefire negotiated by the U.S. expired at 11:01 p.m. on Dec. 25, 48 hours after it began.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibqjvo4777a2pqzehcagdl554bhps25mqry5nqpnlz3kwrcdftrdi@jpeg",
+            "caption": "Russia launches ballistic missiles at Kyiv shortly after Christmas ceasefire ends"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibqjvo4777a2pqzehcagdl554bhps25mqry5nqpnlz3kwrcdftrdi@jpeg",
+          "caption": "Russia launches ballistic missiles at Kyiv shortly after Christmas ceasefire ends"
+        }
+      ]
+    },
+    {
+      "id": "04c19c151039e1b787cf8e30021aa6fb",
+      "title": "Bears RB Kyle Monangai hurt, Packers LB Zaire Franklin denies 'dirty' play",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5jskmf6p52q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T00:00:33.000Z",
+      "original_post_time": "2026-12-26T00:00:33.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Chicago, USA",
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibduygh4m5y7ogi7zokpn4wintdpzhp2c5463zvgquzpfldjriafy@jpeg",
+          "caption": "Bears RB Kyle Monangai hurt, Packers LB Zaire Franklin denies 'dirty' play"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4BWPmQ8",
+        "sourceChannel": "x_osint",
+        "summary": "Green Bay Packers linebacker Zaire Franklin said his family is receiving death threats following a play the Chicago Bears viewed as dirty in Friday's game.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibduygh4m5y7ogi7zokpn4wintdpzhp2c5463zvgquzpfldjriafy@jpeg",
+            "caption": "Bears RB Kyle Monangai hurt, Packers LB Zaire Franklin denies 'dirty' play"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "50820a777216d0b6a3ce388f37fe6d8f",
+      "title": "Wembanyama has 41 points and 13 rebounds to lead Spurs past Knicks in Christmas NBA Finals rematch",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5jskbrygu2h",
+      "source": "@AP",
+      "timestamp": "2026-12-26T00:00:22.000Z",
+      "original_post_time": "2026-12-26T00:00:22.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifndvce3tpoy4ue6sy6dkdbxhplrxocqz6vg3szk4nfv4rpbvgg4q@jpeg",
+          "caption": "Wembanyama has 41 points and 13 rebounds to lead Spurs past Knicks in Christmas NBA Finals rematch"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4fYkAxI",
+        "sourceChannel": "x_osint",
+        "summary": "Victor Wembanyama had 41 points and 13 rebounds to lead the San Antonio Spurs to a 93-91 victory over the New York Knicks in the first meeting between the teams since the NBA Finals.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifndvce3tpoy4ue6sy6dkdbxhplrxocqz6vg3szk4nfv4rpbvgg4q@jpeg",
+            "caption": "Wembanyama has 41 points and 13 rebounds to lead Spurs past Knicks in Christmas NBA Finals rematch"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f51abc2c3254d0940f4dc74238fc3c74",
+      "title": "North Korea's Kim marks ski resort opening as 'revolutionary' success",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5jquoxk7524",
+      "source": "@Reuters",
+      "timestamp": "2026-12-25T23:30:24.000Z",
+      "original_post_time": "2026-12-25T23:30:24.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Pyongyang, North Korea",
+      "lat": 39.0392,
+      "lon": 125.7625,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "North Korea's Kim marks ski resort opening as 'revolutionary' success"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4uA9YeB",
+        "sourceChannel": "x_osint",
+        "summary": "North Korean leader Kim Jong Un attended the grand opening of a ski resort with his family ​celebrating what state media said on Saturday was a ‌reminder of the \"level of civilized life\" he wants to provide for the people.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+            "caption": "North Korea's Kim marks ski resort opening as 'revolutionary' success"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "b5641bcd1e4fc0c5d5d04e94f4b4e65d",
+      "title": "‼️Finland's defence minister Antti Häkkänen stated that a Russian military aircraft reportedly violated Finnish airspace over the Gulf of Finland near the city of Porvoo on the evening of December 25.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5jps3jqhc2x",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-25T23:11:02.938Z",
+      "original_post_time": "2026-12-25T23:11:02.938Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Helsinki, Finland",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "The Finnish Border Guard has initiated an immediate investigation. #Ukraine",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "095237dba9e596d5f783576920b61555",
+      "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5jp6z7ujv26",
+      "source": "@AP",
+      "timestamp": "2026-12-25T23:00:22.000Z",
+      "original_post_time": "2026-12-25T23:00:22.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Havana, Cuba",
+      "lat": 23.1136,
+      "lon": -82.3666,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidukhqnm6jt37jyr2jcns3avnhaxsgl3ob5vjejeduotzwhgh22gm@jpeg",
+          "caption": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4keghj5",
+        "sourceChannel": "x_osint",
+        "summary": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidukhqnm6jt37jyr2jcns3avnhaxsgl3ob5vjejeduotzwhgh22gm@jpeg",
+            "caption": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "b706b72b523b13b423d2940116aa6653",
+      "title": "Polish Defence Minister Wladyslaw Kosiniak-Kamysz stated that a Russian missile over Finland is a signal for all of NATO.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5jo4w45o22x",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-25T22:41:18.865Z",
+      "original_post_time": "2026-12-25T22:41:18.865Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Warsaw, Poland",
+      "lat": 52.2297,
+      "lon": 21.0122,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "He emphasized that the threat does not stop at national borders and called for collective solidarity to strengthen the alliance's eastern flank. #Ukraine",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "71009e98c63c57e6ae358138db7e29b4",
+      "title": "‼️Russian forces launched a missile attack on Kyiv shortly after midnight on December 26, just one hour after a 48-hour Christmas ceasefire expired.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5jne5o7ks2x",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-25T22:27:27.934Z",
+      "original_post_time": "2026-12-25T22:27:27.934Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbgwkp2ezc5ujjbcycvpj36vxfdzd7r2of6zewxkyz5xl5434yjy@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbgwkp2ezc5ujjbcycvpj36vxfdzd7r2of6zewxkyz5xl5434yjy@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Monitoring groups reported at least two Zircon missiles were used in the strike. #Ukraine",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbgwkp2ezc5ujjbcycvpj36vxfdzd7r2of6zewxkyz5xl5434yjy@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbgwkp2ezc5ujjbcycvpj36vxfdzd7r2of6zewxkyz5xl5434yjy@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "9556479b182e55d9f5c37417df2a7843",
+      "title": "Magnitude 5.5 earthquake strikes Minahasa, Sulawesi in Indonesia",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5jn7xd2yn24",
+      "source": "@Reuters",
+      "timestamp": "2026-12-25T22:25:06.000Z",
+      "original_post_time": "2026-12-25T22:25:06.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Jakarta, Indonesia",
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidu6j4iw5jdqk2xc4ywpmknyrkverd2wmrwnupqaodi2blvluz2s4@jpeg",
+          "caption": "Magnitude 5.5 earthquake strikes Minahasa, Sulawesi in Indonesia"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4uhkSWk",
+        "sourceChannel": "x_osint",
+        "summary": "A magnitude ​5.5 ‌earthquake struck the ​Sulawesi ​region in ⁠Indonesia ​on ​Saturday, the European-Mediterranean Seismological ​Centre (EMSC) ​said.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidu6j4iw5jdqk2xc4ywpmknyrkverd2wmrwnupqaodi2blvluz2s4@jpeg",
+            "caption": "Magnitude 5.5 earthquake strikes Minahasa, Sulawesi in Indonesia"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "ffdf60dac283ece21fd5c8c04b567c2a",
+      "title": "Ukrainian Christmas Drones. #Ukraine",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5jn4omfmk2x",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-25T22:23:17.255Z",
+      "original_post_time": "2026-12-25T22:23:17.255Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigkhril7zm5xvyeshrcelphjm44yvwwhpfwvahemzkezbpghglily@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigkhril7zm5xvyeshrcelphjm44yvwwhpfwvahemzkezbpghglily@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiftlqunmv2qxeq2d2qkm6b7bxz2oqqfzlttozpv5grfwd563s2j7y@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiftlqunmv2qxeq2d2qkm6b7bxz2oqqfzlttozpv5grfwd563s2j7y@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiamc7zgym7noyvdvajrepee2tehvvkjwr7jtqe2p3ctghizcwtp4i@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiamc7zgym7noyvdvajrepee2tehvvkjwr7jtqe2p3ctghizcwtp4i@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreidrrmqyj25vgqa3znivazmbzpkgrofudj2rxhkb6jpljb57dfew4m@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreidrrmqyj25vgqa3znivazmbzpkgrofudj2rxhkb6jpljb57dfew4m@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Ukrainian Christmas Drones. #Ukraine Reported via @NOELreports in Kyiv, Ukraine.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigkhril7zm5xvyeshrcelphjm44yvwwhpfwvahemzkezbpghglily@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigkhril7zm5xvyeshrcelphjm44yvwwhpfwvahemzkezbpghglily@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          },
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiftlqunmv2qxeq2d2qkm6b7bxz2oqqfzlttozpv5grfwd563s2j7y@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiftlqunmv2qxeq2d2qkm6b7bxz2oqqfzlttozpv5grfwd563s2j7y@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          },
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiamc7zgym7noyvdvajrepee2tehvvkjwr7jtqe2p3ctghizcwtp4i@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiamc7zgym7noyvdvajrepee2tehvvkjwr7jtqe2p3ctghizcwtp4i@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          },
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreidrrmqyj25vgqa3znivazmbzpkgrofudj2rxhkb6jpljb57dfew4m@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreidrrmqyj25vgqa3znivazmbzpkgrofudj2rxhkb6jpljb57dfew4m@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "d1898a40645099f8f782747ad1cb0166",
+      "title": "A lightning strike kills 6 and injures 11 at a soccer tournament in South Africa",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5jlthl6zj2h",
+      "source": "@AP",
+      "timestamp": "2026-12-25T22:00:14.000Z",
+      "original_post_time": "2026-12-25T22:00:14.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Pretoria, South Africa",
+      "lat": -25.7479,
+      "lon": 28.2293,
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4kdkVOd",
+        "sourceChannel": "x_osint",
+        "summary": "Officials in South Africa say that a lightning strike has killed six people including amateur soccer players during a tournament in the northern part of the country.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+            "caption": "A lightning strike kills 6 and injures 11 at a soccer tournament in South Africa"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "A lightning strike kills 6 and injures 11 at a soccer tournament in South Africa"
+        }
+      ]
+    },
+    {
+      "id": "usgs-us7000u8jv",
+      "title": "M5.5 Earthquake — 199 km N of Palu, Indonesia",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8jv",
+      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
+      "timestamp": "2026-12-25T21:52:23.612Z",
+      "original_post_time": "2026-12-25T21:52:23.612Z",
+      "category": "Disaster",
+      "severity": 3,
+      "location": "199 km N of Palu, Indonesia",
+      "lat": 0.8933,
+      "lon": 119.93,
+      "details": {
+        "domainPillar": "Seismic & Geophysical Disaster",
+        "source": "US Geological Survey (earthquake.usgs.gov)",
+        "summary": "Magnitude 5.5 earthquake recorded 199 km N of Palu, Indonesia at 35.0 km depth. Alert level: GREEN."
+      }
+    },
     {
       "id": "688bc6c9a4265cda6b3d285ad2b8865e",
       "title": "Russia reopens, then closes Crimean Bridge to car traffic within hours",
@@ -143,6 +717,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "6034d74d8833e016faf02bd4a06a07dd",
+      "title": "The Commander of the Finnish Air Force, Major General Timo Herranen, has stated that the Russian Kh-101 air-launched cruise missile shot down Wednesday over Central Finland by an F/A-18 Hornet using an AIM-120 AMRAAM, was heading in the...",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4zWVFHU0JDNEN2MF9jX2doSzh4MHV4Z3kydlBSRGhxclI3QkNob3Z3alZ0ZHNPWWluaVB1M2NlWXdLbkNiVm1ma2VFZGdhV3R2bDd0SXdWNS1CY001WHlTakZmYw?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-25T19:57:12.000Z",
+      "original_post_time": "2026-12-25T19:57:12.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Helsinki, Finland",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "The Commander of the Finnish Air Force, Major General Timo Herranen, has stated that the Russian Kh-101 air-launched cruise missile shot down Wednesday over Central Finland by an F/A-18 Hornet using an AIM-120 AMRAAM, was heading in the exact dir",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -320,6 +915,18 @@
       "location": "Jakarta, Indonesia",
       "lat": -6.2088,
       "lon": 106.8456,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAXWFfXP2r9CM4SreXKkXvFunBN8DqblHrS3vnr_PTPAE1XTVu5KhNBmNuF1-s2szW22ejXm9BJ7GqNiNld_6kiXiX_IwKOJiOndlRzxOx1vAQ4aeCTkBbDR5ErJRd8MOxsj2iNEZ5G0omMfc1jN5RC3xJCFVfPmDe0zlW_NFQf43O1AxNeiG4iPR87IZt/s1700-nu-rw-lo-l85-e365/wordpress-exploit.jpg",
+          "caption": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites (The Hacker News)"
+        },
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWypk5aSrjVVXdRpyJaxKDe9VERLYId6cVdoZUwHGSe-EMh90qROsc-jk3uEKqB8-L4eSpBaka7err1zF86IrsEA4S2IZ8yyEsoZTsiGq2YvGuaCtdFvE8-ej7uEBhLbYJNENjs9umU6qmZCJ1aAzvG-ZDO0NtTVddy5hIGv4FBpDJp8UeOxYEzF5AeuK1/s727-nu-rw-lo-l85-e365/core-d.png",
+          "caption": "The Hacker News"
+        }
+      ],
       "details": {
         "summary": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers…",
         "source": "The Hacker News",
@@ -346,19 +953,7 @@
             "caption": "The Hacker News"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAXWFfXP2r9CM4SreXKkXvFunBN8DqblHrS3vnr_PTPAE1XTVu5KhNBmNuF1-s2szW22ejXm9BJ7GqNiNld_6kiXiX_IwKOJiOndlRzxOx1vAQ4aeCTkBbDR5ErJRd8MOxsj2iNEZ5G0omMfc1jN5RC3xJCFVfPmDe0zlW_NFQf43O1AxNeiG4iPR87IZt/s1700-nu-rw-lo-l85-e365/wordpress-exploit.jpg",
-          "caption": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites (The Hacker News)"
-        },
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWypk5aSrjVVXdRpyJaxKDe9VERLYId6cVdoZUwHGSe-EMh90qROsc-jk3uEKqB8-L4eSpBaka7err1zF86IrsEA4S2IZ8yyEsoZTsiGq2YvGuaCtdFvE8-ej7uEBhLbYJNENjs9umU6qmZCJ1aAzvG-ZDO0NtTVddy5hIGv4FBpDJp8UeOxYEzF5AeuK1/s727-nu-rw-lo-l85-e365/core-d.png",
-          "caption": "The Hacker News"
-        }
-      ]
+      }
     },
     {
       "id": "e7d456aba8d869b6560aa0647ea5b6fb",
@@ -372,6 +967,13 @@
       "location": "Kuwait City, Kuwait",
       "lat": 29.3759,
       "lon": 47.9774,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Drone attacks on Kuwait were launched from Iraqi territory, Kuwait foreign ministry says"
+        }
+      ],
       "details": {
         "source": "@Reuters",
         "socialHandle": "@Reuters",
@@ -386,14 +988,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Drone attacks on Kuwait were launched from Iraqi territory, Kuwait foreign ministry says"
-        }
-      ]
+      }
     },
     {
       "id": "1fcdc667babdb26db109d664568efc04",
@@ -407,6 +1002,13 @@
       "location": "Abuja, Nigeria",
       "lat": 9.0765,
       "lon": 7.3986,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "A crush at a Christmas charity event in southern Nigeria leaves at least 19 dead"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -421,14 +1023,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
-          "caption": "A crush at a Christmas charity event in southern Nigeria leaves at least 19 dead"
-        }
-      ]
+      }
     },
     {
       "id": "ca5dfab9b87de839728a2634f67f9832",
@@ -1983,6 +2578,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "ed81a41608c08b34250a0b8c8cab885f",
+      "title": "Vehicle traffic along the Crimean Bridge in Kerch has resumed.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5kV3lsdXRKR3Z5YkxDRlZ1RzZ1NXFlTWM3VGhMQXA2ZjN0Ti12MXBHMVZBekRLQ1Y5UzEzZWdudUdUcHo4UkotdGxMTlRjUGVJMzhqRnZtVU4xWWhBLWgyeWhJaw?oc=5",
+      "source": "@AMK_Mapping_",
+      "timestamp": "2026-12-25T06:48:26.000Z",
+      "original_post_time": "2026-12-25T06:48:26.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Sevastopol, Crimea",
+      "lat": 44.6166,
+      "lon": 33.5254,
+      "details": {
+        "source": "@AMK_Mapping_",
+        "socialHandle": "@AMK_Mapping_",
+        "sourceChannel": "x_osint",
+        "summary": "It's reported that one of the railway tracks was replaced with a temporary roadway for cars to drive along.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -21237,680 +21853,6 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "20cde8881ecaa573e2aa4c2db577cce0",
-      "title": "Spencer Pratt blames GOP's 'old guard' for midterm losses during Turning Point conference",
-      "url": "https://bsky.app/profile/apnews.com/post/3n55e2hjpu62x",
-      "source": "@AP",
-      "timestamp": "2026-12-21T01:09:02.000Z",
-      "original_post_time": "2026-12-21T01:09:02.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Phoenix, USA",
-      "lat": 33.4484,
-      "lon": -112.074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihvmms5tykpf4fwz2zcaz7a25galoxpjvwe5qqhgyt3mrntdl44ua@jpeg",
-          "caption": "Spencer Pratt blames GOP's 'old guard' for midterm losses during Turning Point conference"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4fOVMIp",
-        "sourceChannel": "x_osint",
-        "summary": "Spencer Pratt has transitioned from reality TV to a rising figure in conservative politics. He was given two speaking slots at Turning Point's annual convention in Phoenix, where he criticized “old guard” Republican political advisers and politicians as ineffective.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihvmms5tykpf4fwz2zcaz7a25galoxpjvwe5qqhgyt3mrntdl44ua@jpeg",
-            "caption": "Spencer Pratt blames GOP's 'old guard' for midterm losses during Turning Point conference"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "4928c8a9d81ae404d414c42a55934b0c",
-      "title": "Avalanche activate Nathan MacKinnon ahead of game vs. Kraken",
-      "url": "https://bsky.app/profile/reuters.com/post/3n55dlqg36a2o",
-      "source": "@Reuters",
-      "timestamp": "2026-12-21T01:00:48.000Z",
-      "original_post_time": "2026-12-21T01:00:48.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Denver, USA",
-      "lat": 39.7392,
-      "lon": -104.9903,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidtdly7a7yvmpeekxr4k3k3ohdjubhr2ecqhstksxoa5immrawmrm@jpeg",
-          "caption": "Avalanche activate Nathan MacKinnon ahead of game vs. Kraken"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4ACAQf9",
-        "sourceChannel": "x_osint",
-        "summary": "The Colorado Avalanche activated star center Nathan MacKinnon from the injured list ​on Sunday -- hours before their ‌home game against the Seattle Kraken and several weeks ahead of schedule.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidtdly7a7yvmpeekxr4k3k3ohdjubhr2ecqhstksxoa5immrawmrm@jpeg",
-            "caption": "Avalanche activate Nathan MacKinnon ahead of game vs. Kraken"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "27e1fb4151f2be409bef28ac7ad1a91a",
-      "title": "The death toll in a coastal town in Ecuador battered by El Niño rains rises to 19",
-      "url": "https://bsky.app/profile/apnews.com/post/3n55dkz4hjr2j",
-      "source": "@AP",
-      "timestamp": "2026-12-21T01:00:23.000Z",
-      "original_post_time": "2026-12-21T01:00:23.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Quito, Ecuador",
-      "lat": -0.1807,
-      "lon": -78.4678,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiahkacbn72ok5vmla3hhqyrgdpgajmtzj2vb5ywgkw5sulhqqvt3m@jpeg",
-          "caption": "The death toll in a coastal town in Ecuador battered by El Niño rains rises to 19"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/3YhMpeb",
-        "sourceChannel": "x_osint",
-        "summary": "A small coastal town in Ecuador remains buried under mud and debris after heavy rains fueled by a powerful El Niño.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiahkacbn72ok5vmla3hhqyrgdpgajmtzj2vb5ywgkw5sulhqqvt3m@jpeg",
-            "caption": "The death toll in a coastal town in Ecuador battered by El Niño rains rises to 19"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "e1d7e876a33dd80e96b4f113b70032e9",
-      "title": "5 PLAN vessels and 1 official ship operating around Taiwan detected up until 6 a.m.",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBzQUZYU3JOM0pIODhVajl5emRyQ3hSSkxWRmpmbDc4SzAtQURkVU9ZS0xYYnlkc3Y2Z240bWloQnZVN3kzTERhNVpWS2VuQlpsLVdhTlpMTUZ0UlhfRHNqMw?oc=5",
-      "source": "@MoNDefense",
-      "timestamp": "2026-12-21T01:00:03.000Z",
-      "original_post_time": "2026-12-21T01:00:03.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Taipei, Taiwan",
-      "lat": 25.033,
-      "lon": 121.5654,
-      "details": {
-        "source": "@MoNDefense",
-        "socialHandle": "@MoNDefense",
-        "sourceChannel": "x_osint",
-        "summary": "(UTC+8) today. 1 PRC balloon was detected during this timeframe. #ROCArmedForces have monitored the situation and responded.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-17e209a07ceb4cb6171fa34c00ff61e9",
-      "title": "Cyberattack targets Libya’s government websites, disrupts services",
-      "url": "https://www.aljazeera.com/news/2026/12/21/cyberattack-targets-libyas-government-websites-disrupts-services?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-21T00:37:47.000Z",
-      "original_post_time": "2026-12-21T00:37:47.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Tripoli, Libya",
-      "lat": 32.8872,
-      "lon": 13.1913,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2865cc-1797809612.jpg?resize=1920%2C1440",
-          "caption": "Cyberattack targets Libya’s government websites, disrupts services"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2865cc-1797809612.jpg?resize=1920%2C1080",
-          "caption": "Cyberattack targets Libya’s government websites, disrupts services"
-        }
-      ],
-      "details": {
-        "summary": "Technical teams are investigating the cyberattack on Libya's servers as its origins and full impact remain unclear.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2865cc-1797809612.jpg?resize=1920%2C1440",
-            "caption": "Cyberattack targets Libya’s government websites, disrupts services"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2865cc-1797809612.jpg?resize=1920%2C1080",
-            "caption": "Cyberattack targets Libya’s government websites, disrupts services"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-c3f8b84120d060d04c836dd33f4e0430",
-      "title": "US Senate passes export-control bill amid Nvidia concerns",
-      "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-      "source": "The Guardian AI & Society",
-      "timestamp": "2026-12-21T00:19:42.000Z",
-      "original_post_time": "2026-12-21T00:19:42.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=452ef850fbe95385c27ae5f70b805911",
-          "caption": "US Senate passes export-control bill amid Nvidia concerns"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=89374a1649529e0b3cfa63db7a695efc",
-          "caption": "US Senate passes export-control bill amid Nvidia concerns"
-        }
-      ],
-      "details": {
-        "summary": "Lawmakers send legislation to House as pressure mounts to clamp down on Chinese access to advanced US chips The US Senate passed export-control legislation early ⁠on Sunday after pressure mounted on ​lawmakers to crack down on Chinese access to sensitive American technology as a scandal engulfs chipmaker Nvidia and its CEO. The Senate-passed bill – which is expected to be…",
-        "source": "The Guardian AI & Society",
-        "sid": "guardian-ai",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=452ef850fbe95385c27ae5f70b805911",
-            "caption": "US Senate passes export-control bill amid Nvidia concerns"
-          },
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=89374a1649529e0b3cfa63db7a695efc",
-            "caption": "US Senate passes export-control bill amid Nvidia concerns"
-          }
-        ]
-      }
-    },
-    {
-      "id": "ab6a014181f74c73c3ac09edb5a051ba",
-      "title": "Russian train service across the Crimean Bridge remains suspended tonight after Ukrainian forces successfully struck the rail span.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1kMTg1dDFsell2WVVJVWNHZ01pTGlnNGxtRU1CaDl2ODQ1STgwdE1veWxKdmZRd21CbHo5YnB4anMwb05xZzdNNWRtT3Z0YlZpd2hoR2Z6WEVBM1dQRUIyZllWREFIdw?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-21T00:14:14.000Z",
-      "original_post_time": "2026-12-21T00:14:14.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "No word has been given on when service is expected to resume, and temporary accommodations are being set up for stranded",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "34eee4533725dad01d43d2cc48c323c8",
-      "title": "Singapore's Aspial Lifestyle says app user data exposed in cyber incident",
-      "url": "https://bsky.app/profile/reuters.com/post/3n55ar5jv5p2p",
-      "source": "@Reuters",
-      "timestamp": "2026-12-21T00:10:08.000Z",
-      "original_post_time": "2026-12-21T00:10:08.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Singapore",
-      "lat": 1.3521,
-      "lon": 103.8198,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Singapore's Aspial Lifestyle says app user data exposed in cyber incident"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/3W3Gw3s",
-        "sourceChannel": "x_osint",
-        "summary": "Singapore's Aspial Lifestyle said on Monday it had ​detected irregularities suggesting possible unauthorised ‌access to some of its information technology systems, exposing data ​including app user information.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-            "caption": "Singapore's Aspial Lifestyle says app user data exposed in cyber incident"
-          }
-        ],
-        "domainPillar": "Cyber & Espionage"
-      }
-    },
-    {
-      "id": "4bcddfc648a476a0f8f640b880dbed4d",
-      "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
-      "url": "https://bsky.app/profile/apnews.com/post/3n55a7jq7zl2k",
-      "source": "@AP",
-      "timestamp": "2026-12-21T00:00:17.000Z",
-      "original_post_time": "2026-12-21T00:00:17.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibqwvsgvgmvytclnsacfgh2c7mr6r2td555h2sukfx7hfvh6xhwje@jpeg",
-          "caption": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4AEj630",
-        "sourceChannel": "x_osint",
-        "summary": "Congress is rushing to clamp down on national security risks in the aftermath of Nvidia’s technology making its way to China.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibqwvsgvgmvytclnsacfgh2c7mr6r2td555h2sukfx7hfvh6xhwje@jpeg",
-            "caption": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations"
-          }
-        ],
-        "domainPillar": "Compute & Semiconductors"
-      }
-    },
-    {
-      "id": "rss-fdf0e7a9e4c86f02aaf82b4c6f44335a",
-      "title": "TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs",
-      "url": "https://censys.com/blog/turntag-by-the-numbers-internet-scan-data-versus-attacker-logs/",
-      "source": "AI Incident Database (AIID)",
-      "timestamp": "2026-12-21T00:00:00.000Z",
-      "original_post_time": "2026-12-21T00:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://censys.com/wp-content/uploads/Cyber-Alert-at-the-Waterworks-1030x580.png",
-          "caption": "TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs (AI Incident Database (AIID))"
-        },
-        {
-          "type": "image",
-          "url": "https://censys.com/wp-content/uploads/Censys-Enrich-Everything-Blog-1200x627-1-1030x538.png",
-          "caption": "AI Incident Database (AIID)"
-        }
-      ],
-      "details": {
-        "summary": "Executive Summary In July 2026, a cyberattack hit multiple water and wastewater facilities in the U.S. Some facilities switched to manual operations and issued boil water advisories. On December 9, Dragos published a report on TURNTAG, th... (report_number: 8769)",
-        "source": "AI Incident Database (AIID)",
-        "sid": "aiid",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://censys.com/wp-content/uploads/Cyber-Alert-at-the-Waterworks-1030x580.png",
-            "caption": "TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs (AI Incident Database (AIID))"
-          },
-          {
-            "type": "image",
-            "url": "https://censys.com/wp-content/uploads/Censys-Enrich-Everything-Blog-1200x627-1-1030x538.png",
-            "caption": "AI Incident Database (AIID)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "c15ef193b19d9ec582cf43f47260adaa",
-      "title": "MC Alger fan dead, 20 injured in bus crash after CL game in Tunisia",
-      "url": "https://bsky.app/profile/reuters.com/post/3n557egtsob2f",
-      "source": "@Reuters",
-      "timestamp": "2026-12-20T23:45:08.000Z",
-      "original_post_time": "2026-12-20T23:45:08.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Tunis, Tunisia",
-      "lat": 36.8065,
-      "lon": 10.1815,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "MC Alger fan dead, 20 injured in bus crash after CL game in Tunisia"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4AysPIc",
-        "sourceChannel": "x_osint",
-        "summary": "A fan died and 20 were injured as a bus carrying ​Mouloudia Club d’Alger supporters back home ‌following a 1-0 CAF Champions League victory at Tunisia's Club Africain crashed, official sources announced ​on Sunday.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-            "caption": "MC Alger fan dead, 20 injured in bus crash after CL game in Tunisia"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "36d1a2af4291115596c8a64a44968f40",
-      "title": "Historical documents taken by Nazis during WWII returned to Ukrainian archives",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5577clppk2x",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-20T23:42:16.079Z",
-      "original_post_time": "2026-12-20T23:42:16.079Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreifaql6tycejkjz4b5thknejeq7qkngtyzontebqpyac3skzztlqyq@jpeg",
-          "caption": "Historical documents taken by Nazis during WWII returned to Ukrainian archives"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/historical-documents-taken-by-nazis-during-wwii-returned-to-ukrainian-archives/",
-        "sourceChannel": "x_osint",
-        "summary": "The records were discovered in 2025 in the collections of the Latvian State Historical Archives. Researchers believe they were mistakenly sent to Latvia during postwar efforts to return cultural prope...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreifaql6tycejkjz4b5thknejeq7qkngtyzontebqpyac3skzztlqyq@jpeg",
-            "caption": "Historical documents taken by Nazis during WWII returned to Ukrainian archives"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "5a941e776ec351164f026bcf0185a7c6",
-      "title": "Bulk carrier struck by projectile in Strait of Hormuz, UKMTO says",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5573k7x3j2h",
-      "source": "@Reuters",
-      "timestamp": "2026-12-20T23:40:09.000Z",
-      "original_post_time": "2026-12-20T23:40:09.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Bandar Abbas, Iran",
-      "lat": 27.1832,
-      "lon": 56.2666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
-          "caption": "Bulk carrier struck by projectile in Strait of Hormuz, UKMTO says"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4AFfEFt",
-        "sourceChannel": "x_osint",
-        "summary": "The United ​Kingdom Maritime ‌Trade Operations (UKMTO) ​said ​on Monday that ⁠the ​master of ​a bulk carrier ​in ​the Strait of ‌Hormuz ⁠reported being struck by ​an ​unknown ⁠projectile ​on the ​starboard ⁠quarter, which ⁠started ​a ​fire.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e@jpeg",
-            "caption": "Bulk carrier struck by projectile in Strait of Hormuz, UKMTO says"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "45548d4860e67a89701245bf616ebcb9",
-      "title": "According to the Ukraine-based open-source intelligence group CyberBoroshno, dozens of cruise missiles and drones were utilized by Ukraine during last night’s large-scale combined attack against what remains of the Kerch Strait Bridge...",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE56UEd3a0JicExuNVlXMEoyMWw1S0dpQlVaYW01OVI3a1BGUmVaWnJ2SzlaLTV2a0ZMVEw5dURxa180OGJjX2RxbGhDUVk1ZnFxQXFGcVF6YlhzYVlqSTlZbjd2Yw?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-20T22:23:33.000Z",
-      "original_post_time": "2026-12-20T22:23:33.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "According to the Ukraine-based open-source intelligence group CyberBoroshno, dozens of cruise missiles and drones were utilized by Ukraine during last night’s large-scale combined attack against what remains of the Kerch Strait Bridge in Russian-occupie",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "5441ce7ecbdece0a22fc4eabf3f4a3b5",
-      "title": "Greaves pulls off stunning comeback to advance to third round of World Darts Championship",
-      "url": "https://bsky.app/profile/reuters.com/post/3n552dloaki2p",
-      "source": "@Reuters",
-      "timestamp": "2026-12-20T22:15:11.000Z",
-      "original_post_time": "2026-12-20T22:15:11.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia5u46encsh7hhrlvpwwk3nwpd56pshs7mekezvtsdtz4ubvqfsgm@jpeg",
-          "caption": "Greaves pulls off stunning comeback to advance to third round of World Darts Championship"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/3YhFuSf",
-        "sourceChannel": "x_osint",
-        "summary": "England's Beau Greaves reeled off nine consecutive legs to fight back from two sets down and beat Germany's ​Gabriel Clemens 3-2 at the PDC World Darts ‌Championship on Sunday, equalling Fallon Sherrock's record by reaching the third round.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia5u46encsh7hhrlvpwwk3nwpd56pshs7mekezvtsdtz4ubvqfsgm@jpeg",
-            "caption": "Greaves pulls off stunning comeback to advance to third round of World Darts Championship"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "9484743189593c03ec4e1f7e693945fd",
-      "title": "Mbappe double helps Real Madrid close out 2026 with win over Deportivo",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5522mjl7y2o",
-      "source": "@Reuters",
-      "timestamp": "2026-12-20T22:10:09.000Z",
-      "original_post_time": "2026-12-20T22:10:09.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Madrid, Spain",
-      "lat": 40.4168,
-      "lon": -3.7038,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifheixbxbxmmjos67fw6grhm6hjmez4b6un2qgd2bjacdd7idekei@jpeg",
-          "caption": "Mbappe double helps Real Madrid close out 2026 with win over Deportivo"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4g3abkr",
-        "sourceChannel": "x_osint",
-        "summary": "Real Madrid kept the gap ​behind LaLiga leaders Barcelona ‌to eight points heading into the winter break after Kylian ​Mbappe scored twice in ​a 3-0 win at Deportivo ⁠A Coruna on Sunday.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifheixbxbxmmjos67fw6grhm6hjmez4b6un2qgd2bjacdd7idekei@jpeg",
-            "caption": "Mbappe double helps Real Madrid close out 2026 with win over Deportivo"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "438ddfafba974aa89cc4fb6f0c5ba195",
-      "title": "COMMENTARY: The Asian equity investor's New Year's resolution? Cut concentration risk",
-      "url": "https://bsky.app/profile/reuters.com/post/3n54zrnzcsk2q",
-      "source": "@Reuters",
-      "timestamp": "2026-12-20T22:05:09.000Z",
-      "original_post_time": "2026-12-20T22:05:09.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihs2d354e56vbfza7h5h7a6yt4cvkuxarftu45y3oz3s7lnyn4zqe@jpeg",
-          "caption": "COMMENTARY: The Asian equity investor's New Year's resolution? Cut concentration risk"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4k28eWu",
-        "sourceChannel": "x_osint",
-        "summary": "The global equity investor's New Year's resolution for 2027 will likely be reducing concentration, particularly in US stocks and AI. Investors may find new opportunities across Asia, but they will need to be wary of the wide dispersion they are apt to see across the region.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihs2d354e56vbfza7h5h7a6yt4cvkuxarftu45y3oz3s7lnyn4zqe@jpeg",
-            "caption": "COMMENTARY: The Asian equity investor's New Year's resolution? Cut concentration risk"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "1edc32b793b6ec8d0ca31f1a60e720c5",
-      "title": "'Doomsday' leads a box-office bonanza despite bad reviews as 'Dune' scores with audiences",
-      "url": "https://bsky.app/profile/apnews.com/post/3n54zjcfcsf2b",
-      "source": "@AP",
-      "timestamp": "2026-12-20T22:00:28.000Z",
-      "original_post_time": "2026-12-20T22:00:28.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiefkb5wlv2ub55kaqu6bdrvc7t3oxu273krn2p4oh5hijyavsbfbq@jpeg",
-          "caption": "'Doomsday' leads a box-office bonanza despite bad reviews as 'Dune' scores with audiences"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4u8yW49",
-        "sourceChannel": "x_osint",
-        "summary": "Marvel’s “Avengers: Doomsday” shrugged off poor reviews to notch the highest-grossing opening of all time, collecting $365 million in U.S. and Canadian theaters.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiefkb5wlv2ub55kaqu6bdrvc7t3oxu273krn2p4oh5hijyavsbfbq@jpeg",
-            "caption": "'Doomsday' leads a box-office bonanza despite bad reviews as 'Dune' scores with audiences"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "6699fbc4c472272a5794a060c3bd3361",
-      "title": "Canada to provide $3.15 billion to help support Ukraine's 2027 budget, Zelensky says",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n54yvoewbs2c",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-20T21:49:30.443Z",
-      "original_post_time": "2026-12-20T21:49:30.443Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Ottawa, Canada",
-      "lat": 45.4215,
-      "lon": -75.6972,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiej6iuzehnho3kl5nmv6gdl5kodvlxnd2cmvhebpg55astsaslq6i@jpeg",
-          "caption": "Canada to provide $3.15 billion to help support Ukraine's 2027 budget, Zelensky says"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/canada-to-provide-3-15-billion-to-help-support-ukraines-2027-budget-zelensky-says/",
-        "sourceChannel": "x_osint",
-        "summary": "Hours before, Zelensky also revealed that the European Union will disburse a further 9.85 billion euros ($10.5 billion) to Ukraine before the end of 2026.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiej6iuzehnho3kl5nmv6gdl5kodvlxnd2cmvhebpg55astsaslq6i@jpeg",
-            "caption": "Canada to provide $3.15 billion to help support Ukraine's 2027 budget, Zelensky says"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
       }
     }
   ],
