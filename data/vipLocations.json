@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-26T00:05:20.890Z",
+  "updatedAt": "2026-12-26T05:58:56.393Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 29,
+  "confirmedCount": 30,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T23:42:31.000Z",
       "reportedAt": "2026-12-24T23:42:31.000Z",
-      "verifiedAt": "2026-12-26T00:05:15.586Z"
+      "verifiedAt": "2026-12-26T05:58:51.239Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-26T00:05:15.629Z"
+      "verifiedAt": "2026-12-26T05:58:51.276Z"
     },
     {
       "id": "vip-fr",
@@ -87,7 +87,7 @@
       "lat": 48.8566,
       "lon": 2.3522,
       "lastSeenText": "Last seen at Élysée Palace on 22 December; event time unspecified.",
-      "nextScheduledText": "Next: Reported schedule (21 December) — Macron to visit French UN peacekeepers in Lebanon: sources",
+      "nextScheduledText": "Next: Reported schedule (21 December) — France’s Macron to visit peacekeepers as tension rises in Lebanon",
       "sourceType": "News",
       "sourceName": "France 24",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaHdDZFRGbG1mTHk4ejIwQloxM0RmU3MxbnNPRHZId09FYkRxeElFQUNNYUFoVGZ6bEJHQnVmT2RlemFHcXdSLXpPaFczaWlKdktmM3FaMDdnTWVqSUtLellXMm1mMktrcENkb2tTOXBqSW9iRGdVZFB5OXdrX2lEWQ?oc=5",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-26T00:05:15.632Z"
+      "verifiedAt": "2026-12-26T05:58:51.278Z"
     },
     {
       "id": "vip-de",
@@ -124,10 +124,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT01ycXNZM3licXJzTlcwTk8zWEVpbWUxa1VWZXNmcDh0NXJLWXpjdGFGMGdxU1ZOd2otLUsxMUNwenRkeFBCWWpXejRVM3ltcTdfY2U0VnlaaVo3cmF5RlRRaWFFd1AySVljSW55dXV3UzhPaWZwaUpJaVlyaFBaVHhYS0YtUkFrTjk1VGE0LXUzUThGRlE4?oc=5",
       "headline": "Merz rejects joint federal-state working group on banning AfD, says states can act alone",
       "evidenceSummary": "DW.com report (23 Dec): Merz rejects joint federal-state working group on banning AfD, says states can act alone.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-23T04:55:44.000Z",
       "reportedAt": "2026-12-23T04:55:44.000Z",
-      "verifiedAt": "2026-12-26T00:05:15.636Z"
+      "verifiedAt": "2026-12-26T05:58:51.280Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:15.638Z"
+      "verifiedAt": "2026-12-26T05:58:51.282Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T05:47:51.000Z",
       "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-26T00:05:15.640Z"
+      "verifiedAt": "2026-12-26T05:58:51.284Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T12:00:00.000Z",
       "reportedAt": "2026-12-23T12:00:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.251Z"
+      "verifiedAt": "2026-12-26T05:58:51.831Z"
     },
     {
       "id": "vip-ru",
@@ -242,7 +242,7 @@
       "lat": 55.752,
       "lon": 37.6175,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The Kremlin).",
-      "nextScheduledText": "Next: Reported schedule (19 December) — On December 21–22, Vladimir Putin will take part in an informal meeting of the CIS leaders and a meeting of the Supreme Eurasian Economic Council in St Petersburg",
+      "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Президент России",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IcHBOMDFEVUlDNkxGVmcwNmFvc3RKbXlmazlsMTFSR0d1ZDE0X2Y2eDJ2WDA2MzJuN0xteEhEWlY2MWZuWVRiR2JiNFFFZUt6dEJqN0t2cU4yRVp0?oc=5",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:35:41.000Z",
       "reportedAt": "2026-12-24T17:35:41.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.289Z"
+      "verifiedAt": "2026-12-26T05:58:51.851Z"
     },
     {
       "id": "vip-cn",
@@ -264,25 +264,25 @@
       "country": "China",
       "countryCode": "cn",
       "seatVenue": "Zhongnanhai",
-      "venueName": null,
+      "venueName": "Zhongnanhai",
       "cityCountry": "Beijing, China",
-      "displayLocation": "Beijing, China",
-      "locationName": "Beijing, China",
-      "locationPrecision": "city",
+      "displayLocation": "Zhongnanhai, Beijing, China",
+      "locationName": "Zhongnanhai, Beijing, China",
+      "locationPrecision": "seat_inferred",
       "locationMode": "verified_in_capital",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "lastSeenText": "Last seen hosting talks in Beijing, China on 21 December; city-level location (event time unspecified).",
+      "lat": 39.911,
+      "lon": 116.3806,
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Zhongnanhai).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "驻加纳大使馆",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE04ckMyamxaUlhOYkgwU1hrdFo4Y203UjBhZ3ZrQkVBOExGUnNpbko2M2M4REtfaDdMZTM4aFNnNTJBZWlTb3hxWFFlRm9LaWdkTmNwNjVLVHNHUV94Y3RnaXNwdWl2Tzh6R3lYRUZOSUFuZG1kQlc5S0Nn?oc=5",
-      "headline": "Chinese Embassy in Ghana Hosts the Promotion Event for the First Volume of China’s Governance Under Xi Jinping's Leadership_Embassy of the People's Republic of China in the Republic of Ghana",
-      "evidenceSummary": "驻加纳大使馆 release (21 Dec): Chinese Embassy in Ghana Hosts the Promotion Event for the First Volume of China’s Governance Under Xi Jinping's Leadership_Embassy of the People's Republic of China in the Republic of Ghana.",
+      "sourceName": "willemstad.china-consulate.gov.cn",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTXNOWWxDRm1QRmM5eDhVb2xpNDg0SF9pRklZU0hRaHVHMzlRZXhTeW0xSlF3WXI4VjI2YlpUMUNpTWZZYTlPRFRHaFZzYTllVWRUZE12azkzXzF5bUhDYkN6VXgtd3M0M1JfZjRWdDhSUEhSdGdQR01rZ0pkRTgtTlJ4LUx0VUE?oc=5",
+      "headline": "Xi Jinping Congratulates Adama Barrow on His Reelection as President of the Republic of The Gambia - willemstad.china-consulate.gov.cn",
+      "evidenceSummary": "willemstad.china-consulate.gov.cn release (24 Dec): Xi Jinping Congratulates Adama Barrow on His Reelection as President of the Republic of The Gambia - willemstad.china-consulate.gov.cn.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-21T14:32:00.000Z",
-      "reportedAt": "2026-12-21T14:32:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.302Z"
+      "confirmedAt": "2026-12-24T23:03:38.000Z",
+      "reportedAt": "2026-12-24T23:03:38.000Z",
+      "verifiedAt": "2026-12-26T05:58:51.859Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T18:39:35.000Z",
       "reportedAt": "2026-12-25T18:39:35.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.311Z"
+      "verifiedAt": "2026-12-26T05:58:51.868Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T07:57:00.000Z",
       "reportedAt": "2026-12-23T07:57:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.322Z"
+      "verifiedAt": "2026-12-26T05:58:51.873Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:16.328Z",
-      "verifiedAt": "2026-12-26T00:05:16.328Z"
+      "reportedAt": "2026-12-26T05:58:51.876Z",
+      "verifiedAt": "2026-12-26T05:58:51.876Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.706Z"
+      "verifiedAt": "2026-12-26T05:58:52.294Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-23T07:55:00.000Z",
       "reportedAt": "2026-12-23T07:55:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.786Z"
+      "verifiedAt": "2026-12-26T05:58:52.305Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.794Z"
+      "verifiedAt": "2026-12-26T05:58:52.325Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T00:22:46.000Z",
       "reportedAt": "2026-12-25T00:22:46.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.810Z"
+      "verifiedAt": "2026-12-26T05:58:52.349Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:16.824Z",
-      "verifiedAt": "2026-12-26T00:05:16.824Z"
+      "reportedAt": "2026-12-26T05:58:52.374Z",
+      "verifiedAt": "2026-12-26T05:58:52.374Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T20:48:28.000Z",
       "reportedAt": "2026-12-25T20:48:28.000Z",
-      "verifiedAt": "2026-12-26T00:05:16.834Z"
+      "verifiedAt": "2026-12-26T05:58:52.378Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:15:43.000Z",
       "reportedAt": "2026-12-24T21:15:43.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.187Z"
+      "verifiedAt": "2026-12-26T05:58:52.762Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T09:30:45.000Z",
       "reportedAt": "2026-12-21T09:30:45.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.228Z"
+      "verifiedAt": "2026-12-26T05:58:52.781Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:17.263Z",
-      "verifiedAt": "2026-12-26T00:05:17.263Z"
+      "reportedAt": "2026-12-26T05:58:52.789Z",
+      "verifiedAt": "2026-12-26T05:58:52.789Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.264Z"
+      "verifiedAt": "2026-12-26T05:58:52.824Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:46:00.000Z",
       "reportedAt": "2026-12-24T21:46:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.315Z"
+      "verifiedAt": "2026-12-26T05:58:52.835Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:17.364Z",
-      "verifiedAt": "2026-12-26T00:05:17.364Z"
+      "reportedAt": "2026-12-26T05:58:52.888Z",
+      "verifiedAt": "2026-12-26T05:58:52.888Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:17.623Z",
-      "verifiedAt": "2026-12-26T00:05:17.623Z"
+      "reportedAt": "2026-12-26T05:58:53.183Z",
+      "verifiedAt": "2026-12-26T05:58:53.183Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-19T12:00:00.000Z",
       "reportedAt": "2026-12-19T12:00:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.665Z"
+      "verifiedAt": "2026-12-26T05:58:53.214Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T18:44:19.000Z",
       "reportedAt": "2026-12-25T18:44:19.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.676Z"
+      "verifiedAt": "2026-12-26T05:58:53.230Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.697Z"
+      "verifiedAt": "2026-12-26T05:58:53.239Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:17.721Z",
-      "verifiedAt": "2026-12-26T00:05:17.721Z"
+      "reportedAt": "2026-12-26T05:58:53.256Z",
+      "verifiedAt": "2026-12-26T05:58:53.256Z"
     },
     {
       "id": "vip-et",
@@ -919,21 +919,21 @@
       "cityCountry": "Addis Ababa, Ethiopia",
       "displayLocation": "Office of the Prime Minister, Addis Ababa, Ethiopia",
       "locationName": "Office of the Prime Minister, Addis Ababa, Ethiopia",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 9.032,
       "lon": 38.7469,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 21 December (base: Office of the Prime Minister).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "pmo.gov.et",
-      "sourceUrl": "https://www.pmo.gov.et/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "Official",
+      "sourceName": "Digital Ethiopia 2030",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE43Vy14d3lwcEZQUW11bjNxQld4TVJkNGsyZEQzbEp0YU91OEpTbE92Y19kRVRZOHQ3NXNjaVBnQ1UyeDFGVmxFNWwyTGlhYm5qY2trNHpsX2J2NkhLV3N2MTlaX0JJQjlXcnFLdTllZTdRT2ZSckRQLU15aw?oc=5",
+      "headline": "Ethiopia and Somalia: Prime Minister Abiy Ahmed Receives President Hassan Sheikh Mohamud of Somalia",
+      "evidenceSummary": "Digital Ethiopia 2030 release (21 Dec): Ethiopia and Somalia: Prime Minister Abiy Ahmed Receives President Hassan Sheikh Mohamud of Somalia.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:17.814Z",
-      "verifiedAt": "2026-12-26T00:05:17.814Z"
+      "confirmedAt": "2026-12-21T08:00:00.000Z",
+      "reportedAt": "2026-12-21T08:00:00.000Z",
+      "verifiedAt": "2026-12-26T05:58:53.314Z"
     },
     {
       "id": "vip-rw",
@@ -957,14 +957,14 @@
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Urugwiro Village).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "rwandanationalarchives.gov.rw",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQXE4d0QzLXZRdkJGRWMyTzI5WFlrMl9fQ1NqdlJrUnp6M0FyMTduV1YweTBERWY2TEV6WldHRVVBZm45czBCT0oyNTktNm4yQ1VleVd1VWdaWmFoMWUyaVYtZXFEZXVCRWxzQUxtYTljOXFsMU4wOGpQZWZveGtSam1Fcl9wRjFmNzJ5dFBjdmplS0VfWlExcUd4bHZGUXRuaHdIdXJMYWQwcjE4a2U5TzEtVnRJU0xqWUQxaFgtbVVHdUpOakE?oc=5",
-      "headline": "Request a document copy: Correspondence de KAGAME ALEX",
-      "evidenceSummary": "rwandanationalarchives.gov.rw release (24 Dec): Request a document copy: Correspondence de KAGAME ALEX.",
+      "sourceName": "ngororero.gov.rw",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNQWUtRVJYOGVIMmtmc2tfTGt4YVZLYUhGNkF5NEtteTN6Nkg1LWhhZ1M1QlU1LUlLVGlYdlF3WWI4TS1VVG9TM2FtVkhMZzFXMFVHYTdHSERqVWhJTXN5MnRQcm94VWZxRVdqTGVZQkRQcl9MaHlRRUVFSUZZYmVMTFd1SE16ZzVKS1UwV2NDSGdMdVRFeWY0dzVxYmowMVlrb0VFaUdnZHdCU09qeVBCZF9DS0JhQVdIdEVJbElhRktTdkNkeDFNcUxOTlBrYjAzR3J6c3J5SQ?oc=5",
+      "headline": "Ngororero: Amarushanwa y'umurenge Kagame Cup ni umwanya wo kwimakaza imiyoborere myiza",
+      "evidenceSummary": "ngororero.gov.rw release (24 Dec): Ngororero: Amarushanwa y'umurenge Kagame Cup ni umwanya wo kwimakaza imiyoborere myiza.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T16:24:43.000Z",
-      "reportedAt": "2026-12-24T16:24:43.000Z",
-      "verifiedAt": "2026-12-26T00:05:17.956Z"
+      "confirmedAt": "2026-12-24T15:43:52.000Z",
+      "reportedAt": "2026-12-24T15:43:52.000Z",
+      "verifiedAt": "2026-12-26T05:58:53.529Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:54:00.000Z",
       "reportedAt": "2026-12-24T21:54:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:18.073Z"
+      "verifiedAt": "2026-12-26T05:58:53.598Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:18.160Z",
-      "verifiedAt": "2026-12-26T00:05:18.160Z"
+      "reportedAt": "2026-12-26T05:58:53.710Z",
+      "verifiedAt": "2026-12-26T05:58:53.710Z"
     },
     {
       "id": "vip-my",
@@ -1057,7 +1057,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-26T00:05:18.188Z"
+      "verifiedAt": "2026-12-26T05:58:53.715Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:18.216Z",
-      "verifiedAt": "2026-12-26T00:05:18.216Z"
+      "reportedAt": "2026-12-26T05:58:53.745Z",
+      "verifiedAt": "2026-12-26T05:58:53.745Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T00:05:18.230Z",
-      "verifiedAt": "2026-12-26T00:05:18.230Z"
+      "reportedAt": "2026-12-26T05:58:53.759Z",
+      "verifiedAt": "2026-12-26T05:58:53.759Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T22:13:00.000Z",
       "reportedAt": "2026-12-21T22:13:00.000Z",
-      "verifiedAt": "2026-12-26T00:05:18.334Z"
+      "verifiedAt": "2026-12-26T05:58:53.928Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-26T00:05:18.518Z"
+      "verifiedAt": "2026-12-26T05:58:54.019Z"
     },
     {
       "id": "vip-bd",
@@ -1212,7 +1212,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T06:30:01.000Z",
       "reportedAt": "2026-12-23T06:30:01.000Z",
-      "verifiedAt": "2026-12-26T00:05:18.539Z"
+      "verifiedAt": "2026-12-26T05:58:54.052Z"
     }
   ]
 }
