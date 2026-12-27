@@ -1,10 +1,488 @@
 {
-  "updatedAt": "2026-12-26T23:06:07.836Z",
+  "updatedAt": "2026-12-27T02:33:42.927Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "fd1659f5801642589644f88f344543a5",
+      "title": "Bulls F Caleb Wilson (hand) expected to return vs. Pistons",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5mlf6gbgo2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T02:30:13.000Z",
+      "original_post_time": "2026-12-27T02:30:13.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Chicago, USA",
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreih6eppybaov2wrvo6id3xjjxr2suyk7b4z6neughuhx4uusq4okwu@jpeg",
+          "caption": "Bulls F Caleb Wilson (hand) expected to return vs. Pistons"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4jVFSOS",
+        "sourceChannel": "x_osint",
+        "summary": "Chicago Bulls forward Caleb Wilson (hand) has been upgraded to probable ​for Saturday night's home game ‌against the Detroit Pistons.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreih6eppybaov2wrvo6id3xjjxr2suyk7b4z6neughuhx4uusq4okwu@jpeg",
+            "caption": "Bulls F Caleb Wilson (hand) expected to return vs. Pistons"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "78c7bced3de5960cad87d4e1a3a30637",
+      "title": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5mlexhu5x2j",
+      "source": "@AP",
+      "timestamp": "2026-12-27T02:30:06.000Z",
+      "original_post_time": "2026-12-27T02:30:06.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Havana, Cuba",
+      "lat": 23.1136,
+      "lon": -82.3666,
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4khaLwe",
+        "sourceChannel": "x_osint",
+        "summary": "Authorities in the Dominican Republic have confiscated 70,000 gallons of diese from a ship headed to Cuba, as the Trump administration steps up a pressure campaign against the island’s communist government.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+            "caption": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba"
+        }
+      ]
+    },
+    {
+      "id": "550d70a2fa6c286f77082ba88e433178",
+      "title": "Spurs' Victor Wembanyama (ankle) doubtful for Sunday vs. Hawks",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5mkt4h2rf2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T02:20:07.000Z",
+      "original_post_time": "2026-12-27T02:20:07.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Atlanta, USA",
+      "lat": 33.749,
+      "lon": -84.388,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihqbqp7dbuqbkycdxnbesojugf3mp6g2khgrwctevd5byssh7lhtu@jpeg",
+          "caption": "Spurs' Victor Wembanyama (ankle) doubtful for Sunday vs. Hawks"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3XOwAvx",
+        "sourceChannel": "x_osint",
+        "summary": "The San Antonio Spurs listed star forward Victor Wembanyama (left ankle sprain) as doubtful for ​their home game against the Atlanta Hawks ‌on Sunday night.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihqbqp7dbuqbkycdxnbesojugf3mp6g2khgrwctevd5byssh7lhtu@jpeg",
+            "caption": "Spurs' Victor Wembanyama (ankle) doubtful for Sunday vs. Hawks"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "d7e5932c3eb1fe4e538dac4ce1b1b376",
+      "title": "China's industrial profits rise 14.8% in January-November",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5mj5h5sxd2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T01:50:07.000Z",
+      "original_post_time": "2026-12-27T01:50:07.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiceo5ewil3rfjay3qorg5cftzpb34bhoyfp234pcxogo3zre3a5ia@jpeg",
+          "caption": "China's industrial profits rise 14.8% in January-November"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4ueDMwU",
+        "sourceChannel": "x_osint",
+        "summary": "Profits at China's industrial ​firms increased by ‌14.8% in the first 11 months of ​2026 over ​the same period last ⁠year, official data ​showed on Sunday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiceo5ewil3rfjay3qorg5cftzpb34bhoyfp234pcxogo3zre3a5ia@jpeg",
+            "caption": "China's industrial profits rise 14.8% in January-November"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "aacefdaab55d00c2948002651fd62c14",
+      "title": "Ukrainian FP-7 missile reportedly strikes Russian electronics manufacturing plant in Bryansk Oblast",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5mgpm2qrs2m",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-27T01:06:35.136Z",
+      "original_post_time": "2026-12-27T01:06:35.136Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicck6xb5wpdyypsicq5h45xatcumhwguusyok7leirrck2czwqgw4@jpeg",
+          "caption": "Ukrainian FP-7 missile reportedly strikes Russian electronics manufacturing plant in Bryansk Oblast"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/ukrainian-fp-7-missile-reportedly-strikes-russian-electronics-manufacturing-plant-in-bryansk-oblast/",
+        "sourceChannel": "x_osint",
+        "summary": "Preliminary reports indicate that various missiles, including the latest domestically produced FP-7 ballistic missile, were used in the reported strike. If confirmed, the attack would mark the second...",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicck6xb5wpdyypsicq5h45xatcumhwguusyok7leirrck2czwqgw4@jpeg",
+            "caption": "Ukrainian FP-7 missile reportedly strikes Russian electronics manufacturing plant in Bryansk Oblast"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "4fbfebbaa41f27202021a30976c93d12",
+      "title": "Kwanzaa marks 60 years as Detroit and other cities plan public celebrations",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5mgefb2p22j",
+      "source": "@AP",
+      "timestamp": "2026-12-27T01:00:18.000Z",
+      "original_post_time": "2026-12-27T01:00:18.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Detroit, USA",
+      "lat": 42.3314,
+      "lon": -83.0458,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiae2ejb5vusvljzr6bnayqh6kgbfezkkpuwgwr5lwqw32sdnamvvu@jpeg",
+          "caption": "Kwanzaa marks 60 years as Detroit and other cities plan public celebrations"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4BVm3xe",
+        "sourceChannel": "x_osint",
+        "summary": "Cities and communities across the United States are hosting Kwanzaa celebrations with storytelling, dance, candle lightings and other events.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiae2ejb5vusvljzr6bnayqh6kgbfezkkpuwgwr5lwqw32sdnamvvu@jpeg",
+            "caption": "Kwanzaa marks 60 years as Detroit and other cities plan public celebrations"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2490131d6e8fd81fa8de1aecea0bdd13",
+      "title": "❗A Russian Geran-5 attack drone reportedly flew over Moldova toward Romania before crashing near the village of Groznita. #Ukraine",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5me3ws5ds2e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T00:19:47.826Z",
+      "original_post_time": "2026-12-27T00:19:47.826Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiez4zopde5jjsajea3iaf5mnjwckqsp2ukdjmu3etukhluq76grfu@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiez4zopde5jjsajea3iaf5mnjwckqsp2ukdjmu3etukhluq76grfu@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "❗A Russian Geran-5 attack drone reportedly flew over Moldova toward Romania before crashing near the village of Groznita. #Ukraine Reported via @NOELreports in Moscow, Russia.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiez4zopde5jjsajea3iaf5mnjwckqsp2ukdjmu3etukhluq76grfu@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiez4zopde5jjsajea3iaf5mnjwckqsp2ukdjmu3etukhluq76grfu@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "5f48624ae6dcb143ee79713b9d666f2e",
+      "title": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5mdtmzinw2l",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T00:15:09.000Z",
+      "original_post_time": "2026-12-27T00:15:09.000Z",
+      "category": "Economic",
+      "severity": 3,
+      "location": "Seoul, South Korea",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicqmdl7verhjikcnmwddprzyhgvdusc3otcmgvtgnecxhbcb5aziq@jpeg",
+          "caption": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3Y4UiDM",
+        "sourceChannel": "x_osint",
+        "summary": "South Korea's SK Hynix said ​on Sunday it had ‌started mass production of its next-generation 8-layer HBM4E chips, as ​the Nvidia supplier seeks ​to fend off growing competition ⁠from rival Samsung Electronics ​in supplying critical components ​for AI data centres.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicqmdl7verhjikcnmwddprzyhgvdusc3otcmgvtgnecxhbcb5aziq@jpeg",
+            "caption": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies"
+          }
+        ],
+        "domainPillar": "Compute & Semiconductors"
+      }
+    },
+    {
+      "id": "6a1dcb83180f78fe56731ecd34e2e7bc",
+      "title": "Fire Point co-owner Denys Shtilerman released footage showing the launch of a Ukrainian FP-7 ballistic missile.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5mdgsg2yk2e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T00:07:58.595Z",
+      "original_post_time": "2026-12-27T00:07:58.595Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifn5kqobo6ox6upxhx3pvcxp2sikmlicqrgyzo6lyx6bvo4oawfle/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifn5kqobo6ox6upxhx3pvcxp2sikmlicqrgyzo6lyx6bvo4oawfle/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Fire Point reported the missile likely struck the Elektrodetal plant in Karachev, Bryansk region. #Ukraine",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifn5kqobo6ox6upxhx3pvcxp2sikmlicqrgyzo6lyx6bvo4oawfle/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifn5kqobo6ox6upxhx3pvcxp2sikmlicqrgyzo6lyx6bvo4oawfle/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "8bd9d7308e75294b3d67ac8496f028a9",
+      "title": "Montana All-American WR Brooks Davis to enter transfer portal",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5mcznhflw2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T00:00:37.000Z",
+      "original_post_time": "2026-12-27T00:00:37.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiewkh55lms6uk6w2exj4inziq4rx5cbfi3emtn64hzridbmyeiyri@jpeg",
+          "caption": "Montana All-American WR Brooks Davis to enter transfer portal"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4k9JQCe",
+        "sourceChannel": "x_osint",
+        "summary": "FCS All-America receiver Brooks Davis of Montana announced Saturday that he will enter the transfer portal when it opens ​next month.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiewkh55lms6uk6w2exj4inziq4rx5cbfi3emtn64hzridbmyeiyri@jpeg",
+            "caption": "Montana All-American WR Brooks Davis to enter transfer portal"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "825d602b025269cccdf6e7fdf2cdb7db",
+      "title": "A Denver Post photo fuels new doubt over Pat Bryant fumble that sank the Broncos in loss to Bills",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5mcyrxoxi27",
+      "source": "@AP",
+      "timestamp": "2026-12-27T00:00:08.000Z",
+      "original_post_time": "2026-12-27T00:00:08.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Denver, USA",
+      "lat": 39.7392,
+      "lon": -104.9903,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihititqtipuumopdd7r5qw7wsjtrhfy6onql75oh5ipp3zzuaaz6y@jpeg",
+          "caption": "A Denver Post photo fuels new doubt over Pat Bryant fumble that sank the Broncos in loss to Bills"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/3Y4THC2",
+        "sourceChannel": "x_osint",
+        "summary": "A photo published by The Denver Post suggests Broncos wide receiver Pat Bryant was down by contact before his fumble sealed Denver's 24-20 loss to the Buffalo Bills on Friday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihititqtipuumopdd7r5qw7wsjtrhfy6onql75oh5ipp3zzuaaz6y@jpeg",
+            "caption": "A Denver Post photo fuels new doubt over Pat Bryant fumble that sank the Broncos in loss to Bills"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2dbf38373474788b0efc698a830f52cb",
+      "title": "Tropical cyclone brewing off Australia's Queensland state",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5mblynot52f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-26T23:35:05.000Z",
+      "original_post_time": "2026-12-26T23:35:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Canberra, Australia",
+      "lat": -35.2809,
+      "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Tropical cyclone brewing off Australia's Queensland state"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/49H7Vvy",
+        "sourceChannel": "x_osint",
+        "summary": "A tropical cyclone was expected to form off Australia's northeast coast on ​Sunday, bringing destructive winds, heavy rain ‌and flooding to parts of Queensland state, the nation's weather bureau said.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+            "caption": "Tropical cyclone brewing off Australia's Queensland state"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2f35d39ca2828d68732f1cb76a612f9e",
+      "title": "Russia preparing 'massive' strikes on Ukraine ahead of New Year's ceasefire, Zelensky says",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5mbihlzk22m",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-26T23:33:06.877Z",
+      "original_post_time": "2026-12-26T23:33:06.877Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihoi3c6kxbw7euvioftrtxm5ckjmnp74vihciy7je54op2msn22xu@jpeg",
+          "caption": "Russia preparing 'massive' strikes on Ukraine ahead of New Year's ceasefire, Zelensky says"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/russia-preparing-massive-strikes-on-ukraine-ahead-of-new-years-ceasefire-zelensky-says/",
+        "sourceChannel": "x_osint",
+        "summary": "Intelligence reports indicate that Russia is preparing another \"massive attack\" on Ukraine ahead of the next scheduled temporary ceasefire for New Year's, President Volodymyr Zelensky said on Dec. 26",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihoi3c6kxbw7euvioftrtxm5ckjmnp74vihciy7je54op2msn22xu@jpeg",
+            "caption": "Russia preparing 'massive' strikes on Ukraine ahead of New Year's ceasefire, Zelensky says"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "0e62758d0c9c1debfcd748199af3592e",
+      "title": "🔱🦩🚀 Ukrainian manufacturer Fire Point commented on the reported strike in Karachev, referencing the use of FP-7, Neptune, and Flamingo systems. #Ukraine",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5masnwy6c2e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-26T23:20:55.333Z",
+      "original_post_time": "2026-12-26T23:20:55.333Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "🔱🦩🚀 Ukrainian manufacturer Fire Point commented on the reported strike in Karachev, referencing the use of FP-7, Neptune, and Flamingo systems. #Ukraine Reported via @NOELreports in Kyiv, Ukraine.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
     {
       "id": "f1957161051850b05c126c63369b5010",
       "title": "Chilean court orders extension of shutdown at Anglo American's copper mine",
@@ -265,6 +743,13 @@
       "location": "Pyongyang, North Korea",
       "lat": 39.0392,
       "lon": 125.7625,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://techcrunch.com/wp-content/uploads/2023/09/crypto-hack-mixin.jpg?resize=1200,800",
+          "caption": "North Korean crypto hacks are reportedly powered by AI and social engineering (TechCrunch AI)"
+        }
+      ],
       "details": {
         "summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
         "source": "TechCrunch AI",
@@ -286,14 +771,7 @@
             "caption": "North Korean crypto hacks are reportedly powered by AI and social engineering (TechCrunch AI)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://techcrunch.com/wp-content/uploads/2023/09/crypto-hack-mixin.jpg?resize=1200,800",
-          "caption": "North Korean crypto hacks are reportedly powered by AI and social engineering (TechCrunch AI)"
-        }
-      ]
+      }
     },
     {
       "id": "67a2bc40fdf9b05dddc6ac2df1641492",
@@ -2471,6 +2949,13 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/26/cdef9a31-f18e-4a37-8357-0be7d2eb2f09_563e96b2.jpg?itok=EXMAARN8&v=1798267031",
+          "caption": "At Huawei EV partner Seres, AI is both a selling point and a barrier to going global (South China Morning Post Tech)"
+        }
+      ],
       "details": {
         "summary": "China wants to harness “new quality productive forces” to upgrade its vast industrial base. Last month, I saw this attempted upgrading close-up during a tour of a sprawling car factory in the southwestern Chinese city of Chongqing, where Chinese carmaker Seres Group and domestic tech giant Huawei Technologies are applying artificial intelligence and robotics to transform the…",
         "source": "South China Morning Post Tech",
@@ -2492,14 +2977,7 @@
             "caption": "At Huawei EV partner Seres, AI is both a selling point and a barrier to going global (South China Morning Post Tech)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/26/cdef9a31-f18e-4a37-8357-0be7d2eb2f09_563e96b2.jpg?itok=EXMAARN8&v=1798267031",
-          "caption": "At Huawei EV partner Seres, AI is both a selling point and a barrier to going global (South China Morning Post Tech)"
-        }
-      ]
+      }
     },
     {
       "id": "b745bac68d69a0ab23af6c366174688a",
@@ -8677,6 +9155,18 @@
       "location": "Singapore",
       "lat": 1.3521,
       "lon": 103.8198,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://media.datacenterdynamics.com/media/images/datacenter-1.2e16d0ba.fill-1200x630.png",
+          "caption": "Megaspeed to face criminal charges in Singapore - report (Data Center Dynamics)"
+        },
+        {
+          "type": "image",
+          "url": "https://media.datacenterdynamics.com/media/images/datacenter-1.2e16d0ba.fill-280x150.png",
+          "caption": "Megaspeed to face criminal charges in Singapore - report (Data Center Dynamics)"
+        }
+      ],
       "details": {
         "summary": "Firm has been linked to illegal supply of Nvidia GPUs to China",
         "source": "Data Center Dynamics",
@@ -8703,19 +9193,7 @@
             "caption": "Megaspeed to face criminal charges in Singapore - report (Data Center Dynamics)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://media.datacenterdynamics.com/media/images/datacenter-1.2e16d0ba.fill-1200x630.png",
-          "caption": "Megaspeed to face criminal charges in Singapore - report (Data Center Dynamics)"
-        },
-        {
-          "type": "image",
-          "url": "https://media.datacenterdynamics.com/media/images/datacenter-1.2e16d0ba.fill-280x150.png",
-          "caption": "Megaspeed to face criminal charges in Singapore - report (Data Center Dynamics)"
-        }
-      ]
+      }
     },
     {
       "id": "c8320d165d2b48ae0eba20781a41b4ee",
@@ -13702,6 +14180,18 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.malaymail.com/malaymail/uploads/images/2026/12/23/381170.webp",
+          "caption": "China’s internet users reach 1.13 billion as generative AI adoption surges"
+        },
+        {
+          "type": "image",
+          "url": "https://www.malaymail.com/theme_malaymail/images/no-image.png",
+          "caption": "Malay Mail Tech & Policy"
+        }
+      ],
       "details": {
         "summary": "BEIJING, Dec 23 — China had 1.134 billion internet users by September 2026, with the penetration rate climbing to 80.7 p...",
         "source": "Malay Mail Tech & Policy",
@@ -13728,19 +14218,7 @@
             "caption": "Malay Mail Tech & Policy"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.malaymail.com/malaymail/uploads/images/2026/12/23/381170.webp",
-          "caption": "China’s internet users reach 1.13 billion as generative AI adoption surges"
-        },
-        {
-          "type": "image",
-          "url": "https://www.malaymail.com/theme_malaymail/images/no-image.png",
-          "caption": "Malay Mail Tech & Policy"
-        }
-      ]
+      }
     },
     {
       "id": "rss-22175d4263f8ab6685b2ee089347be60",
@@ -14649,6 +15127,24 @@
         "summary": "Large Ukrainian attack drone raid ongoing into Russia tonight, primarily saturating Moscow-area air defenses and bypassing to the east towards deeper targets. Reported via @Osinttechnical in Kyiv, Ukraine.",
         "media": [],
         "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "disaster-ai-us-grid-ferc",
+      "title": "NERC Winter Grid Adequacy Alert Over Hyperscale AI Data Center Surge",
+      "url": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx",
+      "source": "North American Electric Reliability Corp (NERC)",
+      "timestamp": "2026-12-23T02:33:44.338Z",
+      "original_post_time": "2026-12-23T02:33:44.338Z",
+      "category": "Disaster",
+      "severity": 4,
+      "location": "Northern Virginia, USA",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "details": {
+        "domainPillar": "AI Infrastructure & Grid Resilience",
+        "source": "NERC Reliability Assessment",
+        "summary": "NERC warns PJM & ERCOT transmission corridors face elevated blackout risk from rapid multi-gigawatt AI training cluster clustering."
       }
     },
     {
@@ -21363,506 +21859,6 @@
         "summary": "Drivers in Seattle battled snowy road conditions as vehicles lost traction, prompting bystanders to help push stranded cars back into motion. Reported via @Breaking911 in Seattle, USA.",
         "media": [],
         "domainPillar": "Disaster Intelligence"
-      }
-    },
-    {
-      "id": "5b636f863969dd45e600ccfeae48f20e",
-      "title": "Strikes with UAVs and guided air-dropped bombs in the Zaporizhzhia region killed 10 people and injured 83 others, including 3 children.",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9BT0pEVExBWFR4OVFacmF5aUZweVl0ZjVtVEhvYUJnQmhYQlpDMkZQd1ZFdWUxdE5BSWFwR3NDaXc4dFJNRHgzckg3RF9wUkxLMnl4Nk9kQTJkNXphR184?oc=5",
-      "source": "@CITeam_en",
-      "timestamp": "2026-12-21T20:58:07.000Z",
-      "original_post_time": "2026-12-21T20:58:07.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Dnipro, Ukraine",
-      "lat": 48.4647,
-      "lon": 35.0462,
-      "details": {
-        "source": "@CITeam_en",
-        "socialHandle": "@CITeam_en",
-        "sourceChannel": "x_osint",
-        "summary": "Over the weekend, reports emerged of at least 28 civilians killed and 196 injured. Full regional breakdown for Dec. 18-20",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "usgs-us7000u7qu",
-      "title": "M5.5 Earthquake — 54 km W of Atka, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7qu",
-      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
-      "timestamp": "2026-12-21T20:47:04.311Z",
-      "original_post_time": "2026-12-21T20:47:04.311Z",
-      "category": "Disaster",
-      "severity": 3,
-      "location": "54 km W of Atka, Alaska",
-      "lat": 52.2169,
-      "lon": -174.9995,
-      "details": {
-        "domainPillar": "Seismic & Geophysical Disaster",
-        "source": "US Geological Survey (earthquake.usgs.gov)",
-        "summary": "Magnitude 5.5 earthquake recorded 54 km W of Atka, Alaska at 118.5 km depth. Tsunami bulletin evaluated. Alert level: GREEN."
-      }
-    },
-    {
-      "id": "57b1f9042f6bb035e23957f780dd2a57",
-      "title": "The \"Task Force Minecraft\" was a callsign for a Polish engineer platoon deployed to Al Asad Air Base in western Iraq as part of the Combined Joint Task Force - Operation Inherent Resolve (CJTF-OIR) in the years 2020-2025.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5KaHd0eDdxcTltX1pMSExwdmtCVUg4R2NnbmVXWng0NEE2blhaXzM0eDlkeXo0LVNsNnNoZk5PR3pZb0JfTVVXVDNJQlBsM0JLd2xnMmZOR3VTUUR6Q1ZHa01MWQ?oc=5",
-      "source": "@Archer83Able",
-      "timestamp": "2026-12-21T20:46:00.000Z",
-      "original_post_time": "2026-12-21T20:46:00.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Warsaw, Poland",
-      "lat": 52.2297,
-      "lon": 21.0122,
-      "details": {
-        "source": "@Archer83Able",
-        "socialHandle": "@Archer83Able",
-        "sourceChannel": "x_osint",
-        "summary": "Their main task involved providing",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "977d0fbb7c4fc87763700abb2cf6f5dd",
-      "title": "Investigation: How Czech machine tools used by Russian arms makers kept flowing after EU ban",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n57fhz5n5c2j",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T20:39:50.098Z",
-      "original_post_time": "2026-12-21T20:39:50.098Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Prague, Czechia",
-      "lat": 50.0755,
-      "lon": 14.4378,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreieeuwundh3bm6jh5m4u6263azzrggm6ydjtnmdkp6tnvrmvj422aa@jpeg",
-          "caption": "Investigation: How Czech machine tools used by Russian arms makers kept flowing after EU ban"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/investigation-how-czech-machine-tools-used-by-russian-arms-makers-kept-flowing-after-eu-ban/",
-        "sourceChannel": "x_osint",
-        "summary": "Key findings: * In 2024, European and Turkish companies shipped over $600,000 worth of machine tools and parts made by Czech manufacturer Pegas-Gonda to Russia, amid an EU export ban, import records...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreieeuwundh3bm6jh5m4u6263azzrggm6ydjtnmdkp6tnvrmvj422aa@jpeg",
-            "caption": "Investigation: How Czech machine tools used by Russian arms makers kept flowing after EU ban"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "b42483c53bb29fc99d68b05d95655813",
-      "title": "Russian daytime strike in Vinnytsia Oblast kills 16-year-old boy, injures 18",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n57etegf5s25",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T20:28:17.274Z",
-      "original_post_time": "2026-12-21T20:28:17.274Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicsld5afzyutdtb5o2iwgd5xywun7pbpgsdsbzx2gfjnyhzkdjesq@jpeg",
-          "caption": "Russian daytime strike in Vinnytsia Oblast kills 16-year-old boy, injures 18"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/russian-daytime-strike-kills-16-year-old-boy-in-vinnytsia-oblast/",
-        "sourceChannel": "x_osint",
-        "summary": "The 18 injured victims include three children, who have all been hospitalized following a Russian strike on the center of Zhmerynka.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicsld5afzyutdtb5o2iwgd5xywun7pbpgsdsbzx2gfjnyhzkdjesq@jpeg",
-            "caption": "Russian daytime strike in Vinnytsia Oblast kills 16-year-old boy, injures 18"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-d77841771c7f1c4862ab2a9d69341b49",
-      "title": "Spain’s traffic authority hit by cyberattack, services disrupted",
-      "url": "https://www.aljazeera.com/news/2026/12/21/spains-traffic-authority-hit-by-cyberattack-services-disrupted?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-21T20:27:31.000Z",
-      "original_post_time": "2026-12-21T20:27:31.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Madrid, Spain",
-      "lat": 40.4168,
-      "lon": -3.7038,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1440",
-          "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1080",
-          "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
-        }
-      ],
-      "details": {
-        "summary": "Authority says citizens' information was protected, just days after a cyberattack on Spain's rail operator.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1440",
-            "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b295f7bd2-1797873531.jpg?resize=1920%2C1080",
-            "caption": "Spain’s traffic authority hit by cyberattack, services disrupted"
-          }
-        ]
-      }
-    },
-    {
-      "id": "3e55f4ac270730a055853a3de650df27",
-      "title": "Ukraine war latest: Ukraine's veterans affairs minister announces decision to join military amid calls for his resignation",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n57erwrtu22j",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T20:27:29.417Z",
-      "original_post_time": "2026-12-21T20:27:29.417Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiewwkrd7iuylvs6abnlwpqzht2gexmxhylj7p223cmuewczmqteb4@jpeg",
-          "caption": "Ukraine war latest: Ukraine's veterans affairs minister announces decision to join military amid calls for his resignation"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/ukraine-war-latest-ukraines-veterans-affairs-minister-announces-decision-to-join-military-amid-calls-for-his-resignation/",
-        "sourceChannel": "x_osint",
-        "summary": "Key developments on Dec. 21: * Ukraine's veterans affairs minister announces decision to join military amid calls for his resignation * Zelensky pledges to bolster air defenses in Zaporizhzhia amid...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreiewwkrd7iuylvs6abnlwpqzht2gexmxhylj7p223cmuewczmqteb4@jpeg",
-            "caption": "Ukraine war latest: Ukraine's veterans affairs minister announces decision to join military amid calls for his resignation"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "0e6670481670b30bf240507b0e902314",
-      "title": "Zelensky approves new long-range strikes against Russia",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n57cwcucxk25",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T19:54:08.812Z",
-      "original_post_time": "2026-12-21T19:54:08.812Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreictskwafh7ifb3ewxhs2mk4lmdynwhc3wnhj7mikzbo2rcfrxc4na@jpeg",
-          "caption": "Zelensky approves new long-range strikes against Russia"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/zelensky-approves-new-long-range-strikes-against-russia/",
-        "sourceChannel": "x_osint",
-        "summary": "\"We appreciate every strike against Russian drone launch sites in Ukraine, their ballistic missile launch sites, and the oil sector of the Russian economy,\" President Volodymyr Zelensky said on Dec. 2...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreictskwafh7ifb3ewxhs2mk4lmdynwhc3wnhj7mikzbo2rcfrxc4na@jpeg",
-            "caption": "Zelensky approves new long-range strikes against Russia"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "736cea55f421dabd654182fa97405eb5",
-      "title": "PRESIDENT TRUMP: \"If you have a child under the age of 18, you need to know that the U.S.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBVbldRck02MjVpZ1p5VU1DTHoydEsyUk4zYWl2VzJvQTZwd2Zrb2VPOXpBN0NEUXlSc2hucmYwY3JuU1pXSVozZmpDU1JaVzNwZnNFb0xBUVZZOW1PVVd4QUxn?oc=5",
-      "source": "@Breaking911",
-      "timestamp": "2026-12-21T19:50:54.000Z",
-      "original_post_time": "2026-12-21T19:50:54.000Z",
-      "category": "Disaster",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@Breaking911",
-        "socialHandle": "@Breaking911",
-        "sourceChannel": "x_osint",
-        "summary": "Treasury has already set up nearly 70 million Trump Accounts for eligible American children... It only takes a few minutes to claim your child's account on the official T",
-        "media": [],
-        "domainPillar": "Disaster Intelligence"
-      }
-    },
-    {
-      "id": "246c870eb07f34ea16256dbe6882111a",
-      "title": "Last night, Ukrainian attack drones struck Russia's 68th GRAU Arsenal, setting the facility on fire.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9vVi1fTF9IY1laV2NRN3FyX1BqR0RIVnN5R21HYXpRb2xpZGd2SmhQVEtVRHpwTl9iWkZuRnNIeGo0LU1XcC02RjJNQ3BjZUduQTdObFBfZ3h5cDVPcnhPSHBvRm5GZw?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-21T19:23:09.000Z",
-      "original_post_time": "2026-12-21T19:23:09.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "As of this morning, at least one ammunition storage bunker could still be seen burning heavily through the mid-level cloud cover.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-f622d4e4745b46b78213ccc0be9ccabf",
-      "title": "UK proposes LFR on public transit as part of crackdown on ‘antisocial behavior’",
-      "url": "https://www.biometricupdate.com/202612/uk-proposes-lfr-on-public-transit-as-part-of-crackdown-on-antisocial-behavior",
-      "source": "Biometric Update & Digital ID",
-      "timestamp": "2026-12-21T19:21:15.000Z",
-      "original_post_time": "2026-12-21T19:21:15.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-scaled.jpg",
-          "caption": "UK proposes LFR on public transit as part of crackdown on ‘antisocial behavior’"
-        },
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-1024x683.jpg",
-          "caption": "Biometric Update & Digital ID"
-        }
-      ],
-      "details": {
-        "summary": "UK Prime Minister Andy Burnham has announced a plan to crack down on “antisocial behavior” with more police, new powers for local authorities and possibly live facial recognition (LFR) on public transit vehicles. The government announcement targets communities in England and Wales facing unacceptable levels of crime, which it says will be met by a surge response. That could…",
-        "source": "Biometric Update & Digital ID",
-        "sid": "biometricupdate",
-        "domainPillar": "Digital Rights & Surveillance",
-        "mitRisk": {
-          "code": "D2",
-          "id": "privacy-security",
-          "label": "Privacy & Security",
-          "shortLabel": "Privacy & Security",
-          "color": "#38bdf8",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-scaled.jpg",
-            "caption": "UK proposes LFR on public transit as part of crackdown on ‘antisocial behavior’"
-          },
-          {
-            "type": "image",
-            "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/21141333/uk-public-transportation-1024x683.jpg",
-            "caption": "Biometric Update & Digital ID"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-c98aa86c1034c9b59fe1eb9c0e4acbd7",
-      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-      "source": "BleepingComputer Security",
-      "timestamp": "2026-12-21T19:02:59.000Z",
-      "original_post_time": "2026-12-21T19:02:59.000Z",
-      "category": "Economic",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/21/chip-fab.jpg",
-          "caption": "AI-powered ARTEX attacks target US chipmakers, federal agencies"
-        }
-      ],
-      "details": {
-        "summary": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
-        "source": "BleepingComputer Security",
-        "sid": "bleeping",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.bleepstatic.com/content/hl-images/2026/12/21/chip-fab.jpg",
-            "caption": "AI-powered ARTEX attacks target US chipmakers, federal agencies"
-          }
-        ]
-      }
-    },
-    {
-      "id": "94a50fb12dcaf1a8d0c28096943869b7",
-      "title": "Left to freeze last winter, residents of one Kyiv building take survival into their own hands",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n576v6y6222z",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T18:41:56.225Z",
-      "original_post_time": "2026-12-21T18:41:56.225Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibv45p5zm4r3jkhla4wnfnqs6s5hjakfcvntgrchi742rlzul4wva@jpeg",
-          "caption": "Left to freeze last winter, residents of one Kyiv building take survival into their own hands"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/left-to-freeze-last-winter-residents-of-one-kyiv-building-take-survival-into-their-own-hands/",
-        "sourceChannel": "x_osint",
-        "summary": "Rows of enclosed balconies and air conditioning units line the pale concrete facade of a 17-story apartment block in Kyiv's Rusanivka neighborhood. Standing on concrete pillars, the building hovers ab...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibv45p5zm4r3jkhla4wnfnqs6s5hjakfcvntgrchi742rlzul4wva@jpeg",
-            "caption": "Left to freeze last winter, residents of one Kyiv building take survival into their own hands"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "3c0aecd0c7b3a62fa83d190b1bf1d42b",
-      "title": "US miner strikes deal to buy Ukrainian titanium producer Velta",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n576u4wqpk2z",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T18:41:20.526Z",
-      "original_post_time": "2026-12-21T18:41:20.526Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibwpd3xy5mmhbxoteuxnlgomdcp2ztvqmzasccslmw3vmbbz2s2wa@jpeg",
-          "caption": "US miner strikes deal to buy Ukrainian titanium producer Velta"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/us-miner-strikes-deal-to-buy-ukrainian-titanium-producer-velta/",
-        "sourceChannel": "x_osint",
-        "summary": "The deal would bring a Ukrainian titanium producer into a supply chain targeting U.S. and NATO aerospace and defense industries.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibwpd3xy5mmhbxoteuxnlgomdcp2ztvqmzasccslmw3vmbbz2s2wa@jpeg",
-            "caption": "US miner strikes deal to buy Ukrainian titanium producer Velta"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-8821d632ef80e01ac4f0b77a9b4c51e4",
-      "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
-      "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
-      "source": "The Hacker News",
-      "timestamp": "2026-12-21T18:33:29.000Z",
-      "original_post_time": "2026-12-21T18:33:29.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Amsterdam, Netherlands",
-      "lat": 52.3676,
-      "lon": 4.9041,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1700-nu-rw-lo-l85-e365/hackersss.jpg",
-          "caption": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member (The Hacker News)"
-        }
-      ],
-      "details": {
-        "summary": "A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group's own former members. They named the targets for the first time at the suspect's first public hearing in Rotterdam, identifying the researcher as Austin Larsen, a threat intelligence…",
-        "source": "The Hacker News",
-        "sid": "thn",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1700-nu-rw-lo-l85-e365/hackersss.jpg",
-            "caption": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member (The Hacker News)"
-          }
-        ]
       }
     }
   ],
