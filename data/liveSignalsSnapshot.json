@@ -1,10 +1,755 @@
 {
-  "updatedAt": "2026-12-27T02:33:42.927Z",
+  "updatedAt": "2026-12-27T09:27:39.585Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "9a258f9ce87233c00080e8b3facedd52",
+      "title": "Switzerland's Rieter to close plant in Heinsberg, Germany, top shareholder says",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5nckz3tka24",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T09:25:05.000Z",
+      "original_post_time": "2026-12-27T09:25:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Bern, Switzerland",
+      "lat": 46.948,
+      "lon": 7.4474,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifvff5rdyus6ah2xcyufmbq6e6rrrbybkx75woeh6fa5khjxbirtu@jpeg",
+          "caption": "Switzerland's Rieter to close plant in Heinsberg, Germany, top shareholder says"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kbyOMW",
+        "sourceChannel": "x_osint",
+        "summary": "Swiss textile machinery maker Rieter will close its plant in Heinsberg, western ​Germany, top shareholder and Swiss industrialist ‌Peter Spuhler was quoted as saying on Sunday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifvff5rdyus6ah2xcyufmbq6e6rrrbybkx75woeh6fa5khjxbirtu@jpeg",
+            "caption": "Switzerland's Rieter to close plant in Heinsberg, Germany, top shareholder says"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "07a1d451903c9708a1d517b2ae213a08",
+      "title": "Media investigation identifies over 300,000 Russian soldiers killed in Ukraine",
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5ncitylrs24",
+      "source": "@KyivIndependent",
+      "timestamp": "2026-12-27T09:23:53.355Z",
+      "original_post_time": "2026-12-27T09:23:53.355Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihbqstsjebglwkumqi6wwnix7h5sck7hmx2yyzbj7wsu6ujff42dm@jpeg",
+          "caption": "Media investigation identifies over 300,000 Russian soldiers killed in Ukraine"
+        }
+      ],
+      "details": {
+        "source": "@KyivIndependent",
+        "socialHandle": "@KyivIndependent",
+        "articleUrl": "https://kyivindependent.com/media-investigation-identifies-over-300-000-russian-soldiers-killed-in-ukraine?-v2",
+        "sourceChannel": "x_osint",
+        "summary": "Russian independent media outlet Mediazona, in collaboration with the BBC Russian service, has confirmed the identities of 300,131 Russian military personnel killed in Ukraine.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihbqstsjebglwkumqi6wwnix7h5sck7hmx2yyzbj7wsu6ujff42dm@jpeg",
+            "caption": "Media investigation identifies over 300,000 Russian soldiers killed in Ukraine"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "dcc27f710958676092e47f734a97cf42",
+      "title": "Tambov Oblast governor Yevgeny Pervyshov reported that Russian air defenses intercepted more than 30 Ukrainian drones overnight on December 27.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5nc235t7k2e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T09:15:37.551Z",
+      "original_post_time": "2026-12-27T09:15:37.551Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicbeklk6mczvhhkkry6idu6j4xi7qrjtziqkex3czfjlxr7kqggrq/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicbeklk6mczvhhkkry6idu6j4xi7qrjtziqkex3czfjlxr7kqggrq/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Strikes caused damage to a substation in Bokino, affecting 46 households, and damaged residential buildings in Kotovsk. #Ukraine",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicbeklk6mczvhhkkry6idu6j4xi7qrjtziqkex3czfjlxr7kqggrq/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicbeklk6mczvhhkkry6idu6j4xi7qrjtziqkex3czfjlxr7kqggrq/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "f1161890a2346fd0876c9ac94ae8da4e",
+      "title": "Ukrainian drones targeted the Khanskaya and Krymsk military airfields in southern Russia overnight.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5nbwddb5s2e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T09:13:31.900Z",
+      "original_post_time": "2026-12-27T09:13:31.900Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicjyfjngjimzkwtz2drlhjkahwf3rr2vzxdw3c7whxfzuxxj5rmua/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicjyfjngjimzkwtz2drlhjkahwf3rr2vzxdw3c7whxfzuxxj5rmua/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "The Khanskaya base is located in the Republic of Adygea, while the Krymsk airfield is in Krasnodar Krai. Both sites serve as active staging and logistics hubs for the Russian Aerospace Forces #Ukraine",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicjyfjngjimzkwtz2drlhjkahwf3rr2vzxdw3c7whxfzuxxj5rmua/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreicjyfjngjimzkwtz2drlhjkahwf3rr2vzxdw3c7whxfzuxxj5rmua/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "d1b538050c45f8e51137b461903dcf03",
+      "title": "‼️Fire Point co-founder Shtilerman reported that a Russian Navy frigate was struck in the port of Novorossiysk.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5nbqdkdd22e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T09:10:10.799Z",
+      "original_post_time": "2026-12-27T09:10:10.799Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreifuq2t5gzwduadcunol75b7ewjrwd53wxwsbnd7jojl3pdbnbyp5m@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreifuq2t5gzwduadcunol75b7ewjrwd53wxwsbnd7jojl3pdbnbyp5m@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "The specific vessel remains unknown as footage is awaited. #Ukraine",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreifuq2t5gzwduadcunol75b7ewjrwd53wxwsbnd7jojl3pdbnbyp5m@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreifuq2t5gzwduadcunol75b7ewjrwd53wxwsbnd7jojl3pdbnbyp5m@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "0a87477205f3b4e8ef874e324a1a676c",
+      "title": "Ukraine's air force reported that 192 Russian drones were shot down or suppressed overnight.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5nbn36uzc2e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T09:08:21.377Z",
+      "original_post_time": "2026-12-27T09:08:21.377Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbmllyyjs6dfzaj3ikfv6jbhojgpk2heewtp4fq5zicc4z5gohua@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbmllyyjs6dfzaj3ikfv6jbhojgpk2heewtp4fq5zicc4z5gohua@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Russia launched 229 Shahed, Gerbera, and Parodia-type drones, with 15 still in the air as of 8:00. #Ukraine",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbmllyyjs6dfzaj3ikfv6jbhojgpk2heewtp4fq5zicc4z5gohua@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihbmllyyjs6dfzaj3ikfv6jbhojgpk2heewtp4fq5zicc4z5gohua@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "fa055c8022b590ecb3319d0935d991b1",
+      "title": "Russian losses per 27/12/26 reported by the Ukrainian General Staff +2110 men +2 tanks +21 ACVs +22 artillery +1345 UAVs +8 GRCs",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5nblwleqc2e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T09:07:42.986Z",
+      "original_post_time": "2026-12-27T09:07:42.986Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreicto42rilahhm5eewfcpafbthjnvwcncc5xkfak5k54rzyrjf7v3i@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreicto42rilahhm5eewfcpafbthjnvwcncc5xkfak5k54rzyrjf7v3i@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Russian losses per 27/12/26 reported by the Ukrainian General Staff +2110 men +2 tanks +21 ACVs +22 artillery +1345 UAVs +8 GRCs Reported via @NOELreports in Moscow, Russia.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreicto42rilahhm5eewfcpafbthjnvwcncc5xkfak5k54rzyrjf7v3i@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreicto42rilahhm5eewfcpafbthjnvwcncc5xkfak5k54rzyrjf7v3i@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "faadd79b0cc2cd11160a48495bf0d937",
+      "title": "26/12/26 Ukraine SitRep is ready: Independent reporting, made possible by reader support.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n5nbiqksw22e",
+      "source": "@NOELreports",
+      "timestamp": "2026-12-27T09:05:56.014Z",
+      "original_post_time": "2026-12-27T09:05:56.014Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigpon5z5lrlmhvpb25ylylfz6ln6n37pplujrphi6wzk27yvf5qzu@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigpon5z5lrlmhvpb25ylylfz6ln6n37pplujrphi6wzk27yvf5qzu@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Help keep it going: Patreon: One-time",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigpon5z5lrlmhvpb25ylylfz6ln6n37pplujrphi6wzk27yvf5qzu@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigpon5z5lrlmhvpb25ylylfz6ln6n37pplujrphi6wzk27yvf5qzu@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "rss-c70d482a02ef512a2ec0d813445317ee",
+      "title": "Some Chinese developers adopt ‘No Claude’ licence to lock Anthropic out of AI models",
+      "url": "https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models",
+      "source": "South China Morning Post Tech",
+      "timestamp": "2026-12-27T08:59:17.000Z",
+      "original_post_time": "2026-12-27T08:59:17.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "details": {
+        "summary": "Some Chinese technology developers, including an artificial intelligence research team at Ant Group, have moved to restrict Anthropic’s access to and use of their software, AI models and online content, amid a global backlash against the US company’s decision to restrict AI research using Claude. On Tuesday, Ant Group’s AI research team, InclusionAI, applied a new software…",
+        "source": "South China Morning Post Tech",
+        "sid": "scmp-tech",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "806c5766e2892407f4bd59dd8c46afef",
+      "title": "NHL roundup: Zachary Bolduc scores in OT as Canadiens extend point streak",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5namhes2s2o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T08:50:06.000Z",
+      "original_post_time": "2026-12-27T08:50:06.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Montreal, Canada",
+      "lat": 45.5017,
+      "lon": -73.5673,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiesifenoskta2d6bwa37r7vxudydyev6s4sk2t6pndvphlx4hon2e@jpeg",
+          "caption": "NHL roundup: Zachary Bolduc scores in OT as Canadiens extend point streak"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4DkEay3",
+        "sourceChannel": "x_osint",
+        "summary": "Zachary Bolduc delivered the game-winning goal as the Montreal Canadiens topped the visiting Toronto Maple Leafs 3-2 in overtime despite sustaining two major injuries.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiesifenoskta2d6bwa37r7vxudydyev6s4sk2t6pndvphlx4hon2e@jpeg",
+            "caption": "NHL roundup: Zachary Bolduc scores in OT as Canadiens extend point streak"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "a55d618c42dd7998c94beb58dc0e8b46",
+      "title": "Congo Ebola cases top 14,000, government data show",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5nadjd2pm2p",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T08:45:06.000Z",
+      "original_post_time": "2026-12-27T08:45:06.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Kinshasa, DRC",
+      "lat": -4.4419,
+      "lon": 15.2663,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaasbh4znu7kcvguvbvtps3mawlzl7idewccwzwhybmcyq55y53ri@jpeg",
+          "caption": "Congo Ebola cases top 14,000, government data show"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4Bq1IQZ",
+        "sourceChannel": "x_osint",
+        "summary": "Democratic ​Republic of ‌Congo has ​now ​confirmed 14,001 ⁠cases ​of Ebola ​across eight provinces, ​with ​the death ‌toll ⁠reaching 7,066, government ​data ​showed ⁠on Sunday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaasbh4znu7kcvguvbvtps3mawlzl7idewccwzwhybmcyq55y53ri@jpeg",
+            "caption": "Congo Ebola cases top 14,000, government data show"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f8ca3ec36752edcd9d3cb811f4349152",
+      "title": "Commanders get late stop in 17-10 win to keep Vikings from clinching",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5n7iobawe2k",
+      "source": "@AP",
+      "timestamp": "2026-12-27T08:30:05.000Z",
+      "original_post_time": "2026-12-27T08:30:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifg5umb7n3yzc33kwe67e2yplcotbkqbhgwe6expyjd6wdcuxre6e@jpeg",
+          "caption": "Commanders get late stop in 17-10 win to keep Vikings from clinching"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/49Ic3eJ",
+        "sourceChannel": "x_osint",
+        "summary": "Jayden Daniels threw the tiebreaking 22-yard touchdown pass to Antonio Williams with 6:25 left, as the Washington Commanders bounced back from a crushing loss to beat the Minnesota Vikings 17-10 and stay alive in the NFC East race for at least another week.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifg5umb7n3yzc33kwe67e2yplcotbkqbhgwe6expyjd6wdcuxre6e@jpeg",
+            "caption": "Commanders get late stop in 17-10 win to keep Vikings from clinching"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "7afb8dccd15bd4c954ff2052df32c83f",
+      "title": "NBA roundup: Cooper Flagg rings up 41 points as Mavs rally past Suns",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5n5b5zfjr2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T07:50:06.000Z",
+      "original_post_time": "2026-12-27T07:50:06.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Dallas, USA",
+      "lat": 32.7767,
+      "lon": -96.797,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigdkyrorsripgwzurhfjwt4nuqkbfi25o6xqxw4ajagpq77duozti@jpeg",
+          "caption": "NBA roundup: Cooper Flagg rings up 41 points as Mavs rally past Suns"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4ukaNI8",
+        "sourceChannel": "x_osint",
+        "summary": "Cooper Flagg recorded 41 points and 15 assists on Saturday to help the Dallas Mavericks rally for a 117-109 victory over the visiting Phoenix Suns.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigdkyrorsripgwzurhfjwt4nuqkbfi25o6xqxw4ajagpq77duozti@jpeg",
+            "caption": "NBA roundup: Cooper Flagg rings up 41 points as Mavs rally past Suns"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "3d188fe32f133169db6119272f421197",
+      "title": "Four killed in Nepal helicopter crash",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5n3ugpchj2p",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T07:25:05.000Z",
+      "original_post_time": "2026-12-27T07:25:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Kathmandu, Nepal",
+      "lat": 27.7172,
+      "lon": 85.324,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "Four killed in Nepal helicopter crash"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4k8iLPL",
+        "sourceChannel": "x_osint",
+        "summary": "Four people ​were killed when a small ‌helicopter operated by a private company crashed in northeast Nepal, officials ​said on Sunday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+            "caption": "Four killed in Nepal helicopter crash"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "32f3da466444c0a62ffdf9ad21e7cef6",
+      "title": "Commanders rally from down 10 to stun Vikings with late interception",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5n3cm3v642f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T07:15:07.000Z",
+      "original_post_time": "2026-12-27T07:15:07.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiacjzt54wkyglc57ocknmhnb5iii7e3xqnyxgbsd5eyc6inuw3z6e@jpeg",
+          "caption": "Commanders rally from down 10 to stun Vikings with late interception"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kbuSMa",
+        "sourceChannel": "x_osint",
+        "summary": "K'Lavon Chaisson intercepted a pass at the goal line late in the fourth quarter, allowing the Washington Commanders to come away with a 17-10 win over ​the Minnesota Vikings on Saturday night in Minneapolis.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiacjzt54wkyglc57ocknmhnb5iii7e3xqnyxgbsd5eyc6inuw3z6e@jpeg",
+            "caption": "Commanders rally from down 10 to stun Vikings with late interception"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "c0f1f1e5ca5ffa6ce1911a0819add424",
+      "title": "Spurs-Hawks battle may happen without Victor Wembanyama",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5n2znemes23",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T07:10:06.000Z",
+      "original_post_time": "2026-12-27T07:10:06.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Atlanta, USA",
+      "lat": 33.749,
+      "lon": -84.388,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigznfzkz77zfeygpkcv4zx4g77kmr7vqngvkpcnggmq6gmw6gxmea@jpeg",
+          "caption": "Spurs-Hawks battle may happen without Victor Wembanyama"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4BaCztk",
+        "sourceChannel": "x_osint",
+        "summary": "The San Antonio Spurs have won 10 of their past 11 games, but that stretch of success will be tested as they will likely be without dinged-up Victor Wembanyama when they host the enigmatic Atlanta Hawks on Sunday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigznfzkz77zfeygpkcv4zx4g77kmr7vqngvkpcnggmq6gmw6gxmea@jpeg",
+            "caption": "Spurs-Hawks battle may happen without Victor Wembanyama"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "9a8662076e6ce8f9c4e5a44630bc0b80",
+      "title": "Jake Middleton helps Flames edge Canucks, snap winless drought",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5n2qnnnsw2o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-27T07:05:05.000Z",
+      "original_post_time": "2026-12-27T07:05:05.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Vancouver, Canada",
+      "lat": 49.2606,
+      "lon": -123.1139,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihumzuq744w4nppcj4q5hshmehfju6r4xl6qfj3of6zsh5syvqmy4@jpeg",
+          "caption": "Jake Middleton helps Flames edge Canucks, snap winless drought"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kfCQ71",
+        "sourceChannel": "x_osint",
+        "summary": "Jake Middleton broke a third-period tie to give the Calgary Flames a 2-1 comeback victory over the visiting Vancouver Canucks on Saturday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihumzuq744w4nppcj4q5hshmehfju6r4xl6qfj3of6zsh5syvqmy4@jpeg",
+            "caption": "Jake Middleton helps Flames edge Canucks, snap winless drought"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "be21ef07395d1466cfd6218d4c9c80cc",
+      "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5mxl4iqwa2o",
+      "source": "@AP",
+      "timestamp": "2026-12-27T06:08:18.000Z",
+      "original_post_time": "2026-12-27T06:08:18.000Z",
+      "category": "Political",
+      "severity": 3,
+      "location": "Belgrade, Serbia",
+      "lat": 44.7866,
+      "lon": 20.4489,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidn2l2obnxmpijqolgg5bimjhqyrfdkmqbpxrtlrsvcgcngefktte@jpeg",
+          "caption": "Serbia votes in presidential election in the wake of deadly factory blasts"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4Dr53k4",
+        "sourceChannel": "x_osint",
+        "summary": "Voting is underway in Serbia's presidential election, with a student movement expected to win. Authorities are investigating deadly blasts at an explosives factory, sparking speculation about Russian sabotage.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidn2l2obnxmpijqolgg5bimjhqyrfdkmqbpxrtlrsvcgcngefktte@jpeg",
+            "caption": "Serbia votes in presidential election in the wake of deadly factory blasts"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "45d5c99a5aa4b6dbcc8c9f6e746d41d3",
+      "title": "BREAKING: Hezbollah confirms death of its chief of staff in an Israeli strike 🔴 LIVE updates",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB3Z3pRbHhCSlFoaktSQ2F0X01QZVd3YllVRHNGTVhKQk11dVlfcGhwUHRGZFhLanItNlk1dDJ4TjF2S2NVZTM4N0RQSkRrYmI5THgyUHBXNkJNRWlsY2FhRHFCd015NGc?oc=5",
+      "source": "@AJENews",
+      "timestamp": "2026-12-27T04:15:53.000Z",
+      "original_post_time": "2026-12-27T04:15:53.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@AJENews",
+        "socialHandle": "@AJENews",
+        "sourceChannel": "x_osint",
+        "summary": "BREAKING: Hezbollah confirms death of its chief of staff in an Israeli strike 🔴 LIVE updates Reported via @AJENews in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "usgs-us7000u8rs",
+      "title": "M5.4 Earthquake — 124 km WNW of Ambon, Indonesia",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rs",
+      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
+      "timestamp": "2026-12-27T04:03:08.377Z",
+      "original_post_time": "2026-12-27T04:03:08.377Z",
+      "category": "Disaster",
+      "severity": 3,
+      "location": "124 km WNW of Ambon, Indonesia",
+      "lat": -3.1129,
+      "lon": 127.2231,
+      "details": {
+        "domainPillar": "Seismic & Geophysical Disaster",
+        "source": "US Geological Survey (earthquake.usgs.gov)",
+        "summary": "Magnitude 5.4 earthquake recorded 124 km WNW of Ambon, Indonesia at 10.0 km depth. Alert level: GREEN."
+      }
+    },
+    {
+      "id": "b07d9b43f397ab2b781687cc4d294526",
+      "title": "Fire in a Brazilian retirement home kills 14 people, officials say",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5mqg4umrv2t",
+      "source": "@AP",
+      "timestamp": "2026-12-27T04:00:14.000Z",
+      "original_post_time": "2026-12-27T04:00:14.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Brasília, Brazil",
+      "lat": -15.7975,
+      "lon": -47.8919,
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4k18eHt",
+        "sourceChannel": "x_osint",
+        "summary": "Officials say a fire in a retirement home in southern Brazil has killed 14 people. They said Saturday the blaze broke out Friday evening in Lirios do Campo, a home for the elderly in Porto Belo.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+            "caption": "Fire in a Brazilian retirement home kills 14 people, officials say"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Fire in a Brazilian retirement home kills 14 people, officials say"
+        }
+      ]
+    },
+    {
+      "id": "e6ceeab531186af0aa5b4def2fd85439",
+      "title": "🇺🇸🇨🇺⚡️- As of now, the airspace over western Cuba is completely empty; besides a \"ground vehicle\" being spoofed over western Cuba with the callsign \"PARROT.\" There is one cargo plane bound for Miami set to fly over central Cuba for...",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBBZTBfV3NhcWI4Nm51OHl3a0dyU0t1blgwNlB1WXVyYXY0ZjF0Nk9tMk85aTZRVmNQZjlFTko3LWpvVGZpLVVOZTd1eHR3WTdoQlRFOEo0TTJBUkh5d3BUZG01emx2QjQ?oc=5",
+      "source": "@officialrnintel",
+      "timestamp": "2026-12-27T03:51:34.000Z",
+      "original_post_time": "2026-12-27T03:51:34.000Z",
+      "category": "Surveillance",
+      "severity": 2,
+      "location": "Havana, Cuba",
+      "lat": 23.1136,
+      "lon": -82.3666,
+      "details": {
+        "source": "@officialrnintel",
+        "socialHandle": "@officialrnintel",
+        "sourceChannel": "x_osint",
+        "summary": "🇺🇸🇨🇺⚡️- As of now, the airspace over western Cuba is completely empty; besides a \"ground vehicle\" being spoofed over western Cuba with the callsign \"PARROT.\" There is one cargo plane bound for Miami set to fly over central Cuba for the next 20-30 minu",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
+      }
+    },
+    {
+      "id": "087a8db493c5b2e4fb36699bd2963dfd",
+      "title": "Naval Air Station Key West—located roughly 90 miles (145 km) from Cuba—will shift from its scheduled 9:00 a.m.–7:00 p.m.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9vcVV5ajBReGNkS1lXdEdVSmxpdktYLXhCLWV5ZXp3X3hTbmhTX2tqRFl3VUl2ZnZWMFZxRXpEQUVYUlhBYjVzRExlb2RlQU1qQkc0bDVGVVRxUWExb0lkcU4zNm4?oc=5",
+      "source": "@Worldsource24",
+      "timestamp": "2026-12-27T02:40:10.000Z",
+      "original_post_time": "2026-12-27T02:40:10.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Havana, Cuba",
+      "lat": 23.1136,
+      "lon": -82.3666,
+      "details": {
+        "source": "@Worldsource24",
+        "socialHandle": "@Worldsource24",
+        "sourceChannel": "x_osint",
+        "summary": "weekend operating window to 24-hour availability \"until further notice.\" Issued under four hours ahead of the 10:30 p.m. ET implementa",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
     {
       "id": "fd1659f5801642589644f88f344543a5",
       "title": "Bulls F Caleb Wilson (hand) expected to return vs. Pistons",
@@ -52,6 +797,13 @@
       "location": "Havana, Cuba",
       "lat": 23.1136,
       "lon": -82.3666,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba"
+        }
+      ],
       "details": {
         "source": "@AP",
         "socialHandle": "@AP",
@@ -66,14 +818,7 @@
           }
         ],
         "domainPillar": "Political Intelligence"
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
-          "caption": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba"
-        }
-      ]
+      }
     },
     {
       "id": "550d70a2fa6c286f77082ba88e433178",
@@ -181,6 +926,27 @@
       }
     },
     {
+      "id": "af836e589d028e441e4bbe457f2aaada",
+      "title": "BREAKING: A massive police response is underway at the American Dream Mall in East Rutherford, New Jersey, following reports of shots fired inside the mall.",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1SRVhDQk9wVlJnZkR6dEZCN0x4RlFVZFRKemFRN3dBZnhHbm5nekEwM1pILURPVzJQd2ZnLTd0b2g2ZGVFd1BKQ25RcTVLcUxxMlM5UzR0V1dERW5zS1BINkxR?oc=5",
+      "source": "@Breaking911",
+      "timestamp": "2026-12-27T01:04:29.000Z",
+      "original_post_time": "2026-12-27T01:04:29.000Z",
+      "category": "Disaster",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@Breaking911",
+        "socialHandle": "@Breaking911",
+        "sourceChannel": "x_osint",
+        "summary": "New Jersey State Police have reportedly requested assistance from surrounding police department",
+        "media": [],
+        "domainPillar": "Disaster Intelligence"
+      }
+    },
+    {
       "id": "4fbfebbaa41f27202021a30976c93d12",
       "title": "Kwanzaa marks 60 years as Detroit and other cities plan public celebrations",
       "url": "https://bsky.app/profile/apnews.com/post/3n5mgefb2p22j",
@@ -213,6 +979,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "61a8dcfe81bb33551cac2c8905b4e39d",
+      "title": "Nearly 3 dozen aircraft have arrived, or are on the way, to Florida including more than 24 aerial refueling tankers in addition to combat search & rescue aircraft, some making multiple trips from Moody Air Force Base.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE0wYjRxY3B5dzVYeThxTjJWbm5ycmN2Wm9jOV9RRUJEcDZhVEc2MFNPZXNzdFduVEQzUTBKMEVURm82YTNIRFdQcTQ3VkYxVmdCc2pwcERHV2VESVZwZGJ4WEpCYw?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-27T00:55:28.000Z",
+      "original_post_time": "2026-12-27T00:55:28.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Miami, USA",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "A new movement of U.S. Air Force C-17A \"G",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -586,6 +1373,27 @@
             "caption": "@NOELreports (via @noelreports.com)"
           }
         ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "9726c841dc791cbdb93e3d4988a6a197",
+      "title": "Sources have been reporting dozens of arrivals and departures, including what appear to be several MH-60M Black Hawks with the “Night Stalkers” of the U.S.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE50b190T2ZVZTNMbFA2NnVtVkc5cEp0bm5oY2dYLXp5SnY2S3EwTzBJWEdSUnl3XzZ5ekdBODVsal9VVG9LaDVfTWh4WFRZNTBjMmZvZ3NNSndDSWN4R0xrM05VSQ?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-26T22:11:43.000Z",
+      "original_post_time": "2026-12-26T22:11:43.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Army’s 160th Special Operations Aviation Regiment (160th SOAR), throughout the day today at Nav",
+        "media": [],
         "domainPillar": "Conflict Intelligence"
       }
     },
@@ -2075,6 +2883,27 @@
       }
     },
     {
+      "id": "7f9411cad1101129573eb9a318b3e1ee",
+      "title": "US airforce is moving a huge amount of aerial refuelling tankers to bases near Cuba and has been over the last couple days building its strike capacity rapidly. What is going on...",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE43ZGx6eWF6c2pQbUhlUGN0anlvd1hvVHprd3h5a0VIVHNLUHRwaFdKRGNITHRPSVNQYVdWUVpOVk1hRFlFOVh4RDlVbTByRy1vRkprRkxJVVBuRnRTTGdZX3Bn?oc=5",
+      "source": "@WarMonitor3",
+      "timestamp": "2026-12-26T12:55:02.000Z",
+      "original_post_time": "2026-12-26T12:55:02.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@WarMonitor3",
+        "socialHandle": "@WarMonitor3",
+        "sourceChannel": "x_osint",
+        "summary": "US airforce is moving a huge amount of aerial refuelling tankers to bases near Cuba and has been over the last couple days building its strike capacity rapidly. What is going on... Reported via @WarMonitor3 in United States.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "8aabb7b99779eaf02780b50598f81311",
       "title": "President of Ukraine Volodymyr Zelenskyy reported that Russian forces launched 11 ballistic missiles and dozens of drones against energy, water, and logistics infrastructure.",
       "url": "https://bsky.app/profile/noelreports.com/post/3n5l5mikru22e",
@@ -3327,6 +4156,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "6f11334866ecf8806d69ec73e0288816",
+      "title": "1 sorties of PLA aircraft, 5 PLAN vessels and 4 official ships operating around Taiwan detected up until 6 a.m.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA1WnNmQnF1UVNiVzF5aEZMaEFfSGRibkhEbTNpeEZGbGllZ0tZZmxpWHNqR212QmpHMWpPaW5oWGU1WmZ6aXFibnE4cUR4VTROZExUWGNBZGZWZlNsZHFUWjVMc2xZaTR0MWtn?oc=5",
+      "source": "@MoNDefense",
+      "timestamp": "2026-12-26T01:00:03.000Z",
+      "original_post_time": "2026-12-26T01:00:03.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Taipei, Taiwan",
+      "lat": 25.033,
+      "lon": 121.5654,
+      "details": {
+        "source": "@MoNDefense",
+        "socialHandle": "@MoNDefense",
+        "sourceChannel": "x_osint",
+        "summary": "(UTC+8) today. #ROCArmedForces have monitored the situation and responded.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -14840,6 +15690,27 @@
       }
     },
     {
+      "id": "b38e58608ad7d4ee2e098660b2c956e8",
+      "title": "At least 31 dead and over 100 injured in a devastating Peru mudslide linked to El Nino, as heavy rains wreak havoc in the Andes region.",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAwSHo5NzA2R2NSM0V2MXpVTHE2ZVFUcWE4OE9oSjgyUWtoQmY0WEI4cG5HWHJlVEhuMjc3U1FKNDBRYjc1Wll3RmV0allHdl82UXZKRDhMRnlVd2M5MmRZ?oc=5",
+      "source": "@gulf_news",
+      "timestamp": "2026-12-23T05:34:04.000Z",
+      "original_post_time": "2026-12-23T05:34:04.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Lima, Peru",
+      "lat": -12.0464,
+      "lon": -77.0428,
+      "details": {
+        "source": "@gulf_news",
+        "socialHandle": "@gulf_news",
+        "sourceChannel": "x_osint",
+        "summary": "At least 31 dead and over 100 injured in a devastating Peru mudslide linked to El Nino, as heavy rains wreak havoc in the Andes region. Reported via @gulf_news in Lima, Peru.",
+        "media": [],
+        "domainPillar": "Economic Intelligence"
+      }
+    },
+    {
       "id": "abff8b7212a966b9af0141acf51340e1",
       "title": "Movie Review: David Corenswet displays his winning ways in football biopic ‘Mr. Irrelevant’",
       "url": "https://bsky.app/profile/apnews.com/post/3n5ctlcf4ej2j",
@@ -15215,6 +16086,27 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "d4bf189170d72b788f19940f1e0291f2",
+      "title": "🛰🇮🇱⚡️- INTRODUCING MINIMAP V1.2.1: THE ISRAEL UPDATE Your election tracker doesn’t show the sirens.",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9taWdXcHpCM29xS1gwSVl6RzJ6RXVUVE5FZnR3bUhCcUljT0VtQ3hLYTRxdGFLQS1ETDZHUnR3VGwxWmdVbHU3RTV5SVJVNVNHem9nZVNvM0VOd1FfbWRhNDFkS042UDQ?oc=5",
+      "source": "@officialrnintel",
+      "timestamp": "2026-12-23T02:06:13.000Z",
+      "original_post_time": "2026-12-23T02:06:13.000Z",
+      "category": "Surveillance",
+      "severity": 2,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@officialrnintel",
+        "socialHandle": "@officialrnintel",
+        "sourceChannel": "x_osint",
+        "summary": "Your siren map doesn’t show the news. Your news app doesn’t show you where. MiniMap shows you all of it. 🚨 Red alerts, live on the map. 🗳 The",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
       }
     },
     {
@@ -20923,946 +21815,53 @@
         ],
         "domainPillar": "Political Intelligence"
       }
-    },
-    {
-      "id": "89a7ce4f2979cac537e661ac628696e3",
-      "title": "US Justice Department sues to shut down Rhode Island supervised drug use center",
-      "url": "https://bsky.app/profile/reuters.com/post/3n57s2ulevm23",
-      "source": "@Reuters",
-      "timestamp": "2026-12-22T00:25:07.000Z",
-      "original_post_time": "2026-12-22T00:25:07.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicjbhqdts2s3q662kw2fsfe6kpdpxtggei4jfvgsx24js2oovtpym@jpeg",
-          "caption": "US Justice Department sues to shut down Rhode Island supervised drug use center"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/3VN5Laq",
-        "sourceChannel": "x_osint",
-        "summary": "The US Department of Justice on Monday filed a lawsuit seeking to stop a Rhode Island nonprofit from continuing to ​run the nation's first state-sanctioned facility where people can use illegal drugs ‌under medical supervision to prevent overdoses.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicjbhqdts2s3q662kw2fsfe6kpdpxtggei4jfvgsx24js2oovtpym@jpeg",
-            "caption": "US Justice Department sues to shut down Rhode Island supervised drug use center"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "1b567f409a7dabde6385929275aaaed2",
-      "title": "FTC suing Roblox for misleading parents on child safety",
-      "url": "https://bsky.app/profile/reuters.com/post/3n57rj6uabg2o",
-      "source": "@Reuters",
-      "timestamp": "2026-12-22T00:15:14.000Z",
-      "original_post_time": "2026-12-22T00:15:14.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia34dr6u54c3f43nvn6f35igdxjaukzupez4f6z4l2tf56ub4a5tu@jpeg",
-          "caption": "FTC suing Roblox for misleading parents on child safety"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4lqtCHb",
-        "sourceChannel": "x_osint",
-        "summary": "The US Federal Trade Commission is suing Roblox for allegedly deceiving parents about ​the safety of its video game platform, ‌an FTC official said on Monday, adding to mounting legal woes for the company over concerns of child endangerment.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia34dr6u54c3f43nvn6f35igdxjaukzupez4f6z4l2tf56ub4a5tu@jpeg",
-            "caption": "FTC suing Roblox for misleading parents on child safety"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "847f5a3aa52f1f0aa17c07c17f961b74",
-      "title": "Trump imposes 100% tariff on US anthracite coal imports",
-      "url": "https://bsky.app/profile/reuters.com/post/3n57ra5vnpy2f",
-      "source": "@Reuters",
-      "timestamp": "2026-12-22T00:10:11.000Z",
-      "original_post_time": "2026-12-22T00:10:11.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicv3zlgziflo2pfsu2vtxhk7tskccfpetlnvonufbkzglgb5s2myy@jpeg",
-          "caption": "Trump imposes 100% tariff on US anthracite coal imports"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4AXZgk6",
-        "sourceChannel": "x_osint",
-        "summary": "US President Donald Trump on Monday signed a proclamation imposing a 100% tariff ​on anthracite coal imports, the White House said, citing ‌national security concerns tied to its use in domestic steelmaking.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicv3zlgziflo2pfsu2vtxhk7tskccfpetlnvonufbkzglgb5s2myy@jpeg",
-            "caption": "Trump imposes 100% tariff on US anthracite coal imports"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "9d3e2dac820236f1a7d5391d96b08e19",
-      "title": "US House of Representatives approves chips export-control legislation",
-      "url": "https://bsky.app/profile/reuters.com/post/3n57qx34ogn2o",
-      "source": "@Reuters",
-      "timestamp": "2026-12-22T00:05:06.000Z",
-      "original_post_time": "2026-12-22T00:05:06.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidsrjizjsxiujpildptdumnm6ady6moeu2w7e6pcbde6xmitb2h2i@jpeg",
-          "caption": "US House of Representatives approves chips export-control legislation"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4Dj6bpW",
-        "sourceChannel": "x_osint",
-        "summary": "The legislation would give Congress power over advanced chip exports, impose ​new requirements ​for ⁠businesses to track their chips ​to combat smuggling ​and ⁠require US allies to restrict more ⁠sales ​of chipmaking ​equipment to China.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidsrjizjsxiujpildptdumnm6ady6moeu2w7e6pcbde6xmitb2h2i@jpeg",
-            "caption": "US House of Representatives approves chips export-control legislation"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "rss-96190fcc4791353ea4e9e42dad63d445",
-      "title": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows",
-      "url": "https://www.theguardian.com/technology/2026/dec/22/ai-britain-public-finances-2036",
-      "source": "The Guardian AI & Society",
-      "timestamp": "2026-12-22T00:01:48.000Z",
-      "original_post_time": "2026-12-22T00:01:48.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=2734446927b1fd4e67aa99a29fe0e7dd",
-          "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=d086153dd9e0e152a4eac0428b7c8357",
-          "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
-        }
-      ],
-      "details": {
-        "summary": "US-based AI companies could extract hundreds of millions of pounds in fees from UK businesses without paying tax The widespread use of artificial intelligence could “blow a £110bn hole” in Britain’s public finances by 2036-37, according to a study that illustrates the potential impact of the technology on tax revenues. In a warning to ministers, the Institute for Public Policy…",
-        "source": "The Guardian AI & Society",
-        "sid": "guardian-ai",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=2734446927b1fd4e67aa99a29fe0e7dd",
-            "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
-          },
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/1818a93a6cfdddd975267b9942aa8146908d511c/455_0_4560_3647/master/4560.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=d086153dd9e0e152a4eac0428b7c8357",
-            "caption": "AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows"
-          }
-        ]
-      }
-    },
-    {
-      "id": "5a70c9efa9021177836e9bdd1125e451",
-      "title": "New Zealand's Trade Window says cyber incident exposed 2,443 user records",
-      "url": "https://bsky.app/profile/reuters.com/post/3n57qoqiua22l",
-      "source": "@Reuters",
-      "timestamp": "2026-12-22T00:00:26.000Z",
-      "original_post_time": "2026-12-22T00:00:26.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Wellington, New Zealand",
-      "lat": -41.2865,
-      "lon": 174.7762,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifuz4nde3dz2lq2fe5v7x464z27vfi7kuisrisg6bgvk2kbzqbqoy@jpeg",
-          "caption": "New Zealand's Trade Window says cyber incident exposed 2,443 user records"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4lqsG5D",
-        "sourceChannel": "x_osint",
-        "summary": "New Zealand's Trade Window said on Tuesday a cybersecurity incident ​impacted its trade documentation platform, ‌Origin, exposing customer records.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifuz4nde3dz2lq2fe5v7x464z27vfi7kuisrisg6bgvk2kbzqbqoy@jpeg",
-            "caption": "New Zealand's Trade Window says cyber incident exposed 2,443 user records"
-          }
-        ],
-        "domainPillar": "Cyber & Espionage"
-      }
-    },
-    {
-      "id": "76a977de974bc029952c9ab15ef65579",
-      "title": "Musk, SpaceX begin distributing shares to millions of children in US",
-      "url": "https://bsky.app/profile/reuters.com/post/3n57q4ffhah2p",
-      "source": "@Reuters",
-      "timestamp": "2026-12-21T23:50:11.000Z",
-      "original_post_time": "2026-12-21T23:50:11.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig2rkjsx2v2ypsxradkznnunqihqrscn3ftdqv7gaklpdibhaupay@jpeg",
-          "caption": "Musk, SpaceX begin distributing shares to millions of children in US"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4ljHmn7",
-        "sourceChannel": "x_osint",
-        "summary": "Elon Musk and his SpaceX company began depositing shares worth roughly $2.8 billion into the investment accounts of 9.2 million American children on Monday as President Donald Trump urged more families ​to claim the accounts established under his signature tax and spending law.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig2rkjsx2v2ypsxradkznnunqihqrscn3ftdqv7gaklpdibhaupay@jpeg",
-            "caption": "Musk, SpaceX begin distributing shares to millions of children in US"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "e8ed45c73c6f62cee5b671e59346481d",
-      "title": "EXCLUSIVE: An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
-      "url": "https://bsky.app/profile/reuters.com/post/3n57ptkuuxz23",
-      "source": "@Reuters",
-      "timestamp": "2026-12-21T23:45:15.000Z",
-      "original_post_time": "2026-12-21T23:45:15.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Abu Dhabi, UAE",
-      "lat": 24.4539,
-      "lon": 54.3773,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiempj7fxmzrn2bsw4ocgiieszxzrzpwdh27lfbn6r62e72kwfqzey@jpeg",
-          "caption": "EXCLUSIVE: An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4u8bTqt",
-        "sourceChannel": "x_osint",
-        "summary": "A messy disagreement is playing out within the Trump administration over the fate of a Venezuelan gold deposit at the center of a $1.2 billion lawsuit filed this month.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiempj7fxmzrn2bsw4ocgiieszxzrzpwdh27lfbn6r62e72kwfqzey@jpeg",
-            "caption": "EXCLUSIVE: An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "97797924c6e392f7fc2ee4097a081069",
-      "title": "🔴🇮🇷🇺🇸In 1991, air power decided the Gulf War.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5XMEFrUGpKREpiY2c2bFJzSTIzSDJHa0k0OF82NjhMbXEycGI4MmpveDJldVYxS3YwbzBqWnpHS3R0em1jTEFlcjdSb25QajN2TkFKRzVDN3pzSGhGQzYyYXZYVQ?oc=5",
-      "source": "@BeamTracker_",
-      "timestamp": "2026-12-21T23:37:19.000Z",
-      "original_post_time": "2026-12-21T23:37:19.000Z",
-      "category": "Surveillance",
-      "severity": 2,
-      "location": "Tehran, Iran",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "details": {
-        "source": "@BeamTracker_",
-        "socialHandle": "@BeamTracker_",
-        "sourceChannel": "x_osint",
-        "summary": "So how did Iran become a regional power without a modern fighter fleet? Full breakdown at BeamTracker Intel on YouTube👇",
-        "media": [],
-        "domainPillar": "Surveillance Intelligence"
-      }
-    },
-    {
-      "id": "baaedae163f8dc89a969fa2261945869",
-      "title": "Nike terminates relationship with Rockets star Kevin Durant after nearly 20 years together",
-      "url": "https://bsky.app/profile/apnews.com/post/3n57pa2xhym2f",
-      "source": "@AP",
-      "timestamp": "2026-12-21T23:34:20.000Z",
-      "original_post_time": "2026-12-21T23:34:20.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Houston, USA",
-      "lat": 29.7604,
-      "lon": -95.3698,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreib7ctiwwo3hy2w43rtnpqd7rpf4t5zmmteqw2cyr4loixc4sbxfcq@jpeg",
-          "caption": "Nike terminates relationship with Rockets star Kevin Durant after nearly 20 years together"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4kqx9UW",
-        "sourceChannel": "x_osint",
-        "summary": "Kevin Durant’s business relationship with Nike came to a sudden end on Monday, after the sneaker giant terminated its deal with the NBA’s No. 5 all-time scorer and Houston Rockets star after nearly two decades.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreib7ctiwwo3hy2w43rtnpqd7rpf4t5zmmteqw2cyr4loixc4sbxfcq@jpeg",
-            "caption": "Nike terminates relationship with Rockets star Kevin Durant after nearly 20 years together"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "ae134e617b8df0ab7c543a03e4f0f2da",
-      "title": "Rep. Lauren Boebert: \"I am announcing my resignation immediately from the US Congress.\"",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBLeGVpYlFURXROVlhDQXlKMXZVNWJ4dVUtbGVFNjdiNzlzUmNOYVFuZ1hPZGZDSmVWSjI5SzFRWldyd19ydV9uaWdvTE84MXZhYWR3SEJEZHJBSnBLVldMQ01ucEo?oc=5",
-      "source": "@Worldsource24",
-      "timestamp": "2026-12-21T23:15:52.000Z",
-      "original_post_time": "2026-12-21T23:15:52.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@Worldsource24",
-        "socialHandle": "@Worldsource24",
-        "sourceChannel": "x_osint",
-        "summary": "Rep. Lauren Boebert: \"I am announcing my resignation immediately from the US Congress.\" Reported via @Worldsource24 in Washington D.C., USA.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "0651b4a6fefd7c55600f21381dcff0a4",
-      "title": "35 years ago, UN General Assembly passed 46/182, a foundational act for modern international humanitarian system.",
-      "url": "https://bsky.app/profile/unocha.org/post/3n57nuki7hc2u",
-      "source": "@UNOCHA",
-      "timestamp": "2026-12-21T23:10:00.856Z",
-      "original_post_time": "2026-12-21T23:10:00.856Z",
-      "category": "Humanitarian",
-      "severity": 3,
-      "location": "New York, USA",
-      "lat": 40.758,
-      "lon": -73.9855,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:js7gsm5lt42la6xblynn3lls/bafkreie5wrh2yhhuaxkfmjuup6s3heqjvghv2xgsjoaicmpgc7ligwfjo4@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:js7gsm5lt42la6xblynn3lls/bafkreie5wrh2yhhuaxkfmjuup6s3heqjvghv2xgsjoaicmpgc7ligwfjo4@jpeg",
-          "caption": "@UNOCHA (via @unocha.org)"
-        }
-      ],
-      "details": {
-        "source": "@UNOCHA",
-        "socialHandle": "@UNOCHA",
-        "sourceChannel": "x_osint",
-        "summary": "It created role of ERC, IASC, and @UNOCHA. A unanimous show of principled humanitarian support. Now, more than ever, we must fight for the principles it lays out.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:js7gsm5lt42la6xblynn3lls/bafkreie5wrh2yhhuaxkfmjuup6s3heqjvghv2xgsjoaicmpgc7ligwfjo4@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:js7gsm5lt42la6xblynn3lls/bafkreie5wrh2yhhuaxkfmjuup6s3heqjvghv2xgsjoaicmpgc7ligwfjo4@jpeg",
-            "caption": "@UNOCHA (via @unocha.org)"
-          }
-        ],
-        "domainPillar": "Humanitarian Intelligence"
-      }
-    },
-    {
-      "id": "f16e994127418d53cfe1dabb5f5b9b76",
-      "title": "Alarming projection of famine in three areas of South Sudan.",
-      "url": "https://bsky.app/profile/unocha.org/post/3n57nqpavvs2u",
-      "source": "@UNOCHA",
-      "timestamp": "2026-12-21T23:07:51.644Z",
-      "original_post_time": "2026-12-21T23:07:51.644Z",
-      "category": "Humanitarian",
-      "severity": 2,
-      "location": "Khartoum, Sudan",
-      "lat": 15.5007,
-      "lon": 32.5599,
-      "details": {
-        "source": "@UNOCHA",
-        "socialHandle": "@UNOCHA",
-        "sourceChannel": "x_osint",
-        "summary": "Humanitarians are on the ground, with FAO, UNICEF, WFP and partners delivering food, treatment for malnourished children, livelihoods support, water. With our lifesaving response only 53% funded, this is critical.",
-        "media": [],
-        "domainPillar": "Humanitarian Intelligence"
-      }
-    },
-    {
-      "id": "b4dc1e8e6aa9e38d2e22d0c54e81dcdc",
-      "title": "A bipartisan group of more than 60 lawmakers is urging the White House to approve the sale of at least 100 F-16s to Ukraine, funded by Europe, as a new Congress prepares to take office and pass a defense spending bill - Politico",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1qb1BhN3BWMGpqb1FtTmROSzFBMER3aEVGdnd4SzNSSUVGSm1IbU1fWXZRdDZWOWJHMTZwWFJiLTJZT0V0aEhLZlpaanJRMjZpSzk1WEh0X3drVkZvYlZqS1g5QTlSdw?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-21T23:06:56.000Z",
-      "original_post_time": "2026-12-21T23:06:56.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Washington D.C., USA",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "A bipartisan group of more than 60 lawmakers is urging the White House to approve the sale of at least 100 F-16s to Ukraine, funded by Europe, as a new Congress prepares to take office and pass a defense spending bill - Politico Reported via @Osinttechnical in Washington D.C., USA.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "0a18394abd2d6ce60c68ad23bc757214",
-      "title": "Steelers turning to Will Howard at QB after injury to Mason Rudolph",
-      "url": "https://bsky.app/profile/apnews.com/post/3n57ndedulp2a",
-      "source": "@AP",
-      "timestamp": "2026-12-21T23:00:23.000Z",
-      "original_post_time": "2026-12-21T23:00:23.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Pittsburgh, USA",
-      "lat": 40.4406,
-      "lon": -79.9959,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihddekpa4alxzfh5pflog223u6dlmsg3tkk6nif2z5tu7ksimqoxq@jpeg",
-          "caption": "Steelers turning to Will Howard at QB after injury to Mason Rudolph"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4aajUSi",
-        "sourceChannel": "x_osint",
-        "summary": "The Pittsburgh Steelers are turning to second-year quarterback Will Howard for next week's game against Carolina.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihddekpa4alxzfh5pflog223u6dlmsg3tkk6nif2z5tu7ksimqoxq@jpeg",
-            "caption": "Steelers turning to Will Howard at QB after injury to Mason Rudolph"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "9a6e2779026672fe4664448513d834a7",
-      "title": "‼️More than 60 US lawmakers from both parties are calling on the Trump administration to sell at least 100 F-16 fighter jets to Ukraine.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n57n3ddzis2i",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-21T22:55:54.520Z",
-      "original_post_time": "2026-12-21T22:55:54.520Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "The updated bipartisan letter, led by Rep. Marcy Kaptur and Joe Wilson, is addressed to Defense Secretary Pete Hegseth and Secretary of State Marco Rubio. #Ukraine",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "a328d62d1a5a24f389d63f715ff86d2b",
-      "title": "In a quite revealing speech Polish Foreign Minister Sikorski has claimed Ukraines southern counter offensive in 2022 was stopped by the Biden administration as it was pushing to the other bank of the Dnipro toward Crimea over fears of a...",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE12djV1YldLczNWcHJEcTVXMUdCWExTbTJxWldCLWRndTZQOWhKc2M3SHlqNmVyTjZfUnNDX3haRlNSQm9tRUg3Y19DMDRQQWdkR1NJQUEzQ3VKMGNxbzBuSThn?oc=5",
-      "source": "@WarMonitor3",
-      "timestamp": "2026-12-21T22:30:51.000Z",
-      "original_post_time": "2026-12-21T22:30:51.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Warsaw, Poland",
-      "lat": 52.2297,
-      "lon": 21.0122,
-      "details": {
-        "source": "@WarMonitor3",
-        "socialHandle": "@WarMonitor3",
-        "sourceChannel": "x_osint",
-        "summary": "In a quite revealing speech Polish Foreign Minister Sikorski has claimed Ukraines southern counter offensive in 2022 was stopped by the Biden administration as it was pushing to the other bank of the Dnipro toward Crimea over fears of a Russian frontline coll",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "469c86635a81987a8c9c9652b87659dd",
-      "title": "American fighter jets are likely working to intercept the Iranian attack on Kuwait, supported by tankers.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5mYjVUQ0NvV1BDNjBkTmhRT041UjBfaDFFVDBtbVlmY0hSdTRSN3AwWkdvS3NLazB1Z01rUU1PYmcwZ0Fna3JVME9ObnV2LV9TVHpTcWtZVy1CYUNtQ0J3T2pQODJUUQ?oc=5",
-      "source": "@Conflict_Radar",
-      "timestamp": "2026-12-21T22:23:56.000Z",
-      "original_post_time": "2026-12-21T22:23:56.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@Conflict_Radar",
-        "socialHandle": "@Conflict_Radar",
-        "sourceChannel": "x_osint",
-        "summary": "American fighter jets are likely working to intercept the Iranian attack on Kuwait, supported by tankers. Reported via @Conflict_Radar in United States.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "062898c3c68ea73bae25b1810c0eb8c0",
-      "title": "BREAKING: Republican Congresswoman Lauren Boebert of Colorado announces she is resigning from Congress.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjVGtxcjROWURlVVdGZ1ZYMDZuMFY3Y1VXR2QxZWVKcVp6X2tXbDN3MjAybXlrNmlGRHozRjh6UnJDUVgwMmFyWDhHUVFUcnFzdV9WXzNVcUZzTkMtNzMxWnFn?oc=5",
-      "source": "@Breaking911",
-      "timestamp": "2026-12-21T22:06:22.000Z",
-      "original_post_time": "2026-12-21T22:06:22.000Z",
-      "category": "Disaster",
-      "severity": 2,
-      "location": "Denver, USA",
-      "lat": 39.7392,
-      "lon": -104.9903,
-      "details": {
-        "source": "@Breaking911",
-        "socialHandle": "@Breaking911",
-        "sourceChannel": "x_osint",
-        "summary": "BREAKING: Republican Congresswoman Lauren Boebert of Colorado announces she is resigning from Congress. Reported via @Breaking911 in Denver, USA.",
-        "media": [],
-        "domainPillar": "Disaster Intelligence"
-      }
-    },
-    {
-      "id": "rss-a261c93eff7864eff1fe76abc364e69a",
-      "title": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
-      "url": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
-      "source": "The Guardian AI & Society",
-      "timestamp": "2026-12-21T21:56:24.000Z",
-      "original_post_time": "2026-12-21T21:56:24.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=85a24b35c548c5738b1c351e2519e93b",
-          "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
-        },
-        {
-          "type": "image",
-          "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=6aa5001816b042c1072bd1d82d2b9e24",
-          "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
-        }
-      ],
-      "details": {
-        "summary": "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s access to highly sensitive American-manufactured artificial intelligence technology in a move fueled by the backlash to the recent Nvidia scandal. The House of…",
-        "source": "The Guardian AI & Society",
-        "sid": "guardian-ai",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=85a24b35c548c5738b1c351e2519e93b",
-            "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
-          },
-          {
-            "type": "image",
-            "url": "https://i.guim.co.uk/img/media/ace011b19c9fd6fad8465216fbd7977934b2405e/503_0_4899_3918/master/4899.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=6aa5001816b042c1072bd1d82d2b9e24",
-            "caption": "US House unanimously passes export-control bill in emphatic rebuke to Trump"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-c3c6c89f8d0ba7d956aa9102db4add36",
-      "title": "US House votes to tighten AI chip exports to China amid Nvidia scandal",
-      "url": "https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-21T21:55:59.000Z",
-      "original_post_time": "2026-12-21T21:55:59.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1440",
-          "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1080",
-          "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
-        }
-      ],
-      "details": {
-        "summary": "The new measures would give Congress greater oversight of AI chip exports and require companies to track certain chips.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1440",
-            "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b298fd1-1797885905.jpg?resize=1920%2C1080",
-            "caption": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
-          }
-        ]
-      }
-    },
-    {
-      "id": "8d0f7368c1e920c2f9c0d1dcd7403d66",
-      "title": "House passes bill to tighten AI export controls in aftermath of Nvidia hearings",
-      "url": "https://bsky.app/profile/apnews.com/post/3n57jintue622",
-      "source": "@AP",
-      "timestamp": "2026-12-21T21:51:46.000Z",
-      "original_post_time": "2026-12-21T21:51:46.000Z",
-      "category": "Economic",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiav7p7lrbmkbo3zofz4xnwjk7unhbn3f45upeqabsosplp3ioogka@jpeg",
-          "caption": "House passes bill to tighten AI export controls in aftermath of Nvidia hearings"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4uamOjn",
-        "sourceChannel": "x_osint",
-        "summary": "The House has approved legislation designed to prevent foreign adversaries from gaining access to American companies’ most advanced computer chips.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiav7p7lrbmkbo3zofz4xnwjk7unhbn3f45upeqabsosplp3ioogka@jpeg",
-            "caption": "House passes bill to tighten AI export controls in aftermath of Nvidia hearings"
-          }
-        ],
-        "domainPillar": "Compute & Semiconductors"
-      }
-    },
-    {
-      "id": "5f2c09145360905dcc91d702bcbb81ef",
-      "title": "Ukrainian forces disabled the railway section of the Kerch Bridge and struck three Russian oil refineries between 14 and 20 December, the General Staff of the Armed Forces of Ukraine said.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n57jfictj22i",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-21T21:50:00.298Z",
-      "original_post_time": "2026-12-21T21:50:00.298Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiezapiigrnrzdkvbyuhod6cthaykivfwikqjmpyk3xbhj2hc4cuyi@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiezapiigrnrzdkvbyuhod6cthaykivfwikqjmpyk3xbhj2hc4cuyi@jpeg",
-          "caption": "@NOELreports (via @noelreports.com)"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Strikes also hit a gunpowder plant, an airfield, and a drone port. #Ukraine",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiezapiigrnrzdkvbyuhod6cthaykivfwikqjmpyk3xbhj2hc4cuyi@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiezapiigrnrzdkvbyuhod6cthaykivfwikqjmpyk3xbhj2hc4cuyi@jpeg",
-            "caption": "@NOELreports (via @noelreports.com)"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "ed413fa93766f283b2e97cece04d79c2",
-      "title": "⭕️⚡️Kamikaze drones & Missiles target Kuwait.",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1RYVY2SFNya2k5bkNDODFMWGxrNEhkNTVXQ09fMnY5RkpUdWFSVXhFa0dQME90LXdWTWNaNzlEOWZoMnpOQjFLU1FxSXV5QndmNThjdnpTRm5SeEZGanppQw?oc=5",
-      "source": "@MenchOsint",
-      "timestamp": "2026-12-21T21:49:38.000Z",
-      "original_post_time": "2026-12-21T21:49:38.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kuwait City, Kuwait",
-      "lat": 29.3759,
-      "lon": 47.9774,
-      "details": {
-        "source": "@MenchOsint",
-        "socialHandle": "@MenchOsint",
-        "sourceChannel": "x_osint",
-        "summary": "*Iraqi people's sources revealed this evening that the drone that killed Iraqi citizens took off from Kuwait.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "15e51eb87e028261ffbb195f46354d24",
-      "title": "According to local services, all according to plan.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n57j4uwx222i",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-21T21:45:11.553Z",
-      "original_post_time": "2026-12-21T21:45:11.553Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Sevastopol, Crimea",
-      "lat": 44.6166,
-      "lon": 33.5254,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifp74htbndbfccrnbsvbhsxv4gcv6fkl3as3rdpvipm46m33tbmui/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifp74htbndbfccrnbsvbhsxv4gcv6fkl3as3rdpvipm46m33tbmui/thumbnail.jpg",
-          "caption": "@NOELreports video clip"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Long queues and crowding are reported near the Crimean Bridge, with some passengers unable to reach Crimea for the fourth consecutive day. #Ukraine",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifp74htbndbfccrnbsvbhsxv4gcv6fkl3as3rdpvipm46m33tbmui/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreifp74htbndbfccrnbsvbhsxv4gcv6fkl3as3rdpvipm46m33tbmui/thumbnail.jpg",
-            "caption": "@NOELreports video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "a67b87b108716c7d689de1295aedf694",
-      "title": "Kyiv implements free public transportation program to offset disruptions of Russian attacks",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n57iwilv2225",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-21T21:41:37.277Z",
-      "original_post_time": "2026-12-21T21:41:37.277Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreib3dqr3rpacb2wnstvsuxy7xyjy7fyd7xz3iemwvbnsmfuplwveuy@jpeg",
-          "caption": "Kyiv implements free public transportation program to offset disruptions of Russian attacks"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/kyiv-implements-free-public-transportation-program-to-offset-disruptions-of-russian-attacks/",
-        "sourceChannel": "x_osint",
-        "summary": "While the president insists the free transit initiative is \"a good, socially oriented program\" that is \"badly needed,\" the state-funded measure has raised concerns over costs.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreib3dqr3rpacb2wnstvsuxy7xyjy7fyd7xz3iemwvbnsmfuplwveuy@jpeg",
-            "caption": "Kyiv implements free public transportation program to offset disruptions of Russian attacks"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "bdfa87d761cfed1e88bc598019c71ee2",
-      "title": "NATO begun supplying Romania with electronic suppression and interception systems to counter drone attacks on merchant vessels in the Black Sea.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n57iqs4wec2i",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-21T21:38:25.950Z",
-      "original_post_time": "2026-12-21T21:38:25.950Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Bucharest, Romania",
-      "lat": 44.4268,
-      "lon": 26.1025,
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "The equipment is expected to be installed and operational by January, government. France and other NATO nations also provided patrol aircraft. #Ukraine",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "bc36211630eea4a9b2cbba107266ada1",
-      "title": "❗President Volodymyr Zelenskyy approved new long-range operations against Russia, targeting military factories, drone launch sites, ballistic missile launchers and the oil sector.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n57hhzs7os2i",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-21T21:15:38.256Z",
-      "original_post_time": "2026-12-21T21:15:38.256Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Military officials reported achieving goals on strikes against Russian military-industrial facilities. #Ukraine",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "9711586e56fabcdc87365bbd1c238281",
-      "title": "Ukrainian forces from the 65th Mechanized Brigade \"Velykyi Luh\" destroyed a Russian armored group near Robotyne on 21 December.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n57hdjfv422i",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-21T21:13:06.857Z",
-      "original_post_time": "2026-12-21T21:13:06.857Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreig4i5xu764eznyg2etys2dpgtrsvvz6mrcog5wnly3xwqd32zg23q/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreig4i5xu764eznyg2etys2dpgtrsvvz6mrcog5wnly3xwqd32zg23q/thumbnail.jpg",
-          "caption": "@NOELreports video clip"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "The assault, involving two tanks and three other vehicles, was repelled after the equipment became stuck in mud and was hit by drones. #Ukraine",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreig4i5xu764eznyg2etys2dpgtrsvvz6mrcog5wnly3xwqd32zg23q/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreig4i5xu764eznyg2etys2dpgtrsvvz6mrcog5wnly3xwqd32zg23q/thumbnail.jpg",
-            "caption": "@NOELreports video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "58356fd8e9a7f30c091d83fd330e60a4",
-      "title": "Drivers in Seattle battled snowy road conditions as vehicles lost traction, prompting bystanders to help push stranded cars back into motion.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5djZyMlQ4MGIyTXE4aVVrWnY2VTdiS2wwbmIycDVtbXRvOThONU9IVFEzSFpSM2FLSUc3Vnozc1ZpTEhJTUNuckJqeTVYRjJ5bEswNGd1NTNPdHgyMlRtR21R?oc=5",
-      "source": "@Breaking911",
-      "timestamp": "2026-12-21T21:04:05.000Z",
-      "original_post_time": "2026-12-21T21:04:05.000Z",
-      "category": "Disaster",
-      "severity": 2,
-      "location": "Seattle, USA",
-      "lat": 47.6205,
-      "lon": -122.3212,
-      "details": {
-        "source": "@Breaking911",
-        "socialHandle": "@Breaking911",
-        "sourceChannel": "x_osint",
-        "summary": "Drivers in Seattle battled snowy road conditions as vehicles lost traction, prompting bystanders to help push stranded cars back into motion. Reported via @Breaking911 in Seattle, USA.",
-        "media": [],
-        "domainPillar": "Disaster Intelligence"
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "c70d482a02ef512a2ec0d813445317ee",
+      "title": "Some Chinese developers adopt ‘No Claude’ licence to lock Anthropic out of AI models",
+      "url": "https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models",
+      "source": "South China Morning Post Tech",
+      "sid": "scmp-tech",
+      "location": "Beijing, China",
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-27T08:59:17.000Z",
+      "summary": "Some Chinese technology developers, including an artificial intelligence research team at Ant Group, have moved to restrict Anthropic’s access to and use of their software, AI models and online content, amid a global backlash against the US company’s decision to restrict AI research using Claude. On Tuesday, Ant Group’s AI research team, InclusionAI, applied a new software…"
+    },
+    {
+      "id": "0c44e4dbb5c0ca9655e487f176ff93c7",
+      "title": "Your holiday cyber-attack safety checklist: what to do before, during and after your trip",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQa3JiN2tJUVJaUlptanBmY1dRMUhocFFsMHhINHJ0Y2FFQ3lTOC05U1hqR3lLRTVHODdaS1lZQ1RzMjhQWldxUmVBY0FLLWVUSDhoR1d2bGN2S1RhRkpKSzYwaGQ4VVQxWHhkak54a1AxYzRDTmVGT3BhcDM3ZUJWeWUyUXlsaHFqOHIzRnEtZTRmMjBTMnltM3BpYnlUSkh3d0tKZFlkOVd2Q3lyM0RLWUZadmRLT1F5UnF4aDlxYUNBMFg2M0RPaG1OckFxVjNNN01faQ?oc=5",
+      "source": "The Guardian",
+      "sid": "tier1-gnews",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": null,
+      "isAcademic": false,
+      "published_at": "2026-12-27T02:12:00.000Z",
+      "summary": "Your holiday cyber-attack safety checklist: what to do before, during and after your trip The Guardian"
+    },
     {
       "id": "ddbd6ee566229df5bdfe8e5040cb1f5c",
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
@@ -27442,58 +27441,6 @@
       "isAcademic": false,
       "published_at": "2026-12-21T23:05:26.000Z",
       "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip […]"
-    },
-    {
-      "id": "5137f0859b5a0487d7b9018da95d69ba",
-      "title": "Yazio data breach exposes personal data of 26.5 million users",
-      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
-      "source": "BleepingComputer Security",
-      "sid": "bleeping",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-21T23:00:16.000Z",
-      "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]"
-    },
-    {
-      "id": "a261c93eff7864eff1fe76abc364e69a",
-      "title": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
-      "url": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips",
-      "source": "The Guardian AI & Society",
-      "sid": "guardian-ai",
-      "location": "United States",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 3,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D6",
-        "id": "socioeconomic-environmental",
-        "label": "Socioeconomic & Environmental",
-        "shortLabel": "Socioecon & Energy",
-        "color": "#facc15",
-        "causalIntent": "Structural / Economic",
-        "timing": "Pre- & Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-21T21:56:24.000Z",
-      "summary": "Law aimed at blocking China’s access to advanced US technology after backlash from Nvidia scandal The US Congress has issued its second emphatic rebuke of Donald Trump in days by passing a law aimed at blocking China’s access to highly sensitive American-manufactured artificial intelligence technology in a move fueled by the backlash to the recent Nvidia scandal. The House of…"
     }
   ]
 }
