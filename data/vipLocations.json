@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T05:51:14.364Z",
+  "updatedAt": "2026-12-27T15:23:41.793Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 27,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-26T17:45:40.000Z",
       "reportedAt": "2026-12-26T17:45:40.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.076Z"
+      "verifiedAt": "2026-12-27T15:23:35.918Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.109Z"
+      "verifiedAt": "2026-12-27T15:23:35.969Z"
     },
     {
       "id": "vip-fr",
@@ -87,7 +87,7 @@
       "lat": 48.8566,
       "lon": 2.3522,
       "lastSeenText": "Last seen at Élysée Palace on 22 December; event time unspecified.",
-      "nextScheduledText": "Next: Reported schedule (21 December) — Macron to visit French UN peacekeepers in Lebanon: sources",
+      "nextScheduledText": "Next: Reported schedule (21 December) — France’s Macron to visit peacekeepers as tension rises in Lebanon",
       "sourceType": "News",
       "sourceName": "France 24",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaHdDZFRGbG1mTHk4ejIwQloxM0RmU3MxbnNPRHZId09FYkRxeElFQUNNYUFoVGZ6bEJHQnVmT2RlemFHcXdSLXpPaFczaWlKdktmM3FaMDdnTWVqSUtLellXMm1mMktrcENkb2tTOXBqSW9iRGdVZFB5OXdrX2lEWQ?oc=5",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.111Z"
+      "verifiedAt": "2026-12-27T15:23:35.972Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T18:41:54.000Z",
       "reportedAt": "2026-12-22T18:41:54.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.114Z"
+      "verifiedAt": "2026-12-27T15:23:35.977Z"
     },
     {
       "id": "vip-it",
@@ -155,10 +155,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPTE1yQjUwSURhbGt0N3BKM1JNT2lYa0RaQTNYb3FvQWp0UHBCWDhnZHZkQmZpUjdvYVNlT28zUFdwYmZQWGxLSl8teUJhT2FBTzlORjR2alFqVUlhQzh5S1FiaGJvMmpMUi0wa1NCRm9Yb1BEbllKbVF4eVlZWGhabVZma3JKaXo1dmNqTV83TUFoUjBkVmItT3BKZHc0TVpEYjEtaWptbGhiR0c0UW9GbHV6X3BTUVV5bW16bElFc0pJYWFWak0xc2lQZGp0NFdWLTQtUmw3MThFaXlYYVF2T2FRYjBYV0xIV1pFMEMtMlZpYWhVZzVoSFVWMNIBgAJBVV95cUxNV295T0lKblMzaVg0Tm9Uc3BMbFd3Sncxc3pHRHRKclNaZ1FSMXZHbW5pX0E5ZjRZU0dndHpLVS1TbldDdTd4ZWI1TXRvMkZLWFJ4NXBsVWVreHJtLTVWMVlUdzNJNXM0MEpMLThPa19KREtycGRSVDZEUWlaZnBraHhFbmx4blZkRnBvNl9obVZ2SWlKUmI3Q1k3bUNuVE82VUtiSzduMlVrNlVyMEY0OFlfRTgyZ2NkNURJOVRNcGJnN2xMRlVpQ3NzM3dVN2lpRXV3dmpyNWhrSDZYbm82MV9PUlZJWGlYTVdFdkNzRVY5eDJQMkhTc184ME1ZcXJ3?oc=5",
       "headline": "Meloni visits Italian troops in Bosnia, says defending peace always comes at a cost",
       "evidenceSummary": "ANSA report (24 Dec): Meloni visits Italian troops in Bosnia, says defending peace always comes at a cost.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.115Z"
+      "verifiedAt": "2026-12-27T15:23:35.980Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T05:47:51.000Z",
       "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.116Z"
+      "verifiedAt": "2026-12-27T15:23:35.982Z"
     },
     {
       "id": "vip-un",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.7489,
       "lon": -73.968,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: UN Headquarters).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: UN Headquarters).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "UN Web TV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5wRnVwVHFkbUd1WE8wTnc3MWN3ektoQ3FfR2F6WndNOHNEd0dZajAwSWJCZHZrWDNYVE5DSTA5MGpBV1VxQ1VDSzctR0RIWE9SUzMzQVZDaw?oc=5",
-      "headline": "António Guterres (UN Secretary-General) on World Peace during Holiday Season - Media Stakeout",
-      "evidenceSummary": "UN Web TV release (23 Dec): António Guterres (UN Secretary-General) on World Peace during Holiday Season - Media Stakeout.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-23T12:00:00.000Z",
-      "reportedAt": "2026-12-23T12:00:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.734Z"
+      "sourceName": "Welcome to the United Nations",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE43OFNTYnNFclZYVEZlbDNyM2ZCV3drRVR6eks1Q2VMQUN4WmlrSDZQQndOTDNSZXFvWmh2SjdqM0FfVDk4UnlrQQ?oc=5",
+      "headline": "guterres.jpg",
+      "evidenceSummary": "Welcome to the United Nations release (26 Dec): guterres.jpg.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-26T02:02:16.000Z",
+      "reportedAt": "2026-12-26T02:02:16.000Z",
+      "verifiedAt": "2026-12-27T15:23:36.684Z"
     },
     {
       "id": "vip-ru",
@@ -242,7 +242,7 @@
       "lat": 55.752,
       "lon": 37.6175,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The Kremlin).",
-      "nextScheduledText": "Next: Reported schedule (23 December) — On December 24, Vladimir Putin will preside over a meeting of the State Council to discuss efforts aimed at preserving the country's historical and cultural heritage",
+      "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Президент России",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IcHBOMDFEVUlDNkxGVmcwNmFvc3RKbXlmazlsMTFSR0d1ZDE0X2Y2eDJ2WDA2MzJuN0xteEhEWlY2MWZuWVRiR2JiNFFFZUt6dEJqN0t2cU4yRVp0?oc=5",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:35:41.000Z",
       "reportedAt": "2026-12-24T17:35:41.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.760Z"
+      "verifiedAt": "2026-12-27T15:23:36.703Z"
     },
     {
       "id": "vip-cn",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:09.764Z",
-      "verifiedAt": "2026-12-27T05:51:09.764Z"
+      "reportedAt": "2026-12-27T15:23:36.716Z",
+      "verifiedAt": "2026-12-27T15:23:36.716Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T18:39:35.000Z",
       "reportedAt": "2026-12-25T18:39:35.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.770Z"
+      "verifiedAt": "2026-12-27T15:23:36.719Z"
     },
     {
       "id": "vip-jp",
@@ -334,17 +334,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.673,
       "lon": 139.7429,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Kantei (Prime Minister’s Office)).",
-      "nextScheduledText": null,
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Kantei (Prime Minister’s Office)).",
+      "nextScheduledText": "Next: Reported schedule (27 December) — Takaichi sticks to ‘proactive’ fiscal policy ahead of LDP presidential race",
       "sourceType": "News",
-      "sourceName": "Malay Mail",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQblZuTHF4em5NNGthQUV0TGJWRWtGTjJ1SHdVVWFNbzFGSldVSDdGUWI4d0U0UmRlcnJvejZRTzkyOHhEZ2RNYkdQd2hmd202VTZGMm9xS08tMC1GcUtjSVhlOHJBc2d4MFVfMVA5OUpLR1JVOEl5cTZleDI2dkd6Q3FoVGIwSnNheGRnNS1rUnJtNHRCaDNZcXNhZ0xHUzl1TWwzWl9GckZGRFNiZnFtN0ROeENadEhjYnBEd1dYZlZUejBOekVkVTYtMDN2M0tuaU1HSDBORGo2ajB5Tk1JYmJObnRrUVXSAewBQVVfeXFMUFI4d2JLMS0tR2pOODNXeEp2ckpUc2NzMXBVT1B3VzBHZFVCa0pkcW4zR0NoM3VvTG1Jd2NWY0hLa0F6d25raEJmcEJvWmswOElhYTNQWkNGU1UxelNuRzYwcWs4NFZqSG9IcExIbHM5MVc5Y05ub3J2RmRHejVzdjhRbnp4bXNabGs0OVlFS1B4UkF3RDBHdUxfRDRtb0QtaGt3ZjdKM0s1SXZqZk1sTVZBU2RXa0Z0S3ZIbllDQ3kxVjNnNnRzT3BYbVdVbExjYk0zckxmek0yVXVIRUxKam9HWVREY2FpR05sVko?oc=5",
-      "headline": "Japan’s Cabinet approves record budget for 2027 as Takaichi boosts defence amid regional frictions",
-      "evidenceSummary": "Malay Mail report (25 Dec): Japan’s Cabinet approves record budget for 2027 as Takaichi boosts defence amid regional frictions.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-25T05:34:28.000Z",
-      "reportedAt": "2026-12-25T05:34:28.000Z",
-      "verifiedAt": "2026-12-27T05:51:09.776Z"
+      "sourceName": "The Japan Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNLTFvdWFOZi13enBack9pV3BOeW9CS3RRNkN5T0UwWHB5ZlE2Ql9oZnpsVVF4RGVkQldsLXV1U0IxRUI1RzdvZEhCbzJYcGhNSXg5d3ByTlNEZU1BazNVQjRRSXhseDFjN05NTDhaZklyTkxEc2M4T292dUVfQ2JCdVhqbzVRZw?oc=5",
+      "headline": "Takaichi expected to accomplish major legislative goals with parliament session’s end",
+      "evidenceSummary": "The Japan Times report (23 Dec): Takaichi expected to accomplish major legislative goals with parliament session’s end.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-23T07:57:00.000Z",
+      "reportedAt": "2026-12-23T07:57:00.000Z",
+      "verifiedAt": "2026-12-27T15:23:36.726Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:09.780Z",
-      "verifiedAt": "2026-12-27T05:51:09.780Z"
+      "reportedAt": "2026-12-27T15:23:36.751Z",
+      "verifiedAt": "2026-12-27T15:23:36.751Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.173Z"
+      "verifiedAt": "2026-12-27T15:23:37.200Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T07:55:42.000Z",
       "reportedAt": "2026-12-23T07:55:42.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.225Z"
+      "verifiedAt": "2026-12-27T15:23:37.213Z"
     },
     {
       "id": "vip-ua",
@@ -465,10 +465,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRk4tSFBudUdIRHk4b0JiWW1hQnEtZTh1Q2p3QXM1S1RYbUw3VVZfV0stV2xrZC1wNzB5OEZ0VUNoT3BVWnlQNE1FV2gxSWJra0l2azR2d1VLcFg5Ums1OWZucDUtOXR6S2RpTWM3dW1yWWUxdmFZRWk2MnZaVDg2cndhQ3lnWncxcmNzYU00UF93WjZFNWJmQi1xaGNHeHMtc1laNnU2UQ?oc=5",
       "headline": "Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
       "evidenceSummary": "Офіційне інтернет-представництво Президента України release (24 Dec): Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.250Z"
+      "verifiedAt": "2026-12-27T15:23:37.222Z"
     },
     {
       "id": "vip-il",
@@ -489,17 +489,17 @@
       "locationMode": "verified_in_capital",
       "lat": 31.7784,
       "lon": 35.2034,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: Prime Minister’s Office).",
-      "nextScheduledText": "Next: Reported schedule (22 December) — Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first face-to-face talks",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 27 December (base: Prime Minister’s Office).",
+      "nextScheduledText": "Next: Reported schedule (27 December) — Eisenkot, Golan discuss need for 'urgent' action against rising 'violence and crime' ahead of National Security Council meeting",
       "sourceType": "Official",
       "sourceName": "GOV.IL",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBFcnZMYWNDUnlhelhNSHhrN2hvNXhQREtScXBOTkt6dWZNMGlrMHpkZnpRdllqVUF0UGE4ZHVveWtoUm5ZZk90V2lIVVYyWUQ0d2ljeXRXRmgybnM?oc=5",
-      "headline": "PM Eisenkot Convenes Security Cabinet Prime Minister's Office",
-      "evidenceSummary": "GOV.IL release (25 Dec): PM Eisenkot Convenes Security Cabinet Prime Minister's Office.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVDd3YmxoNkJib09UNkhWWHhpaXdxQ2xWbEUxeTdxRms4OUNfN2xDdnA5eFVYU3FyNU9qOFpJU1c5bkpNbWJwNEFuNk00WlN6VnJRMEcwUVM3V2JKeGN0b2lWbkpwbUhpdXJxc2EyLWlMbkE5eTlKS3dLMkNMUnRMTzBjdEZ3Z3NHRkxTNmUyS1ZwSU1XcVk3NTduaDR2c1FSbGI2akcyQ3FXS1UtWHBKQzNibU8?oc=5",
+      "headline": "Prime Minister Gadi Eisenkot holds working meeting with Public Security Minister Yair Golan Ministry of Foreign Affairs",
+      "evidenceSummary": "GOV.IL release (27 Dec): Prime Minister Gadi Eisenkot holds working meeting with Public Security Minister Yair Golan Ministry of Foreign Affairs.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-25T04:36:56.000Z",
-      "reportedAt": "2026-12-25T04:36:56.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.255Z"
+      "confirmedAt": "2026-12-27T15:19:30.000Z",
+      "reportedAt": "2026-12-27T15:19:30.000Z",
+      "verifiedAt": "2026-12-27T15:23:37.258Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:10.270Z",
-      "verifiedAt": "2026-12-27T05:51:10.270Z"
+      "reportedAt": "2026-12-27T15:23:37.287Z",
+      "verifiedAt": "2026-12-27T15:23:37.287Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T20:48:28.000Z",
       "reportedAt": "2026-12-25T20:48:28.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.335Z"
+      "verifiedAt": "2026-12-27T15:23:37.294Z"
     },
     {
       "id": "vip-ir",
@@ -582,17 +582,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.6892,
       "lon": 51.389,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: Presidential Office).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 27 December (base: Presidential Office).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE83dlNBNlMxMDg3cjVMUHFZNjREQlMyaFB2YlJpc0V1bTVteU44am4xdWlWOElPRWZoWmlqTjRIR1I5WWZv?oc=5",
-      "headline": "President Pezeshkian calls for stronger Iran-Lithuania ties based on international principles",
-      "evidenceSummary": "ریاست جمهوری release (26 Dec): President Pezeshkian calls for stronger Iran-Lithuania ties based on international principles.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1FekhjT0FtOTJhbUhERkNGRnkycTNiSWg0U1VrMjlTOUduQVBWd2dRa1dxOHJsWURSdVpuREdXNG1xRkkt?oc=5",
+      "headline": "President Pezeshkian urges new ambassadors to prioritize economic and cultural diplomacy, unity",
+      "evidenceSummary": "ریاست جمهوری release (27 Dec): President Pezeshkian urges new ambassadors to prioritize economic and cultural diplomacy, unity.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-26T19:44:48.000Z",
-      "reportedAt": "2026-12-26T19:44:48.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.670Z"
+      "confirmedAt": "2026-12-27T06:12:23.000Z",
+      "reportedAt": "2026-12-27T06:12:23.000Z",
+      "verifiedAt": "2026-12-27T15:23:37.744Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T09:32:46.000Z",
       "reportedAt": "2026-12-26T09:32:46.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.710Z"
+      "verifiedAt": "2026-12-27T15:23:37.861Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:10.714Z",
-      "verifiedAt": "2026-12-27T05:51:10.714Z"
+      "reportedAt": "2026-12-27T15:23:37.865Z",
+      "verifiedAt": "2026-12-27T15:23:37.865Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.722Z"
+      "verifiedAt": "2026-12-27T15:23:37.870Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:46:00.000Z",
       "reportedAt": "2026-12-24T21:46:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:10.757Z"
+      "verifiedAt": "2026-12-27T15:23:37.884Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:10.759Z",
-      "verifiedAt": "2026-12-27T05:51:10.759Z"
+      "reportedAt": "2026-12-27T15:23:37.890Z",
+      "verifiedAt": "2026-12-27T15:23:37.890Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:11.111Z",
-      "verifiedAt": "2026-12-27T05:51:11.111Z"
+      "reportedAt": "2026-12-27T15:23:38.217Z",
+      "verifiedAt": "2026-12-27T15:23:38.217Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:11.126Z",
-      "verifiedAt": "2026-12-27T05:51:11.126Z"
+      "reportedAt": "2026-12-27T15:23:38.245Z",
+      "verifiedAt": "2026-12-27T15:23:38.245Z"
     },
     {
       "id": "vip-ng",
@@ -830,17 +830,17 @@
       "locationMode": "verified_in_capital",
       "lat": 9.0579,
       "lon": 7.4951,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: Aso Rock Presidential Villa).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 27 December (base: Aso Rock Presidential Villa).",
       "nextScheduledText": "Next: Reported schedule (23 December) — Nigeria's Obi accuses Tinubu of tolerating violence ahead of key January vote",
       "sourceType": "Official",
       "sourceName": "The State House, Abuja",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdVhldFRmZnFJWDFkblMzUTJKUjA2OW5CNFZnemZmRVFmY19HcmNzS2tQemctX1hveTNWQUxINi04SkNPRWRJZGNYZ1RGM0RoMEFnakk5TXQyN3o0MUtCajQ5amRpd3F2cnhjeEZkdjZRaUVyT2MxU2w1OTlvVUFpTXVxM2ZyMzhieUYxd1JBZDc1XzNW?oc=5",
-      "headline": "PRESIDENT TINUBU CONGRATULATES BABAJIDE BALOGUN ON HIS BIRTHDAY",
-      "evidenceSummary": "The State House, Abuja release (26 Dec): PRESIDENT TINUBU CONGRATULATES BABAJIDE BALOGUN ON HIS BIRTHDAY.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYnd6VVZMVG1EemVqY2dLemh2UG5CV1hyR3dmSGFzZHEtT3FMLWs1N2tKcklPdW41OEhyaFFyc3pubGVMSzZWMFZhQnRsLXZBSFZWY0lhZUVjNjVSUEhjRjJidWxfdm9kSlFZb0QzWXU1blluc051ZDVFeF9aNnpORlUwaVptRldTcHE2UUNB?oc=5",
+      "headline": "PRESIDENT TINUBU CELEBRATES SGF, SENATOR GEORGE AKUME, AT 73",
+      "evidenceSummary": "The State House, Abuja release (27 Dec): PRESIDENT TINUBU CELEBRATES SGF, SENATOR GEORGE AKUME, AT 73.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-26T17:34:52.000Z",
-      "reportedAt": "2026-12-26T17:34:52.000Z",
-      "verifiedAt": "2026-12-27T05:51:11.151Z"
+      "confirmedAt": "2026-12-27T14:40:15.000Z",
+      "reportedAt": "2026-12-27T14:40:15.000Z",
+      "verifiedAt": "2026-12-27T15:23:38.308Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:11.155Z"
+      "verifiedAt": "2026-12-27T15:23:38.356Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:11.219Z",
-      "verifiedAt": "2026-12-27T05:51:11.219Z"
+      "reportedAt": "2026-12-27T15:23:38.404Z",
+      "verifiedAt": "2026-12-27T15:23:38.404Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T08:00:00.000Z",
       "reportedAt": "2026-12-21T08:00:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:11.264Z"
+      "verifiedAt": "2026-12-27T15:23:38.420Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T15:43:52.000Z",
       "reportedAt": "2026-12-24T15:43:52.000Z",
-      "verifiedAt": "2026-12-27T05:51:11.474Z"
+      "verifiedAt": "2026-12-27T15:23:38.658Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:54:00.000Z",
       "reportedAt": "2026-12-24T21:54:00.000Z",
-      "verifiedAt": "2026-12-27T05:51:11.591Z"
+      "verifiedAt": "2026-12-27T15:23:38.700Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:11.604Z",
-      "verifiedAt": "2026-12-27T05:51:11.604Z"
+      "reportedAt": "2026-12-27T15:23:38.864Z",
+      "verifiedAt": "2026-12-27T15:23:38.864Z"
     },
     {
       "id": "vip-my",
@@ -1051,13 +1051,13 @@
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Al Jazeera",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNazJ3UmZmUWxRZVlMYzFEWHNpVl85b0xaQi1Td01fblBpSUVqMGNBc21WSHQ1R1ZYcHdlZE1wQkdNdFY3UkRIbGktZGplZ3ZSNHJiY09OVmVheENfYVpGTEtmdTlGMUFnTThael80R25iM1V6ellsMWFRTVlHbm5EendnUFJIRktSRGQ2ZDdlelBNTzZuZ2VyY0F3SXlOUjdSWEJzV1RlWmN0NW82ZlE?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNazJ3UmZmUWxRZVlMYzFEWHNpVl85b0xaQi1Td01fblBpSUVqMGNBc21WSHQ1R1ZYcHdlZE1wQkdNdFY3UkRIbGktZGplZ3ZSNHJiY09OVmVheENfYVpGTEtmdTlGMUFnTThael80R25iM1V6ellsMWFRTVlHbm5EendnUFJIRktSRGQ2ZDdlelBNTzZuZ2VyY0F3SXlOUjdSWEJzV1RlWmN0NW82ZlHSAbMBQVVfeXFMTW0xaHd2M2FpcGI2bEFZSVpOUzZlUkdfclFiYlp4Zjg3blZ1N2xVSFZ6c1U3bU5GYzRDUl9HT2Q5eElzZnlaX2ZRdnAtcFJGYmVQMWZ0N196YzJ1UWNVMFA0aGdyZXI3Mkl6QzIwS3pMV0xVOGtLcm5MM1phbkx3YzJETjViYkRZZ05KLWRQcDlFenM1dGVBTDkzQktueDZYMndMYkdrcHVaWG4yUmQzNlFKdVk?oc=5",
       "headline": "Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’",
       "evidenceSummary": "Al Jazeera report (21 Dec): Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’.",
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-27T05:51:11.631Z"
+      "verifiedAt": "2026-12-27T15:23:38.869Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:11.701Z",
-      "verifiedAt": "2026-12-27T05:51:11.701Z"
+      "reportedAt": "2026-12-27T15:23:38.918Z",
+      "verifiedAt": "2026-12-27T15:23:38.918Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:11.711Z",
-      "verifiedAt": "2026-12-27T05:51:11.711Z"
+      "reportedAt": "2026-12-27T15:23:38.929Z",
+      "verifiedAt": "2026-12-27T15:23:38.929Z"
     },
     {
       "id": "vip-th",
@@ -1149,8 +1149,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T05:51:11.905Z",
-      "verifiedAt": "2026-12-27T05:51:11.905Z"
+      "reportedAt": "2026-12-27T15:23:39.101Z",
+      "verifiedAt": "2026-12-27T15:23:39.101Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-27T05:51:11.910Z"
+      "verifiedAt": "2026-12-27T15:23:39.206Z"
     },
     {
       "id": "vip-bd",
@@ -1202,17 +1202,17 @@
       "locationMode": "verified_in_capital",
       "lat": 23.8103,
       "lon": 90.4125,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Prime Minister’s Office).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 26 December (base: Prime Minister’s Office).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "The Daily Star",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNG9lQVgwUk51WDlrcXV2UkZROFloODJNMV9majhFT2dBaHNiaHRpTUF0ZUdVaVVnTlFqWGV4SU9JcTM1ZDk2akZJZVRRUHIwTkE0SUZoTVN5VVdOVUNKN3U0c2g3ajZ4VzlxVDlYaTFMS2xDRTNIalc0UGxmUU81TWdqVDlJSnot?oc=5",
       "headline": "Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM",
-      "evidenceSummary": "The Daily Star report (25 Dec): Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM.",
+      "evidenceSummary": "The Daily Star report (26 Dec): Tarique Rahman Speech At Defence Services Graduation Ceremony | No compromise on national security: PM.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-25T06:39:49.000Z",
-      "reportedAt": "2026-12-25T06:39:49.000Z",
-      "verifiedAt": "2026-12-27T05:51:12.031Z"
+      "confirmedAt": "2026-12-26T11:10:47.000Z",
+      "reportedAt": "2026-12-26T11:10:47.000Z",
+      "verifiedAt": "2026-12-27T15:23:39.233Z"
     }
   ]
 }
