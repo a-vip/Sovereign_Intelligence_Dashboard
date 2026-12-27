@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T23:42:14.711Z",
+  "updatedAt": "2026-12-27T05:51:14.364Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 27,
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 38.8977,
       "lon": -77.0365,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The White House).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: The White House).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "The White House",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQc1kwRDNLSVJWclF4cFdJQ0ktU3VQb2JRenE5eG4zbkhIbmdlUVNPSXhxakplZk9ISnZpWjU2eTZmclh3ZXRTaXdwdlNSVGpCSVBKaVNrN2hnbE53RVRYdDg5dlE4ZERMY2tsdzU0Y0hxUjdzdElQRkc3ZXNpTWEyYk5JOU90a1FtRWU1RUxkRnJPMl96NFVPNlpjTFBQQllwamZ5RGdtbjFxX2hlNEE?oc=5",
-      "headline": "President Trump and the First Lady Participate in Calls to Service Members",
-      "evidenceSummary": "The White House release (24 Dec): President Trump and the First Lady Participate in Calls to Service Members.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmVaZXRxRnhERHowZFdFU3RveVJjcDV5X1c0WjZ5QXZiR1ZYQ2NHMk4zYktncFRpTk03Q05fVi1sZ1ctUGxEZVJRRXo5Vm9PWVJxWVVRWC03T0hXeG52UGdhQXNTNVNITERGZ3RYOW5zcjFUcFBGaEphcjZyak9PTVNiNERocldGQVBvb1N2aHNidWVsbFlUYlM5WFB5S2s3?oc=5",
+      "headline": "Families Across America Thank President Trump For Trump Accounts",
+      "evidenceSummary": "The White House release (26 Dec): Families Across America Thank President Trump For Trump Accounts.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T23:42:31.000Z",
-      "reportedAt": "2026-12-24T23:42:31.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.271Z"
+      "confirmedAt": "2026-12-26T17:45:40.000Z",
+      "reportedAt": "2026-12-26T17:45:40.000Z",
+      "verifiedAt": "2026-12-27T05:51:09.076Z"
     },
     {
       "id": "vip-uk",
@@ -62,10 +62,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE92LVpPazBXZ3I2MTJtbE93eVNSclRaOHdYb25qaFd3b2lyVi1qTVp1TUtrSWtMcC1aTW1BZDZ2YXhBWkk1NFk0bTRMVE5aWE5LcE5jX3p3YU5aZWVuVFVfU1A1VXc2ZzRmYWJKZW9RT0RmTDJ5bVZzSUlleGhOOTg?oc=5",
       "headline": "PM Andy Burnham's Christmas Message 2026",
       "evidenceSummary": "GOV.UK release (24 Dec): PM Andy Burnham's Christmas Message 2026.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.317Z"
+      "verifiedAt": "2026-12-27T05:51:09.109Z"
     },
     {
       "id": "vip-fr",
@@ -78,25 +78,25 @@
       "country": "France",
       "countryCode": "fr",
       "seatVenue": "Élysée Palace",
-      "venueName": null,
+      "venueName": "Élysée Palace",
       "cityCountry": "Paris, France",
-      "displayLocation": "Paris, France",
-      "locationName": "Paris, France",
-      "locationPrecision": "city",
+      "displayLocation": "Élysée Palace, Paris, France",
+      "locationName": "Élysée Palace, Paris, France",
+      "locationPrecision": "venue",
       "locationMode": "verified_in_capital",
       "lat": 48.8566,
       "lon": 2.3522,
-      "lastSeenText": "Last seen visiting in Paris, France on 22 December; city-level location (event time unspecified).",
+      "lastSeenText": "Last seen at Élysée Palace on 22 December; event time unspecified.",
       "nextScheduledText": "Next: Reported schedule (21 December) — Macron to visit French UN peacekeepers in Lebanon: sources",
       "sourceType": "News",
       "sourceName": "France 24",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaHdDZFRGbG1mTHk4ejIwQloxM0RmU3MxbnNPRHZId09FYkRxeElFQUNNYUFoVGZ6bEJHQnVmT2RlemFHcXdSLXpPaFczaWlKdktmM3FaMDdnTWVqSUtLellXMm1mMktrcENkb2tTOXBqSW9iRGdVZFB5OXdrX2lEWQ?oc=5",
       "headline": "Emmanuel Macron visits French troops in Lebanon",
       "evidenceSummary": "France 24 report (22 Dec): Emmanuel Macron visits French troops in Lebanon.",
-      "confidence": "Low",
+      "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.320Z"
+      "verifiedAt": "2026-12-27T05:51:09.111Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T18:41:54.000Z",
       "reportedAt": "2026-12-22T18:41:54.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.323Z"
+      "verifiedAt": "2026-12-27T05:51:09.114Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.325Z"
+      "verifiedAt": "2026-12-27T05:51:09.115Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T05:47:51.000Z",
       "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.327Z"
+      "verifiedAt": "2026-12-27T05:51:09.116Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T12:00:00.000Z",
       "reportedAt": "2026-12-23T12:00:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.918Z"
+      "verifiedAt": "2026-12-27T05:51:09.734Z"
     },
     {
       "id": "vip-ru",
@@ -242,7 +242,7 @@
       "lat": 55.752,
       "lon": 37.6175,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The Kremlin).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (23 December) — On December 24, Vladimir Putin will preside over a meeting of the State Council to discuss efforts aimed at preserving the country's historical and cultural heritage",
       "sourceType": "Official",
       "sourceName": "Президент России",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IcHBOMDFEVUlDNkxGVmcwNmFvc3RKbXlmazlsMTFSR0d1ZDE0X2Y2eDJ2WDA2MzJuN0xteEhEWlY2MWZuWVRiR2JiNFFFZUt6dEJqN0t2cU4yRVp0?oc=5",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:35:41.000Z",
       "reportedAt": "2026-12-24T17:35:41.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.965Z"
+      "verifiedAt": "2026-12-27T05:51:09.760Z"
     },
     {
       "id": "vip-cn",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:09.966Z",
-      "verifiedAt": "2026-12-26T23:42:09.966Z"
+      "reportedAt": "2026-12-27T05:51:09.764Z",
+      "verifiedAt": "2026-12-27T05:51:09.764Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T18:39:35.000Z",
       "reportedAt": "2026-12-25T18:39:35.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.972Z"
+      "verifiedAt": "2026-12-27T05:51:09.770Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T05:34:28.000Z",
       "reportedAt": "2026-12-25T05:34:28.000Z",
-      "verifiedAt": "2026-12-26T23:42:09.979Z"
+      "verifiedAt": "2026-12-27T05:51:09.776Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:09.987Z",
-      "verifiedAt": "2026-12-26T23:42:09.987Z"
+      "reportedAt": "2026-12-27T05:51:09.780Z",
+      "verifiedAt": "2026-12-27T05:51:09.780Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.385Z"
+      "verifiedAt": "2026-12-27T05:51:10.173Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T07:55:42.000Z",
       "reportedAt": "2026-12-23T07:55:42.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.460Z"
+      "verifiedAt": "2026-12-27T05:51:10.225Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.475Z"
+      "verifiedAt": "2026-12-27T05:51:10.250Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T04:36:56.000Z",
       "reportedAt": "2026-12-25T04:36:56.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.478Z"
+      "verifiedAt": "2026-12-27T05:51:10.255Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:10.485Z",
-      "verifiedAt": "2026-12-26T23:42:10.485Z"
+      "reportedAt": "2026-12-27T05:51:10.270Z",
+      "verifiedAt": "2026-12-27T05:51:10.270Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T20:48:28.000Z",
       "reportedAt": "2026-12-25T20:48:28.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.547Z"
+      "verifiedAt": "2026-12-27T05:51:10.335Z"
     },
     {
       "id": "vip-ir",
@@ -586,13 +586,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5mZHJZbW9jYzVnd0JMT2NmQTFhS3V3WUFndkJLRmhKSU1tUXhUTVNuUlM3R2xJM0pHamotY0ZLOXVPZmU1?oc=5",
-      "headline": "National unity key to overcoming Iran’s critical circumstances: President Pezeshkian",
-      "evidenceSummary": "ریاست جمهوری release (26 Dec): National unity key to overcoming Iran’s critical circumstances: President Pezeshkian.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE83dlNBNlMxMDg3cjVMUHFZNjREQlMyaFB2YlJpc0V1bTVteU44am4xdWlWOElPRWZoWmlqTjRIR1I5WWZv?oc=5",
+      "headline": "President Pezeshkian calls for stronger Iran-Lithuania ties based on international principles",
+      "evidenceSummary": "ریاست جمهوری release (26 Dec): President Pezeshkian calls for stronger Iran-Lithuania ties based on international principles.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-26T06:28:38.000Z",
-      "reportedAt": "2026-12-26T06:28:38.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.903Z"
+      "confirmedAt": "2026-12-26T19:44:48.000Z",
+      "reportedAt": "2026-12-26T19:44:48.000Z",
+      "verifiedAt": "2026-12-27T05:51:10.670Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T09:32:46.000Z",
       "reportedAt": "2026-12-26T09:32:46.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.945Z"
+      "verifiedAt": "2026-12-27T05:51:10.710Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:10.954Z",
-      "verifiedAt": "2026-12-26T23:42:10.954Z"
+      "reportedAt": "2026-12-27T05:51:10.714Z",
+      "verifiedAt": "2026-12-27T05:51:10.714Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-26T23:42:10.968Z"
+      "verifiedAt": "2026-12-27T05:51:10.722Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:46:00.000Z",
       "reportedAt": "2026-12-24T21:46:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:11.003Z"
+      "verifiedAt": "2026-12-27T05:51:10.757Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:11.009Z",
-      "verifiedAt": "2026-12-26T23:42:11.009Z"
+      "reportedAt": "2026-12-27T05:51:10.759Z",
+      "verifiedAt": "2026-12-27T05:51:10.759Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:11.336Z",
-      "verifiedAt": "2026-12-26T23:42:11.336Z"
+      "reportedAt": "2026-12-27T05:51:11.111Z",
+      "verifiedAt": "2026-12-27T05:51:11.111Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:11.362Z",
-      "verifiedAt": "2026-12-26T23:42:11.362Z"
+      "reportedAt": "2026-12-27T05:51:11.126Z",
+      "verifiedAt": "2026-12-27T05:51:11.126Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-26T17:34:52.000Z",
       "reportedAt": "2026-12-26T17:34:52.000Z",
-      "verifiedAt": "2026-12-26T23:42:11.367Z"
+      "verifiedAt": "2026-12-27T05:51:11.151Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:11.412Z"
+      "verifiedAt": "2026-12-27T05:51:11.155Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:11.448Z",
-      "verifiedAt": "2026-12-26T23:42:11.448Z"
+      "reportedAt": "2026-12-27T05:51:11.219Z",
+      "verifiedAt": "2026-12-27T05:51:11.219Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T08:00:00.000Z",
       "reportedAt": "2026-12-21T08:00:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:11.512Z"
+      "verifiedAt": "2026-12-27T05:51:11.264Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T15:43:52.000Z",
       "reportedAt": "2026-12-24T15:43:52.000Z",
-      "verifiedAt": "2026-12-26T23:42:11.699Z"
+      "verifiedAt": "2026-12-27T05:51:11.474Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:54:00.000Z",
       "reportedAt": "2026-12-24T21:54:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:11.800Z"
+      "verifiedAt": "2026-12-27T05:51:11.591Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:11.854Z",
-      "verifiedAt": "2026-12-26T23:42:11.854Z"
+      "reportedAt": "2026-12-27T05:51:11.604Z",
+      "verifiedAt": "2026-12-27T05:51:11.604Z"
     },
     {
       "id": "vip-my",
@@ -1051,13 +1051,13 @@
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Al Jazeera",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNazJ3UmZmUWxRZVlMYzFEWHNpVl85b0xaQi1Td01fblBpSUVqMGNBc21WSHQ1R1ZYcHdlZE1wQkdNdFY3UkRIbGktZGplZ3ZSNHJiY09OVmVheENfYVpGTEtmdTlGMUFnTThael80R25iM1V6ellsMWFRTVlHbm5EendnUFJIRktSRGQ2ZDdlelBNTzZuZ2VyY0F3SXlOUjdSWEJzV1RlWmN0NW82ZlHSAbMBQVVfeXFMTW0xaHd2M2FpcGI2bEFZSVpOUzZlUkdfclFiYlp4Zjg3blZ1N2xVSFZ6c1U3bU5GYzRDUl9HT2Q5eElzZnlaX2ZRdnAtcFJGYmVQMWZ0N196YzJ1UWNVMFA0aGdyZXI3Mkl6QzIwS3pMV0xVOGtLcm5MM1phbkx3YzJETjViYkRZZ05KLWRQcDlFenM1dGVBTDkzQktueDZYMndMYkdrcHVaWG4yUmQzNlFKdVk?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNazJ3UmZmUWxRZVlMYzFEWHNpVl85b0xaQi1Td01fblBpSUVqMGNBc21WSHQ1R1ZYcHdlZE1wQkdNdFY3UkRIbGktZGplZ3ZSNHJiY09OVmVheENfYVpGTEtmdTlGMUFnTThael80R25iM1V6ellsMWFRTVlHbm5EendnUFJIRktSRGQ2ZDdlelBNTzZuZ2VyY0F3SXlOUjdSWEJzV1RlWmN0NW82ZlE?oc=5",
       "headline": "Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’",
       "evidenceSummary": "Al Jazeera report (21 Dec): Malaysian PM Anwar Ibrahim says government still has ‘comfortable majority’.",
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-26T23:42:11.880Z"
+      "verifiedAt": "2026-12-27T05:51:11.631Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:11.916Z",
-      "verifiedAt": "2026-12-26T23:42:11.916Z"
+      "reportedAt": "2026-12-27T05:51:11.701Z",
+      "verifiedAt": "2026-12-27T05:51:11.701Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:12.008Z",
-      "verifiedAt": "2026-12-26T23:42:12.008Z"
+      "reportedAt": "2026-12-27T05:51:11.711Z",
+      "verifiedAt": "2026-12-27T05:51:11.711Z"
     },
     {
       "id": "vip-th",
@@ -1149,8 +1149,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:12.128Z",
-      "verifiedAt": "2026-12-26T23:42:12.128Z"
+      "reportedAt": "2026-12-27T05:51:11.905Z",
+      "verifiedAt": "2026-12-27T05:51:11.905Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-26T23:42:12.173Z"
+      "verifiedAt": "2026-12-27T05:51:11.910Z"
     },
     {
       "id": "vip-bd",
@@ -1212,7 +1212,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T06:39:49.000Z",
       "reportedAt": "2026-12-25T06:39:49.000Z",
-      "verifiedAt": "2026-12-26T23:42:12.256Z"
+      "verifiedAt": "2026-12-27T05:51:12.031Z"
     }
   ]
 }

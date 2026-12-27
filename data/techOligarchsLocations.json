@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T23:42:14.711Z",
+  "updatedAt": "2026-12-27T05:51:14.364Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 12,
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: OpenAI HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: OpenAI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "MarketWatch",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VUeGFHVE5FVG9HVUlYTkVoMjQydlctUG9VcVltQnFvZUpOQ2R5NlYxM3dQQUdMYlZyc1pUN096bi0zZG9uT1lqSzd4VmQ3MTdxSzdFSHMwRXJ1MkNtUnp5TmhIbTRXcEZuVFZLZ1VEeVdEb29QUjk4NjRESTdfN0tjcGJqamxmSFdfMjJfa3pyazJxbWQycHZKdW9NcEdtX1lrdk5WWVN0QmpHc2Zrb2k5V0pnbUJnNy1XdUdvM2xSajVZMHQzWXVR?oc=5",
-      "headline": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
-      "evidenceSummary": "MarketWatch report (24 Dec): AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails.",
+      "sourceName": "Business Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRzFsbU9BeWItcGhwX0ZoQTZTSjdyaXhvbV9paWNOYkVKVEpPbEpaM1F6WmlPejlOekd5bUJmb1R2cnEzRERLWFBzRGNsc2s4TktqRGFKRDRKTEtmYkRyaFY1dWZiWXpza1lzdDJWZVZ1R3NUbkkzUUk5RmY3XzJuYlZ4WnZBRjVqdnd0VGR1dzVSWEMyd0Nid1lIdzE5RU1BUGZ0dktfQQ?oc=5",
+      "headline": "Here’s what the real people portrayed in the new Sam Altman movie have said about it",
+      "evidenceSummary": "Business Insider report (25 Dec): Here’s what the real people portrayed in the new Sam Altman movie have said about it.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T13:05:00.000Z",
-      "reportedAt": "2026-12-24T13:05:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:12.814Z"
+      "confirmedAt": "2026-12-25T10:17:00.000Z",
+      "reportedAt": "2026-12-25T10:17:00.000Z",
+      "verifiedAt": "2026-12-27T05:51:12.493Z"
     },
     {
       "id": "tech-amodei",
@@ -64,8 +64,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:12.814Z",
-      "verifiedAt": "2026-12-26T23:42:12.814Z"
+      "reportedAt": "2026-12-27T05:51:12.494Z",
+      "verifiedAt": "2026-12-27T05:51:12.494Z"
     },
     {
       "id": "tech-huang",
@@ -94,9 +94,9 @@
       "headline": "Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking",
       "evidenceSummary": "Yahoo Finance report (24 Dec): Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-24T13:32:53.000Z",
-      "reportedAt": "2026-12-24T13:32:53.000Z",
-      "verifiedAt": "2026-12-26T23:42:12.814Z"
+      "confirmedAt": "2026-12-24T15:48:03.000Z",
+      "reportedAt": "2026-12-24T15:48:03.000Z",
+      "verifiedAt": "2026-12-27T05:51:12.494Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-26T14:28:00.000Z",
       "reportedAt": "2026-12-26T14:28:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:12.814Z"
+      "verifiedAt": "2026-12-27T05:51:12.494Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:12.815Z",
-      "verifiedAt": "2026-12-26T23:42:12.815Z"
+      "reportedAt": "2026-12-27T05:51:12.494Z",
+      "verifiedAt": "2026-12-27T05:51:12.494Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T01:02:29.000Z",
       "reportedAt": "2026-12-26T01:02:29.000Z",
-      "verifiedAt": "2026-12-26T23:42:12.815Z"
+      "verifiedAt": "2026-12-27T05:51:12.494Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-26T21:05:00.000Z",
       "reportedAt": "2026-12-26T21:05:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:13.155Z"
+      "verifiedAt": "2026-12-27T05:51:12.876Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:13.212Z"
+      "verifiedAt": "2026-12-27T05:51:12.903Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:13.264Z",
-      "verifiedAt": "2026-12-26T23:42:13.264Z"
+      "reportedAt": "2026-12-27T05:51:12.957Z",
+      "verifiedAt": "2026-12-27T05:51:12.957Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:13.279Z",
-      "verifiedAt": "2026-12-26T23:42:13.279Z"
+      "reportedAt": "2026-12-27T05:51:12.965Z",
+      "verifiedAt": "2026-12-27T05:51:12.965Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:13.358Z",
-      "verifiedAt": "2026-12-26T23:42:13.358Z"
+      "reportedAt": "2026-12-27T05:51:12.967Z",
+      "verifiedAt": "2026-12-27T05:51:12.967Z"
     },
     {
       "id": "tech-karp",
@@ -365,17 +365,17 @@
       "locationMode": "verified_in_capital",
       "lat": 39.7392,
       "lon": -104.9903,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Palantir HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Palantir HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaWVEUVV6R29rWmNlWDdQN1RSb0RzLS1RZWlaaWhyMjd0Q29Zcl9DeW45OFd0OWFIQ0VfZTcweWQtcDBZYjFzaGZwYWR5c0t2VXBjcGYyOEdTS3ZmN0xCbFVIQlRYRDE2ZDV0bllCUHZDZWVFUGdpOHZHUzFhakVuRVdHU3puLXdlMlVwT3EzMlJyREFEMGdraU9JSGdBamFhNFc0?oc=5",
-      "headline": "Palantir (PLTR) Backs Customer Specific AI Models With Data Sovereignty",
-      "evidenceSummary": "Yahoo Finance report (25 Dec): Palantir (PLTR) Backs Customer Specific AI Models With Data Sovereignty.",
+      "sourceName": "Barron's",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSVY2dGJEOVQ1QzVsWDQ5cG5HSnN5R3NkNm55WlljeTNMcnRNVzVzSXp1dy1sUmhQZlZ4WDA1UThJbFhBMm13djAtaHNjMkJ1VmdJUUc4Q2tQNS1kbm53RjJ3R3NnVHhvaGhybW1ubFpZa2NtVnZqZ3hkVkxNdGlkNXJ0NHI0Zw?oc=5",
+      "headline": "Why Palantir Stock Is Roaring Back After a Rocky 2026",
+      "evidenceSummary": "Barron's report (24 Dec): Why Palantir Stock Is Roaring Back After a Rocky 2026.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-25T07:08:00.000Z",
-      "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-26T23:42:13.364Z"
+      "confirmedAt": "2026-12-24T16:25:00.000Z",
+      "reportedAt": "2026-12-24T16:25:00.000Z",
+      "verifiedAt": "2026-12-27T05:51:12.986Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-26T23:42:13.656Z"
+      "verifiedAt": "2026-12-27T05:51:13.319Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:13.733Z",
-      "verifiedAt": "2026-12-26T23:42:13.733Z"
+      "reportedAt": "2026-12-27T05:51:13.331Z",
+      "verifiedAt": "2026-12-27T05:51:13.331Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T15:34:38.000Z",
       "reportedAt": "2026-12-22T15:34:38.000Z",
-      "verifiedAt": "2026-12-26T23:42:13.742Z"
+      "verifiedAt": "2026-12-27T05:51:13.415Z"
     },
     {
       "id": "tech-liang",
@@ -498,8 +498,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:13.755Z",
-      "verifiedAt": "2026-12-26T23:42:13.755Z"
+      "reportedAt": "2026-12-27T05:51:13.418Z",
+      "verifiedAt": "2026-12-27T05:51:13.418Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:13.781Z",
-      "verifiedAt": "2026-12-26T23:42:13.781Z"
+      "reportedAt": "2026-12-27T05:51:13.456Z",
+      "verifiedAt": "2026-12-27T05:51:13.456Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T06:00:06.000Z",
       "reportedAt": "2026-12-25T06:00:06.000Z",
-      "verifiedAt": "2026-12-26T23:42:13.882Z"
+      "verifiedAt": "2026-12-27T05:51:13.462Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:14.064Z",
-      "verifiedAt": "2026-12-26T23:42:14.064Z"
+      "reportedAt": "2026-12-27T05:51:13.705Z",
+      "verifiedAt": "2026-12-27T05:51:13.705Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:14.116Z",
-      "verifiedAt": "2026-12-26T23:42:14.116Z"
+      "reportedAt": "2026-12-27T05:51:13.759Z",
+      "verifiedAt": "2026-12-27T05:51:13.759Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-26T23:42:14.128Z"
+      "verifiedAt": "2026-12-27T05:51:13.788Z"
     },
     {
       "id": "tech-son",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T13:10:43.000Z",
       "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-26T23:42:14.140Z"
+      "verifiedAt": "2026-12-27T05:51:13.819Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:14.231Z",
-      "verifiedAt": "2026-12-26T23:42:14.231Z"
+      "reportedAt": "2026-12-27T05:51:13.870Z",
+      "verifiedAt": "2026-12-27T05:51:13.870Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:14.329Z",
-      "verifiedAt": "2026-12-26T23:42:14.329Z"
+      "reportedAt": "2026-12-27T05:51:13.980Z",
+      "verifiedAt": "2026-12-27T05:51:13.980Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-26T23:42:14.347Z",
-      "verifiedAt": "2026-12-26T23:42:14.347Z"
+      "reportedAt": "2026-12-27T05:51:14.002Z",
+      "verifiedAt": "2026-12-27T05:51:14.002Z"
     }
   ]
 }
