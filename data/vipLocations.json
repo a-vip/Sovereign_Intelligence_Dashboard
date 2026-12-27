@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:23:41.793Z",
+  "updatedAt": "2026-12-27T20:42:36.813Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 27,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-26T17:45:40.000Z",
       "reportedAt": "2026-12-26T17:45:40.000Z",
-      "verifiedAt": "2026-12-27T15:23:35.918Z"
+      "verifiedAt": "2026-12-27T20:42:30.814Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-27T15:23:35.969Z"
+      "verifiedAt": "2026-12-27T20:42:30.867Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-27T15:23:35.972Z"
+      "verifiedAt": "2026-12-27T20:42:30.870Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T18:41:54.000Z",
       "reportedAt": "2026-12-22T18:41:54.000Z",
-      "verifiedAt": "2026-12-27T15:23:35.977Z"
+      "verifiedAt": "2026-12-27T20:42:30.874Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:35.980Z"
+      "verifiedAt": "2026-12-27T20:42:30.876Z"
     },
     {
       "id": "vip-eu",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T05:47:51.000Z",
       "reportedAt": "2026-12-21T05:47:51.000Z",
-      "verifiedAt": "2026-12-27T15:23:35.982Z"
+      "verifiedAt": "2026-12-27T20:42:30.877Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-26T02:02:16.000Z",
       "reportedAt": "2026-12-26T02:02:16.000Z",
-      "verifiedAt": "2026-12-27T15:23:36.684Z"
+      "verifiedAt": "2026-12-27T20:42:31.519Z"
     },
     {
       "id": "vip-ru",
@@ -242,16 +242,16 @@
       "lat": 55.752,
       "lon": 37.6175,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: The Kremlin).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (27 December) — Slovak PM Fico heads to Moscow for talks with Putin, opposition leader says",
       "sourceType": "Official",
       "sourceName": "Президент России",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IcHBOMDFEVUlDNkxGVmcwNmFvc3RKbXlmazlsMTFSR0d1ZDE0X2Y2eDJ2WDA2MzJuN0xteEhEWlY2MWZuWVRiR2JiNFFFZUt6dEJqN0t2cU4yRVp0?oc=5",
       "headline": "Vladimir Putin had a telephone conversation with Semyon Kharkovsky",
       "evidenceSummary": "Президент России release (24 Dec): Vladimir Putin had a telephone conversation with Semyon Kharkovsky.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-24T17:35:41.000Z",
       "reportedAt": "2026-12-24T17:35:41.000Z",
-      "verifiedAt": "2026-12-27T15:23:36.703Z"
+      "verifiedAt": "2026-12-27T20:42:31.556Z"
     },
     {
       "id": "vip-cn",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:36.716Z",
-      "verifiedAt": "2026-12-27T15:23:36.716Z"
+      "reportedAt": "2026-12-27T20:42:31.560Z",
+      "verifiedAt": "2026-12-27T20:42:31.560Z"
     },
     {
       "id": "vip-in",
@@ -304,7 +304,7 @@
       "lat": 28.6143,
       "lon": 77.1994,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: 7, Lok Kalyan Marg).",
-      "nextScheduledText": "Next: Reported schedule (21 December) — Prime Minister Shri Narendra Modi addresses media ahead of the start of the Winter Session of Parliament",
+      "nextScheduledText": "Next: Reported schedule (25 December) — Practice Positive Politics: PM Modi To BJP Workers Ahead Of Polls Season",
       "sourceType": "Official",
       "sourceName": "Press Information Bureau",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1taGtyYVJycG1PbjUyYlJhVE1NckV2ZHNXb01xclpmTWpEREtKSGY0M2RRWXlianZ6MGc3M2hpekpISGJ0RlJkU0QtWEhCVU4wUE5RbkVfTFc4TjJKZkVMUS1jc2ZtNFAxX0x6dFNsVnRsNDJQNlpiNUNB?oc=5",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-25T18:39:35.000Z",
       "reportedAt": "2026-12-25T18:39:35.000Z",
-      "verifiedAt": "2026-12-27T15:23:36.719Z"
+      "verifiedAt": "2026-12-27T20:42:31.566Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T07:57:00.000Z",
       "reportedAt": "2026-12-23T07:57:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:36.726Z"
+      "verifiedAt": "2026-12-27T20:42:31.575Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:36.751Z",
-      "verifiedAt": "2026-12-27T15:23:36.751Z"
+      "reportedAt": "2026-12-27T20:42:31.610Z",
+      "verifiedAt": "2026-12-27T20:42:31.610Z"
     },
     {
       "id": "vip-ca",
@@ -403,10 +403,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeVlzR3dRaHJaXzNQUExtbnNaSUZ4cUFWd2NqYWt1NjNlNHFrcmZ2czdtcnZpcDQ2QmVpczBIY2JuWGJGSnhrQU1BdDY5MGQ4YmJmZ0Z1Z282cnB3OXhOTV9WT3BvT0JHeUk1RnNGV2hkbFBMNk1qUWpJdEdfa3RydDNLNWRyTURIeVE?oc=5",
       "headline": "Prime Minister Carney's message on Christmas",
       "evidenceSummary": "Prime Minister of Canada release (24 Dec): Prime Minister Carney's message on Christmas.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.200Z"
+      "verifiedAt": "2026-12-27T20:42:32.013Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T07:55:42.000Z",
       "reportedAt": "2026-12-23T07:55:42.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.213Z"
+      "verifiedAt": "2026-12-27T20:42:32.022Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.222Z"
+      "verifiedAt": "2026-12-27T20:42:32.074Z"
     },
     {
       "id": "vip-il",
@@ -493,13 +493,13 @@
       "nextScheduledText": "Next: Reported schedule (27 December) — Eisenkot, Golan discuss need for 'urgent' action against rising 'violence and crime' ahead of National Security Council meeting",
       "sourceType": "Official",
       "sourceName": "GOV.IL",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVDd3YmxoNkJib09UNkhWWHhpaXdxQ2xWbEUxeTdxRms4OUNfN2xDdnA5eFVYU3FyNU9qOFpJU1c5bkpNbWJwNEFuNk00WlN6VnJRMEcwUVM3V2JKeGN0b2lWbkpwbUhpdXJxc2EyLWlMbkE5eTlKS3dLMkNMUnRMTzBjdEZ3Z3NHRkxTNmUyS1ZwSU1XcVk3NTduaDR2c1FSbGI2akcyQ3FXS1UtWHBKQzNibU8?oc=5",
-      "headline": "Prime Minister Gadi Eisenkot holds working meeting with Public Security Minister Yair Golan Ministry of Foreign Affairs",
-      "evidenceSummary": "GOV.IL release (27 Dec): Prime Minister Gadi Eisenkot holds working meeting with Public Security Minister Yair Golan Ministry of Foreign Affairs.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBUbEVRbGJ3WUhlRHZRMm1VSENLMUozU2d4RzRIVlU2aTI5MXhFSUpTeEtUMlNtaUNuV2lQUzZBVnd0VVV1d3BzSFByYURIUTFIWFlhUXNWRWNhWHJQd3VLemFLZUh4bVJvMVFiWWJVeHRna1phaFpCSA?oc=5",
+      "headline": "PM Eisenkot Speaks with Bank of Israel Governor Prof. Amir Yaron Prime Minister's Office",
+      "evidenceSummary": "GOV.IL release (27 Dec): PM Eisenkot Speaks with Bank of Israel Governor Prof. Amir Yaron Prime Minister's Office.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-27T15:19:30.000Z",
-      "reportedAt": "2026-12-27T15:19:30.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.258Z"
+      "confirmedAt": "2026-12-27T19:14:28.000Z",
+      "reportedAt": "2026-12-27T19:14:28.000Z",
+      "verifiedAt": "2026-12-27T20:42:32.113Z"
     },
     {
       "id": "vip-sa",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:37.287Z",
-      "verifiedAt": "2026-12-27T15:23:37.287Z"
+      "reportedAt": "2026-12-27T20:42:32.122Z",
+      "verifiedAt": "2026-12-27T20:42:32.122Z"
     },
     {
       "id": "vip-ae",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 24.4539,
       "lon": 54.3773,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: Qasr Al Watan).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 27 December (base: Qasr Al Watan).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "www.wam.ae",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQmpaOGVCQkZ5Y016YkNlWXI3MFRLMGQ5R1p0RzF4VTJBMEVkWElPRUM3NE1MZHotLXFGRkw4OVoyemlWS1UtbnAyb1pmVnhFY3JSellJWFNXN2tfSG9qbDcyME5mYWVqZGI1ZjVFdE9SYVFqQWw2bmdlcTI4LW04cl9CLTRRMnFfQW5UNFZfMlU?oc=5",
-      "headline": "Saud bin Saqr attends third day of Mohamed bin Zayed Festival for Arabian Purebred Camel Racing in Ras Al Khaimah",
-      "evidenceSummary": "www.wam.ae release (25 Dec): Saud bin Saqr attends third day of Mohamed bin Zayed Festival for Arabian Purebred Camel Racing in Ras Al Khaimah.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTGFST0s3T2VyeWc0c0dYblFNZjNpYThLOGg5SGtVRGY5UTVjejFuUFlwdFdwM0NvYi1iQkkxd0xwMG9uM2FpUWVzNHZxeTBJTGJRVUx1T2dMd3Z2MWc1SU5Pc01paVZ3RDhnYnNMOTNOSU5oTFNieXVRbGV4THFnMFR2OUlBWWRfNThaUDJVVQ?oc=5",
+      "headline": "RAK Ruler attends Mohamed bin Zayed Festival for Purebred Arabian Camel Racing",
+      "evidenceSummary": "www.wam.ae release (27 Dec): RAK Ruler attends Mohamed bin Zayed Festival for Purebred Arabian Camel Racing.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-25T20:48:28.000Z",
-      "reportedAt": "2026-12-25T20:48:28.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.294Z"
+      "confirmedAt": "2026-12-27T18:46:53.000Z",
+      "reportedAt": "2026-12-27T18:46:53.000Z",
+      "verifiedAt": "2026-12-27T20:42:32.168Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-27T06:12:23.000Z",
       "reportedAt": "2026-12-27T06:12:23.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.744Z"
+      "verifiedAt": "2026-12-27T20:42:32.539Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T09:32:46.000Z",
       "reportedAt": "2026-12-26T09:32:46.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.861Z"
+      "verifiedAt": "2026-12-27T20:42:32.539Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:37.865Z",
-      "verifiedAt": "2026-12-27T15:23:37.865Z"
+      "reportedAt": "2026-12-27T20:42:32.542Z",
+      "verifiedAt": "2026-12-27T20:42:32.542Z"
     },
     {
       "id": "vip-mx",
@@ -682,10 +682,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNZmdIc2FuWEk2N3h6ZlFfTy1STzdwRjRqUEY4T3JSaGJYSnF4TjBsdFdjZlIxcy1zTzhJeG41d0ZnMzJUUVRvYkNzMlBNeXRUYjdnOWxDa1JZQVczU1pLQzFWZWJFMGxvX2NlRXdOb0RXc3JVSlZZVkIzTlNmV0JVZ2hzNFhpUURSRHR2VFp1TGVFalJUMjFHVnFubW45ajBRNTM3dUZvQmZfZ28?oc=5",
       "headline": "Interoceanic Train will reopen to passengers in mid-2027, Sheinbaum says",
       "evidenceSummary": "Mexico News Daily report (24 Dec): Interoceanic Train will reopen to passengers in mid-2027, Sheinbaum says.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.870Z"
+      "verifiedAt": "2026-12-27T20:42:32.593Z"
     },
     {
       "id": "vip-ar",
@@ -709,14 +709,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Casa Rosada).",
       "nextScheduledText": "Next: Reported schedule (21 December) — Argentine Economy Flatlines Ahead of Milei’s Reelection Bid",
       "sourceType": "News",
-      "sourceName": "The Independent",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSXZObzdROEtCaVBtdW1lSm1ZWC1xdFF5WFJISHZrT1pNWXpvaHZkTFpjMzlFUUhfQ2t1UzdDN3lGLVBhaGNTQ2hNbVFxUlZhZDU4S2FfX0l4V25aN09pQmJyZnhPeFpxSkRkZWh4V1VhendKR01QbUtzZzhwd2g0R2U3VmV6TGlNMFN0X0xRX0dTSF95cnJibXV0OFRydXV4OGpZei1TWmlJUEszbVE?oc=5",
-      "headline": "Burnham hits back at Milei over Falklands threat",
-      "evidenceSummary": "The Independent report (24 Dec): Burnham hits back at Milei over Falklands threat.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-24T21:46:00.000Z",
-      "reportedAt": "2026-12-24T21:46:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:37.884Z"
+      "sourceName": "Euronews.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZHNSQmJWR2EyOFRITVJ1MU9jQVkxempRWUc0VkJ2clBrLVpDYjRkX3Qxc2pUdS1FN1hJRGxIMDlvaFlZNW9uTk1ENlNJYjNjNjVvS3g0ZkROZUc2MlNZc3laQ0VJbjRCM3RpRUctTjNQX1BHMDE2TG5pZXdEck1sdGdCX2FsWWZrT3B4b19EZktiYmFwUEVzU3JVdEFtUzhSemlwa216UWRQdw?oc=5",
+      "headline": "Video. Milei pretends to cry at opposition after budget win in Congress",
+      "evidenceSummary": "Euronews.com report (24 Dec): Video. Milei pretends to cry at opposition after budget win in Congress.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-24T13:04:56.000Z",
+      "reportedAt": "2026-12-24T13:04:56.000Z",
+      "verifiedAt": "2026-12-27T20:42:32.639Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:37.890Z",
-      "verifiedAt": "2026-12-27T15:23:37.890Z"
+      "reportedAt": "2026-12-27T20:42:32.669Z",
+      "verifiedAt": "2026-12-27T20:42:32.669Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:38.217Z",
-      "verifiedAt": "2026-12-27T15:23:38.217Z"
+      "reportedAt": "2026-12-27T20:42:32.950Z",
+      "verifiedAt": "2026-12-27T20:42:32.950Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:38.245Z",
-      "verifiedAt": "2026-12-27T15:23:38.245Z"
+      "reportedAt": "2026-12-27T20:42:33.002Z",
+      "verifiedAt": "2026-12-27T20:42:33.002Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-27T14:40:15.000Z",
       "reportedAt": "2026-12-27T14:40:15.000Z",
-      "verifiedAt": "2026-12-27T15:23:38.308Z"
+      "verifiedAt": "2026-12-27T20:42:33.009Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T12:57:00.000Z",
       "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:38.356Z"
+      "verifiedAt": "2026-12-27T20:42:33.026Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:38.404Z",
-      "verifiedAt": "2026-12-27T15:23:38.404Z"
+      "reportedAt": "2026-12-27T20:42:33.081Z",
+      "verifiedAt": "2026-12-27T20:42:33.081Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T08:00:00.000Z",
       "reportedAt": "2026-12-21T08:00:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:38.420Z"
+      "verifiedAt": "2026-12-27T20:42:33.109Z"
     },
     {
       "id": "vip-rw",
@@ -961,10 +961,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNQWUtRVJYOGVIMmtmc2tfTGt4YVZLYUhGNkF5NEtteTN6Nkg1LWhhZ1M1QlU1LUlLVGlYdlF3WWI4TS1VVG9TM2FtVkhMZzFXMFVHYTdHSERqVWhJTXN5MnRQcm94VWZxRVdqTGVZQkRQcl9MaHlRRUVFSUZZYmVMTFd1SE16ZzVKS1UwV2NDSGdMdVRFeWY0dzVxYmowMVlrb0VFaUdnZHdCU09qeVBCZF9DS0JhQVdIdEVJbElhRktTdkNkeDFNcUxOTlBrYjAzR3J6c3J5SQ?oc=5",
       "headline": "Ngororero: Amarushanwa y'umurenge Kagame Cup ni umwanya wo kwimakaza imiyoborere myiza",
       "evidenceSummary": "ngororero.gov.rw release (24 Dec): Ngororero: Amarushanwa y'umurenge Kagame Cup ni umwanya wo kwimakaza imiyoborere myiza.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-24T15:43:52.000Z",
       "reportedAt": "2026-12-24T15:43:52.000Z",
-      "verifiedAt": "2026-12-27T15:23:38.658Z"
+      "verifiedAt": "2026-12-27T20:42:33.344Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-24T21:54:00.000Z",
       "reportedAt": "2026-12-24T21:54:00.000Z",
-      "verifiedAt": "2026-12-27T15:23:38.700Z"
+      "verifiedAt": "2026-12-27T20:42:33.415Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:38.864Z",
-      "verifiedAt": "2026-12-27T15:23:38.864Z"
+      "reportedAt": "2026-12-27T20:42:33.495Z",
+      "verifiedAt": "2026-12-27T20:42:33.495Z"
     },
     {
       "id": "vip-my",
@@ -1057,7 +1057,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-21T12:38:42.000Z",
       "reportedAt": "2026-12-21T12:38:42.000Z",
-      "verifiedAt": "2026-12-27T15:23:38.869Z"
+      "verifiedAt": "2026-12-27T20:42:33.536Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:38.918Z",
-      "verifiedAt": "2026-12-27T15:23:38.918Z"
+      "reportedAt": "2026-12-27T20:42:33.542Z",
+      "verifiedAt": "2026-12-27T20:42:33.542Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:38.929Z",
-      "verifiedAt": "2026-12-27T15:23:38.929Z"
+      "reportedAt": "2026-12-27T20:42:33.555Z",
+      "verifiedAt": "2026-12-27T20:42:33.555Z"
     },
     {
       "id": "vip-th",
@@ -1149,8 +1149,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-27T15:23:39.101Z",
-      "verifiedAt": "2026-12-27T15:23:39.101Z"
+      "reportedAt": "2026-12-27T20:42:33.788Z",
+      "verifiedAt": "2026-12-27T20:42:33.788Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-27T15:23:39.206Z"
+      "verifiedAt": "2026-12-27T20:42:33.798Z"
     },
     {
       "id": "vip-bd",
@@ -1212,7 +1212,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T11:10:47.000Z",
       "reportedAt": "2026-12-26T11:10:47.000Z",
-      "verifiedAt": "2026-12-27T15:23:39.233Z"
+      "verifiedAt": "2026-12-27T20:42:33.855Z"
     }
   ]
 }
