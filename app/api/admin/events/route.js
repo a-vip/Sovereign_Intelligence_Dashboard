@@ -2,34 +2,30 @@ import { NextResponse } from 'next/server';
 import { verifyAdmin } from '@/lib/adminAuth';
 import { getAllEvents, updateEvent, archiveEvent, deleteEventPermanently } from '@/lib/db';
 import { clearRouteCache } from '@/lib/cache';
-import fs from 'fs';
-import path from 'path';
+import LIVE_SIGNALS_SNAPSHOT from '@/data/liveSignalsSnapshot.json';
 
 export const dynamic = 'force-dynamic';
 
 function loadSnapshotEvents(page, limit, search) {
-  try {
-    const p = path.resolve('data/liveSignalsSnapshot.json');
-    if (!fs.existsSync(p)) return { events: [], total: 0, page, limit };
-    const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    let list = Array.isArray(raw) ? raw : Array.isArray(raw?.events) ? raw.events : [];
-    const q = String(search || '').trim().toLowerCase();
-    if (q) {
-      list = list.filter((e) => `${e.title || ''} ${e.category || ''} ${e.location || ''} ${e.source || ''}`.toLowerCase().includes(q));
-    }
-    const start = Math.max(0, (page - 1) * limit);
-    return {
-      events: list.slice(start, start + limit),
-      total: list.length,
-      page,
-      limit,
-      postgresConnected: false,
-      readOnlySnapshot: true,
-      notice: 'Neon Postgres quota reached; showing read-only liveSignalsSnapshot.json until quota resets.'
-    };
-  } catch {
-    return { events: [], total: 0, page, limit, postgresConnected: false, readOnlySnapshot: true };
+  let list = Array.isArray(LIVE_SIGNALS_SNAPSHOT)
+    ? LIVE_SIGNALS_SNAPSHOT
+    : Array.isArray(LIVE_SIGNALS_SNAPSHOT?.events)
+      ? LIVE_SIGNALS_SNAPSHOT.events
+      : [];
+  const q = String(search || '').trim().toLowerCase();
+  if (q) {
+    list = list.filter((e) => `${e.title || ''} ${e.category || ''} ${e.location || ''} ${e.source || ''}`.toLowerCase().includes(q));
   }
+  const start = Math.max(0, (page - 1) * limit);
+  return {
+    events: list.slice(start, start + limit),
+    total: list.length,
+    page,
+    limit,
+    postgresConnected: false,
+    readOnlySnapshot: true,
+    notice: 'Neon Postgres quota reached; showing read-only liveSignalsSnapshot.json until quota resets.'
+  };
 }
 
 export async function GET(request) {

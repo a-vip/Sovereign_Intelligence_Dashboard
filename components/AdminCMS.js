@@ -1180,8 +1180,12 @@ export default function AdminCMS({ currentUser, initialTab = 'dashboard', onClos
               <span>Loading registry records...</span>
             </div>
           ) : visibleRows.length === 0 ? (
-            <div style={{ padding: '48px', textAlign: 'center', color: 'var(--sov-muted)', fontSize: '13px', border: '1px dashed var(--sov-border)', borderRadius: '10px' }}>
-              No records found for this view.
+            <div style={{ padding: '42px 24px', textAlign: 'center', color: 'var(--sov-muted)', fontSize: '12.5px', border: '1px dashed var(--sov-border)', borderRadius: '10px', lineHeight: 1.55 }}>
+              {activeTab === 'feedback'
+                ? 'Feedback queue is paused while Neon Postgres is in Read-Only Snapshot Mode (monthly quota resets Jan 1). Submitted feedback will reappear automatically.'
+                : activeTab === 'archive'
+                  ? 'Archived database records are paused while Neon Postgres is in Read-Only Snapshot Mode (resets Jan 1).'
+                  : 'No records found for this view.'}
             </div>
           ) : (
             visibleRows.map((item, idx) => {

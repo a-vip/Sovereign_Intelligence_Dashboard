@@ -38,8 +38,15 @@ export function WpDashboardView({ analytics, onNavigate, onRunSocialSync, syncin
   const k = analytics?.kpis || {};
   const daily = analytics?.dailySeries || [];
   const cats = analytics?.categoryBreakdown || [];
+  const sevs = analytics?.severityBreakdown || [];
+  const topSources = analytics?.topSources || [];
   const tiers = analytics?.tierBreakdown || [];
   const maxDaily = Math.max(1, ...daily.map((d) => Number(d.count || 0)));
+  const sevColors = { 1: '#38bdf8', 2: '#22c55e', 3: '#facc15', 4: '#ff6b35', 5: '#ff2d55' };
+  const sevLabels = { 1: 'S1 Routine', 2: 'S2 Notable', 3: 'S3 Significant', 4: 'S4 Severe', 5: 'S5 Critical' };
+  const totalSev = Math.max(1, sevs.reduce((s, r) => s + Number(r.count || 0), 0));
+  const freshAgeMin = k.latestSignalAt ? Math.max(0, Math.round((Date.now() - Date.parse(k.latestSignalAt)) / 60000)) : null;
+  const freshLabel = freshAgeMin === null ? '—' : freshAgeMin < 60 ? `${freshAgeMin}m ago` : `${Math.round(freshAgeMin / 60)}h ago`;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -108,11 +115,41 @@ export function WpDashboardView({ analytics, onNavigate, onRunSocialSync, syncin
 
       {/* KPI Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px' }}>
-        <KpiCard icon={Globe2} label="PUBLISHED SIGNALS" value={(k.totalEvents || 0).toLocaleString()} sub={`${k.events24h || 0} added last 24h · ${k.events7d || 0} in 7d`} color="#38bdf8" />
-        <KpiCard icon={ImageIcon} label="MEDIA-RICH SIGNALS" value={(k.eventsWithMedia || 0).toLocaleString()} sub="Attached photos, GIFs & clips" color="#a855f7" />
-        <KpiCard icon={Radio} label="X / OSINT HANDLES" value={`${k.enabledSocialHandles || 0} / ${k.totalSocialHandles || 41}`} sub="Active X & AI OSINT feeds" color="#10b981" />
-        <KpiCard icon={Users} label="OPERATORS & USERS" value={(k.totalUsers || 0).toLocaleString()} sub={`${k.totalBookmarks || 0} archived signals · ${k.pendingFeedback || 0} feedback`} color="#f59e0b" />
+        <KpiCard icon={Globe2} label="PUBLISHED SIGNALS" value={(k.totalEvents || 0).toLocaleString()} sub={`${k.events24h || 0} added 24h · ${k.events7d || 0} in 7d · Latest ${freshLabel}`} color="#38bdf8" />
+        <KpiCard icon={ImageIcon} label="MEDIA COVERAGE" value={`${k.mediaCoveragePct || 0}%`} sub={`${(k.eventsWithMedia || 0).toLocaleString()} photos, GIFs & clips`} color="#a855f7" />
+        <KpiCard icon={Radio} label="OSINT / BLUESKY FEEDS" value={`${k.enabledSocialHandles || 0} / ${k.totalSocialHandles || 41}`} sub={`${k.blueskyMirrors || 0} Bluesky mirrors · ${k.rssCount || 220} RSS wire`} color="#10b981" />
+        <KpiCard icon={ShieldCheck} label="GEO PRECISION" value={`${k.cityLevelPct || 0}%`} sub="City / exact hub pin share" color="#0ea5e9" />
+        <KpiCard icon={Users} label="OPERATORS & USERS" value={(k.totalUsers || 0).toLocaleString()} sub={`${k.totalBookmarks || 0} saved · ${k.pendingFeedback || 0} feedback`} color="#f59e0b" />
       </div>
+
+      {/* S1-S5 Severity Distribution Bar */}
+      {sevs.length > 0 && (
+        <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '13px 15px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
+            <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--sov-text)' }}>
+              Severity Distribution (S1 – S5 Balance)
+            </span>
+            <span style={{ fontSize: '10.5px', color: 'var(--sov-muted)', fontFamily: 'var(--font-jetbrains-fallback)' }}>
+              {(sevs.find((r) => r.sev === 4)?.count || 0) + (sevs.find((r) => r.sev === 5)?.count || 0)} S4/S5 high-priority signals
+            </span>
+          </div>
+          <div style={{ display: 'flex', height: '12px', borderRadius: '99px', overflow: 'hidden', background: 'rgba(148,163,184,0.16)', gap: '1px' }}>
+            {sevs.map((r) => {
+              const pct = (Number(r.count || 0) / totalSev) * 100;
+              if (pct <= 0) return null;
+              return <div key={r.sev} title={`${sevLabels[r.sev]}: ${r.count} (${pct.toFixed(1)}%)`} style={{ width: `${pct}%`, background: sevColors[r.sev] }} />;
+            })}
+          </div>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            {sevs.map((r) => (
+              <span key={r.sev} style={{ fontSize: '10.5px', display: 'inline-flex', alignItems: 'center', gap: '5px', color: 'var(--sov-text)', fontWeight: 700, fontFamily: 'var(--font-jetbrains-fallback)' }}>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: sevColors[r.sev] }} />
+                <span>{sevLabels[r.sev]}: {r.count}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* At-a-Glance Chart + Breakdown Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '12px' }}>
@@ -174,6 +211,23 @@ export function WpDashboardView({ analytics, onNavigate, onRunSocialSync, syncin
           )}
         </div>
       </div>
+
+      {/* Top Active Sources (14d) */}
+      {topSources.length > 0 && (
+        <div style={{ background: 'var(--sov-card-bg)', border: '1px solid var(--sov-border)', borderRadius: '10px', padding: '14px' }}>
+          <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--sov-text)', marginBottom: '8px' }}>
+            Top Active Intelligence Sources (Last 14 Days)
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '7px' }}>
+            {topSources.map((s) => (
+              <div key={s.source} style={{ padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--sov-border)', background: 'var(--sov-panel-bg)', display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '11px' }}>
+                <span style={{ color: 'var(--sov-text)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.source}</span>
+                <span style={{ color: 'var(--sov-accent)', fontWeight: 800, fontFamily: 'var(--font-jetbrains-fallback)' }}>{s.count}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -412,10 +466,10 @@ export function WpSocialSourcesView({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
         <div>
           <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--sov-text)' }}>
-            Authoritative X / Twitter OSINT Sources ({(sources || []).length})
+            Authoritative X / Bluesky / Telegram OSINT Sources ({(sources || []).length})
           </div>
           <div style={{ fontSize: '11px', color: 'var(--sov-muted)' }}>
-            Manage @handles, toggle live ingestion on/off, attach Bluesky/Telegram/RSS mirrors, or ingest media-enabled posts immediately.
+            {(sources || []).filter((s) => Boolean(s.bluesky_handle)).length} Bluesky mirrors live · Manage @handles, toggle ingestion, or inspect synced post counts.
           </div>
         </div>
         <button

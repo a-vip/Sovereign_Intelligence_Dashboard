@@ -2,8 +2,7 @@ import { NextResponse } from 'next/server';
 import { verifyAdmin } from '@/lib/adminAuth';
 import { getAllRssItems, updateRssItem, archiveRssItem, deleteRssItemPermanently } from '@/lib/db';
 import { clearRouteCache } from '@/lib/cache';
-import fs from 'fs';
-import path from 'path';
+import LIVE_SIGNALS_SNAPSHOT from '@/data/liveSignalsSnapshot.json';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,25 +20,19 @@ export async function GET(request) {
     return NextResponse.json({ ...result, postgresConnected: true });
   } catch (error) {
     console.warn('Admin RSS GET DB fallback:', error?.message || error);
-    try {
-      const p = path.resolve('data/liveSignalsSnapshot.json');
-      const raw = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};
-      let list = Array.isArray(raw?.rssItems) ? raw.rssItems : [];
-      const q = String(search || '').trim().toLowerCase();
-      if (q) list = list.filter((it) => `${it.title || ''} ${it.source || ''}`.toLowerCase().includes(q));
-      const start = Math.max(0, (page - 1) * limit);
-      return NextResponse.json({
-        items: list.slice(start, start + limit),
-        total: list.length,
-        page,
-        limit,
-        postgresConnected: false,
-        readOnlySnapshot: true,
-        notice: 'Database quota reached; showing read-only RSS snapshot.'
-      });
-    } catch {
-      return NextResponse.json({ items: [], total: 0, page, limit, postgresConnected: false, readOnlySnapshot: true });
-    }
+    let list = Array.isArray(LIVE_SIGNALS_SNAPSHOT?.rssItems) ? LIVE_SIGNALS_SNAPSHOT.rssItems : [];
+    const q = String(search || '').trim().toLowerCase();
+    if (q) list = list.filter((it) => `${it.title || ''} ${it.source || ''} ${it.location || ''}`.toLowerCase().includes(q));
+    const start = Math.max(0, (page - 1) * limit);
+    return NextResponse.json({
+      items: list.slice(start, start + limit),
+      total: list.length,
+      page,
+      limit,
+      postgresConnected: false,
+      readOnlySnapshot: true,
+      notice: `Database quota reached; showing ${list.length} bundled RSS wire items (read-only snapshot).`
+    });
   }
 }
 

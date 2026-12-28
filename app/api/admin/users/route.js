@@ -18,14 +18,24 @@ export async function GET(request) {
     return NextResponse.json({ ...result, postgresConnected: true });
   } catch (error) {
     console.warn('Admin users GET DB fallback:', error?.message || error);
+    const activeAdmin = auth.user
+      ? [{
+          id: auth.user.id,
+          name: auth.user.name || auth.user.email || 'Active Admin Operator',
+          email: auth.user.email || '',
+          role: auth.user.role || 'admin',
+          tier: auth.user.tier || 'enterprise',
+          readOnlySession: true
+        }]
+      : [];
     return NextResponse.json({
-      users: [],
-      total: 0,
+      users: activeAdmin,
+      total: activeAdmin.length,
       page: 1,
       limit: 50,
       postgresConnected: false,
       readOnlySnapshot: true,
-      notice: 'Database quota reached; user directory paused until quota resets.'
+      notice: 'Database quota reached (resets Jan 1); showing your active admin session only. Full operator directory resumes automatically.'
     });
   }
 }

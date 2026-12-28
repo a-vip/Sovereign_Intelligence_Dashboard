@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:44:41.450Z",
+  "updatedAt": "2026-12-28T16:19:06.855Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 12,
@@ -31,10 +31,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRzFsbU9BeWItcGhwX0ZoQTZTSjdyaXhvbV9paWNOYkVKVEpPbEpaM1F6WmlPejlOekd5bUJmb1R2cnEzRERLWFBzRGNsc2s4TktqRGFKRDRKTEtmYkRyaFY1dWZiWXpza1lzdDJWZVZ1R3NUbkkzUUk5RmY3XzJuYlZ4WnZBRjVqdnd0VGR1dzVSWEMyd0Nid1lIdzE5RU1BUGZ0dktfQQ?oc=5",
       "headline": "Here’s what the real people portrayed in the new Sam Altman movie have said about it",
       "evidenceSummary": "Business Insider report (25 Dec): Here’s what the real people portrayed in the new Sam Altman movie have said about it.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-25T10:17:00.000Z",
       "reportedAt": "2026-12-25T10:17:00.000Z",
-      "verifiedAt": "2026-12-28T06:44:39.558Z"
+      "verifiedAt": "2026-12-28T16:19:04.321Z"
     },
     {
       "id": "tech-amodei",
@@ -64,8 +64,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:39.559Z",
-      "verifiedAt": "2026-12-28T06:44:39.559Z"
+      "reportedAt": "2026-12-28T16:19:04.322Z",
+      "verifiedAt": "2026-12-28T16:19:04.322Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T15:48:03.000Z",
       "reportedAt": "2026-12-24T15:48:03.000Z",
-      "verifiedAt": "2026-12-28T06:44:39.559Z"
+      "verifiedAt": "2026-12-28T16:19:04.323Z"
     },
     {
       "id": "tech-musk",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 26 December (base: Gigafactory Texas).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 27 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Fortune",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUW1LMEhEdUJuOVVmMGIxajBjS1N3QXBTZnY4VWRLeTVWdERVbVQxWVBGS29za1V5U2NUZGdPUVUtNHhuVk9OSWw1RkhRb1FCZUxMb3lLeDBuYjVRSWFtUHJJNld4ZE5GUFYzNmlGXzYyNFQ4Y2J3MWI4algwZ2dxSUw3ZHJ6eHMyY2lfR2xSSDdKX2dJQTN0VW00ZjdPT0M1WHlYSDEzSQ?oc=5",
-      "headline": "1 million Trump Accounts were claimed in one day after Elon Musk and SpaceX's $2.8 billion gift, Treasury says",
-      "evidenceSummary": "Fortune report (26 Dec): 1 million Trump Accounts were claimed in one day after Elon Musk and SpaceX's $2.8 billion gift, Treasury says.",
+      "sourceName": "Business Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeWtDSXlBR29sRVYxVUJGUS1WOTQ5RUh3aFd2eFc1dGxBc1hQT1k0b2pKSGNiUkN6VWc4aHNGUjhKanlYdEJRQXBlVGpoWEdNQnVKRkZUbTh2MTBkYVdMc21OUEd0ZVREYlZKMllKRGZDQmpLcUFVTEZUUE1iajZxMk9KREU?oc=5",
+      "headline": "Elon Musk says SpaceX will donate more shares to Trump Accounts 'as soon as possible'",
+      "evidenceSummary": "Business Insider report (27 Dec): Elon Musk says SpaceX will donate more shares to Trump Accounts 'as soon as possible'.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-26T14:28:00.000Z",
-      "reportedAt": "2026-12-26T14:28:00.000Z",
-      "verifiedAt": "2026-12-28T06:44:39.559Z"
+      "confirmedAt": "2026-12-27T17:51:00.000Z",
+      "reportedAt": "2026-12-27T17:51:00.000Z",
+      "verifiedAt": "2026-12-28T16:19:04.323Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:39.559Z",
-      "verifiedAt": "2026-12-28T06:44:39.559Z"
+      "reportedAt": "2026-12-28T16:19:04.324Z",
+      "verifiedAt": "2026-12-28T16:19:04.324Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T01:02:29.000Z",
       "reportedAt": "2026-12-26T01:02:29.000Z",
-      "verifiedAt": "2026-12-28T06:44:39.559Z"
+      "verifiedAt": "2026-12-28T16:19:04.324Z"
     },
     {
       "id": "tech-nadella",
@@ -213,14 +213,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbHFXX3RnMFpxU1Zxa1hVS3h1NWd3b1BLTmZiNDZ0OXZpZ08yOXBOVHFVTFp4QjFZSXBkT1hVWm10U25kenc5LXpGMzVOUXpVVkNZQ0hZODRUWnUtSE9RTUx4bFlYOVUwdGJON0doOGw2SXBid0d4MVZ1cFNTT0prVE1MQjliak5OQ2ZhbUhqNC05Z3VzNXY5Rjl0aURsaTlSUEtF?oc=5",
-      "headline": "Microsoft CEO Satya Nadella Questions Whether AI Is Actually Making People’s Lives Better – Warns ‘Golden Ages’ Need Agency",
-      "evidenceSummary": "Yahoo Finance report (28 Dec): Microsoft CEO Satya Nadella Questions Whether AI Is Actually Making People’s Lives Better – Warns ‘Golden Ages’ Need Agency.",
+      "sourceName": "Fortune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
+      "headline": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars",
+      "evidenceSummary": "Fortune report (28 Dec): Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-28T03:52:00.000Z",
-      "reportedAt": "2026-12-28T03:52:00.000Z",
-      "verifiedAt": "2026-12-28T06:44:39.933Z"
+      "confirmedAt": "2026-12-28T16:11:00.000Z",
+      "reportedAt": "2026-12-28T16:11:00.000Z",
+      "verifiedAt": "2026-12-28T16:19:04.787Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T18:00:00.000Z",
       "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-28T06:44:39.951Z"
+      "verifiedAt": "2026-12-28T16:19:04.845Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.018Z",
-      "verifiedAt": "2026-12-28T06:44:40.018Z"
+      "reportedAt": "2026-12-28T16:19:04.953Z",
+      "verifiedAt": "2026-12-28T16:19:04.953Z"
     },
     {
       "id": "tech-bezos",
@@ -312,8 +312,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.031Z",
-      "verifiedAt": "2026-12-28T06:44:40.031Z"
+      "reportedAt": "2026-12-28T16:19:04.986Z",
+      "verifiedAt": "2026-12-28T16:19:04.986Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.063Z",
-      "verifiedAt": "2026-12-28T06:44:40.063Z"
+      "reportedAt": "2026-12-28T16:19:05.003Z",
+      "verifiedAt": "2026-12-28T16:19:05.003Z"
     },
     {
       "id": "tech-karp",
@@ -365,17 +365,17 @@
       "locationMode": "verified_in_capital",
       "lat": 39.7392,
       "lon": -104.9903,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Palantir HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Palantir HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaWVEUVV6R29rWmNlWDdQN1RSb0RzLS1RZWlaaWhyMjd0Q29Zcl9DeW45OFd0OWFIQ0VfZTcweWQtcDBZYjFzaGZwYWR5c0t2VXBjcGYyOEdTS3ZmN0xCbFVIQlRYRDE2ZDV0bllCUHZDZWVFUGdpOHZHUzFhakVuRVdHU3puLXdlMlVwT3EzMlJyREFEMGdraU9JSGdBamFhNFc0?oc=5",
-      "headline": "Palantir (PLTR) Backs Customer Specific AI Models With Data Sovereignty",
-      "evidenceSummary": "Yahoo Finance report (25 Dec): Palantir (PLTR) Backs Customer Specific AI Models With Data Sovereignty.",
+      "sourceName": "Barron's",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSVY2dGJEOVQ1QzVsWDQ5cG5HSnN5R3NkNm55WlljeTNMcnRNVzVzSXp1dy1sUmhQZlZ4WDA1UThJbFhBMm13djAtaHNjMkJ1VmdJUUc4Q2tQNS1kbm53RjJ3R3NnVHhvaGhybW1ubFpZa2NtVnZqZ3hkVkxNdGlkNXJ0NHI0Zw?oc=5",
+      "headline": "Why Palantir Stock Is Roaring Back After a Rocky 2026",
+      "evidenceSummary": "Barron's report (28 Dec): Why Palantir Stock Is Roaring Back After a Rocky 2026.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-25T07:08:00.000Z",
-      "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-28T06:44:40.163Z"
+      "confirmedAt": "2026-12-28T12:41:13.000Z",
+      "reportedAt": "2026-12-28T12:41:13.000Z",
+      "verifiedAt": "2026-12-28T16:19:05.053Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-28T06:44:40.429Z"
+      "verifiedAt": "2026-12-28T16:19:05.403Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.466Z",
-      "verifiedAt": "2026-12-28T06:44:40.466Z"
+      "reportedAt": "2026-12-28T16:19:05.486Z",
+      "verifiedAt": "2026-12-28T16:19:05.486Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2026-12-28T06:44:40.498Z"
+      "verifiedAt": "2026-12-28T16:19:05.547Z"
     },
     {
       "id": "tech-liang",
@@ -498,8 +498,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.520Z",
-      "verifiedAt": "2026-12-28T06:44:40.520Z"
+      "reportedAt": "2026-12-28T16:19:05.620Z",
+      "verifiedAt": "2026-12-28T16:19:05.620Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.573Z",
-      "verifiedAt": "2026-12-28T06:44:40.573Z"
+      "reportedAt": "2026-12-28T16:19:05.654Z",
+      "verifiedAt": "2026-12-28T16:19:05.654Z"
     },
     {
       "id": "tech-robinli",
@@ -554,14 +554,14 @@
       "lastSeenText": "No foreign travel reported; latest official activity logged on 25 December (base: Baidu Campus).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA2SUVhUm9oZ0NCVExMYkZvcWNLUFRhdmcwUTFaanpkRVNWdEFpR3lXLUZWZ2lMMGZCckFSM2FaV3dVc0ItUnh6SXVQbnhaZnNqNGx5d2pKVVdyRU9CVERKaVln?oc=5",
-      "headline": "Li Zhenjie（Head of AI-generated content at OST Media）_Baiduwiki",
-      "evidenceSummary": "百度百科 release (25 Dec): Li Zhenjie（Head of AI-generated content at OST Media）_Baiduwiki.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-25T09:02:27.000Z",
-      "reportedAt": "2026-12-25T09:02:27.000Z",
-      "verifiedAt": "2026-12-28T06:44:40.616Z"
+      "sourceName": "Baidu AI Cloud",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE45VHFkSUQyOWVBVnpBU3doanV2enRtOE1hZ1NyQjJOZ0hyNUdVdjE2MWlPRjg4ejl5NmZTR2tqY2NmdUVpSlNVNW1uZmQ0UlMwREZTeWdJYw?oc=5",
+      "headline": "Monetizing Large Language Models: From Technical Exploration to Sustainable Profitability",
+      "evidenceSummary": "Baidu AI Cloud release (25 Dec): Monetizing Large Language Models: From Technical Exploration to Sustainable Profitability.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-25T13:28:31.000Z",
+      "reportedAt": "2026-12-25T13:28:31.000Z",
+      "verifiedAt": "2026-12-28T16:19:05.670Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.862Z",
-      "verifiedAt": "2026-12-28T06:44:40.862Z"
+      "reportedAt": "2026-12-28T16:19:05.937Z",
+      "verifiedAt": "2026-12-28T16:19:05.937Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.864Z",
-      "verifiedAt": "2026-12-28T06:44:40.864Z"
+      "reportedAt": "2026-12-28T16:19:05.997Z",
+      "verifiedAt": "2026-12-28T16:19:05.997Z"
     },
     {
       "id": "tech-fouquet",
@@ -647,14 +647,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdEdvUVlFYURIS3pXdV9DaVFEMTlOdktFODZPbEluTGhCR2dLUnRLTUlrSWU1aU1za0s1am91SmdmcHFQMElEcUltaGxLMVBhU0dpQVRnVkQtaDZBZldRNHdfblBxZnFFbC1ycU02djY2OGxzSnZad0xBYXVndTV2WVVFU0FTN3FNY3plc1BOU0tocHc5VThrNV9Vby1FeDZ1?oc=5",
-      "headline": "ASML Holding (NasdaqGS:ASML) After Congress Passed China AI Chip Export Curbs",
-      "evidenceSummary": "Yahoo Finance report (24 Dec): ASML Holding (NasdaqGS:ASML) After Congress Passed China AI Chip Export Curbs.",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdk9zMjFKbEwtRUtNOURhS082VVE4X2xJbzM0eFVUOVVNSjBWQkltMkxsMEF1Q1h2bWpWVThaUUhLZ3ZHX2MyOGtTVHZVNC1uSGZ3M2ctNlRGU0hLbmRObi1UM2hnVDZWbWZMZmIzRXRtVDdTNWxXYktGZk02aTJuREZucHF1ejd2TThmSFlGQTZOVlFNaTJZSHpJbFZVUzJXMHN6Q3p4V0ZKWEU?oc=5",
+      "headline": "Watch Chip Curbs Halt Year-End Rally, ASML Warns on Shortage Risk",
+      "evidenceSummary": "Bloomberg.com report (24 Dec): Watch Chip Curbs Halt Year-End Rally, ASML Warns on Shortage Risk.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-24T10:09:48.000Z",
-      "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-28T06:44:40.888Z"
+      "confirmedAt": "2026-12-24T13:25:00.000Z",
+      "reportedAt": "2026-12-24T13:25:00.000Z",
+      "verifiedAt": "2026-12-28T16:19:06.096Z"
     },
     {
       "id": "tech-son",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T13:10:43.000Z",
       "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-28T06:44:40.927Z"
+      "verifiedAt": "2026-12-28T16:19:06.204Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:40.992Z",
-      "verifiedAt": "2026-12-28T06:44:40.992Z"
+      "reportedAt": "2026-12-28T16:19:06.209Z",
+      "verifiedAt": "2026-12-28T16:19:06.209Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:41.043Z",
-      "verifiedAt": "2026-12-28T06:44:41.043Z"
+      "reportedAt": "2026-12-28T16:19:06.337Z",
+      "verifiedAt": "2026-12-28T16:19:06.337Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T06:44:41.144Z",
-      "verifiedAt": "2026-12-28T06:44:41.144Z"
+      "reportedAt": "2026-12-28T16:19:06.339Z",
+      "verifiedAt": "2026-12-28T16:19:06.339Z"
     }
   ]
 }

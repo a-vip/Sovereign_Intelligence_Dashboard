@@ -1,18 +1,15 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@vercel/postgres';
-import fs from 'fs';
-import path from 'path';
 import { verifyAdmin } from '@/lib/adminAuth';
 import { listSocialSources } from '@/lib/socialSourcesDb';
 import { getSiteSettings } from '@/lib/siteSettingsDb';
+import LIVE_SIGNALS_SNAPSHOT from '@/data/liveSignalsSnapshot.json';
 
 export const dynamic = 'force-dynamic';
 
 function buildSnapshotAnalyticsFallback() {
   try {
-    const snapPath = path.resolve('data/liveSignalsSnapshot.json');
-    if (!fs.existsSync(snapPath)) return null;
-    const raw = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+    const raw = LIVE_SIGNALS_SNAPSHOT || {};
     const events = Array.isArray(raw) ? raw : Array.isArray(raw?.events) ? raw.events : [];
     const now = Date.now();
     const dayMs = 86400000;
@@ -20,6 +17,9 @@ function buildSnapshotAnalyticsFallback() {
     let events24h = 0;
     let events7d = 0;
     let eventsWithMedia = 0;
+    let cityLevelCount = 0;
+    let newestTs = 0;
+    const sevCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
     const dailyMap = new Map();
     const catMap = new Map();
     const srcMap = new Map();
@@ -32,7 +32,14 @@ function buildSnapshotAnalyticsFallback() {
         (Array.isArray(ev?.details?.media) && ev.details.media.length > 0);
       if (hasMedia) eventsWithMedia += 1;
 
+      const s = Math.min(5, Math.max(1, Math.round(Number(ev?.severity || 2))));
+      sevCounts[s] = (sevCounts[s] || 0) + 1;
+
+      const loc = String(ev?.location || '');
+      if (loc.includes(',')) cityLevelCount += 1;
+
       if (Number.isFinite(ts)) {
+        if (ts > newestTs) newestTs = ts;
         const age = now - ts;
         if (age >= 0 && age <= dayMs) events24h += 1;
         if (age >= 0 && age <= 7 * dayMs) events7d += 1;
@@ -51,11 +58,18 @@ function buildSnapshotAnalyticsFallback() {
       }
     }
 
+    const totalEvents = events.length;
     return {
-      totalEvents: events.length,
+      totalEvents,
       events24h,
       events7d,
       eventsWithMedia,
+      mediaCoveragePct: totalEvents ? Math.round((eventsWithMedia / totalEvents) * 100) : 0,
+      cityLevelPct: totalEvents ? Math.round((cityLevelCount / totalEvents) * 100) : 0,
+      severityBreakdown: [1, 2, 3, 4, 5].map((sev) => ({ sev, count: sevCounts[sev] || 0 })),
+      latestSignalAt: newestTs > 0 ? new Date(newestTs).toISOString() : null,
+      snapshotUpdatedAt: raw?.updatedAt || null,
+      rssCount: Array.isArray(raw?.rssItems) ? raw.rssItems.length : 0,
       dailySeries: Array.from(dailyMap.entries())
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([day, count]) => ({ day, count })),
@@ -99,8 +113,15 @@ export async function GET(request) {
           totalBookmarks: 0,
           pendingFeedback: 0,
           enabledSocialHandles: socialSources.filter((s) => s.enabled).length,
-          totalSocialHandles: socialSources.length
+          totalSocialHandles: socialSources.length,
+          blueskyMirrors: socialSources.filter((s) => Boolean(s.bluesky_handle)).length,
+          mediaCoveragePct: snapFallback?.mediaCoveragePct || 0,
+          cityLevelPct: snapFallback?.cityLevelPct || 0,
+          rssCount: snapFallback?.rssCount || 0,
+          snapshotUpdatedAt: snapFallback?.snapshotUpdatedAt || null,
+          latestSignalAt: snapFallback?.latestSignalAt || null
         },
+        severityBreakdown: snapFallback?.severityBreakdown || [],
         dailySeries: snapFallback?.dailySeries || [],
         categoryBreakdown: snapFallback?.categoryBreakdown || [],
         tierBreakdown: [],
@@ -195,8 +216,15 @@ export async function GET(request) {
         totalBookmarks: Number(bm.total_bookmarks || 0),
         pendingFeedback: Number(fb.pending_feedback || 0),
         enabledSocialHandles: socialSources.filter((s) => s.enabled).length,
-        totalSocialHandles: socialSources.length
+        totalSocialHandles: socialSources.length,
+        blueskyMirrors: socialSources.filter((s) => Boolean(s.bluesky_handle)).length,
+        mediaCoveragePct: snapFallback?.mediaCoveragePct || 0,
+        cityLevelPct: snapFallback?.cityLevelPct || 0,
+        rssCount: snapFallback?.rssCount || 0,
+        snapshotUpdatedAt: snapFallback?.snapshotUpdatedAt || null,
+        latestSignalAt: snapFallback?.latestSignalAt || null
       },
+      severityBreakdown: snapFallback?.severityBreakdown || [],
       dailySeries: useSnapshot || !(dailyRes.rows?.length) ? (snapFallback?.dailySeries || []) : dailyRes.rows,
       categoryBreakdown: useSnapshot || !(catRes.rows?.length) ? (snapFallback?.categoryBreakdown || []) : catRes.rows,
       tierBreakdown: tierRes.rows || [],

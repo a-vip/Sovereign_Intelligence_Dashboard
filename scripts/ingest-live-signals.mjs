@@ -58,6 +58,10 @@ const PILLAR_QUERIES = [
   {
     name: 'Global Breaking AI Policy (7d)',
     query: `${TIER1_NEWS_SITE_FILTER} ("artificial intelligence" OR "cybersecurity" OR "deepfake") when:7d`
+  },
+  {
+    name: 'Kinetic Conflict, Strikes & Diplomatic Crises (3d)',
+    query: `${TIER1_NEWS_SITE_FILTER} ("military strike" OR "airstrikes" OR "launched strikes" OR "attack on" OR "diplomatic relations" OR "missile strike" OR "precision strike") when:3d`
   }
 ];
 
@@ -236,9 +240,37 @@ async function main() {
     if (tKey) rssByKey.set(`t:${tKey}`, rec);
   };
 
-  // Seed existing retained items first, then ingest fresh ones
-  for (const e of existing.events) addEvent(e);
-  for (const r of existing.rssItems) addRss(r);
+  // Seed existing retained items first (re-evaluating target geocoding & calibrated S1-S5 severity)
+  for (const e of existing.events) {
+    const cls = classifyTechPolicySignal(e.title || '', e.details?.summary || '', e.source || '');
+    const reGeo = geocodeText(e.title || '', e.details?.summary || '', e.source || '');
+    const shouldFixGeo =
+      (e.location === 'United States' || !e.location) &&
+      reGeo?.hasExplicitLocation &&
+      reGeo.name &&
+      reGeo.name !== 'United States';
+    const nextSev = cls.isRelevant
+      ? (e.category === 'Disaster' && Number(e.severity) >= 3 ? Number(e.severity) : cls.severity)
+      : Number(e.severity || 1);
+    const nextCat = cls.isRelevant && cls.domainPillar === 'Kinetic Conflict & Security' ? 'Conflict' : e.category;
+    addEvent({
+      ...e,
+      category: nextCat,
+      severity: nextSev,
+      ...(shouldFixGeo ? { location: reGeo.name, lat: reGeo.lat, lon: reGeo.lon } : {}),
+      details: {
+        ...(e.details || {}),
+        ...(cls.isRelevant && cls.domainPillar === 'Kinetic Conflict & Security' ? { domainPillar: cls.domainPillar } : {})
+      }
+    });
+  }
+  for (const r of existing.rssItems) {
+    const cls = classifyTechPolicySignal(r.title || '', r.summary || '', r.sid || r.source || '');
+    addRss({
+      ...r,
+      ...(cls.isRelevant ? { severity: cls.severity } : { severity: 1 })
+    });
+  }
 
   // 1) Federal Register rules/notices
   for (const fr of fedRegSignals) addEvent(fr);

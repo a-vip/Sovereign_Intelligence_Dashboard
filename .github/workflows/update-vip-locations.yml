@@ -2,7 +2,7 @@ name: Verify World Leaders & Tech Oligarchs Locations
 
 on:
   schedule:
-    - cron: '17 */4 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:

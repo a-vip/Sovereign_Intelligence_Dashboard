@@ -34,6 +34,13 @@ const KNOWN_VENUES = [
   { venueName: '10 Downing Street', cityCountry: 'London, UK', lat: 51.5034, lon: -0.1276, rx: /\b(?:10\s+)?downing\s+street\b/i },
   { venueName: 'The White House', cityCountry: 'Washington D.C., USA', lat: 38.8977, lon: -77.0365, rx: /\b(?:at\s+the\s+white\s+house|inside\s+the\s+white\s+house|oval\s+office|rose\s+garden|white\s+house\s+briefing|white\s+house\s+remarks)\b/i },
   { venueName: 'Mar-a-Lago', cityCountry: 'Palm Beach, Florida, USA', lat: 26.6771, lon: -80.0370, rx: /\bmar-a-lago\b/i },
+  { venueName: 'Camp David', cityCountry: 'Maryland, USA', lat: 39.6483, lon: -77.4650, rx: /\bcamp\s+david\b/i },
+  { venueName: 'Trump National Golf Club Bedminster', cityCountry: 'Bedminster, New Jersey, USA', lat: 40.6540, lon: -74.6961, rx: /\bbedminster\b/i },
+  { venueName: 'Chequers', cityCountry: 'Buckinghamshire, UK', lat: 51.7495, lon: -0.7819, rx: /\bchequers\b/i },
+  { venueName: 'Fort de Brégançon', cityCountry: 'Bormes-les-Mimosas, France', lat: 43.0933, lon: 6.3222, rx: /\bbr[eé]gan[cç]on\b/i },
+  { venueName: 'Bocharov Ruchey (Sochi)', cityCountry: 'Sochi, Russia', lat: 43.6190, lon: 39.6960, rx: /\b(?:bocharov\s+ruchey|in\s+sochi|sochi\s+summit|sochi\s+talks)\b/i },
+  { venueName: 'Valdai Residence', cityCountry: 'Valdai, Russia', lat: 57.9770, lon: 33.2490, rx: /\bvaldai\b/i },
+  { venueName: 'Sharm el-Sheikh', cityCountry: 'Sharm el-Sheikh, Egypt', lat: 27.9158, lon: 34.3300, rx: /\bsharm\s+el-?sheikh\b/i },
   { venueName: 'Capitol Hill', cityCountry: 'Washington D.C., USA', lat: 38.8899, lon: -77.0091, rx: /\bcapitol\s+hill\b/i },
   { venueName: 'The Kremlin', cityCountry: 'Moscow, Russia', lat: 55.7520, lon: 37.6175, rx: /\b(?:at\s+the\s+kremlin|in\s+the\s+kremlin|kremlin\s+meeting)\b/i },
   { venueName: 'European Council (Europa Building)', cityCountry: 'Brussels, Belgium', lat: 50.8424, lon: 4.3812, rx: /\b(?:european\s+council|eu\s+summit\s+in\s+brussels|brussels\s+summit)\b/i },
@@ -76,7 +83,9 @@ const OFFICIAL_INSTITUTIONAL_DOMAINS = [
 
 const OPINION_EXCLUDE_RX = /\b(opinion:|editorial:|commentary:|column:|review:|podcast:|quiz:|obituary|truth\s+or\s+fake|abbreviated\s+month-by-month|retrospective)\b/i;
 
-const PHYSICAL_SIGHTING_RX = /\b(arrives?\s+in|arrived\s+in|lands?\s+in|landed\s+in|touched\s+down\s+in|visits?|visiting|visited|received?\s+[\w\s'.-]*\s+at|hosts\s+|hosted\s+|welcomes\s+|welcomed\s+|met\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|meets\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|rallies?\s+behind\s+[\w\s'.-]+\s+in|spoke\s+(?:in|at)|addresses?\s+(?:in|at)|attends\s+|attending\s+|attended\s+|holiday\s+stay\s+in|stays\s+in|travels\s+to|traveled\s+to|flies\s+to|flew\s+to|returns?\s+to|in\s+(?:paris|brussels|london|berlin|rome|washington|florida|kyiv|moscow|beijing|tokyo|new\s+delhi|seoul|riyadh|abu\s+dhabi|cairo|nairobi|davos|geneva|new\s+york|ottawa|mexico\s+city|madrid|munich|singapore|manila|jakarta|bangkok|kuala\s+lumpur|miami)\s+(?:for|to\s+rally|to\s+meet|amid|talks|summit))\b/i;
+const PHYSICAL_SIGHTING_RX = /\b(arrives?\s+in|arrived\s+in|arrived\s+at|lands?\s+in|landed\s+in|touched\s+down\s+in|visits?|visiting|visited|received?\s+[\w\s'.-]*\s+at|hosts\s+|hosted\s+|welcomes\s+|welcomed\s+|met\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|meets\s+(?:with\s+)?[\w\s'.-]+\s+(?:in|at)|rallies?\s+behind\s+[\w\s'.-]+\s+in|spoke\s+(?:in|at|from)|speaking\s+(?:in|at|from)|brief(?:s|ed|ing)?\s+(?:media|reporters|journalists)\s+(?:at|from)|press\s+conference\s+(?:at|from)|remarks\s+(?:at|from)|struck\s+[\w\s'-]{2,25}\s+from|dinner\s+at|holiday\s+(?:stay|break)\s+(?:in|at)|stays\s+(?:in|at)|addresses?\s+(?:in|at|from)|attends\s+|attending\s+|attended\s+|travels\s+to|traveled\s+to|flies\s+to|flew\s+to|returns?\s+to|in\s+(?:paris|brussels|london|berlin|rome|washington|florida|palm\s+beach|kyiv|moscow|beijing|tokyo|new\s+delhi|seoul|riyadh|abu\s+dhabi|cairo|nairobi|davos|geneva|new\s+york|ottawa|mexico\s+city|madrid|munich|singapore|manila|jakarta|bangkok|kuala\s+lumpur|miami)\s+(?:for|to\s+rally|to\s+meet|amid|talks|summit))\b/i;
+
+const EXPLICIT_SEAT_PRESENCE_RX = /\b(white\s+house|oval\s+office|rose\s+garden|downing\s+street|parliament|cabinet|congress|capitol\s+hill|kremlin|kantei|[eé]lys[eé]e|chancellery|kanzleramt|palazzo\s+chigi|planalto|casa\s+rosada|palacio\s+nacional|malaca[ñn]ang|merdeka|bankova|returns?\s+home|returned\s+(?:home|to)|back\s+in\s+(?:the\s+capital|office|washington|london|paris|berlin|tokyo|seoul|delhi|moscow|kyiv))\b/i;
 
 const DOMESTIC_ACTIVITY_RX = /\b(signs?|signed|announces?|announced|launches?|launched|unveils?|unveiled|briefing|press\s+conference|remarks|speech|addresses|addressed|parliament|congress|cabinet|senate|summit|statement|interview|keynote|earnings|fireside|testifies|testified|conference|holds?\s+talks|meeting\s+with|meets?\s+with|releases?|told\s+reporters|says|said|reveals?|debuts?|warns?|backs?|urges?|appoints?|reshuffles?|chairs?|presides?)\b/i;
 
@@ -270,7 +279,7 @@ async function fetchPersonNewsRss(person) {
   const lastToken = person.name.split(/\s+/).slice(-1)[0];
   const nameQuery = person.terms?.[1] ? `("${person.name}" OR "${person.terms[1]}")` : `"${person.name}"`;
   const generalQ = `${nameQuery} when:7d`;
-  const freshLocQ = `${nameQuery} (arrives OR visits OR summit OR meets OR palace OR parliament OR cabinet OR hosts OR speech) when:5d`;
+  const freshLocQ = `${nameQuery} (arrives OR visits OR "press conference" OR "briefs media" OR "Mar-a-Lago" OR "from" OR summit OR meets OR palace OR parliament OR cabinet OR hosts OR speech) when:5d`;
 
   const queries = [fetchRssQuery(generalQ, person), fetchRssQuery(freshLocQ, person)];
   if (person.officialDomains?.length) {
@@ -318,11 +327,16 @@ async function resolvePersonEntry(person, prevEntry) {
       continue;
     }
 
-    // 2. Extract explicit physical sighting / venue from headline (strip foreign topic & dignitary titles)
+    // 2. Extract explicit physical sighting / venue from headline + lead description snippet
+    //    (catches e.g. "Trump briefs media on Cuba strikes" + description mentioning "Mar-a-Lago")
     const strippedForGeo = combinedText
       .replace(FOREIGN_TOPIC_STRIP_RX, ' ')
       .replace(FOREIGN_TITLE_STRIP_RX, ' ');
-    const venue = extractVenue(strippedForGeo);
+    const leadDescForVenue = String(art.desc || '').slice(0, 260)
+      .replace(FOREIGN_TOPIC_STRIP_RX, ' ')
+      .replace(FOREIGN_TITLE_STRIP_RX, ' ');
+    const venue = extractVenue(strippedForGeo) || extractVenue(leadDescForVenue);
+    const sightingCorpus = venue && !extractVenue(strippedForGeo) ? `${combinedText} ${leadDescForVenue}` : combinedText;
     let geo = venue
       ? { hasExplicitLocation: true, name: venue.cityCountry, lat: venue.lat, lon: venue.lon }
       : null;
@@ -364,10 +378,10 @@ async function resolvePersonEntry(person, prevEntry) {
 
     if (!geo?.hasExplicitLocation || !Number.isFinite(geo.lat) || !Number.isFinite(geo.lon)) continue;
 
-    const hasPhysicalSignal = PHYSICAL_SIGHTING_RX.test(combinedText) || Boolean(venue);
+    const hasPhysicalSignal = PHYSICAL_SIGHTING_RX.test(sightingCorpus) || Boolean(venue);
     if (!hasPhysicalSignal) continue;
 
-    if (/\b(?:slams|rebukes|says|denies|vetoes|urges|warns|vows|calls\s+on)\b/i.test(combinedText) && !venue && !/\b(?:arrives?|arrived|lands?|landed|visits?|visited|holiday\s+stay|returns?\s+to|hosts\s+.*dinner|rallies?\s+behind)\b/i.test(combinedText)) {
+    if (/\b(?:slams|rebukes|says|denies|vetoes|urges|warns|vows|calls\s+on)\b/i.test(combinedText) && !venue && !/\b(?:arrives?|arrived|lands?|landed|visits?|visited|holiday\s+stay|holiday\s+break|returns?\s+to|hosts\s+.*dinner|rallies?\s+behind)\b/i.test(combinedText)) {
       continue;
     }
 
@@ -415,7 +429,11 @@ async function resolvePersonEntry(person, prevEntry) {
       if (!bestDomesticActivity || returnMs > domesticMs) {
         bestDomesticActivity = { art: latestReturnHome, isOfficial: isOfficialDomain(latestReturnHome.srcUrl, latestReturnHome.domainHost, person.officialDomains), corroborations: 1 };
       }
-    } else if (bestDomesticActivity && domesticMs - sightingMs >= 6 * 3600 * 1000) {
+    } else if (
+      bestDomesticActivity &&
+      domesticMs - sightingMs >= 6 * 3600 * 1000 &&
+      (!bestSighting.venue || EXPLICIT_SEAT_PRESENCE_RX.test(`${bestDomesticActivity.art.title} ${bestDomesticActivity.art.desc || ''}`))
+    ) {
       useForeignSighting = false;
     } else if (sightingAgeMs > FOREIGN_SIGHTING_STALE_MS) {
       useForeignSighting = false;
