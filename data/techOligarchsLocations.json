@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-29T17:27:11.391Z",
+  "updatedAt": "2026-12-29T23:48:56.130Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 14,
+  "confirmedCount": 15,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: OpenAI HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: OpenAI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "MarketWatch",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VUeGFHVE5FVG9HVUlYTkVoMjQydlctUG9VcVltQnFvZUpOQ2R5NlYxM3dQQUdMYlZyc1pUN096bi0zZG9uT1lqSzd4VmQ3MTdxSzdFSHMwRXJ1MkNtUnp5TmhIbTRXcEZuVFZLZ1VEeVdEb29QUjk4NjRESTdfN0tjcGJqamxmSFdfMjJfa3pyazJxbWQycHZKdW9NcEdtX1lrdk5WWVN0QmpHc2Zrb2k5V0pnbUJnNy1XdUdvM2xSajVZMHQzWXVR?oc=5",
-      "headline": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
-      "evidenceSummary": "MarketWatch report (24 Dec): AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-24T13:05:00.000Z",
-      "reportedAt": "2026-12-24T13:05:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:08.922Z"
+      "sourceName": "Engadget",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPd2gybHRsOUdmYUZLVWxKOEJ5ZFRXd3JEWlVXWW5WeXVsWVJBWWlVNGo0aVNKS0dwRUsyRHdNRWo1QnMwcDNNcldHcTFvR055MTRDWFpNSWZOOTd5Rm43OUdzZnBjMF9GZ1JrM2FxYW9OZk9sRW91Sm8wVkxGLUpUNWVob2R2N2c2NXJhZGNab3ZZWDRkZTFQTkR0ZXFHR1FUaEpYTzZ1TGg1UGZURWR5Z1VLakdjZw?oc=5",
+      "headline": "Elon Musk, Mark Zuckerberg And Sam Altman Will Testify In Congress About AI Safety",
+      "evidenceSummary": "Engadget report (29 Dec): Elon Musk, Mark Zuckerberg And Sam Altman Will Testify In Congress About AI Safety.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T18:23:59.000Z",
+      "reportedAt": "2026-12-29T18:23:59.000Z",
+      "verifiedAt": "2026-12-29T23:48:54.115Z"
     },
     {
       "id": "tech-amodei",
@@ -58,14 +58,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYkVGTmJadWN5V3JZM2xZV1lLR2dlZWJJSlRhMmJNMGZSci1ySmFCWmx3UGI3cURYUlNQdTdOMGs3R2luWExBVmpOVXV2SnN2WVRKVnk5d0ltMEctUEFhSEdXSEFHM3BDSlVkc1djNS1qMUxyd0F4aTB1UlFqR2g0MVhSejgwVjlwX3BxOTVnTURSMzA?oc=5",
-      "headline": "Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei",
-      "evidenceSummary": "Yahoo Finance report (29 Dec): Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei.",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOS1BzR2ZNN2NDRmpjbUNhbEwzRlVjdlZMbVluY0Rmbkk5ZlNqRTVjdTV2SXdzNmlHQy12NGNNXzROSnMzZGJjQnpIeDNQend1LTYtam9pM0xucWIySEhwMlQ0OUE1blQ1ODdpV2JhYXBZRFNxalR0LXJHUVJMYWgxSHU3bFppUGRZN3JGMTVB?oc=5",
+      "headline": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing",
+      "evidenceSummary": "Yahoo report (29 Dec): Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T04:30:00.000Z",
-      "reportedAt": "2026-12-29T04:30:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:08.923Z"
+      "confirmedAt": "2026-12-29T17:25:31.000Z",
+      "reportedAt": "2026-12-29T17:25:31.000Z",
+      "verifiedAt": "2026-12-29T23:48:54.115Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T15:48:03.000Z",
       "reportedAt": "2026-12-24T15:48:03.000Z",
-      "verifiedAt": "2026-12-29T17:27:08.923Z"
+      "verifiedAt": "2026-12-29T23:48:54.115Z"
     },
     {
       "id": "tech-musk",
@@ -120,14 +120,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdHB3eV9DcVpZYjF5N2dGZjhsbG5qSW94cm9UN0RHTF9Qa2hBT0ZrODgxaWIxMlR0Tm5hU0V1RFFObG5vYXQ4dnZ5TklYZjNOU093UkdfX0xNeUh2cTBMVzBuWm4zbTJhM3lZSS1uMC1xZmxsM3VDMWFndFhfUTRXVVFoak1PTzZEYWRocVhR?oc=5",
-      "headline": "Marc Benioff says he got an AI agent to purge his X feed and keep following just one person — Elon Musk",
-      "evidenceSummary": "Business Insider report (29 Dec): Marc Benioff says he got an AI agent to purge his X feed and keep following just one person — Elon Musk.",
+      "sourceName": "Tom's Hardware",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPUElmWUEzNVVLcWl6bWJoQmRvR3dPR19yNThZLTZTcEtITzlqOG85ZXlIRDRvcEJNUV9iSGVEc005QUNabWZIM3ZHWnZjUHFRRjF5ZnVPdFJnMm82VGFOWkJQV2xEUFpwSTVESkxuMHQxbncwb25CQnhzQjNzWjZZbUhPOHU5empCQktjRWMtVHFjdElxRzRaRWdxS2lka2d0dUZZdWZqRTJHZlh5ZkRLNXFySmFSTGdia3R1UWU3blhNTHpQWG1ZZk1vaEZIQmRFNjlVWWdvRzROTHlySUktSmpadVZxdE8tTWpNVUE1aGxkV3pVUWpUWGFyYXFlT01GYVZtSU54Z0xXVFp2YUdxbXBXbmJZMW9IVzE5UmE1ckpIOUxGMEljNWYwTVFwcWVJVzFaQWdDRkItYXZsS18wM0tLdw?oc=5",
+      "headline": "Elon Musk denies that SpaceXSI gets discounts from Nvidia on AI hardware — ‘We’re paying the same price as everyone else’, says CEO, but doesn't address other possible perks",
+      "evidenceSummary": "Tom's Hardware report (29 Dec): Elon Musk denies that SpaceXSI gets discounts from Nvidia on AI hardware — ‘We’re paying the same price as everyone else’, says CEO, but doesn't address other possible perks.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T11:14:00.000Z",
-      "reportedAt": "2026-12-29T11:14:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:08.923Z"
+      "confirmedAt": "2026-12-29T20:49:42.000Z",
+      "reportedAt": "2026-12-29T20:49:42.000Z",
+      "verifiedAt": "2026-12-29T23:48:54.116Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:08.923Z",
-      "verifiedAt": "2026-12-29T17:27:08.923Z"
+      "reportedAt": "2026-12-29T23:48:54.116Z",
+      "verifiedAt": "2026-12-29T23:48:54.116Z"
     },
     {
       "id": "tech-pichai",
@@ -179,17 +179,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.422,
       "lon": -122.0841,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 26 December (base: Googleplex).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Googleplex).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Hindustan Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOWHFVOVV2MmEyN2hoV21UZ2N4b1ItbEFjb1VXdjdVX0xVd1J2WmNmS0cyTC05d2JsN3EzVnppUnZMQnF2QUoxcWFNay1vODFTUi1yWUI5czhPV2FFVUVxODV6Ylh3SVdrSVBQQnI5UGtJVnhWZUR1Tk1RYjZQOUxiLWdieHZRUzBHajVRcHd1NV9wNGpDVENxU0hEUEpVVi1wcVVKR2VablNQdWF3eHQ0RWc3VnlqSmxRX2NySU5iYzZQc3BmUXVEQldJbm9UOVp2Y3FiclV1RHc4N2RJTmUwamNZdWI1Q1lSXzNVbmlDdWLSAfYBQVVfeXFMUHV0eWJiVWNUYlFvT012RVhCWkw0X2ZDSWg4TW1pV2twV3h3UTl6NXVqcjNsSFNKVHZyUUF5OEI0aFR3bGM2cjZtdDhWZ2hoYlU4d3oza09vTlV3NHpDdTEwWkg4NkhOZUFQMHA1eEwyVGFRVDJOUmJOMFJfTExmbVdpb3Z1NkFoZ1lRNmdJRmt3M25iR25jWWRzaFh2cS1GTW9tbndwYnVvaFlTSjMwYkZQSWxfUWdEQjRUWXBEOHNuMk43YUdGSGhTZVlpdHdubFZJQU1nSTZUd1BWcE1mRmdXd2NabWk5RWYtVmJVV0JrNDByeVln?oc=5",
-      "headline": "Sundar Pichai says ‘Hope you’re enjoying some quiet time’ as he highlights the 2026 Christmas Doodle | Trending",
-      "evidenceSummary": "Hindustan Times report (26 Dec): Sundar Pichai says ‘Hope you’re enjoying some quiet time’ as he highlights the 2026 Christmas Doodle | Trending.",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOS1BzR2ZNN2NDRmpjbUNhbEwzRlVjdlZMbVluY0Rmbkk5ZlNqRTVjdTV2SXdzNmlHQy12NGNNXzROSnMzZGJjQnpIeDNQend1LTYtam9pM0xucWIySEhwMlQ0OUE1blQ1ODdpV2JhYXBZRFNxalR0LXJHUVJMYWgxSHU3bFppUGRZN3JGMTVB?oc=5",
+      "headline": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing",
+      "evidenceSummary": "Yahoo report (29 Dec): Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-26T01:02:29.000Z",
-      "reportedAt": "2026-12-26T01:02:29.000Z",
-      "verifiedAt": "2026-12-29T17:27:08.923Z"
+      "confirmedAt": "2026-12-29T17:25:31.000Z",
+      "reportedAt": "2026-12-29T17:25:31.000Z",
+      "verifiedAt": "2026-12-29T23:48:54.116Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T16:11:00.000Z",
       "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:09.288Z"
+      "verifiedAt": "2026-12-29T23:48:54.466Z"
     },
     {
       "id": "tech-zuck",
@@ -244,14 +244,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Forbes",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYjJhV0tnTTg3SVBIX2czVjFTRS1YZjJwYk9CLU9TTl8zSGdLcDE4eFFtY0FzRHh5M0IwWEpuY0pKUEhUOEpqQzA5UXBBSWJ0b3dCemJrVTVuVTRJOXpDMEtjbC1jbDhSNmNpYTcyNVljTkRENWEzUmFvVzlfYkpKNm5ScFROaUVpeTNNd2R0TUpwZ1pKUmk2NlJpU3ZlRTVKdlVMZUFIMmhyVlo4andITzFYNUxUNlBSSjN5M0plQ25EVG4tZVlCbFRRYWtOandHOFprQk1BVHJ6WEZtVXdERU95U3ZfQQ?oc=5",
-      "headline": "Google Discloses New AI Hack As Big Tech Execs—Including Musk, Zuckerberg—Will Testify To Congress",
-      "evidenceSummary": "Forbes report (29 Dec): Google Discloses New AI Hack As Big Tech Execs—Including Musk, Zuckerberg—Will Testify To Congress.",
+      "sourceName": "South China Morning Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdlB4ZHhMTVVWcXk5TFJVcW1jVjV5aWZQWmd2QzdTVUpERU52VWxBdkxFbzh5SWVUT2NQZUR0Q3Q4ajRSdWU5dVV3cXo1czliWXZjb3JyT0NMaVRoWEJaZ0Nfb0xXWWtsd2FJNUJnQjVPUEZuNUZ6QXhRNTBrRHJtdXdBUDlUNWljMExxcUtGTHhXelBRQkI2SnJJeU16dE9zeXA4R3hCS3U3dEg5S2Nla0JzUUNKWHE4UDBRZG5ESjJjTl9VNnpRZ9IByAFBVV95cUxPb2p2ekNTTkZmUml0V0Q1NktrUmtOZDdZc1p3RVhmdUd4Q3JubkxXRmRQOHo4QzFHN09YTDJxZzdOQWNaTmRNX0pzZ2dkRzVKMjNQSnJWbjRlTWU3OG5ENVlPTVlGM3ZDSjBsX0dlWlJrUUl0ZGJsdFhxUHBxQl9Hd0cxN3RHSm5IeVFiTDhsY0FmVUQwMFJMbTdhMzk3cDNwZTVVN3R3UmpqM3k5YzdlMFBUY0xjak5WRWZZbHhSQnhJOEpBdjNTbQ?oc=5",
+      "headline": "Musk, Zuckerberg, Altman and others to face US Congress AI hearing",
+      "evidenceSummary": "South China Morning Post report (29 Dec): Musk, Zuckerberg, Altman and others to face US Congress AI hearing.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T16:23:08.000Z",
-      "reportedAt": "2026-12-29T16:23:08.000Z",
-      "verifiedAt": "2026-12-29T17:27:09.397Z"
+      "confirmedAt": "2026-12-29T22:00:04.000Z",
+      "reportedAt": "2026-12-29T22:00:04.000Z",
+      "verifiedAt": "2026-12-29T23:48:54.555Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:09.507Z",
-      "verifiedAt": "2026-12-29T17:27:09.507Z"
+      "reportedAt": "2026-12-29T23:48:54.613Z",
+      "verifiedAt": "2026-12-29T23:48:54.613Z"
     },
     {
       "id": "tech-bezos",
@@ -310,10 +310,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ1UwQmxCYjlxN2wwa2FUQU5KVUpNVXItME1kWkJVNFZhZzNGMWw2cU1CNDZIWWZuRG82aXRQLXpMMThCWmZ4MXdMR0hLeGpYS0RfQUF3TmlXNS1WcEpHOThFbWR3QnNfX2g1NEhpT3BwS3Z1eHl6R21zZzlUX0JnbHFaRjU1MldWTTBUNk9Qam1NSVdERkgxU2ltbC1YaldWdXNGTg?oc=5",
       "headline": "Jeff Bezos is worth $382 billion, but his Amazon salary was just $80,000 a year. He says taking any more would have felt 'icky'",
       "evidenceSummary": "Fortune report (29 Dec): Jeff Bezos is worth $382 billion, but his Amazon salary was just $80,000 a year. He says taking any more would have felt 'icky'.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-29T12:57:00.000Z",
       "reportedAt": "2026-12-29T12:57:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:09.516Z"
+      "verifiedAt": "2026-12-29T23:48:54.642Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:09.586Z",
-      "verifiedAt": "2026-12-29T17:27:09.586Z"
+      "reportedAt": "2026-12-29T23:48:54.651Z",
+      "verifiedAt": "2026-12-29T23:48:54.651Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T07:08:00.000Z",
       "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:09.614Z"
+      "verifiedAt": "2026-12-29T23:48:54.680Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-29T17:27:09.791Z"
+      "verifiedAt": "2026-12-29T23:48:55.001Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.042Z",
-      "verifiedAt": "2026-12-29T17:27:10.042Z"
+      "reportedAt": "2026-12-29T23:48:55.071Z",
+      "verifiedAt": "2026-12-29T23:48:55.071Z"
     },
     {
       "id": "tech-mensch",
@@ -461,14 +461,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 27 December (base: Mistral AI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg.com",
+      "sourceName": "Bloomberg",
       "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS2dINm84VnJMMFE3WnVJazFOSDN2R1VfUGVFU1JCY1lzdXlXWDZSYzdLM0lLLWliYllzekE2NFJMaFE2amtpdldXUFRLeS1qSVM2Q1diWkt1MDdvZ3QtajRLNUdkbHo3YnRCSFItcEFidHktYTJoVVA0bmpXRjdIMmx2VF9NT3VFaXFPTl93OHkyR1RxMnhoQ09aVmFJc1U0WldzWmtKeENXaHpoalQ4d1Rn?oc=5",
       "headline": "France’s Mistral AI Suffered Cyberattack in November, AFP Says",
-      "evidenceSummary": "Bloomberg.com report (27 Dec): France’s Mistral AI Suffered Cyberattack in November, AFP Says.",
+      "evidenceSummary": "Bloomberg report (27 Dec): France’s Mistral AI Suffered Cyberattack in November, AFP Says.",
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2026-12-29T17:27:10.075Z"
+      "verifiedAt": "2026-12-29T23:48:55.158Z"
     },
     {
       "id": "tech-liang",
@@ -485,21 +485,21 @@
       "cityCountry": "Hangzhou, China",
       "displayLocation": "DeepSeek HQ, Hangzhou, China",
       "locationName": "DeepSeek HQ, Hangzhou, China",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 30.2741,
       "lon": 120.1551,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: DeepSeek HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "deepseek.com",
-      "sourceUrl": "https://www.deepseek.com/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.118Z",
-      "verifiedAt": "2026-12-29T17:27:10.118Z"
+      "sourceType": "News",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPdzhGbHdMdmU2WFR3LXFrcXJ6aW1pVHA2LVBYX1dyN05BaWdVejBFemhQdjhpcW1jRGdNdXBqaUhJenUtdTMzRlBvajBUR0dKNUgxLWQtM2dmRm9ibENySko0UUFqdnhoVWVibUl2aDVaS2Z0S2U3XzNEV0p5YWZjWVRiWmhRSUdkZ0llU1Nsam5KYTBDUnBjekpubW1SRlo5cUtRYXhEbDJlcmRWYUxoMEh1LVBoY2hNNE1mb0QyaWoxMnc5cjgxS0NpTG5DWEFuREsydzRKeGx2QTZEWHpBVkVGSGZNdEFsc2NiMk1VYmx5YXBsMkFF?oc=5",
+      "headline": "DeepSeek beat OpenAI and Anthropic in a $1,000 test. Here's what one economist says that means for the AI trade.",
+      "evidenceSummary": "Yahoo Finance report (29 Dec): DeepSeek beat OpenAI and Anthropic in a $1,000 test. Here's what one economist says that means for the AI trade..",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T19:03:48.000Z",
+      "reportedAt": "2026-12-29T19:03:48.000Z",
+      "verifiedAt": "2026-12-29T23:48:55.164Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.182Z",
-      "verifiedAt": "2026-12-29T17:27:10.182Z"
+      "reportedAt": "2026-12-29T23:48:55.168Z",
+      "verifiedAt": "2026-12-29T23:48:55.168Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T07:23:42.000Z",
       "reportedAt": "2026-12-29T07:23:42.000Z",
-      "verifiedAt": "2026-12-29T17:27:10.266Z"
+      "verifiedAt": "2026-12-29T23:48:55.185Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.335Z",
-      "verifiedAt": "2026-12-29T17:27:10.335Z"
+      "reportedAt": "2026-12-29T23:48:55.404Z",
+      "verifiedAt": "2026-12-29T23:48:55.404Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.539Z",
-      "verifiedAt": "2026-12-29T17:27:10.539Z"
+      "reportedAt": "2026-12-29T23:48:55.533Z",
+      "verifiedAt": "2026-12-29T23:48:55.533Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-29T17:27:10.583Z"
+      "verifiedAt": "2026-12-29T23:48:55.645Z"
     },
     {
       "id": "tech-son",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T13:10:43.000Z",
       "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-29T17:27:10.670Z"
+      "verifiedAt": "2026-12-29T23:48:55.652Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.696Z",
-      "verifiedAt": "2026-12-29T17:27:10.696Z"
+      "reportedAt": "2026-12-29T23:48:55.672Z",
+      "verifiedAt": "2026-12-29T23:48:55.672Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.705Z",
-      "verifiedAt": "2026-12-29T17:27:10.705Z"
+      "reportedAt": "2026-12-29T23:48:55.674Z",
+      "verifiedAt": "2026-12-29T23:48:55.674Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:10.829Z",
-      "verifiedAt": "2026-12-29T17:27:10.829Z"
+      "reportedAt": "2026-12-29T23:48:55.713Z",
+      "verifiedAt": "2026-12-29T23:48:55.713Z"
     }
   ]
 }

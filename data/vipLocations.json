@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:27:11.391Z",
+  "updatedAt": "2026-12-29T23:48:56.130Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 26,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T16:33:44.000Z",
       "reportedAt": "2026-12-29T16:33:44.000Z",
-      "verifiedAt": "2026-12-29T17:27:04.362Z"
+      "verifiedAt": "2026-12-29T23:48:50.025Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-29T17:27:04.408Z"
+      "verifiedAt": "2026-12-29T23:48:50.075Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T11:40:55.000Z",
       "reportedAt": "2026-12-29T11:40:55.000Z",
-      "verifiedAt": "2026-12-29T17:27:04.410Z"
+      "verifiedAt": "2026-12-29T23:48:50.079Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T17:45:18.000Z",
       "reportedAt": "2026-12-25T17:45:18.000Z",
-      "verifiedAt": "2026-12-29T17:27:04.414Z"
+      "verifiedAt": "2026-12-29T23:48:50.083Z"
     },
     {
       "id": "vip-it",
@@ -148,17 +148,17 @@
       "locationMode": "verified_in_capital",
       "lat": 41.9012,
       "lon": 12.48,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Palazzo Chigi).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: Palazzo Chigi).",
       "nextScheduledText": "Next: Reported schedule (29 December) — Italy’s Senate Passes Meloni’s Final Budget Ahead of Elections",
       "sourceType": "Official",
       "sourceName": "Governo.it",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWl9RbERqd3N3c1VaZlNQWjk4T2VSS2JDTFpFMlRSOUFfdE54dXoyanVnc2MyZEw1OTROZGkxWFdpVDkzOXZDbTZ2N25UMS0wN2FvbmJPc2l6YmNqcGlsTkZGMDRGcm9qSnhzRC00aHVKcGpPeUc3TUZYMldzeTh4RUVvTDVYX3hwYWZDU2pFdUg?oc=5",
-      "headline": "President Meloni visits Bosnia and Herzegovina",
-      "evidenceSummary": "Governo.it release (24 Dec): President Meloni visits Bosnia and Herzegovina.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-24T16:00:06.000Z",
-      "reportedAt": "2026-12-24T16:00:06.000Z",
-      "verifiedAt": "2026-12-29T17:27:04.416Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1rb0V1ZktTdDVOYlhqZGtUOWpPLTREdVg2Q0JjWHBLdU9PM09RM2NObnhNZTRLOTdablFhRE10bWV4cktveHJhVl9kd1E?oc=5",
+      "headline": "President Meloni’s video message to the 19th Conference of Italian Ambassadors",
+      "evidenceSummary": "Governo.it release (29 Dec): President Meloni’s video message to the 19th Conference of Italian Ambassadors.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T21:01:39.000Z",
+      "reportedAt": "2026-12-29T21:01:39.000Z",
+      "verifiedAt": "2026-12-29T23:48:50.085Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:04.417Z",
-      "verifiedAt": "2026-12-29T17:27:04.417Z"
+      "reportedAt": "2026-12-29T23:48:50.087Z",
+      "verifiedAt": "2026-12-29T23:48:50.087Z"
     },
     {
       "id": "vip-un",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.7489,
       "lon": -73.968,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 23 December (base: UN Headquarters).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: UN Headquarters).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "UN Media",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lYjZPS2w4TjNiN0s5WFp6cVZPMnpXcWJnLU1Hd1pWOV9LNm1IcE1HUnJFU3k5bUExVjlOQk40NlpQSEtjUkxPMUd1enozR01ZTUJUQm1XNkFHd3NZeGU4YThfOA?oc=5",
-      "headline": "BARBADOS / GUTERRES ARRIVAL PRESSER",
-      "evidenceSummary": "UN Media release (23 Dec): BARBADOS / GUTERRES ARRIVAL PRESSER.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-23T05:40:35.000Z",
-      "reportedAt": "2026-12-23T05:40:35.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.105Z"
+      "sourceName": "UN Web TV",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5XSkdna3NxbnVSeXlZOFdsTnZWVlhxTFN5OFhTWWt0bG5nSmI2emo4T2g5eldBd21SVEVFYlU1T0pSblZmbGNxc08tZ3htTnF5bDVoMkJuWQ?oc=5",
+      "headline": "António Guterres (UN Secretary-General) on threats…",
+      "evidenceSummary": "UN Web TV release (29 Dec): António Guterres (UN Secretary-General) on threats….",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T12:00:00.000Z",
+      "reportedAt": "2026-12-29T12:00:00.000Z",
+      "verifiedAt": "2026-12-29T23:48:50.848Z"
     },
     {
       "id": "vip-ru",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T16:04:11.000Z",
       "reportedAt": "2026-12-29T16:04:11.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.156Z"
+      "verifiedAt": "2026-12-29T23:48:50.878Z"
     },
     {
       "id": "vip-cn",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:05.179Z",
-      "verifiedAt": "2026-12-29T17:27:05.179Z"
+      "reportedAt": "2026-12-29T23:48:50.883Z",
+      "verifiedAt": "2026-12-29T23:48:50.883Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T11:12:00.000Z",
       "reportedAt": "2026-12-28T11:12:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.186Z"
+      "verifiedAt": "2026-12-29T23:48:50.894Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:01:00.000Z",
       "reportedAt": "2026-12-28T14:01:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.195Z"
+      "verifiedAt": "2026-12-29T23:48:50.899Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:05.342Z",
-      "verifiedAt": "2026-12-29T17:27:05.342Z"
+      "reportedAt": "2026-12-29T23:48:50.955Z",
+      "verifiedAt": "2026-12-29T23:48:50.955Z"
     },
     {
       "id": "vip-ca",
@@ -396,17 +396,17 @@
       "locationMode": "verified_in_capital",
       "lat": 45.4236,
       "lon": -75.7009,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Office of the Prime Minister).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Office of the Prime Minister).",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "Prime Minister of Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeVlzR3dRaHJaXzNQUExtbnNaSUZ4cUFWd2NqYWt1NjNlNHFrcmZ2czdtcnZpcDQ2QmVpczBIY2JuWGJGSnhrQU1BdDY5MGQ4YmJmZ0Z1Z282cnB3OXhOTV9WT3BvT0JHeUk1RnNGV2hkbFBMNk1qUWpJdEdfa3RydDNLNWRyTURIeVE?oc=5",
-      "headline": "Prime Minister Carney's message on Christmas",
-      "evidenceSummary": "Prime Minister of Canada release (24 Dec): Prime Minister Carney's message on Christmas.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-24T17:40:00.000Z",
-      "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.743Z"
+      "sourceType": "News",
+      "sourceName": "Yahoo News Canada",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB6MlFLZVItckJ1UV8wQjU2bUFXTUM1c1BaM1hkY0g3emVNckp2bXJJeDgwNm14UGc0NmlDZmxhbDNoVGF1SVcxWFYtRUwxZndPbU9LdnA4Mk9sbm5VeUpnSm9SM3k4WlFVUTNzTUpUSTlOdXk0dnZ2N1hhUjQ?oc=5",
+      "headline": "Terry Newman: Carney plays his Trump card in year-end interview",
+      "evidenceSummary": "Yahoo News Canada report (29 Dec): Terry Newman: Carney plays his Trump card in year-end interview.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T19:48:44.000Z",
+      "reportedAt": "2026-12-29T19:48:44.000Z",
+      "verifiedAt": "2026-12-29T23:48:51.360Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T08:45:24.000Z",
       "reportedAt": "2026-12-29T08:45:24.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.828Z"
+      "verifiedAt": "2026-12-29T23:48:51.389Z"
     },
     {
       "id": "vip-ua",
@@ -458,17 +458,17 @@
       "locationMode": "verified_in_capital",
       "lat": 50.4443,
       "lon": 30.529,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Bankova Street (Presidential Office)).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Bankova Street (Presidential Office)).",
       "nextScheduledText": "Next: Reported schedule (29 December) — Zelensky Warns of Air Defense Delays Expected Ahead of Russian Barrage",
-      "sourceType": "Official",
-      "sourceName": "Офіційне інтернет-представництво Президента України",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRk4tSFBudUdIRHk4b0JiWW1hQnEtZTh1Q2p3QXM1S1RYbUw3VVZfV0stV2xrZC1wNzB5OEZ0VUNoT3BVWnlQNE1FV2gxSWJra0l2azR2d1VLcFg5Ums1OWZucDUtOXR6S2RpTWM3dW1yWWUxdmFZRWk2MnZaVDg2cndhQ3lnWncxcmNzYU00UF93WjZFNWJmQi1xaGNHeHMtc1laNnU2UQ?oc=5",
-      "headline": "Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
-      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (24 Dec): Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-24T13:28:00.000Z",
-      "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.853Z"
+      "sourceType": "News",
+      "sourceName": "Kyiv Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0wQ3VpMXNLcngzLVp2YkFnVlF4eXdGaUVHY3pvWVZDaHdhRmtQei1JbHBlLWdWQVB5bGptVVQtc3JIeTFZSlJnbFJpUQ?oc=5",
+      "headline": "‘Putin Will Lose This War’: Zelensky Reveals What Could Tip the Balance",
+      "evidenceSummary": "Kyiv Post report (29 Dec): ‘Putin Will Lose This War’: Zelensky Reveals What Could Tip the Balance.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T18:23:12.000Z",
+      "reportedAt": "2026-12-29T18:23:12.000Z",
+      "verifiedAt": "2026-12-29T23:48:51.392Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T12:01:17.000Z",
       "reportedAt": "2026-12-29T12:01:17.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.862Z"
+      "verifiedAt": "2026-12-29T23:48:51.459Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.907Z"
+      "verifiedAt": "2026-12-29T23:48:51.511Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-27T18:46:53.000Z",
       "reportedAt": "2026-12-27T18:46:53.000Z",
-      "verifiedAt": "2026-12-29T17:27:05.946Z"
+      "verifiedAt": "2026-12-29T23:48:51.554Z"
     },
     {
       "id": "vip-ir",
@@ -582,17 +582,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.6892,
       "lon": 51.389,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 27 December (base: Presidential Office).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: Presidential Office).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1FekhjT0FtOTJhbUhERkNGRnkycTNiSWg0U1VrMjlTOUduQVBWd2dRa1dxOHJsWURSdVpuREdXNG1xRkkt?oc=5",
-      "headline": "President Pezeshkian urges new ambassadors to prioritize economic and cultural diplomacy, unity",
-      "evidenceSummary": "ریاست جمهوری release (27 Dec): President Pezeshkian urges new ambassadors to prioritize economic and cultural diplomacy, unity.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5aYzJUNE9CaDR2WlZBanRXM2R0TU9QLWF6RWltcEF1M01Mdk1BWjZ2RFFZRDFqdnNMZEthd3pSN2F1cDNG?oc=5",
+      "headline": "President Pezeshkian congratulates Christians on Christmas, New Year 2027",
+      "evidenceSummary": "ریاست جمهوری release (29 Dec): President Pezeshkian congratulates Christians on Christmas, New Year 2027.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-27T06:12:23.000Z",
-      "reportedAt": "2026-12-27T06:12:23.000Z",
-      "verifiedAt": "2026-12-29T17:27:06.352Z"
+      "confirmedAt": "2026-12-29T15:20:27.000Z",
+      "reportedAt": "2026-12-29T15:20:27.000Z",
+      "verifiedAt": "2026-12-29T23:48:51.915Z"
     },
     {
       "id": "vip-tr",
@@ -620,10 +620,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeXlhUFV1QnhoQTRUXzB6dkhuMFhCSlpyS1RlUjVLS2FBanR5UzF6NVprTThoaXQ0TW5ocnlFZGRzTnFyYUdaYkxKWldzZm5kNDRzVXFncjdEcm14VTh4Vl82VGVRTDlKdm9zNHV1QU9MMldld3Z3UlhZYVh2ODZWSC0wTFdvcEVvQ0NZcGJn?oc=5",
       "headline": "Erdoğan warns against uncontrolled AI growth",
       "evidenceSummary": "Hürriyet Daily News report (29 Dec): Erdoğan warns against uncontrolled AI growth.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-29T10:04:09.000Z",
       "reportedAt": "2026-12-29T10:04:09.000Z",
-      "verifiedAt": "2026-12-29T17:27:06.532Z"
+      "verifiedAt": "2026-12-29T23:48:51.972Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:06.549Z",
-      "verifiedAt": "2026-12-29T17:27:06.549Z"
+      "reportedAt": "2026-12-29T23:48:52.015Z",
+      "verifiedAt": "2026-12-29T23:48:52.015Z"
     },
     {
       "id": "vip-mx",
@@ -683,9 +683,9 @@
       "headline": "Mexico's Sheinbaum backs Cuba, urges UN action after US strikes",
       "evidenceSummary": "USA Today report (29 Dec): Mexico's Sheinbaum backs Cuba, urges UN action after US strikes.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-29T15:04:00.000Z",
-      "reportedAt": "2026-12-29T15:04:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:06.577Z"
+      "confirmedAt": "2026-12-29T18:05:00.000Z",
+      "reportedAt": "2026-12-29T18:05:00.000Z",
+      "verifiedAt": "2026-12-29T23:48:52.027Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T17:14:02.000Z",
       "reportedAt": "2026-12-28T17:14:02.000Z",
-      "verifiedAt": "2026-12-29T17:27:06.601Z"
+      "verifiedAt": "2026-12-29T23:48:52.064Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:06.656Z",
-      "verifiedAt": "2026-12-29T17:27:06.656Z"
+      "reportedAt": "2026-12-29T23:48:52.132Z",
+      "verifiedAt": "2026-12-29T23:48:52.132Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:06.930Z",
-      "verifiedAt": "2026-12-29T17:27:06.930Z"
+      "reportedAt": "2026-12-29T23:48:52.469Z",
+      "verifiedAt": "2026-12-29T23:48:52.469Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:07.164Z",
-      "verifiedAt": "2026-12-29T17:27:07.164Z"
+      "reportedAt": "2026-12-29T23:48:52.488Z",
+      "verifiedAt": "2026-12-29T23:48:52.488Z"
     },
     {
       "id": "vip-ng",
@@ -834,13 +834,13 @@
       "nextScheduledText": "Next: Reported schedule (29 December) — Nigeria's Tinubu says election body must remain independent ahead of Jan 16 vote",
       "sourceType": "Official",
       "sourceName": "The State House, Abuja",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZkFqMmhRXy1qMjBfSzBLLUZwRzB2NTRPLXZfWDY5N19VSlJCRUVBX2ZOXzVteUMyVnhkbnRsdlFWWm0xMjRPelVQc1BKSDIzZ0swbWREaTlzMGF6Z0szMDBiQmsxN05yNU12YzRRODN3NXV5ODhtT0NteVZKQkg0NmQ4b3NYdmJ0amd3T2FWZkdCUnk2UUNEcQ?oc=5",
-      "headline": "STATEMENT BY PRESIDENT BOLA TINUBU ON THE OWERRI AIRCRAFT ACCIDENT",
-      "evidenceSummary": "The State House, Abuja release (29 Dec): STATEMENT BY PRESIDENT BOLA TINUBU ON THE OWERRI AIRCRAFT ACCIDENT.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWGNQWEhsOHZ4dnhZVlpnZndGbmN0QncwVFM5Q2JVUTE2T3JpTm15Q2lSNUpfS1lDSzhyT09GMHNXZkxMSmtGaElJNk9BMkxDUml5TUFQVko3TkhlZDdmR2dBUFgtNEJjVXpyazNuOTZjYTJnb1BObVBGdS1EVWc1MlZYdVFNS1Y4R1otb29rZ2hHVUdGejVadTRFRXgtS0QwNVkyNDFKYkI4N0QwaDlYNmpB?oc=5",
+      "headline": "PRESIDENT TINUBU CONDEMNS BANDIT ATTACK IN BUKKUYUM, CONDOLES WITH FAMILIES OF VICTIMS",
+      "evidenceSummary": "The State House, Abuja release (29 Dec): PRESIDENT TINUBU CONDEMNS BANDIT ATTACK IN BUKKUYUM, CONDOLES WITH FAMILIES OF VICTIMS.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T13:17:27.000Z",
-      "reportedAt": "2026-12-29T13:17:27.000Z",
-      "verifiedAt": "2026-12-29T17:27:07.173Z"
+      "confirmedAt": "2026-12-29T21:24:29.000Z",
+      "reportedAt": "2026-12-29T21:24:29.000Z",
+      "verifiedAt": "2026-12-29T23:48:52.597Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T12:47:00.000Z",
       "reportedAt": "2026-12-29T12:47:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:07.261Z"
+      "verifiedAt": "2026-12-29T23:48:52.600Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:07.330Z",
-      "verifiedAt": "2026-12-29T17:27:07.330Z"
+      "reportedAt": "2026-12-29T23:48:52.659Z",
+      "verifiedAt": "2026-12-29T23:48:52.659Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:07.377Z",
-      "verifiedAt": "2026-12-29T17:27:07.377Z"
+      "reportedAt": "2026-12-29T23:48:52.666Z",
+      "verifiedAt": "2026-12-29T23:48:52.666Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T16:24:43.000Z",
       "reportedAt": "2026-12-24T16:24:43.000Z",
-      "verifiedAt": "2026-12-29T17:27:07.710Z"
+      "verifiedAt": "2026-12-29T23:48:53.070Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T12:29:00.000Z",
       "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2026-12-29T17:27:07.727Z"
+      "verifiedAt": "2026-12-29T23:48:53.071Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:07.764Z",
-      "verifiedAt": "2026-12-29T17:27:07.764Z"
+      "reportedAt": "2026-12-29T23:48:53.136Z",
+      "verifiedAt": "2026-12-29T23:48:53.136Z"
     },
     {
       "id": "vip-my",
@@ -1057,7 +1057,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T12:56:33.000Z",
       "reportedAt": "2026-12-29T12:56:33.000Z",
-      "verifiedAt": "2026-12-29T17:27:07.863Z"
+      "verifiedAt": "2026-12-29T23:48:53.164Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T02:26:50.000Z",
       "reportedAt": "2026-12-29T02:26:50.000Z",
-      "verifiedAt": "2026-12-29T17:27:07.931Z"
+      "verifiedAt": "2026-12-29T23:48:53.170Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:07.981Z",
-      "verifiedAt": "2026-12-29T17:27:07.981Z"
+      "reportedAt": "2026-12-29T23:48:53.191Z",
+      "verifiedAt": "2026-12-29T23:48:53.191Z"
     },
     {
       "id": "vip-th",
@@ -1149,8 +1149,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:08.184Z",
-      "verifiedAt": "2026-12-29T17:27:08.184Z"
+      "reportedAt": "2026-12-29T23:48:53.471Z",
+      "verifiedAt": "2026-12-29T23:48:53.471Z"
     },
     {
       "id": "vip-pk",
@@ -1172,7 +1172,7 @@
       "lat": 33.6844,
       "lon": 73.0479,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Prime Minister’s Office).",
-      "nextScheduledText": "Next: Reported schedule (22 December) — Shehbaz Sharif admits India's economy raced ahead of Pakistan's, says ‘no one to blame’ | World News",
+      "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "NDTV",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOGpFdXBNeHRHbjhMNjdra2RlZ2dLT29MSllZaGFhWGN2RlNvMnhFcWZNdkQzNUNTbExvT3hJa1gtei1fLXNDalFERjk0WF9aS1Vza2o2bGlIeURuYkJQdTQzOE9sWnVDeC1JVGZlRkptUkNZNzQ2V2FqUlpSY0hRaGtCY29nWVVMR2VQLVlteDgtMzBmeTNMX09iYUxYQUxOczlfWFk1Vm5kdDBleXRXVUt2LVR6SFBy?oc=5",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-29T17:27:08.254Z"
+      "verifiedAt": "2026-12-29T23:48:53.521Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T17:27:08.274Z",
-      "verifiedAt": "2026-12-29T17:27:08.274Z"
+      "reportedAt": "2026-12-29T23:48:53.574Z",
+      "verifiedAt": "2026-12-29T23:48:53.574Z"
     }
   ]
 }
