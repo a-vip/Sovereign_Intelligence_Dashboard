@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-29T08:30:06.715Z",
+  "updatedAt": "2026-12-29T17:27:11.391Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 13,
+  "confirmedCount": 14,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -27,14 +27,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: OpenAI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVllLRDR5Q05ualFESFI2QmZUa3VEQ0xDTUs5cEZEcEhjT0NXdDVpV1FIdmtpSFc1SUdvSEdpNGUzX09HdTY1QWdXY2UzTDVaaFVzVHd4TW5KRFQwZ0NvclJnU09ENEp3WnlwRFNDQURJc2trbkVjXzY3VUxrSHdRTlFsWnNYWENsRC11RDhZU2QxeWVCS1p0T29OeHRrdzRfcTBPOXljbklPYTJmUFIw?oc=5",
-      "headline": "Sam Altman says AI models ‘are now smarter than people’ and calls for ‘clear direction’ from the federal government",
-      "evidenceSummary": "Business Insider report (24 Dec): Sam Altman says AI models ‘are now smarter than people’ and calls for ‘clear direction’ from the federal government.",
+      "sourceName": "MarketWatch",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VUeGFHVE5FVG9HVUlYTkVoMjQydlctUG9VcVltQnFvZUpOQ2R5NlYxM3dQQUdMYlZyc1pUN096bi0zZG9uT1lqSzd4VmQ3MTdxSzdFSHMwRXJ1MkNtUnp5TmhIbTRXcEZuVFZLZ1VEeVdEb29QUjk4NjRESTdfN0tjcGJqamxmSFdfMjJfa3pyazJxbWQycHZKdW9NcEdtX1lrdk5WWVN0QmpHc2Zrb2k5V0pnbUJnNy1XdUdvM2xSajVZMHQzWXVR?oc=5",
+      "headline": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
+      "evidenceSummary": "MarketWatch report (24 Dec): AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-24T16:06:00.000Z",
-      "reportedAt": "2026-12-24T16:06:00.000Z",
-      "verifiedAt": "2026-12-29T08:30:04.630Z"
+      "confirmedAt": "2026-12-24T13:05:00.000Z",
+      "reportedAt": "2026-12-24T13:05:00.000Z",
+      "verifiedAt": "2026-12-29T17:27:08.922Z"
     },
     {
       "id": "tech-amodei",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7905,
       "lon": -122.4005,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Anthropic HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "NDTV Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQRzg3X0p4aGhsT2JtemxUMlFJcXJ5QkNWdXcxRjk2VjN3bkd4OGpwVzJZUUZTTFNET3BEN3lPNHZsQUU5Yi1PMTl3clpKOThIeFY0LV92N1V0YlBVUFNXa2xYaUVYb3hXTlk5dHJpc3hUQXpPTzhHdG5Wb2Fna3dCSnljdWpTZmh5TUxOWnR5Zm14UUJLRWtpZk9odnZ3NTRuWFpWZi1peS1nRExlaEhiT0FOZzRwd0Y2dFVjTjFrSDEyTk9VN3QwZkNEMUYzQWM3MEYtYjRfV3Nwa2FWRkpWcVB6WnE1b25OeVAtN054QmVmM0NSYndv?oc=5",
-      "headline": "xQc Fires Back At Anthropic CEO Dario Amodei After His Comments On People Who Verbally Abuse Claude AI Spark Debate",
-      "evidenceSummary": "NDTV Sports report (28 Dec): xQc Fires Back At Anthropic CEO Dario Amodei After His Comments On People Who Verbally Abuse Claude AI Spark Debate.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYkVGTmJadWN5V3JZM2xZV1lLR2dlZWJJSlRhMmJNMGZSci1ySmFCWmx3UGI3cURYUlNQdTdOMGs3R2luWExBVmpOVXV2SnN2WVRKVnk5d0ltMEctUEFhSEdXSEFHM3BDSlVkc1djNS1qMUxyd0F4aTB1UlFqR2g0MVhSejgwVjlwX3BxOTVnTURSMzA?oc=5",
+      "headline": "Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei",
+      "evidenceSummary": "Yahoo Finance report (29 Dec): Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-28T11:07:34.000Z",
-      "reportedAt": "2026-12-28T11:07:34.000Z",
-      "verifiedAt": "2026-12-29T08:30:04.630Z"
+      "confirmedAt": "2026-12-29T04:30:00.000Z",
+      "reportedAt": "2026-12-29T04:30:00.000Z",
+      "verifiedAt": "2026-12-29T17:27:08.923Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T15:48:03.000Z",
       "reportedAt": "2026-12-24T15:48:03.000Z",
-      "verifiedAt": "2026-12-29T08:30:04.630Z"
+      "verifiedAt": "2026-12-29T17:27:08.923Z"
     },
     {
       "id": "tech-musk",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 27 December (base: Gigafactory Texas).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeWtDSXlBR29sRVYxVUJGUS1WOTQ5RUh3aFd2eFc1dGxBc1hQT1k0b2pKSGNiUkN6VWc4aHNGUjhKanlYdEJRQXBlVGpoWEdNQnVKRkZUbTh2MTBkYVdMc21OUEd0ZVREYlZKMllKRGZDQmpLcUFVTEZUUE1iajZxMk9KREU?oc=5",
-      "headline": "Elon Musk says SpaceX will donate more shares to Trump Accounts 'as soon as possible'",
-      "evidenceSummary": "Business Insider report (27 Dec): Elon Musk says SpaceX will donate more shares to Trump Accounts 'as soon as possible'.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdHB3eV9DcVpZYjF5N2dGZjhsbG5qSW94cm9UN0RHTF9Qa2hBT0ZrODgxaWIxMlR0Tm5hU0V1RFFObG5vYXQ4dnZ5TklYZjNOU093UkdfX0xNeUh2cTBMVzBuWm4zbTJhM3lZSS1uMC1xZmxsM3VDMWFndFhfUTRXVVFoak1PTzZEYWRocVhR?oc=5",
+      "headline": "Marc Benioff says he got an AI agent to purge his X feed and keep following just one person — Elon Musk",
+      "evidenceSummary": "Business Insider report (29 Dec): Marc Benioff says he got an AI agent to purge his X feed and keep following just one person — Elon Musk.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-27T17:51:00.000Z",
-      "reportedAt": "2026-12-27T17:51:00.000Z",
-      "verifiedAt": "2026-12-29T08:30:04.631Z"
+      "confirmedAt": "2026-12-29T11:14:00.000Z",
+      "reportedAt": "2026-12-29T11:14:00.000Z",
+      "verifiedAt": "2026-12-29T17:27:08.923Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:04.631Z",
-      "verifiedAt": "2026-12-29T08:30:04.631Z"
+      "reportedAt": "2026-12-29T17:27:08.923Z",
+      "verifiedAt": "2026-12-29T17:27:08.923Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T01:02:29.000Z",
       "reportedAt": "2026-12-26T01:02:29.000Z",
-      "verifiedAt": "2026-12-29T08:30:04.632Z"
+      "verifiedAt": "2026-12-29T17:27:08.923Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T16:11:00.000Z",
       "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2026-12-29T08:30:05.018Z"
+      "verifiedAt": "2026-12-29T17:27:09.288Z"
     },
     {
       "id": "tech-zuck",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Meta Menlo Park Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Sports",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSzdIUHdYUHJTdkNqZHBRVVhLNG5DV1RQWlZZZUdqVWZfbDFJS014TnFXVTQyM2lGOGxVVy1sbHdPV0JMZzlpblVDSnlCbVhPQ285SzdKVWRKRDRFYXlCOFQwakFiREtSMTJHeG9uUEVYWlRfVUFNSGEyMkdHQXB5dzN2MjdDcWM?oc=5",
-      "headline": "Elon Musk wanted a cage fight with Mark Zuckerberg, but Joe Rogan says he was 'delusional' to think he could win",
-      "evidenceSummary": "Yahoo Sports report (23 Dec): Elon Musk wanted a cage fight with Mark Zuckerberg, but Joe Rogan says he was 'delusional' to think he could win.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-23T18:00:00.000Z",
-      "reportedAt": "2026-12-23T18:00:00.000Z",
-      "verifiedAt": "2026-12-29T08:30:05.056Z"
+      "sourceName": "Forbes",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYjJhV0tnTTg3SVBIX2czVjFTRS1YZjJwYk9CLU9TTl8zSGdLcDE4eFFtY0FzRHh5M0IwWEpuY0pKUEhUOEpqQzA5UXBBSWJ0b3dCemJrVTVuVTRJOXpDMEtjbC1jbDhSNmNpYTcyNVljTkRENWEzUmFvVzlfYkpKNm5ScFROaUVpeTNNd2R0TUpwZ1pKUmk2NlJpU3ZlRTVKdlVMZUFIMmhyVlo4andITzFYNUxUNlBSSjN5M0plQ25EVG4tZVlCbFRRYWtOandHOFprQk1BVHJ6WEZtVXdERU95U3ZfQQ?oc=5",
+      "headline": "Google Discloses New AI Hack As Big Tech Execs—Including Musk, Zuckerberg—Will Testify To Congress",
+      "evidenceSummary": "Forbes report (29 Dec): Google Discloses New AI Hack As Big Tech Execs—Including Musk, Zuckerberg—Will Testify To Congress.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T16:23:08.000Z",
+      "reportedAt": "2026-12-29T16:23:08.000Z",
+      "verifiedAt": "2026-12-29T17:27:09.397Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:05.157Z",
-      "verifiedAt": "2026-12-29T08:30:05.157Z"
+      "reportedAt": "2026-12-29T17:27:09.507Z",
+      "verifiedAt": "2026-12-29T17:27:09.507Z"
     },
     {
       "id": "tech-bezos",
@@ -299,21 +299,21 @@
       "cityCountry": "Miami, Florida, USA",
       "displayLocation": "Blue Origin / Miami HQ, Miami, Florida, USA",
       "locationName": "Blue Origin / Miami HQ, Miami, Florida, USA",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 25.7907,
       "lon": -80.13,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Blue Origin / Miami HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "aboutamazon.com",
-      "sourceUrl": "https://www.aboutamazon.com/news",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:05.181Z",
-      "verifiedAt": "2026-12-29T08:30:05.181Z"
+      "sourceType": "News",
+      "sourceName": "Fortune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ1UwQmxCYjlxN2wwa2FUQU5KVUpNVXItME1kWkJVNFZhZzNGMWw2cU1CNDZIWWZuRG82aXRQLXpMMThCWmZ4MXdMR0hLeGpYS0RfQUF3TmlXNS1WcEpHOThFbWR3QnNfX2g1NEhpT3BwS3Z1eHl6R21zZzlUX0JnbHFaRjU1MldWTTBUNk9Qam1NSVdERkgxU2ltbC1YaldWdXNGTg?oc=5",
+      "headline": "Jeff Bezos is worth $382 billion, but his Amazon salary was just $80,000 a year. He says taking any more would have felt 'icky'",
+      "evidenceSummary": "Fortune report (29 Dec): Jeff Bezos is worth $382 billion, but his Amazon salary was just $80,000 a year. He says taking any more would have felt 'icky'.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T12:57:00.000Z",
+      "reportedAt": "2026-12-29T12:57:00.000Z",
+      "verifiedAt": "2026-12-29T17:27:09.516Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:05.188Z",
-      "verifiedAt": "2026-12-29T08:30:05.188Z"
+      "reportedAt": "2026-12-29T17:27:09.586Z",
+      "verifiedAt": "2026-12-29T17:27:09.586Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T07:08:00.000Z",
       "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-29T08:30:05.196Z"
+      "verifiedAt": "2026-12-29T17:27:09.614Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-29T08:30:05.608Z"
+      "verifiedAt": "2026-12-29T17:27:09.791Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:05.669Z",
-      "verifiedAt": "2026-12-29T08:30:05.669Z"
+      "reportedAt": "2026-12-29T17:27:10.042Z",
+      "verifiedAt": "2026-12-29T17:27:10.042Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2026-12-29T08:30:05.673Z"
+      "verifiedAt": "2026-12-29T17:27:10.075Z"
     },
     {
       "id": "tech-liang",
@@ -498,8 +498,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:05.702Z",
-      "verifiedAt": "2026-12-29T08:30:05.702Z"
+      "reportedAt": "2026-12-29T17:27:10.118Z",
+      "verifiedAt": "2026-12-29T17:27:10.118Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:05.726Z",
-      "verifiedAt": "2026-12-29T08:30:05.726Z"
+      "reportedAt": "2026-12-29T17:27:10.182Z",
+      "verifiedAt": "2026-12-29T17:27:10.182Z"
     },
     {
       "id": "tech-robinli",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.0569,
       "lon": 116.3075,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: Baidu Campus).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: Baidu Campus).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNOUVqZnVkNDhMT3g3Vy13RlkyeFY1MmxHbndsZzlrVGNNd0ZhdDlIS3p2YjZYRnhwZnN4VFpabnZJSjJQdzJnbVpSQlJTQ2xWRjZkbzVmUlpsV0hvbjdXZzJGZmdyTjZvOGZWaDdRem5UbGlmeVZVTkxrSTNDV01BNWhnQXpwazNySExpVGN4cW1KbXRBRkdJbFdEMmtjbEd3QXdXRkpNZk1UbUkwWF9VMVBWMmRmUGthSU4zQmlFbzliNmdmRDB3aEREM0w0MGswRHNlM1VXZXBWemkyUDJwWXBoLUdYdnVvSDNOTw?oc=5",
-      "headline": "Watercolor Li River: An Exhibition of Guangxi Watercolor Sketching Works on the Li River_Baiduwiki",
-      "evidenceSummary": "百度百科 release (28 Dec): Watercolor Li River: An Exhibition of Guangxi Watercolor Sketching Works on the Li River_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5IclNYc0pXNjFGcUFEZHM0SHBZZmpsS3dxbmpFbmltU0lveUtCMGYwZk9HMWZzcXM1Rnc1RDZxa2R6WGRYV2RRbG5rUnpXWXl3RFNUTzBDLTJ5dE45YzAxSA?oc=5",
+      "headline": "Li Zirong（Founder and Chief Executive Officer of Orange Recruitment Technology）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (29 Dec): Li Zirong（Founder and Chief Executive Officer of Orange Recruitment Technology）_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-28T07:50:19.000Z",
-      "reportedAt": "2026-12-28T07:50:19.000Z",
-      "verifiedAt": "2026-12-29T08:30:05.732Z"
+      "confirmedAt": "2026-12-29T07:23:42.000Z",
+      "reportedAt": "2026-12-29T07:23:42.000Z",
+      "verifiedAt": "2026-12-29T17:27:10.266Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:06.021Z",
-      "verifiedAt": "2026-12-29T08:30:06.021Z"
+      "reportedAt": "2026-12-29T17:27:10.335Z",
+      "verifiedAt": "2026-12-29T17:27:10.335Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:06.099Z",
-      "verifiedAt": "2026-12-29T08:30:06.099Z"
+      "reportedAt": "2026-12-29T17:27:10.539Z",
+      "verifiedAt": "2026-12-29T17:27:10.539Z"
     },
     {
       "id": "tech-fouquet",
@@ -647,14 +647,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdk9zMjFKbEwtRUtNOURhS082VVE4X2xJbzM0eFVUOVVNSjBWQkltMkxsMEF1Q1h2bWpWVThaUUhLZ3ZHX2MyOGtTVHZVNC1uSGZ3M2ctNlRGU0hLbmRObi1UM2hnVDZWbWZMZmIzRXRtVDdTNWxXYktGZk02aTJuREZucHF1ejd2TThmSFlGQTZOVlFNaTJZSHpJbFZVUzJXMHN6Q3p4V0ZKWEU?oc=5",
-      "headline": "Watch Chip Curbs Halt Year-End Rally, ASML Warns on Shortage Risk",
-      "evidenceSummary": "Bloomberg.com report (24 Dec): Watch Chip Curbs Halt Year-End Rally, ASML Warns on Shortage Risk.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdEdvUVlFYURIS3pXdV9DaVFEMTlOdktFODZPbEluTGhCR2dLUnRLTUlrSWU1aU1za0s1am91SmdmcHFQMElEcUltaGxLMVBhU0dpQVRnVkQtaDZBZldRNHdfblBxZnFFbC1ycU02djY2OGxzSnZad0xBYXVndTV2WVVFU0FTN3FNY3plc1BOU0tocHc5VThrNV9Vby1FeDZ1?oc=5",
+      "headline": "ASML Holding (NasdaqGS:ASML) After Congress Passed China AI Chip Export Curbs",
+      "evidenceSummary": "Yahoo Finance report (24 Dec): ASML Holding (NasdaqGS:ASML) After Congress Passed China AI Chip Export Curbs.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-24T13:25:00.000Z",
-      "reportedAt": "2026-12-24T13:25:00.000Z",
-      "verifiedAt": "2026-12-29T08:30:06.122Z"
+      "confirmedAt": "2026-12-24T10:09:48.000Z",
+      "reportedAt": "2026-12-24T10:09:48.000Z",
+      "verifiedAt": "2026-12-29T17:27:10.583Z"
     },
     {
       "id": "tech-son",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-23T13:10:43.000Z",
       "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-29T08:30:06.156Z"
+      "verifiedAt": "2026-12-29T17:27:10.670Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:06.181Z",
-      "verifiedAt": "2026-12-29T08:30:06.181Z"
+      "reportedAt": "2026-12-29T17:27:10.696Z",
+      "verifiedAt": "2026-12-29T17:27:10.696Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:06.184Z",
-      "verifiedAt": "2026-12-29T08:30:06.184Z"
+      "reportedAt": "2026-12-29T17:27:10.705Z",
+      "verifiedAt": "2026-12-29T17:27:10.705Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T08:30:06.341Z",
-      "verifiedAt": "2026-12-29T08:30:06.341Z"
+      "reportedAt": "2026-12-29T17:27:10.829Z",
+      "verifiedAt": "2026-12-29T17:27:10.829Z"
     }
   ]
 }
