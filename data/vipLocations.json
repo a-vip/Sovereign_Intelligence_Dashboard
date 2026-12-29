@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-29T00:43:25.731Z",
+  "updatedAt": "2026-12-29T08:30:06.715Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 24,
-  "verifiedTravelCount": 1,
+  "confirmedCount": 25,
+  "verifiedTravelCount": 2,
   "items": [
     {
       "id": "vip-us",
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T17:19:17.000Z",
       "reportedAt": "2026-12-28T17:19:17.000Z",
-      "verifiedAt": "2026-12-29T00:43:19.747Z"
+      "verifiedAt": "2026-12-29T08:30:00.535Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-29T00:43:19.782Z"
+      "verifiedAt": "2026-12-29T08:30:00.592Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-29T00:43:19.784Z"
+      "verifiedAt": "2026-12-29T08:30:00.594Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T17:45:18.000Z",
       "reportedAt": "2026-12-25T17:45:18.000Z",
-      "verifiedAt": "2026-12-29T00:43:19.787Z"
+      "verifiedAt": "2026-12-29T08:30:00.599Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:19.788Z"
+      "verifiedAt": "2026-12-29T08:30:00.601Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:19.789Z",
-      "verifiedAt": "2026-12-29T00:43:19.789Z"
+      "reportedAt": "2026-12-29T08:30:00.603Z",
+      "verifiedAt": "2026-12-29T08:30:00.603Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T12:00:00.000Z",
       "reportedAt": "2026-12-28T12:00:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:20.449Z"
+      "verifiedAt": "2026-12-29T08:30:01.259Z"
     },
     {
       "id": "vip-ru",
@@ -242,7 +242,7 @@
       "lat": 48.1486,
       "lon": 17.1077,
       "lastSeenText": "Last seen in talks in Bratislava, Slovakia on 28 December; city-level location (event time unspecified).",
-      "nextScheduledText": "Next: Reported schedule (27 December) — Slovak PM Fico heads to Moscow for talks with Putin, opposition leader says",
+      "nextScheduledText": "Next: Reported schedule (29 December) — Putin meets Slovak PM ahead of EU ban on Russian gas",
       "sourceType": "News",
       "sourceName": "Reuters",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdHl5djVkeGpkSG44ZjA5aE5pTDNEczBYd3ZORk1LZm1wZlppZy1OS090VUh1YmtPMmhNaXpvSEwyV0RzOU5VUXR0b2J3bldzejEzeENmUXc4ajJzclpYV200d01ocXdFYTdsa3BSWHFQQVJJa3ozTXFaLTFjWXlxTGpuM1J5a0pQOUJab2tXS2lxY1gzdGVlSGk2Rk9rRnJfcG5qNnNtVmFfdU9nalNYdmhfVnFrQXRK?oc=5",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T17:11:21.000Z",
       "reportedAt": "2026-12-28T17:11:21.000Z",
-      "verifiedAt": "2026-12-29T00:43:20.474Z"
+      "verifiedAt": "2026-12-29T08:30:01.292Z"
     },
     {
       "id": "vip-cn",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:20.482Z",
-      "verifiedAt": "2026-12-29T00:43:20.482Z"
+      "reportedAt": "2026-12-29T08:30:01.296Z",
+      "verifiedAt": "2026-12-29T08:30:01.296Z"
     },
     {
       "id": "vip-in",
@@ -304,7 +304,7 @@
       "lat": 28.6143,
       "lon": 77.1994,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: 7, Lok Kalyan Marg).",
-      "nextScheduledText": "Next: Reported schedule (25 December) — Practice Positive Politics: PM Modi To BJP Workers Ahead Of Polls Season",
+      "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Press Information Bureau",
       "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9fX3F1dno3amhZSEpvQS1uODBRLU56T01KWDlWWU5rdnJFcTNkYUdNeDRpN0pVMURWc1dnY3lBM1JPa3M2azg4TzJwcDNEamFDYmYyT1A3SXN4MGpla2JiX2tUdHJxd0VwYXdKZVloU2U?oc=5",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T11:12:00.000Z",
       "reportedAt": "2026-12-28T11:12:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:20.489Z"
+      "verifiedAt": "2026-12-29T08:30:01.303Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:01:00.000Z",
       "reportedAt": "2026-12-28T14:01:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:20.495Z"
+      "verifiedAt": "2026-12-29T08:30:01.312Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:20.501Z",
-      "verifiedAt": "2026-12-29T00:43:20.501Z"
+      "reportedAt": "2026-12-29T08:30:01.383Z",
+      "verifiedAt": "2026-12-29T08:30:01.383Z"
     },
     {
       "id": "vip-ca",
@@ -396,17 +396,17 @@
       "locationMode": "verified_in_capital",
       "lat": 45.4236,
       "lon": -75.7009,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Office of the Prime Minister).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Office of the Prime Minister).",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "Prime Minister of Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeVlzR3dRaHJaXzNQUExtbnNaSUZ4cUFWd2NqYWt1NjNlNHFrcmZ2czdtcnZpcDQ2QmVpczBIY2JuWGJGSnhrQU1BdDY5MGQ4YmJmZ0Z1Z282cnB3OXhOTV9WT3BvT0JHeUk1RnNGV2hkbFBMNk1qUWpJdEdfa3RydDNLNWRyTURIeVE?oc=5",
-      "headline": "Prime Minister Carney's message on Christmas",
-      "evidenceSummary": "Prime Minister of Canada release (24 Dec): Prime Minister Carney's message on Christmas.",
+      "sourceType": "News",
+      "sourceName": "Yahoo! Finance Canada",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZVRuYl9sUmRTc2dEcHhVMkNkbkVqRkFNWTFiY21NZ3AyclRtWVFIMGJZck9FdXJIZHBRNWRuY2pfbGJTOVBtX3JFQWVUQWVXM2pzbG5kUUhzMHV0bUU4bUVzblE2UUtyZkVRSGUzOE5iT1dfU0M5dUNrLUU3Y08yVQ?oc=5",
+      "headline": "Carney says Canada-U.S. trade deal is 'almost there' as Trump's 50% auto tariff threatens 27,000 Canadian jobs",
+      "evidenceSummary": "Yahoo! Finance Canada report (22 Dec): Carney says Canada-U.S. trade deal is 'almost there' as Trump's 50% auto tariff threatens 27,000 Canadian jobs.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-24T17:40:00.000Z",
-      "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.017Z"
+      "confirmedAt": "2026-12-22T11:30:00.000Z",
+      "reportedAt": "2026-12-22T11:30:00.000Z",
+      "verifiedAt": "2026-12-29T08:30:01.800Z"
     },
     {
       "id": "vip-au",
@@ -430,14 +430,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Parliament House).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNc2RJWmsxOFBqSXpRaXpaakQxNlk5cTVFVU5mUnExYnpfbDhZUFZ2MjN1UVVBTFVZazRpQld0NWZaLUNULVM1ajlGcjlKSGVhUFl6WjMtOEpnVWhTOXpnYU5jOWx0TDhQSG4yekdMYXV4OW1NRkpKbGlORlJ3LWFxZ2l2aW0yMEFnSWFxNzg3bw?oc=5",
-      "headline": "Australia does not support US strikes on Cuba, PM Albanese says",
-      "evidenceSummary": "Yahoo report (29 Dec): Australia does not support US strikes on Cuba, PM Albanese says.",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeXNMNFhlUU8yMldGRlp4NzV3RFJ6dWJKV2tyUDBEbEhWMmpMYUt1Wm9GUEFoNC05NkhRUkNLbm5hSUxLa3RaQlh0ZVdObTA0WkxpQ1RlNGlicjJZcXp4S250cnNvYjl3MjVEcXM0XzNzT20zY2ZIOWxDOUFZWnBIUnhZMGl6SDlFSS1mU1hvTU05bVVPblpBVGhlRmxaMWV4RnM0VmsxUzd1ZFJQSURYTXJjSVg2UFJBVzREV09hSVlwd2h3?oc=5",
+      "headline": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
+      "evidenceSummary": "The Guardian report (29 Dec): Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T00:04:00.000Z",
-      "reportedAt": "2026-12-29T00:04:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.027Z"
+      "confirmedAt": "2026-12-29T01:48:00.000Z",
+      "reportedAt": "2026-12-29T01:48:00.000Z",
+      "verifiedAt": "2026-12-29T08:30:01.821Z"
     },
     {
       "id": "vip-ua",
@@ -459,7 +459,7 @@
       "lat": 50.4443,
       "lon": 30.529,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Bankova Street (Presidential Office)).",
-      "nextScheduledText": "Next: Reported schedule (26 December) — Russia preparing 'massive' strikes on Ukraine ahead of New Year's ceasefire, Zelensky says",
+      "nextScheduledText": "Next: Reported schedule (29 December) — Zelensky Warns of Air Defense Delays Expected Ahead of Russian Barrage",
       "sourceType": "Official",
       "sourceName": "Офіційне інтернет-представництво Президента України",
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRk4tSFBudUdIRHk4b0JiWW1hQnEtZTh1Q2p3QXM1S1RYbUw3VVZfV0stV2xrZC1wNzB5OEZ0VUNoT3BVWnlQNE1FV2gxSWJra0l2azR2d1VLcFg5Ums1OWZucDUtOXR6S2RpTWM3dW1yWWUxdmFZRWk2MnZaVDg2cndhQ3lnWncxcmNzYU00UF93WjZFNWJmQi1xaGNHeHMtc1laNnU2UQ?oc=5",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.038Z"
+      "verifiedAt": "2026-12-29T08:30:01.906Z"
     },
     {
       "id": "vip-il",
@@ -481,25 +481,25 @@
       "country": "Israel",
       "countryCode": "il",
       "seatVenue": "Prime Minister’s Office",
-      "venueName": "Prime Minister’s Office",
-      "cityCountry": "Jerusalem, Israel",
-      "displayLocation": "Prime Minister’s Office, Jerusalem, Israel",
-      "locationName": "Prime Minister’s Office, Jerusalem, Israel",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
-      "lat": 31.7784,
-      "lon": 35.2034,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: Prime Minister’s Office).",
-      "nextScheduledText": "Next: Reported schedule (22 December) — Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first face-to-face talks",
-      "sourceType": "Official",
-      "sourceName": "GOV.IL",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBLZzFqaFJ4OVJRRGg1R0dHQ2RUMl9KS3dqa1lkNTZCYWY0TU45alcybXoxc0hZODdlQVk3UXZ4Z01QS29EaUotT3RkTHFkMkc1dE0xRnhvUkI0ak1vcFE?oc=5",
-      "headline": "Joint Statement by Prime Minister Eisenkot and Defense Minister Avigdor Liberman",
-      "evidenceSummary": "GOV.IL release (28 Dec): Joint Statement by Prime Minister Eisenkot and Defense Minister Avigdor Liberman.",
+      "venueName": "Davos Congress Centre",
+      "cityCountry": "Davos, Switzerland",
+      "displayLocation": "Davos Congress Centre",
+      "locationName": "Davos Congress Centre",
+      "locationPrecision": "venue",
+      "locationMode": "verified_travel",
+      "lat": 46.8027,
+      "lon": 9.836,
+      "lastSeenText": "Last seen at Davos Congress Centre on 29 December; event time unspecified.",
+      "nextScheduledText": "Next: Reported schedule (29 December) — PM Eisenkot Speaks with Japanese PM Sanae Takaichi and invites her to visit Israel to mark 75 years of diplomatic relations",
+      "sourceType": "News",
+      "sourceName": "The Times of Israel",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQYzFkdWFyVHVXTm1vT2tqeXk3M3FwVW9qOVp3d2Y1YkxScHU5RUpTZ1BVS1MxQXRaQnRjN2dFeHNCbFBrOHBQLXFxT3JNYnFhZ2dkeGxQZmppWGxWbWtZOGJlWk52OEhvQ0dMSzhwdUs5ZjVxbm9mcVVqT3llZzRSNkc3d1BSdUdLeF9hQ09heURpQVFoQ1hKWmJMWnVtSFJvMHZSbA?oc=5",
+      "headline": "Eisenkot to skip Davos forum to ‘deal with domestic front’",
+      "evidenceSummary": "The Times of Israel report (29 Dec): Eisenkot to skip Davos forum to ‘deal with domestic front’.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-28T10:02:42.000Z",
-      "reportedAt": "2026-12-28T10:02:42.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.048Z"
+      "confirmedAt": "2026-12-29T07:05:44.000Z",
+      "reportedAt": "2026-12-29T07:05:44.000Z",
+      "verifiedAt": "2026-12-29T08:30:01.958Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.095Z"
+      "verifiedAt": "2026-12-29T08:30:01.965Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-27T18:46:53.000Z",
       "reportedAt": "2026-12-27T18:46:53.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.136Z"
+      "verifiedAt": "2026-12-29T08:30:02.007Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-27T06:12:23.000Z",
       "reportedAt": "2026-12-27T06:12:23.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.587Z"
+      "verifiedAt": "2026-12-29T08:30:02.338Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T09:06:01.000Z",
       "reportedAt": "2026-12-28T09:06:01.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.659Z"
+      "verifiedAt": "2026-12-29T08:30:02.439Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:21.672Z",
-      "verifiedAt": "2026-12-29T00:43:21.672Z"
+      "reportedAt": "2026-12-29T08:30:02.539Z",
+      "verifiedAt": "2026-12-29T08:30:02.539Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.718Z"
+      "verifiedAt": "2026-12-29T08:30:02.557Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T12:38:00.000Z",
       "reportedAt": "2026-12-24T12:38:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:21.818Z"
+      "verifiedAt": "2026-12-29T08:30:02.562Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:21.827Z",
-      "verifiedAt": "2026-12-29T00:43:21.827Z"
+      "reportedAt": "2026-12-29T08:30:02.646Z",
+      "verifiedAt": "2026-12-29T08:30:02.646Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.108Z",
-      "verifiedAt": "2026-12-29T00:43:22.108Z"
+      "reportedAt": "2026-12-29T08:30:02.930Z",
+      "verifiedAt": "2026-12-29T08:30:02.930Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.197Z",
-      "verifiedAt": "2026-12-29T00:43:22.197Z"
+      "reportedAt": "2026-12-29T08:30:02.997Z",
+      "verifiedAt": "2026-12-29T08:30:02.997Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T15:26:23.000Z",
       "reportedAt": "2026-12-28T15:26:23.000Z",
-      "verifiedAt": "2026-12-29T00:43:22.268Z"
+      "verifiedAt": "2026-12-29T08:30:03.069Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:54:00.000Z",
       "reportedAt": "2026-12-28T14:54:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:22.285Z"
+      "verifiedAt": "2026-12-29T08:30:03.093Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.374Z",
-      "verifiedAt": "2026-12-29T00:43:22.374Z"
+      "reportedAt": "2026-12-29T08:30:03.149Z",
+      "verifiedAt": "2026-12-29T08:30:03.149Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.476Z",
-      "verifiedAt": "2026-12-29T00:43:22.476Z"
+      "reportedAt": "2026-12-29T08:30:03.247Z",
+      "verifiedAt": "2026-12-29T08:30:03.247Z"
     },
     {
       "id": "vip-rw",
@@ -950,21 +950,21 @@
       "cityCountry": "Kigali, Rwanda",
       "displayLocation": "Urugwiro Village, Kigali, Rwanda",
       "locationName": "Urugwiro Village, Kigali, Rwanda",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": -1.9441,
       "lon": 30.0619,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Urugwiro Village).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "paulkagame.com",
-      "sourceUrl": "https://www.paulkagame.com/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "Official",
+      "sourceName": "rwandanationalarchives.gov.rw",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQXE4d0QzLXZRdkJGRWMyTzI5WFlrMl9fQ1NqdlJrUnp6M0FyMTduV1YweTBERWY2TEV6WldHRVVBZm45czBCT0oyNTktNm4yQ1VleVd1VWdaWmFoMWUyaVYtZXFEZXVCRWxzQUxtYTljOXFsMU4wOGpQZWZveGtSam1Fcl9wRjFmNzJ5dFBjdmplS0VfWlExcUd4bHZGUXRuaHdIdXJMYWQwcjE4a2U5TzEtVnRJU0xqWUQxaFgtbVVHdUpOakE?oc=5",
+      "headline": "Request a document copy: Correspondence de KAGAME ALEX",
+      "evidenceSummary": "rwandanationalarchives.gov.rw release (24 Dec): Request a document copy: Correspondence de KAGAME ALEX.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.726Z",
-      "verifiedAt": "2026-12-29T00:43:22.726Z"
+      "confirmedAt": "2026-12-24T16:24:43.000Z",
+      "reportedAt": "2026-12-24T16:24:43.000Z",
+      "verifiedAt": "2026-12-29T08:30:03.575Z"
     },
     {
       "id": "vip-id",
@@ -992,10 +992,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOX3ZickpwY1ozTFFqWHIzZFN2ZDZOWGJjMlQ3ZHhFd3lDREtidjVkS0J0TFBidmlhZVBwZ1VUaktBdUE1anZtRHVxcDBwM3JsNFJfV01BMWRDRE5QMEpXQnFsVFAxMFhJSk9IZ21raXJIM3ExOEZIdWpzMEliLUJyN0VwcW5CVnpqQ3pWaXloZGV5Q0EtMmhOYkN5RQ?oc=5",
       "headline": "Prabowo Launches Ambitious Plan to Build 400 Hospitals in 2.5 Years",
       "evidenceSummary": "Jakarta Globe report (28 Dec): Prabowo Launches Ambitious Plan to Build 400 Hospitals in 2.5 Years.",
-      "confidence": "Low",
+      "confidence": "Medium",
       "confirmedAt": "2026-12-28T12:29:00.000Z",
       "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2026-12-29T00:43:22.754Z"
+      "verifiedAt": "2026-12-29T08:30:03.583Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.825Z",
-      "verifiedAt": "2026-12-29T00:43:22.825Z"
+      "reportedAt": "2026-12-29T08:30:03.611Z",
+      "verifiedAt": "2026-12-29T08:30:03.611Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.846Z",
-      "verifiedAt": "2026-12-29T00:43:22.846Z"
+      "reportedAt": "2026-12-29T08:30:03.644Z",
+      "verifiedAt": "2026-12-29T08:30:03.644Z"
     },
     {
       "id": "vip-sg",
@@ -1074,21 +1074,21 @@
       "cityCountry": "Singapore",
       "displayLocation": "The Istana, Singapore",
       "locationName": "The Istana, Singapore",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 1.3521,
       "lon": 103.8198,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: The Istana).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "pmo.gov.sg",
-      "sourceUrl": "https://www.pmo.gov.sg/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "News",
+      "sourceName": "Malay Mail",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPcnNCdUtlMGN3aERnZzNXUkt5VzFJcUl3MVo3elVJZU1xWEVqOFVLUzNWc2R2X3FVTEFsMXd6cGlxYUN3c1Y5MW0weWQ0VnpWRHlNZ1NaZGViaXJLQmxySDdrQ2V3ZDloeS1ibVd2NUI1ZnhISGhxQWxDME9hU1o4dEUyZV90RHhFTnpmRHZodkpOUFA0WGU1eEV0cjI0eFlhRGhaeldLTWtZXzBPYTZkZmhmWmNmZVhWTGhua0NkanNWSkVHMTVZS1lnR2xITmdpX3JIUTdEMll1SFVMemJVMzNFazlka1I5M2FjM2tn0gHzAUFVX3lxTE91TXdjNkxMY2s0ZXNDUS1adGRzcUMxNVZFZ1hRQUVFUkctOXUxRXpEc2VxN3QzMk1zaGZMVzNOOWdvOThveURlcjE4Nm16YWVvcFR2Q0JnYmduQUk5YkJBR2hDa1FFZk5Ycy1WZ3VfMXY5Vjd0RlYzVFA3bHBQT3pTakFlelotTXFpZktPOFRfcjdEdFpyYU1sOGQ2bTM5cU56ZXY3UUZCLTBLeHBMaDNoQnM1UmZvdkM5R1FQTWVpLTZLYkVvX3B5Rkt5Y05zOUlYcXNzMG11U0ctQ2hKd2pFWnZTbFRTYW1rcS1qemZuT0hPTQ?oc=5",
+      "headline": "Jeffrey Siow, not Lawrence Wong, to deliver Singapore’s Budget 2027 statement in break from tradition",
+      "evidenceSummary": "Malay Mail report (29 Dec): Jeffrey Siow, not Lawrence Wong, to deliver Singapore’s Budget 2027 statement in break from tradition.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.879Z",
-      "verifiedAt": "2026-12-29T00:43:22.879Z"
+      "confirmedAt": "2026-12-29T02:26:50.000Z",
+      "reportedAt": "2026-12-29T02:26:50.000Z",
+      "verifiedAt": "2026-12-29T08:30:03.657Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:22.936Z",
-      "verifiedAt": "2026-12-29T00:43:22.936Z"
+      "reportedAt": "2026-12-29T08:30:03.760Z",
+      "verifiedAt": "2026-12-29T08:30:03.760Z"
     },
     {
       "id": "vip-th",
@@ -1149,8 +1149,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-29T00:43:23.106Z",
-      "verifiedAt": "2026-12-29T00:43:23.106Z"
+      "reportedAt": "2026-12-29T08:30:03.979Z",
+      "verifiedAt": "2026-12-29T08:30:03.979Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-29T00:43:23.202Z"
+      "verifiedAt": "2026-12-29T08:30:04.059Z"
     },
     {
       "id": "vip-bd",
@@ -1198,21 +1198,21 @@
       "cityCountry": "Dhaka, Bangladesh",
       "displayLocation": "Prime Minister’s Office, Dhaka, Bangladesh",
       "locationName": "Prime Minister’s Office, Dhaka, Bangladesh",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 23.8103,
       "lon": 90.4125,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Prime Minister’s Office).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "NDTV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQlhhQXNoc1A3TGFEdUg1S3JsbEY3ZjZqTXB1VU9xR1BDRUhmS0tSZGxzUUZRV3VVTjlzUGhHSlhkZmhVN1VqQlVlN0ktNFNQSEx2SG84MkktLUhHUmxDZHJVNkdFZXY4WEdvR2xyZ0ExUVpoT2JqSHhuQ0RYNU1xbGloTGJ3UDlQT2RDRXZGTmVWZkg3VUtZbng2aHUwSlRaRTNhV3BEN3BNdlhubnNMQjRDRU91SDhtd3Rpdw?oc=5",
-      "headline": "Video | Sheikh Hasina Press Conference | Hasina Flags Bangladesh Violence, Blames Tarique Rahman",
-      "evidenceSummary": "NDTV report (28 Dec): Video | Sheikh Hasina Press Conference | Hasina Flags Bangladesh Violence, Blames Tarique Rahman.",
+      "sourceType": "Default",
+      "sourceName": "pmo.gov.bd",
+      "sourceUrl": "https://pmo.gov.bd/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-28T06:25:08.000Z",
-      "reportedAt": "2026-12-28T06:25:08.000Z",
-      "verifiedAt": "2026-12-29T00:43:23.226Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-29T08:30:04.065Z",
+      "verifiedAt": "2026-12-29T08:30:04.065Z"
     }
   ]
 }
