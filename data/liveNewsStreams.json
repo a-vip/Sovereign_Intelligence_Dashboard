@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:01:50.696Z",
+  "updatedAt": "2026-12-29T22:12:49.392Z",
   "streams": {
     "UCNye-wNBqNL5ZzHSJj3l8Bg": {
       "name": "Al Jazeera English",
@@ -38,7 +38,7 @@
     },
     "UC0vn8ISa4LKMunLbzaXLnOQ": {
       "name": "GB News",
-      "videoId": "vHm7Msno_tY",
+      "videoId": "qj_ZIDH7dzM",
       "title": "Britain's Newsroom | Tuesday 29th December",
       "authorName": "GBNews",
       "authorUrl": "https://www.youtube.com/@GBNewsOnline"
@@ -88,7 +88,7 @@
     "UCJg9wBPyKMNA5sRDnvzmkdg": {
       "name": "LiveNOW from FOX",
       "videoId": "YbWyC2BHti0",
-      "title": "LIVE BREAKING: UN holds emergency meeting after US strikes on Cuba",
+      "title": "LIVE BREAKING: UN holds emergency meeting after US strikes on Cuba, Trump weighs additional strikes",
       "authorName": "LiveNOW from FOX",
       "authorUrl": "https://www.youtube.com/@livenowfox"
     },
@@ -129,15 +129,15 @@
     },
     "UCFxHplbcoJK9m70c4VyTIxg": {
       "name": "MILENIO",
-      "videoId": "lKFiLvvauDU",
-      "title": "🔴 EN VIVO: La NASA traslada el cohete Artemis III a la plataforma de lanzamiento",
+      "videoId": "w8E04oQbcwI",
+      "title": "El caso del auto regalado por MrBeast en vivo",
       "authorName": "MILENIO",
       "authorUrl": "https://www.youtube.com/@milenio"
     },
     "UCvdwhh_fDyWccR42-rReZLw": {
       "name": "CNN Brasil",
-      "videoId": "NDAYTJ9O52w",
-      "title": "AO VIVO: CONSELHO DE SEGURANÇA DA ONU DISCUTE CUBA; BRASIL FALARÁ EM INSTANTES | BASTIDORES CNN",
+      "videoId": "6kJYeg2_pxM",
+      "title": "AO VIVO: FILHA DE FIDEL CASTRO AFIRMA QUE CUBA DEVE DISCUTIR RENDIÇÃO | HORA H",
       "authorName": "CNN Brasil",
       "authorUrl": "https://www.youtube.com/@CNNbrasil"
     },
@@ -178,22 +178,22 @@
     },
     "UCZFMm1mMw0F81Z37aaEzTUA": {
       "name": "NDTV 24x7",
-      "videoId": "FtHgtiwluBI",
+      "videoId": "6QDm6Mmk0EA",
       "title": "India Matters LIVE | UP Elections | Congess-SP Seat Sharing Deadlock | The Cost Of SP-Cong Deadlock",
       "authorName": "NDTV",
       "authorUrl": "https://www.youtube.com/@NDTV"
     },
     "UCYPvAwZP8pZhSMW8qs7cVCw": {
       "name": "India Today",
-      "videoId": "pdiaT5SqGk4",
-      "title": "Rajdeep Show Live: FDA Survey Exposes Drug Pricing Loopholes, Are Pharma Companies Profiteering?",
+      "videoId": "rVVZ_Xbq0qE",
+      "title": "Live: India-Bangladesh Tensions Flare Again Over Sheikh Hasina's Homecoming Bid | Watch",
       "authorName": "India Today",
       "authorUrl": "https://www.youtube.com/@indiatoday"
     },
     "UCwqusr8YDwM-3mEYTDeJHzw": {
       "name": "Republic World",
-      "videoId": "09FP-xOXgB4",
-      "title": "Debate With Arnab LIVE: Azam or Owaisi? All Out War Over Muslim Votes In Uttar Pradesh",
+      "videoId": "M5A15Pf_yRE",
+      "title": "LIVE | Jaipur Child Abuse Case: American Couple Arrested, 8,117 Files, NGO Links Probed",
       "authorName": "Republic World",
       "authorUrl": "https://www.youtube.com/@RepublicWorld"
     },
@@ -220,8 +220,8 @@
     },
     "UCgrNz-aDmcr2uuto8_DL2jg": {
       "name": "CGTN",
-      "videoId": "jKi2ylFxHrM",
-      "title": "Live: Latest on US-Cuba tensions",
+      "videoId": "5UgGI0T2_7s",
+      "title": "Live view of Havana after the United States launched airstrikes on Cuba",
       "authorName": "CGTN",
       "authorUrl": "https://www.youtube.com/@cgtn"
     },
@@ -262,8 +262,8 @@
     },
     "UCKVsdeoHExltrWMuK0hOWmg": {
       "name": "KTN News",
-      "videoId": "jnqEb8_IH_A",
-      "title": "KTN Kenya | Live",
+      "videoId": "ibPdfdE0NEA",
+      "title": "Abductions in Kenya: Activists, Lawyers and Ordinary Citizens Live in Fear",
       "authorName": "KTN News Kenya",
       "authorUrl": "https://www.youtube.com/@ktnnews_kenya"
     },
@@ -276,7 +276,7 @@
     },
     "UCupvZG-5ko_eiXAupbDfxWw": {
       "name": "CNN",
-      "videoId": "GvOqqic1i2w",
+      "videoId": "15uLX8fxyfY",
       "title": "Live: UN Security Council meets on Cuba situation",
       "authorName": "CNN",
       "authorUrl": "https://www.youtube.com/@CNN"
@@ -290,14 +290,14 @@
     },
     "UCx6h-dWzJ5NpAlja1YsApdg": {
       "name": "Newsmax",
-      "videoId": "QBh0QAMB5QQ",
+      "videoId": "o559TcINOJw",
       "title": "The Gerry Callahan Show LIVE (12/29/2026) | NEWSMAX Podcasts",
       "authorName": "Newsmax",
       "authorUrl": "https://www.youtube.com/@NewsmaxTV"
     },
     "UCwd8Byi93KbnsYmCcKLExvQ": {
       "name": "Negocios TV",
-      "videoId": "x4TWBZM7my0",
+      "videoId": "vhthQT8IMEo",
       "title": "Negocios TV Directo",
       "authorName": "Negocios TV",
       "authorUrl": "https://www.youtube.com/@NegociosTV"
