@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T16:19:06.855Z",
+  "updatedAt": "2026-12-29T00:43:25.731Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 24,
@@ -16,25 +16,25 @@
       "country": "United States",
       "countryCode": "us",
       "seatVenue": "The White House",
-      "venueName": "Mar-a-Lago",
-      "cityCountry": "Palm Beach, Florida, USA",
-      "displayLocation": "Mar-a-Lago, Palm Beach, Florida, USA",
-      "locationName": "Mar-a-Lago, Palm Beach, Florida, USA",
-      "locationPrecision": "venue",
-      "locationMode": "verified_travel",
-      "lat": 26.6771,
-      "lon": -80.037,
-      "lastSeenText": "Last seen at Mar-a-Lago on 28 December; event time unspecified.",
+      "venueName": "The White House",
+      "cityCountry": "Washington D.C., USA",
+      "displayLocation": "The White House, Washington D.C., USA",
+      "locationName": "The White House, Washington D.C., USA",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
+      "lat": 38.8977,
+      "lon": -77.0365,
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: The White House).",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "The Jerusalem Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBfMHFJSzQ1ZkpTVWRGQ3haTWtaMWliRnJ1dXBwOTZUcXJlUFdGQTlYOGFuaFJheUtEVDhpN0c2dzM3aF81MDk3SzVvNXNuRlNVeFo0VDVPYm9zZXY4RkpZ?oc=5",
-      "headline": "Donald Trump to speak to press at Mar-a-Lago on US striking Cuba",
-      "evidenceSummary": "The Jerusalem Post report (28 Dec): Donald Trump to speak to press at Mar-a-Lago on US striking Cuba.",
+      "sourceType": "Official",
+      "sourceName": "The White House",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQeElyOVNhcW84RjR1TUpaU0JBTHFXWmRUSkxHZm9EV0UzUDhJSklGRmZLSnM1M1dfQ3FLOFVOTXMzTFdfQnA5WDNvdzVhVnN3NHBsSHNQRW1SLXBoOGY0WHNFZjk2b0Z4ZHFRMlJCRmxTa3ItZW12OUtmUUppWktOMExZRTYtb0FTOFFRblJFbzJ5X1lJaUx5cGdJU2d3MklKN3ZOSmZBM1BjWjJFaEh4WjlRQTBpem4ydWdmanppR21tYjluaVJ5dm1iTk9oZ045WjgwekRvTzktZ3V4QUtVVF9oeDJ3QQ?oc=5",
+      "headline": "President Trump Delivers for Our Nation’s Heroes By Signing The Historic Take Care of America’s Veteran’s Act",
+      "evidenceSummary": "The White House release (28 Dec): President Trump Delivers for Our Nation’s Heroes By Signing The Historic Take Care of America’s Veteran’s Act.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-28T14:54:23.000Z",
-      "reportedAt": "2026-12-28T14:54:23.000Z",
-      "verifiedAt": "2026-12-28T16:18:58.937Z"
+      "confirmedAt": "2026-12-28T17:19:17.000Z",
+      "reportedAt": "2026-12-28T17:19:17.000Z",
+      "verifiedAt": "2026-12-29T00:43:19.747Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T00:04:58.000Z",
       "reportedAt": "2026-12-24T00:04:58.000Z",
-      "verifiedAt": "2026-12-28T16:18:59.024Z"
+      "verifiedAt": "2026-12-29T00:43:19.782Z"
     },
     {
       "id": "vip-fr",
@@ -78,25 +78,25 @@
       "country": "France",
       "countryCode": "fr",
       "seatVenue": "Élysée Palace",
-      "venueName": "Élysée Palace",
+      "venueName": null,
       "cityCountry": "Paris, France",
-      "displayLocation": "Élysée Palace, Paris, France",
-      "locationName": "Élysée Palace, Paris, France",
-      "locationPrecision": "venue",
+      "displayLocation": "Paris, France",
+      "locationName": "Paris, France",
+      "locationPrecision": "city",
       "locationMode": "verified_in_capital",
       "lat": 48.8566,
       "lon": 2.3522,
-      "lastSeenText": "Last seen at Élysée Palace on 22 December; event time unspecified.",
+      "lastSeenText": "Last seen visiting in Paris, France on 22 December; city-level location (event time unspecified).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "France 24",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaHdDZFRGbG1mTHk4ejIwQloxM0RmU3MxbnNPRHZId09FYkRxeElFQUNNYUFoVGZ6bEJHQnVmT2RlemFHcXdSLXpPaFczaWlKdktmM3FaMDdnTWVqSUtLellXMm1mMktrcENkb2tTOXBqSW9iRGdVZFB5OXdrX2lEWQ?oc=5",
       "headline": "Emmanuel Macron visits French troops in Lebanon",
       "evidenceSummary": "France 24 report (22 Dec): Emmanuel Macron visits French troops in Lebanon.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-22T09:09:56.000Z",
       "reportedAt": "2026-12-22T09:09:56.000Z",
-      "verifiedAt": "2026-12-28T16:18:59.028Z"
+      "verifiedAt": "2026-12-29T00:43:19.784Z"
     },
     {
       "id": "vip-de",
@@ -124,10 +124,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQYUwycHRnc1BhMy1WYUFuTl9rR3IyWWMtcEhjSzdyYm9sc3V3Qnd3WllXTFF2cVNBSlA2Wjl6WVlIMWNObjRIVzd2WHVkdmxSWFY1V1g2VmJza09TcnBxSEk4Yk1Db0JiSWE1ZUNUZHBleVliSy1xMUZPZFR2WmczR1R5TndEUHpHbklRZ2FYMmJTM05sSWxGTTYwSVRuZmFLaWFISzNPdWZjTWJKR056czRBUG9Oa1F2bmtWMnMzMTU3em5tR3lMVGR1OWdYYk1BWExLbGYyOUhpOTNiSXd5a1BrUG54ZlJmLVZwNlpfU2J5STRNczBV0gH8AUFVX3lxTE9CRFRXWXg3RHlMU2FwMFYxNGo5eFMwdXJtOEV6ZDlINFBtM3ZvSDNOOWpNQmtJQ1FJN0dIWG1jZ05RSFpiVWxfa1BoN01sZ0VtQjF5Q0VrSEhCTTNwdUtuemhyTkN1OXc0c2sxRXprbUd5R0g4R0tFZklWQm5HWktQMW4yWmh5X09MeE95UXp0VVItcW1zaFJiN3ZiS09lQzhFa2NTQVUtRVcyNnZuVXY4SDIzaVp3NnQ2b2JQbDBlbks2dDdQb3Z4U0k3dGtYVXA1djBLN1pWTnVQZ3RRMmNLdVJ1RlBJRVVBR0lIbUFZdUZjby04NWFYWkkyQg?oc=5",
       "headline": "Putin aide launches scathing Christmas attack on Macron, Merz, Ursula: ‘Get rid of minions, witches’ | Hindustan Times",
       "evidenceSummary": "Hindustan Times report (25 Dec): Putin aide launches scathing Christmas attack on Macron, Merz, Ursula: ‘Get rid of minions, witches’ | Hindustan Times.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-25T17:45:18.000Z",
       "reportedAt": "2026-12-25T17:45:18.000Z",
-      "verifiedAt": "2026-12-28T16:18:59.032Z"
+      "verifiedAt": "2026-12-29T00:43:19.787Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T13:57:00.000Z",
       "reportedAt": "2026-12-24T13:57:00.000Z",
-      "verifiedAt": "2026-12-28T16:18:59.037Z"
+      "verifiedAt": "2026-12-29T00:43:19.788Z"
     },
     {
       "id": "vip-eu",
@@ -175,21 +175,21 @@
       "cityCountry": "Brussels, Belgium",
       "displayLocation": "Berlaymont Building, Brussels, Belgium",
       "locationName": "Berlaymont Building, Brussels, Belgium",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 50.8438,
       "lon": 4.3826,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 22 December (base: Berlaymont Building).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo News Singapore",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9mQ2VYYlpkdG5vZ0QxZVZWNVpmd3BSQ3hoWGQzSk9HZENfYlprRGdFT28xWXBySEhJWGJ0QzA3WjdXZHhGM0dXbFljRnctYnllRjdyUkF5VjBuQ1VGeFdJMlh4Tm9MSUdmYW9TRTRmSXRWX1VkZVE4?oc=5",
-      "headline": "EU 'regrets' US adoption of chip export restrictions as von der Leyen urges rethink",
-      "evidenceSummary": "Yahoo News Singapore report (22 Dec): EU 'regrets' US adoption of chip export restrictions as von der Leyen urges rethink.",
+      "sourceType": "Default",
+      "sourceName": "ec.europa.eu",
+      "sourceUrl": "https://ec.europa.eu/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-22T06:13:00.000Z",
-      "reportedAt": "2026-12-22T06:13:00.000Z",
-      "verifiedAt": "2026-12-28T16:18:59.040Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-29T00:43:19.789Z",
+      "verifiedAt": "2026-12-29T00:43:19.789Z"
     },
     {
       "id": "vip-un",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.7489,
       "lon": -73.968,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: UN Headquarters).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: UN Headquarters).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Welcome to the United Nations",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE43OFNTYnNFclZYVEZlbDNyM2ZCV3drRVR6eks1Q2VMQUN4WmlrSDZQQndOTDNSZXFvWmh2SjdqM0FfVDk4UnlrQQ?oc=5",
-      "headline": "guterres.jpg",
-      "evidenceSummary": "Welcome to the United Nations release (26 Dec): guterres.jpg.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBQU2hNWWVqVEwzcUY2ekZZSVlmazNUeXNlQTNjS0Y0emZ6NTJKY2Z6YkZpWGdXa2hJVE1QTVdfd1phUW1saHRmaUVHRHNqaFliTElWX0FZNjhYck50ejhZUEZQaTc0Q0ducXBMZW5n?oc=5",
+      "headline": "António Guterres Daily schedule - 28 December 2026",
+      "evidenceSummary": "Welcome to the United Nations release (28 Dec): António Guterres Daily schedule - 28 December 2026.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-26T02:02:16.000Z",
-      "reportedAt": "2026-12-26T02:02:16.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.101Z"
+      "confirmedAt": "2026-12-28T12:00:00.000Z",
+      "reportedAt": "2026-12-28T12:00:00.000Z",
+      "verifiedAt": "2026-12-29T00:43:20.449Z"
     },
     {
       "id": "vip-ru",
@@ -234,24 +234,24 @@
       "countryCode": "ru",
       "seatVenue": "The Kremlin",
       "venueName": null,
-      "cityCountry": "Moscow, Russia",
-      "displayLocation": "Moscow, Russia",
-      "locationName": "Moscow, Russia",
+      "cityCountry": "Bratislava, Slovakia",
+      "displayLocation": "Bratislava, Slovakia",
+      "locationName": "Bratislava, Slovakia",
       "locationPrecision": "city",
-      "locationMode": "verified_in_capital",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "lastSeenText": "Last seen in talks in Moscow, Russia on 28 December; city-level location (event time unspecified).",
+      "locationMode": "verified_travel",
+      "lat": 48.1486,
+      "lon": 17.1077,
+      "lastSeenText": "Last seen in talks in Bratislava, Slovakia on 28 December; city-level location (event time unspecified).",
       "nextScheduledText": "Next: Reported schedule (27 December) — Slovak PM Fico heads to Moscow for talks with Putin, opposition leader says",
       "sourceType": "News",
-      "sourceName": "The Kyiv Independent",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSXFnRTZqMzJuc2I1OVM3Z2ktWkVvOVAwdW1TNFd2bENUU1VPeDltTEEtaTMxbFF4Mk9OME14WmhkSDV3MUp3NUVsWmFZZDNERmV3LUhFSlAzbUI0cFRPSW4zS2ZzSTF0SHlNT21TUzJueUVRRnFoZ0p1YUJ0dFV3RUpKMm5ZZENDRlp3dXBKWE5nN01oS3V6NGxmaW04MS1TRVJHNFhpUQ?oc=5",
-      "headline": "Slovak PM Fico meets Putin in Moscow, criticizes EU plans to ban Russian gas",
-      "evidenceSummary": "The Kyiv Independent report (28 Dec): Slovak PM Fico meets Putin in Moscow, criticizes EU plans to ban Russian gas.",
-      "confidence": "High",
-      "confirmedAt": "2026-12-28T15:02:56.000Z",
-      "reportedAt": "2026-12-28T15:02:56.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.134Z"
+      "sourceName": "Reuters",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdHl5djVkeGpkSG44ZjA5aE5pTDNEczBYd3ZORk1LZm1wZlppZy1OS090VUh1YmtPMmhNaXpvSEwyV0RzOU5VUXR0b2J3bldzejEzeENmUXc4ajJzclpYV200d01ocXdFYTdsa3BSWHFQQVJJa3ozTXFaLTFjWXlxTGpuM1J5a0pQOUJab2tXS2lxY1gzdGVlSGk2Rk9rRnJfcG5qNnNtVmFfdU9nalNYdmhfVnFrQXRK?oc=5",
+      "headline": "Slovak PM Fico meets Putin in Kremlin, calls for more ceasefires in Ukraine",
+      "evidenceSummary": "Reuters report (28 Dec): Slovak PM Fico meets Putin in Kremlin, calls for more ceasefires in Ukraine.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-28T17:11:21.000Z",
+      "reportedAt": "2026-12-28T17:11:21.000Z",
+      "verifiedAt": "2026-12-29T00:43:20.474Z"
     },
     {
       "id": "vip-cn",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:00.152Z",
-      "verifiedAt": "2026-12-28T16:19:00.152Z"
+      "reportedAt": "2026-12-29T00:43:20.482Z",
+      "verifiedAt": "2026-12-29T00:43:20.482Z"
     },
     {
       "id": "vip-in",
@@ -304,7 +304,7 @@
       "lat": 28.6143,
       "lon": 77.1994,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: 7, Lok Kalyan Marg).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (25 December) — Practice Positive Politics: PM Modi To BJP Workers Ahead Of Polls Season",
       "sourceType": "Official",
       "sourceName": "Press Information Bureau",
       "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9fX3F1dno3amhZSEpvQS1uODBRLU56T01KWDlWWU5rdnJFcTNkYUdNeDRpN0pVMURWc1dnY3lBM1JPa3M2azg4TzJwcDNEamFDYmYyT1A3SXN4MGpla2JiX2tUdHJxd0VwYXdKZVloU2U?oc=5",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T11:12:00.000Z",
       "reportedAt": "2026-12-28T11:12:00.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.154Z"
+      "verifiedAt": "2026-12-29T00:43:20.489Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:01:00.000Z",
       "reportedAt": "2026-12-28T14:01:00.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.183Z"
+      "verifiedAt": "2026-12-29T00:43:20.495Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:00.185Z",
-      "verifiedAt": "2026-12-28T16:19:00.185Z"
+      "reportedAt": "2026-12-29T00:43:20.501Z",
+      "verifiedAt": "2026-12-29T00:43:20.501Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.851Z"
+      "verifiedAt": "2026-12-29T00:43:21.017Z"
     },
     {
       "id": "vip-au",
@@ -427,17 +427,17 @@
       "locationMode": "verified_in_capital",
       "lat": -35.3081,
       "lon": 149.1244,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: Parliament House).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Parliament House).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Euronews.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaHREUUsyMVYzYmVnQ2xNRTdvUnhPeXhVQjRPb3hqODd6dW9nWm9EMnhhZjhuZlBwQlhESEg2SkJ6SUpEOFYtV2piU1pRbVFYendfVGVPX3Vidy1kdm5QMDFsQkZjeG9xQmJYdVhwbkwxdXc4dTZHMDctUGphdks3ejQtWW45NFZFU2hPR2FvTUd5bE1KeDEwNHVDV1VHYnBNMjgtd0F0M0g0cjZhc3ItWF84VmJFNEowTkFkTEFWVQ?oc=5",
-      "headline": "Video. Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'",
-      "evidenceSummary": "Euronews.com report (23 Dec): Video. Australian PM Albanese warns cyberattacks 'are increasing in speed and sophistication'.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-23T07:55:42.000Z",
-      "reportedAt": "2026-12-23T07:55:42.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.868Z"
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNc2RJWmsxOFBqSXpRaXpaakQxNlk5cTVFVU5mUnExYnpfbDhZUFZ2MjN1UVVBTFVZazRpQld0NWZaLUNULVM1ajlGcjlKSGVhUFl6WjMtOEpnVWhTOXpnYU5jOWx0TDhQSG4yekdMYXV4OW1NRkpKbGlORlJ3LWFxZ2l2aW0yMEFnSWFxNzg3bw?oc=5",
+      "headline": "Australia does not support US strikes on Cuba, PM Albanese says",
+      "evidenceSummary": "Yahoo report (29 Dec): Australia does not support US strikes on Cuba, PM Albanese says.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T00:04:00.000Z",
+      "reportedAt": "2026-12-29T00:04:00.000Z",
+      "verifiedAt": "2026-12-29T00:43:21.027Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T13:28:00.000Z",
       "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.884Z"
+      "verifiedAt": "2026-12-29T00:43:21.038Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T10:02:42.000Z",
       "reportedAt": "2026-12-28T10:02:42.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.899Z"
+      "verifiedAt": "2026-12-29T00:43:21.048Z"
     },
     {
       "id": "vip-sa",
@@ -516,21 +516,21 @@
       "cityCountry": "Riyadh, Saudi Arabia",
       "displayLocation": "Al-Yamamah Palace, Riyadh, Saudi Arabia",
       "locationName": "Al-Yamamah Palace, Riyadh, Saudi Arabia",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 24.7136,
       "lon": 46.6753,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: Al-Yamamah Palace).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "my.gov.sa",
-      "sourceUrl": "https://www.my.gov.sa/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:00.917Z",
-      "verifiedAt": "2026-12-28T16:19:00.917Z"
+      "sourceType": "Official",
+      "sourceName": "中国驻伊朗大使馆",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1EaW9KSFQxU2JrODNFNDF5a3NvUFlmaTE2UlJvYmJiS1VEakVVcC1MNmpITUVrbjJyRmZzTmkxS0ZkdXg5RmRhVzEydVNoNEtuVGhyOW5tSFhYVlUzOWx0Mkg3YXFpSGoyNE5IU3ViWTUxRFlETGFxRUh3?oc=5",
+      "headline": "Han Zheng Meets with Special Envoy of the King of Saudi Arabia and Minister of Defense Khalid bin Salman",
+      "evidenceSummary": "中国驻伊朗大使馆 release (28 Dec): Han Zheng Meets with Special Envoy of the King of Saudi Arabia and Minister of Defense Khalid bin Salman.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-28T14:12:01.000Z",
+      "reportedAt": "2026-12-28T14:12:01.000Z",
+      "verifiedAt": "2026-12-29T00:43:21.095Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-27T18:46:53.000Z",
       "reportedAt": "2026-12-27T18:46:53.000Z",
-      "verifiedAt": "2026-12-28T16:19:00.919Z"
+      "verifiedAt": "2026-12-29T00:43:21.136Z"
     },
     {
       "id": "vip-ir",
@@ -582,17 +582,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.6892,
       "lon": 51.389,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 26 December (base: Presidential Office).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 27 December (base: Presidential Office).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE83dlNBNlMxMDg3cjVMUHFZNjREQlMyaFB2YlJpc0V1bTVteU44am4xdWlWOElPRWZoWmlqTjRIR1I5WWZv?oc=5",
-      "headline": "President Pezeshkian calls for stronger Iran-Lithuania ties based on international principles",
-      "evidenceSummary": "ریاست جمهوری release (26 Dec): President Pezeshkian calls for stronger Iran-Lithuania ties based on international principles.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1FekhjT0FtOTJhbUhERkNGRnkycTNiSWg0U1VrMjlTOUduQVBWd2dRa1dxOHJsWURSdVpuREdXNG1xRkkt?oc=5",
+      "headline": "President Pezeshkian urges new ambassadors to prioritize economic and cultural diplomacy, unity",
+      "evidenceSummary": "ریاست جمهوری release (27 Dec): President Pezeshkian urges new ambassadors to prioritize economic and cultural diplomacy, unity.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-26T19:44:48.000Z",
-      "reportedAt": "2026-12-26T19:44:48.000Z",
-      "verifiedAt": "2026-12-28T16:19:01.482Z"
+      "confirmedAt": "2026-12-27T06:12:23.000Z",
+      "reportedAt": "2026-12-27T06:12:23.000Z",
+      "verifiedAt": "2026-12-29T00:43:21.587Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T09:06:01.000Z",
       "reportedAt": "2026-12-28T09:06:01.000Z",
-      "verifiedAt": "2026-12-28T16:19:01.542Z"
+      "verifiedAt": "2026-12-29T00:43:21.659Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:01.570Z",
-      "verifiedAt": "2026-12-28T16:19:01.570Z"
+      "reportedAt": "2026-12-29T00:43:21.672Z",
+      "verifiedAt": "2026-12-29T00:43:21.672Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T19:48:45.000Z",
       "reportedAt": "2026-12-24T19:48:45.000Z",
-      "verifiedAt": "2026-12-28T16:19:01.580Z"
+      "verifiedAt": "2026-12-29T00:43:21.718Z"
     },
     {
       "id": "vip-ar",
@@ -707,7 +707,7 @@
       "lat": -34.6083,
       "lon": -58.3712,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: Casa Rosada).",
-      "nextScheduledText": "Next: Reported schedule (21 December) — Argentine Economy Flatlines Ahead of Milei’s Reelection Bid",
+      "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Newsweek",
       "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE90ZTRNYjZGTVpvMVUtaTVfZ0paSDgtUHU2ZGJ0eWlQd19INWRxQjdUSWV2bUN4dGlwakd6OTJldk5pd3FRekxpejV2c1R0ZE4zUExPOEdyd3MwWnRxNFhZS3N5NWR6ZkxGMzJlbEZ3NXNNdHUtTi1Vaw?oc=5",
@@ -716,7 +716,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T12:38:00.000Z",
       "reportedAt": "2026-12-24T12:38:00.000Z",
-      "verifiedAt": "2026-12-28T16:19:01.681Z"
+      "verifiedAt": "2026-12-29T00:43:21.818Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:01.801Z",
-      "verifiedAt": "2026-12-28T16:19:01.801Z"
+      "reportedAt": "2026-12-29T00:43:21.827Z",
+      "verifiedAt": "2026-12-29T00:43:21.827Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:02.180Z",
-      "verifiedAt": "2026-12-28T16:19:02.180Z"
+      "reportedAt": "2026-12-29T00:43:22.108Z",
+      "verifiedAt": "2026-12-29T00:43:22.108Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:02.260Z",
-      "verifiedAt": "2026-12-28T16:19:02.260Z"
+      "reportedAt": "2026-12-29T00:43:22.197Z",
+      "verifiedAt": "2026-12-29T00:43:22.197Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T15:26:23.000Z",
       "reportedAt": "2026-12-28T15:26:23.000Z",
-      "verifiedAt": "2026-12-28T16:19:02.293Z"
+      "verifiedAt": "2026-12-29T00:43:22.268Z"
     },
     {
       "id": "vip-eg",
@@ -861,17 +861,17 @@
       "locationMode": "verified_in_capital",
       "lat": 30.0444,
       "lon": 31.2357,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 22 December (base: Al-Ittihadiya Palace).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: Al-Ittihadiya Palace).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "الموقع الرسمي لرئاسة الجمهورية",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPT2FVbHRFc3VsN3NqMUdELVlFTVNaZEhWeFZQWGx4LXZZVUpyYmxIemN5VGw5RWdrY2IzdVl3bEY2dDdualNWWGFpVGMtZ0VSTXJtY1BCdEFXNUROQXhGaHpvbVpmQlotWEdYUGNEWm9Zb2lENkFnTG9nMjdRWG9meTFxUFlzU0lncUhxU0pibXBTU043QkNEOV9HNV9BcW56X01kTk5pU1p4OU5tTm53T1VfdktHTlVSSnRmelRIejhaVzdaTUNmSmYySnl5VVFXZm43QTJwM1lzM1dONFlIMkVFVXhxU1NRYnNSc0ItLXRteE5STlVOVkhtN2E2NmRjX2Uycw?oc=5",
-      "headline": "President El-Sisi Meets the Minister of Education and Officials",
-      "evidenceSummary": "الموقع الرسمي لرئاسة الجمهورية release (22 Dec): President El-Sisi Meets the Minister of Education and Officials.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-22T12:57:00.000Z",
-      "reportedAt": "2026-12-22T12:57:00.000Z",
-      "verifiedAt": "2026-12-28T16:19:02.385Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOY1ZoUmhONVVwZ01TeXFVWkZ5eHJTbXB1cjA0UHFxTDNZa25mVlNKM0EwaVYwbGQ2S2lOcUtLbWVSX2s2U0lrN1RpaFRxSGxhS3lmeXBtb2dmZC1jc2RxVWlEU2pmYWtsODJseWJRcEtYOG9KZEdtWTlxSUd1NGZ6d1JXd1VIa1JIWW5qclVvZi1QTkw2ZWNoVnNpSHRTeEVQQld5emU3OUpWcy0tYUYyWW83cmZfdWVoN1Y1YWdJLUFWaF9NVTZXN3hES1ZFN2hZSUNNYU1pYWR4U2hrcVFQbTNtMkRGbXlEU2FUR2ZGNUpUZGhMTFMySDgyMHVDV0NLbHc?oc=5",
+      "headline": "Mrs. El- Sisi Announces Opening of Egypt Center for Psychological and Social Support for Children",
+      "evidenceSummary": "الموقع الرسمي لرئاسة الجمهورية release (28 Dec): Mrs. El- Sisi Announces Opening of Egypt Center for Psychological and Social Support for Children.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-28T14:54:00.000Z",
+      "reportedAt": "2026-12-28T14:54:00.000Z",
+      "verifiedAt": "2026-12-29T00:43:22.285Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:02.418Z",
-      "verifiedAt": "2026-12-28T16:19:02.418Z"
+      "reportedAt": "2026-12-29T00:43:22.374Z",
+      "verifiedAt": "2026-12-29T00:43:22.374Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:02.593Z",
-      "verifiedAt": "2026-12-28T16:19:02.593Z"
+      "reportedAt": "2026-12-29T00:43:22.476Z",
+      "verifiedAt": "2026-12-29T00:43:22.476Z"
     },
     {
       "id": "vip-rw",
@@ -963,8 +963,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:02.898Z",
-      "verifiedAt": "2026-12-28T16:19:02.898Z"
+      "reportedAt": "2026-12-29T00:43:22.726Z",
+      "verifiedAt": "2026-12-29T00:43:22.726Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T12:29:00.000Z",
       "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2026-12-28T16:19:03.014Z"
+      "verifiedAt": "2026-12-29T00:43:22.754Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:03.068Z",
-      "verifiedAt": "2026-12-28T16:19:03.068Z"
+      "reportedAt": "2026-12-29T00:43:22.825Z",
+      "verifiedAt": "2026-12-29T00:43:22.825Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:03.169Z",
-      "verifiedAt": "2026-12-28T16:19:03.169Z"
+      "reportedAt": "2026-12-29T00:43:22.846Z",
+      "verifiedAt": "2026-12-29T00:43:22.846Z"
     },
     {
       "id": "vip-sg",
@@ -1087,8 +1087,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:03.171Z",
-      "verifiedAt": "2026-12-28T16:19:03.171Z"
+      "reportedAt": "2026-12-29T00:43:22.879Z",
+      "verifiedAt": "2026-12-29T00:43:22.879Z"
     },
     {
       "id": "vip-ph",
@@ -1118,8 +1118,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:03.235Z",
-      "verifiedAt": "2026-12-28T16:19:03.235Z"
+      "reportedAt": "2026-12-29T00:43:22.936Z",
+      "verifiedAt": "2026-12-29T00:43:22.936Z"
     },
     {
       "id": "vip-th",
@@ -1149,8 +1149,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-28T16:19:03.539Z",
-      "verifiedAt": "2026-12-28T16:19:03.539Z"
+      "reportedAt": "2026-12-29T00:43:23.106Z",
+      "verifiedAt": "2026-12-29T00:43:23.106Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-28T16:19:03.569Z"
+      "verifiedAt": "2026-12-29T00:43:23.202Z"
     },
     {
       "id": "vip-bd",
@@ -1209,10 +1209,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQlhhQXNoc1A3TGFEdUg1S3JsbEY3ZjZqTXB1VU9xR1BDRUhmS0tSZGxzUUZRV3VVTjlzUGhHSlhkZmhVN1VqQlVlN0ktNFNQSEx2SG84MkktLUhHUmxDZHJVNkdFZXY4WEdvR2xyZ0ExUVpoT2JqSHhuQ0RYNU1xbGloTGJ3UDlQT2RDRXZGTmVWZkg3VUtZbng2aHUwSlRaRTNhV3BEN3BNdlhubnNMQjRDRU91SDhtd3Rpdw?oc=5",
       "headline": "Video | Sheikh Hasina Press Conference | Hasina Flags Bangladesh Violence, Blames Tarique Rahman",
       "evidenceSummary": "NDTV report (28 Dec): Video | Sheikh Hasina Press Conference | Hasina Flags Bangladesh Violence, Blames Tarique Rahman.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-28T06:25:08.000Z",
       "reportedAt": "2026-12-28T06:25:08.000Z",
-      "verifiedAt": "2026-12-28T16:19:03.571Z"
+      "verifiedAt": "2026-12-29T00:43:23.226Z"
     }
   ]
 }
