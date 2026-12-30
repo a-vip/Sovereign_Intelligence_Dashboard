@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T06:55:15.858Z",
+  "updatedAt": "2026-12-30T15:21:38.261Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 27,
-  "verifiedTravelCount": 0,
+  "confirmedCount": 28,
+  "verifiedTravelCount": 1,
   "items": [
     {
       "id": "vip-us",
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 38.8977,
       "lon": -77.0365,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: The White House).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 30 December (base: The White House).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "The White House",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOTFBRU1ZPRUZOSjNVdVZnRjQzazlQU1kwcHY3ZE45OE5KVlBYSE45akNnM1Zpa21URTg5cFYzUDRuWnpxSkJBdDlWTG5hNWdPR0RONVVIbm8ybktaeFlwVzlHbUJIcHZoZ1hTTjh0eVZZT1ZYOXdHcXl3SDZ1NGxVRVRQV1Y4eWFUZVBwNzB0NzNuYWdUUkVpcThCUk9yNU53YnM5QVp1QnJNLUVTblNtRmY0VUd6MnRsOWM3d3BRRjFWbUphN1F4bEluTi1oWm9pbjV1MGtDQ1E3bXFMV29lbThkZ1lOYmlCZV9McEVqVQ?oc=5",
-      "headline": "What They Are Saying: President Trump Orders Precision Strikes Neutralizing Direct Threat to the American Homeland",
-      "evidenceSummary": "The White House release (29 Dec): What They Are Saying: President Trump Orders Precision Strikes Neutralizing Direct Threat to the American Homeland.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQY3E2ZW43SjlvNHVZb2tHbTdpYWVwUkN6N2hzTGV1UHpJMUVaS1BmNG1SM3lqcXNIeVhHNG1Mc0hiZ29xOUJJWWVRZ2VaSnpMS1EwTXdmRTJpcndnRmE4OUxVVTRhaWZReVFVRDBXRlYtVjBCS0t6dXhoVlRnSVBTRTlPakxISFR1YnVmcXctTU5KM0t0Umg1SmJKeW4wMElMbExUbFZ3SDQxcG1oLTl2QWJWR0RrWEE0QVl3?oc=5",
+      "headline": "President Trump Participates in a Meeting with Leaders of the Shield of the Americas",
+      "evidenceSummary": "The White House release (30 Dec): President Trump Participates in a Meeting with Leaders of the Shield of the Americas.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T16:33:44.000Z",
-      "reportedAt": "2026-12-29T16:33:44.000Z",
-      "verifiedAt": "2026-12-30T06:55:10.053Z"
+      "confirmedAt": "2026-12-30T01:46:23.000Z",
+      "reportedAt": "2026-12-30T01:46:23.000Z",
+      "verifiedAt": "2026-12-30T15:21:31.846Z"
     },
     {
       "id": "vip-uk",
@@ -62,10 +62,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNmRydEQ1eWlWRURKWEo0amVQSHR6RXkxSUQ5RHFVbkZqRTZ3aF9ReFFCd0s5dFB5bGl6MVJ2WFhGcVdzajQ5WldOemRoOGFja18zU3AzM0pXdVRpRzNVd3pQSzAyODhiYUVWYXpZcUk2MWZZejRFSnlvR1o4TV9kSDExWXpQWkJuMlVDZjV5Z0hva0NPVEhMMFRKSUN0dw?oc=5",
       "headline": "Dog charity urges Andy Burnham to ban fireworks from shop shelves",
       "evidenceSummary": "The Independent report (30 Dec): Dog charity urges Andy Burnham to ban fireworks from shop shelves.",
-      "confidence": "Low",
+      "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:01:00.000Z",
       "reportedAt": "2026-12-30T00:01:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:10.118Z"
+      "verifiedAt": "2026-12-30T15:21:32.004Z"
     },
     {
       "id": "vip-fr",
@@ -90,13 +90,13 @@
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Anadolu Ajansı",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQSzBlU2pVNWJSODRFRDI1bGkyZFNJUk8wYTQ5Ty0zR0pnWjRTX3VpRDdEb0U4UDQtdVlyZlo2Yy1iRjhjbTB3RS1xM0JGQjdtTkh2MGJZVWFrU0ZYQUdjSGlhY1REM0JRTTNlYUlJMnZTYWt5V21fMEdoc3hVeTk1YlV5MC1ENGQ0M2JGWWxscnZKOWlpeHBnOFl1d25uMV82ZndQaW9SQmEtcWFyM1dYSk9RTGdMdDM4bXFROFF4UFRpTTI4Wmc4WHVUNA?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWHRLYmdHZFZCelhhdVNHelhFUEdHWDExV25UcS1TcmwxTS1iXzZGTUh3N2QzTmp1WGFmTmI5MkVTWVJ0MkdKNUYwTzBuMUZxS1NIZm45N3RkNTg4T2pMYlVDc1lHUUY5bzFJb3FuTGJJMXpldkhPRVl2Qkg1c2VRQnBHZnJFcjdnLXVQSy1KUmxEWmFDY1Rxd3U0bVBSbGN2dXJueHJGYWRkN3ZJR2d2Ykl5WXptbWllSzl5aUNJb04tbmM3NHltWWV1U3A2N1Np?oc=5",
       "headline": "French left-wing parties urge Macron to demand ‘immediate cessation’ of US offensive against Cuba",
       "evidenceSummary": "Anadolu Ajansı report (29 Dec): French left-wing parties urge Macron to demand ‘immediate cessation’ of US offensive against Cuba.",
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T11:40:55.000Z",
       "reportedAt": "2026-12-29T11:40:55.000Z",
-      "verifiedAt": "2026-12-30T06:55:10.120Z"
+      "verifiedAt": "2026-12-30T15:21:32.008Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T17:45:18.000Z",
       "reportedAt": "2026-12-25T17:45:18.000Z",
-      "verifiedAt": "2026-12-30T06:55:10.123Z"
+      "verifiedAt": "2026-12-30T15:21:32.013Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T21:01:39.000Z",
       "reportedAt": "2026-12-29T21:01:39.000Z",
-      "verifiedAt": "2026-12-30T06:55:10.125Z"
+      "verifiedAt": "2026-12-30T15:21:32.017Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:10.126Z",
-      "verifiedAt": "2026-12-30T06:55:10.126Z"
+      "reportedAt": "2026-12-30T15:21:32.019Z",
+      "verifiedAt": "2026-12-30T15:21:32.019Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T12:00:00.000Z",
       "reportedAt": "2026-12-29T12:00:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.015Z"
+      "verifiedAt": "2026-12-30T15:21:33.030Z"
     },
     {
       "id": "vip-ru",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T16:04:11.000Z",
       "reportedAt": "2026-12-29T16:04:11.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.039Z"
+      "verifiedAt": "2026-12-30T15:21:33.082Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T02:12:00.000Z",
       "reportedAt": "2026-12-30T02:12:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.046Z"
+      "verifiedAt": "2026-12-30T15:21:33.089Z"
     },
     {
       "id": "vip-in",
@@ -303,17 +303,17 @@
       "locationMode": "verified_in_capital",
       "lat": 28.6143,
       "lon": 77.1994,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: 7, Lok Kalyan Marg).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: 7, Lok Kalyan Marg).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Press Information Bureau",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9fX3F1dno3amhZSEpvQS1uODBRLU56T01KWDlWWU5rdnJFcTNkYUdNeDRpN0pVMURWc1dnY3lBM1JPa3M2azg4TzJwcDNEamFDYmYyT1A3SXN4MGpla2JiX2tUdHJxd0VwYXdKZVloU2U?oc=5",
-      "headline": "Modi Govt added 117 Communities in Scheduled Tribes List, including 4 from J&K, Reflects PM Modi’s Commitment to Inclusive Development: Dr. Jitendra Singh",
-      "evidenceSummary": "Press Information Bureau release (28 Dec): Modi Govt added 117 Communities in Scheduled Tribes List, including 4 from J&K, Reflects PM Modi’s Commitment to Inclusive Development: Dr. Jitendra Singh.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5ELW56SE85c2dqc1QzZy1PREl3ZEVTMldaaXZyTGUzcERQSkwzX1RjN0dhWUxrZTJQQTRobExscmhyaklLU3B1Yzg0T1hacmVDZGd2RGtiWllOTTJjX3BDQmFpd2lKRURFMXJ0bm13dHk2bVQxN0dhYjdORQ?oc=5",
+      "headline": "Parliament Passes National Anti-Doping (Amendment) Bill, 2026; Modi Government Reaffirms Commitment to Clean Sports: Dr. Mansukh Mandaviya",
+      "evidenceSummary": "Press Information Bureau release (29 Dec): Parliament Passes National Anti-Doping (Amendment) Bill, 2026; Modi Government Reaffirms Commitment to Clean Sports: Dr. Mansukh Mandaviya.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-28T11:12:00.000Z",
-      "reportedAt": "2026-12-28T11:12:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.052Z"
+      "confirmedAt": "2026-12-29T13:24:00.000Z",
+      "reportedAt": "2026-12-29T13:24:00.000Z",
+      "verifiedAt": "2026-12-30T15:21:33.095Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:01:00.000Z",
       "reportedAt": "2026-12-28T14:01:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.058Z"
+      "verifiedAt": "2026-12-30T15:21:33.102Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:11.063Z",
-      "verifiedAt": "2026-12-30T06:55:11.063Z"
+      "reportedAt": "2026-12-30T15:21:33.107Z",
+      "verifiedAt": "2026-12-30T15:21:33.107Z"
     },
     {
       "id": "vip-ca",
@@ -396,17 +396,17 @@
       "locationMode": "verified_in_capital",
       "lat": 45.4236,
       "lon": -75.7009,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Office of the Prime Minister).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Office of the Prime Minister).",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo News Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB6MlFLZVItckJ1UV8wQjU2bUFXTUM1c1BaM1hkY0g3emVNckp2bXJJeDgwNm14UGc0NmlDZmxhbDNoVGF1SVcxWFYtRUwxZndPbU9LdnA4Mk9sbm5VeUpnSm9SM3k4WlFVUTNzTUpUSTlOdXk0dnZ2N1hhUjQ?oc=5",
-      "headline": "Terry Newman: Carney plays his Trump card in year-end interview",
-      "evidenceSummary": "Yahoo News Canada report (29 Dec): Terry Newman: Carney plays his Trump card in year-end interview.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-29T19:48:44.000Z",
-      "reportedAt": "2026-12-29T19:48:44.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.479Z"
+      "sourceType": "Official",
+      "sourceName": "Prime Minister of Canada",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeVlzR3dRaHJaXzNQUExtbnNaSUZ4cUFWd2NqYWt1NjNlNHFrcmZ2czdtcnZpcDQ2QmVpczBIY2JuWGJGSnhrQU1BdDY5MGQ4YmJmZ0Z1Z282cnB3OXhOTV9WT3BvT0JHeUk1RnNGV2hkbFBMNk1qUWpJdEdfa3RydDNLNWRyTURIeVE?oc=5",
+      "headline": "Prime Minister Carney's message on Christmas",
+      "evidenceSummary": "Prime Minister of Canada release (24 Dec): Prime Minister Carney's message on Christmas.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-24T17:40:00.000Z",
+      "reportedAt": "2026-12-24T17:40:00.000Z",
+      "verifiedAt": "2026-12-30T15:21:33.528Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T08:45:24.000Z",
       "reportedAt": "2026-12-29T08:45:24.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.505Z"
+      "verifiedAt": "2026-12-30T15:21:33.560Z"
     },
     {
       "id": "vip-ua",
@@ -450,25 +450,25 @@
       "country": "Ukraine",
       "countryCode": "ua",
       "seatVenue": "Bankova Street (Presidential Office)",
-      "venueName": "Bankova Street (Presidential Office)",
-      "cityCountry": "Kyiv, Ukraine",
-      "displayLocation": "Bankova Street (Presidential Office), Kyiv, Ukraine",
-      "locationName": "Bankova Street (Presidential Office), Kyiv, Ukraine",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
-      "lat": 50.4443,
-      "lon": 30.529,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Bankova Street (Presidential Office)).",
-      "nextScheduledText": "Next: Reported schedule (29 December) — Zelensky Warns of Air Defense Delays Expected Ahead of Russian Barrage",
-      "sourceType": "Official",
-      "sourceName": "Офіційне інтернет-представництво Президента України",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRk4tSFBudUdIRHk4b0JiWW1hQnEtZTh1Q2p3QXM1S1RYbUw3VVZfV0stV2xrZC1wNzB5OEZ0VUNoT3BVWnlQNE1FV2gxSWJra0l2azR2d1VLcFg5Ums1OWZucDUtOXR6S2RpTWM3dW1yWWUxdmFZRWk2MnZaVDg2cndhQ3lnWncxcmNzYU00UF93WjZFNWJmQi1xaGNHeHMtc1laNnU2UQ?oc=5",
-      "headline": "Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України",
-      "evidenceSummary": "Офіційне інтернет-представництво Президента України release (24 Dec): Volodymyr Zelenskyy Discussed the Development of Cooperation Between Ukraine and Azerbaijan and Areas Where the Two Countries Can Help Each Other with Ilham Aliyev — Official website of the President of Ukraine - Офіційне інтернет-представництво Президента України.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-24T13:28:00.000Z",
-      "reportedAt": "2026-12-24T13:28:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.553Z"
+      "venueName": null,
+      "cityCountry": "Tel Aviv, Israel",
+      "displayLocation": "Tel Aviv, Israel",
+      "locationName": "Tel Aviv, Israel",
+      "locationPrecision": "city",
+      "locationMode": "verified_travel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "lastSeenText": "Last seen in Tel Aviv, Israel on 30 December; city-level location (event time unspecified).",
+      "nextScheduledText": "Next: Reported schedule (30 December) — Zelensky’s Warning Comes True as Russian Missiles Rock Kyiv Ahead of New Year Truce",
+      "sourceType": "News",
+      "sourceName": "The Jerusalem Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9tQ1M5RnR0V21oZXJOdHRWTzc4TEkzU2RhVkY4RTBZMEk3N2dqcmZOVDNBQkdVelA4QVUtWjZhOTNLdXVrNzZENXR0ZXU5Vzd1Rk5tQ2pCTGgzRVBW?oc=5",
+      "headline": "Volodymyr Zelensky may visit Israel for first time since 2020 as Kyiv seeks defense ties",
+      "evidenceSummary": "The Jerusalem Post report (30 Dec): Volodymyr Zelensky may visit Israel for first time since 2020 as Kyiv seeks defense ties.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-30T09:23:44.000Z",
+      "reportedAt": "2026-12-30T09:23:44.000Z",
+      "verifiedAt": "2026-12-30T15:21:33.616Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T10:02:42.000Z",
       "reportedAt": "2026-12-28T10:02:42.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.596Z"
+      "verifiedAt": "2026-12-30T15:21:33.650Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.598Z"
+      "verifiedAt": "2026-12-30T15:21:33.676Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-27T18:46:53.000Z",
       "reportedAt": "2026-12-27T18:46:53.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.653Z"
+      "verifiedAt": "2026-12-30T15:21:33.686Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T15:20:27.000Z",
       "reportedAt": "2026-12-29T15:20:27.000Z",
-      "verifiedAt": "2026-12-30T06:55:11.985Z"
+      "verifiedAt": "2026-12-30T15:21:34.041Z"
     },
     {
       "id": "vip-tr",
@@ -620,10 +620,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeXlhUFV1QnhoQTRUXzB6dkhuMFhCSlpyS1RlUjVLS2FBanR5UzF6NVprTThoaXQ0TW5ocnlFZGRzTnFyYUdaYkxKWldzZm5kNDRzVXFncjdEcm14VTh4Vl82VGVRTDlKdm9zNHV1QU9MMldld3Z3UlhZYVh2ODZWSC0wTFdvcEVvQ0NZcGJn?oc=5",
       "headline": "Erdoğan warns against uncontrolled AI growth",
       "evidenceSummary": "Hürriyet Daily News report (29 Dec): Erdoğan warns against uncontrolled AI growth.",
-      "confidence": "Low",
+      "confidence": "Medium",
       "confirmedAt": "2026-12-29T10:04:09.000Z",
       "reportedAt": "2026-12-29T10:04:09.000Z",
-      "verifiedAt": "2026-12-30T06:55:12.059Z"
+      "verifiedAt": "2026-12-30T15:21:34.221Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:12.122Z",
-      "verifiedAt": "2026-12-30T06:55:12.122Z"
+      "reportedAt": "2026-12-30T15:21:34.234Z",
+      "verifiedAt": "2026-12-30T15:21:34.234Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T18:05:00.000Z",
       "reportedAt": "2026-12-29T18:05:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:12.137Z"
+      "verifiedAt": "2026-12-30T15:21:34.248Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T17:14:02.000Z",
       "reportedAt": "2026-12-28T17:14:02.000Z",
-      "verifiedAt": "2026-12-30T06:55:12.141Z"
+      "verifiedAt": "2026-12-30T15:21:34.254Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:12.156Z",
-      "verifiedAt": "2026-12-30T06:55:12.156Z"
+      "reportedAt": "2026-12-30T15:21:34.256Z",
+      "verifiedAt": "2026-12-30T15:21:34.256Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:12.470Z",
-      "verifiedAt": "2026-12-30T06:55:12.470Z"
+      "reportedAt": "2026-12-30T15:21:34.573Z",
+      "verifiedAt": "2026-12-30T15:21:34.573Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:12.575Z",
-      "verifiedAt": "2026-12-30T06:55:12.575Z"
+      "reportedAt": "2026-12-30T15:21:34.726Z",
+      "verifiedAt": "2026-12-30T15:21:34.726Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T21:24:29.000Z",
       "reportedAt": "2026-12-29T21:24:29.000Z",
-      "verifiedAt": "2026-12-30T06:55:12.606Z"
+      "verifiedAt": "2026-12-30T15:21:34.745Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T12:47:00.000Z",
       "reportedAt": "2026-12-29T12:47:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:12.643Z"
+      "verifiedAt": "2026-12-30T15:21:34.837Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:12.654Z",
-      "verifiedAt": "2026-12-30T06:55:12.654Z"
+      "reportedAt": "2026-12-30T15:21:34.853Z",
+      "verifiedAt": "2026-12-30T15:21:34.853Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:12.686Z",
-      "verifiedAt": "2026-12-30T06:55:12.686Z"
+      "reportedAt": "2026-12-30T15:21:34.860Z",
+      "verifiedAt": "2026-12-30T15:21:34.860Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T16:24:43.000Z",
       "reportedAt": "2026-12-24T16:24:43.000Z",
-      "verifiedAt": "2026-12-30T06:55:13.028Z"
+      "verifiedAt": "2026-12-30T15:21:35.089Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T12:29:00.000Z",
       "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:13.071Z"
+      "verifiedAt": "2026-12-30T15:21:35.274Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:13.110Z",
-      "verifiedAt": "2026-12-30T06:55:13.110Z"
+      "reportedAt": "2026-12-30T15:21:35.316Z",
+      "verifiedAt": "2026-12-30T15:21:35.316Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:13.119Z",
-      "verifiedAt": "2026-12-30T06:55:13.119Z"
+      "reportedAt": "2026-12-30T15:21:35.361Z",
+      "verifiedAt": "2026-12-30T15:21:35.361Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T02:26:50.000Z",
       "reportedAt": "2026-12-29T02:26:50.000Z",
-      "verifiedAt": "2026-12-30T06:55:13.152Z"
+      "verifiedAt": "2026-12-30T15:21:35.429Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:27:21.000Z",
       "reportedAt": "2026-12-30T00:27:21.000Z",
-      "verifiedAt": "2026-12-30T06:55:13.159Z"
+      "verifiedAt": "2026-12-30T15:21:35.431Z"
     },
     {
       "id": "vip-th",
@@ -1136,21 +1136,21 @@
       "cityCountry": "Bangkok, Thailand",
       "displayLocation": "Government House, Bangkok, Thailand",
       "locationName": "Government House, Bangkok, Thailand",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 13.7563,
       "lon": 100.5018,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Government House).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "thaigov.go.th",
-      "sourceUrl": "https://www.thaigov.go.th/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "News",
+      "sourceName": "Bangkok Post",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVm1hblluZGUteUEtWmVoaVh0Q21mYWx6SG9uZU95dmQ5NndCNEIyWW5sR1pvX0JpV1QxY3BucXBzSEJjRjlHVzRWV2dJc0hzTnZlUTVTMTVjVUFyYTRfQmJHa04yaHNaSW1uSXhDNmthVElsWmZ1cmdYcXd0UG4zaS1DdzFscXpIZUVXS1pEelZjUlJGTlpLSW1pQWN2bTZhTDRZVXZlRUI2V1dlRy1ONGJ6ZGtqc0hyeFZwUzJQbWg5Zw?oc=5",
+      "headline": "Anutin plays flute for protesters, urges end to 'angels and demons' divide",
+      "evidenceSummary": "Bangkok Post report (30 Dec): Anutin plays flute for protesters, urges end to 'angels and demons' divide.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:13.413Z",
-      "verifiedAt": "2026-12-30T06:55:13.413Z"
+      "confirmedAt": "2026-12-30T07:11:00.000Z",
+      "reportedAt": "2026-12-30T07:11:00.000Z",
+      "verifiedAt": "2026-12-30T15:21:35.449Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-30T06:55:13.434Z"
+      "verifiedAt": "2026-12-30T15:21:35.664Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:13.450Z",
-      "verifiedAt": "2026-12-30T06:55:13.450Z"
+      "reportedAt": "2026-12-30T15:21:35.782Z",
+      "verifiedAt": "2026-12-30T15:21:35.782Z"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T06:55:15.858Z",
+  "updatedAt": "2026-12-30T15:21:38.261Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 15,
+  "confirmedCount": 14,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T18:08:00.000Z",
       "reportedAt": "2026-12-29T18:08:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.001Z"
+      "verifiedAt": "2026-12-30T15:21:36.274Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.001Z"
+      "verifiedAt": "2026-12-30T15:21:36.275Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T15:48:03.000Z",
       "reportedAt": "2026-12-24T15:48:03.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.001Z"
+      "verifiedAt": "2026-12-30T15:21:36.275Z"
     },
     {
       "id": "tech-musk",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Gigafactory Texas).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Tom's Hardware",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPUElmWUEzNVVLcWl6bWJoQmRvR3dPR19yNThZLTZTcEtITzlqOG85ZXlIRDRvcEJNUV9iSGVEc005QUNabWZIM3ZHWnZjUHFRRjF5ZnVPdFJnMm82VGFOWkJQV2xEUFpwSTVESkxuMHQxbncwb25CQnhzQjNzWjZZbUhPOHU5empCQktjRWMtVHFjdElxRzRaRWdxS2lka2d0dUZZdWZqRTJHZlh5ZkRLNXFySmFSTGdia3R1UWU3blhNTHpQWG1ZZk1vaEZIQmRFNjlVWWdvRzROTHlySUktSmpadVZxdE8tTWpNVUE1aGxkV3pVUWpUWGFyYXFlT01GYVZtSU54Z0xXVFp2YUdxbXBXbmJZMW9IVzE5UmE1ckpIOUxGMEljNWYwTVFwcWVJVzFaQWdDRkItYXZsS18wM0tLdw?oc=5",
-      "headline": "Elon Musk denies that SpaceXSI gets discounts from Nvidia on AI hardware — ‘We’re paying the same price as everyone else’, says CEO, but doesn't address other possible perks",
-      "evidenceSummary": "Tom's Hardware report (29 Dec): Elon Musk denies that SpaceXSI gets discounts from Nvidia on AI hardware — ‘We’re paying the same price as everyone else’, says CEO, but doesn't address other possible perks.",
+      "sourceName": "Business Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObnBpcW9zRmJPSG81WVJEM1NvNEdaZnRTTTBZNktIX0tnYWk2MTU5VWd2R3Jad0E5QkNfNUZrMGNzcmdXZzhSOXJISV83d0MwdFFPdjZVT2VwVUI5T3A1WWFJYXg2aWN1QjNBWE9Pb3g4b2VYbjc5dmdBeEk5UGlLd2lCX3QxTXlUUHBqX3prNTlrOFJEbVUyVQ?oc=5",
+      "headline": "Elon Musk said Grok would make a full-length version of 'The Odyssey' in 2026. X users are wondering where it is.",
+      "evidenceSummary": "Business Insider report (30 Dec): Elon Musk said Grok would make a full-length version of 'The Odyssey' in 2026. X users are wondering where it is..",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T20:49:42.000Z",
-      "reportedAt": "2026-12-29T20:49:42.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.002Z"
+      "confirmedAt": "2026-12-30T12:00:00.000Z",
+      "reportedAt": "2026-12-30T12:00:00.000Z",
+      "verifiedAt": "2026-12-30T15:21:36.276Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:14.002Z",
-      "verifiedAt": "2026-12-30T06:55:14.002Z"
+      "reportedAt": "2026-12-30T15:21:36.276Z",
+      "verifiedAt": "2026-12-30T15:21:36.276Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.002Z"
+      "verifiedAt": "2026-12-30T15:21:36.277Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYlhYN3R0dVpHTnBLeFlteWcyRnFmZFREamFhcldILXppRU95bHQzcDI5Qi1YVzVyZTJnRVpzSkdpQ0llQzRXY2RtaUwyeENXSk9lWkdVYWp2RFNNYlJOSzhLVnB6dTdCRVU4Vm1HQmoxQ1dlVkRHanYwbmt5ZmRWbFpzM2s5YURDUTNLZUtsWG9MbXhBblVGcDg5RTMtdw?oc=5",
-      "headline": "Microsoft CEO Satya Nadella Warns of Growing Global AI Risks",
-      "evidenceSummary": "Yahoo Finance report (29 Dec): Microsoft CEO Satya Nadella Warns of Growing Global AI Risks.",
+      "sourceName": "Fortune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
+      "headline": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars",
+      "evidenceSummary": "Fortune report (28 Dec): Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T11:38:53.000Z",
-      "reportedAt": "2026-12-29T11:38:53.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.330Z"
+      "confirmedAt": "2026-12-28T16:11:00.000Z",
+      "reportedAt": "2026-12-28T16:11:00.000Z",
+      "verifiedAt": "2026-12-30T15:21:36.649Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T22:00:04.000Z",
       "reportedAt": "2026-12-29T22:00:04.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.413Z"
+      "verifiedAt": "2026-12-30T15:21:36.767Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:14.476Z",
-      "verifiedAt": "2026-12-30T06:55:14.476Z"
+      "reportedAt": "2026-12-30T15:21:36.788Z",
+      "verifiedAt": "2026-12-30T15:21:36.788Z"
     },
     {
       "id": "tech-bezos",
@@ -310,10 +310,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQ1UwQmxCYjlxN2wwa2FUQU5KVUpNVXItME1kWkJVNFZhZzNGMWw2cU1CNDZIWWZuRG82aXRQLXpMMThCWmZ4MXdMR0hLeGpYS0RfQUF3TmlXNS1WcEpHOThFbWR3QnNfX2g1NEhpT3BwS3Z1eHl6R21zZzlUX0JnbHFaRjU1MldWTTBUNk9Qam1NSVdERkgxU2ltbC1YaldWdXNGTg?oc=5",
       "headline": "Jeff Bezos is worth $382 billion, but his Amazon salary was just $80,000 a year. He says taking any more would have felt 'icky'",
       "evidenceSummary": "Fortune report (29 Dec): Jeff Bezos is worth $382 billion, but his Amazon salary was just $80,000 a year. He says taking any more would have felt 'icky'.",
-      "confidence": "Low",
+      "confidence": "Medium",
       "confirmedAt": "2026-12-29T12:57:00.000Z",
       "reportedAt": "2026-12-29T12:57:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.497Z"
+      "verifiedAt": "2026-12-30T15:21:36.823Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:14.513Z",
-      "verifiedAt": "2026-12-30T06:55:14.513Z"
+      "reportedAt": "2026-12-30T15:21:36.838Z",
+      "verifiedAt": "2026-12-30T15:21:36.838Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T07:08:00.000Z",
       "reportedAt": "2026-12-25T07:08:00.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.519Z"
+      "verifiedAt": "2026-12-30T15:21:36.851Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.855Z"
+      "verifiedAt": "2026-12-30T15:21:37.120Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:14.893Z",
-      "verifiedAt": "2026-12-30T06:55:14.893Z"
+      "reportedAt": "2026-12-30T15:21:37.224Z",
+      "verifiedAt": "2026-12-30T15:21:37.224Z"
     },
     {
       "id": "tech-mensch",
@@ -461,14 +461,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 27 December (base: Mistral AI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg",
+      "sourceName": "Bloomberg.com",
       "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS2dINm84VnJMMFE3WnVJazFOSDN2R1VfUGVFU1JCY1lzdXlXWDZSYzdLM0lLLWliYllzekE2NFJMaFE2amtpdldXUFRLeS1qSVM2Q1diWkt1MDdvZ3QtajRLNUdkbHo3YnRCSFItcEFidHktYTJoVVA0bmpXRjdIMmx2VF9NT3VFaXFPTl93OHkyR1RxMnhoQ09aVmFJc1U0WldzWmtKeENXaHpoalQ4d1Rn?oc=5",
       "headline": "France’s Mistral AI Suffered Cyberattack in November, AFP Says",
-      "evidenceSummary": "Bloomberg report (27 Dec): France’s Mistral AI Suffered Cyberattack in November, AFP Says.",
+      "evidenceSummary": "Bloomberg.com report (27 Dec): France’s Mistral AI Suffered Cyberattack in November, AFP Says.",
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.922Z"
+      "verifiedAt": "2026-12-30T15:21:37.267Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T19:03:48.000Z",
       "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.965Z"
+      "verifiedAt": "2026-12-30T15:21:37.308Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:14.969Z",
-      "verifiedAt": "2026-12-30T06:55:14.969Z"
+      "reportedAt": "2026-12-30T15:21:37.323Z",
+      "verifiedAt": "2026-12-30T15:21:37.323Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T07:23:42.000Z",
       "reportedAt": "2026-12-29T07:23:42.000Z",
-      "verifiedAt": "2026-12-30T06:55:14.987Z"
+      "verifiedAt": "2026-12-30T15:21:37.423Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:15.232Z",
-      "verifiedAt": "2026-12-30T06:55:15.232Z"
+      "reportedAt": "2026-12-30T15:21:37.508Z",
+      "verifiedAt": "2026-12-30T15:21:37.508Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:15.317Z",
-      "verifiedAt": "2026-12-30T06:55:15.317Z"
+      "reportedAt": "2026-12-30T15:21:37.675Z",
+      "verifiedAt": "2026-12-30T15:21:37.675Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-30T06:55:15.339Z"
+      "verifiedAt": "2026-12-30T15:21:37.696Z"
     },
     {
       "id": "tech-son",
@@ -671,21 +671,21 @@
       "cityCountry": "Tokyo, Japan",
       "displayLocation": "SoftBank Takeshiba HQ, Tokyo, Japan",
       "locationName": "SoftBank Takeshiba HQ, Tokyo, Japan",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 35.6619,
       "lon": 139.76,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 23 December (base: SoftBank Takeshiba HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQamtabUFyVVZkZFpFUy1HX1UyZi1lbUVoVUxNYm1oRnBqM0xlYXhWeFZOMWpsNHdnUFBYdjJtRDN6VUIxRW81WGVfaXJrckNjWnZkd0xoZkhDbmJfdUhEVzItS2U1WVl6SkxaeHlDQVhiOEx2alNuamtrbWZtTVJFWEtZVF9aZnZ3bW4yakJ1NDdFd1V5eXBqVDQ2UQ?oc=5",
-      "headline": "SoftBank CEO Masayoshi Son Sees AI Industry Growing 50-Fold By 2040, Says Arm Holdings Has ‘Great Opportunity’ In Chips",
-      "evidenceSummary": "Yahoo Finance report (23 Dec): SoftBank CEO Masayoshi Son Sees AI Industry Growing 50-Fold By 2040, Says Arm Holdings Has ‘Great Opportunity’ In Chips.",
+      "sourceType": "Default",
+      "sourceName": "group.softbank",
+      "sourceUrl": "https://group.softbank/en/news/press",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-23T13:10:43.000Z",
-      "reportedAt": "2026-12-23T13:10:43.000Z",
-      "verifiedAt": "2026-12-30T06:55:15.395Z"
+      "confirmedAt": null,
+      "reportedAt": "2026-12-30T15:21:37.743Z",
+      "verifiedAt": "2026-12-30T15:21:37.743Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:15.419Z",
-      "verifiedAt": "2026-12-30T06:55:15.419Z"
+      "reportedAt": "2026-12-30T15:21:37.775Z",
+      "verifiedAt": "2026-12-30T15:21:37.775Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:15.476Z",
-      "verifiedAt": "2026-12-30T06:55:15.476Z"
+      "reportedAt": "2026-12-30T15:21:37.780Z",
+      "verifiedAt": "2026-12-30T15:21:37.780Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T06:55:15.510Z",
-      "verifiedAt": "2026-12-30T06:55:15.510Z"
+      "reportedAt": "2026-12-30T15:21:37.876Z",
+      "verifiedAt": "2026-12-30T15:21:37.876Z"
     }
   ]
 }
