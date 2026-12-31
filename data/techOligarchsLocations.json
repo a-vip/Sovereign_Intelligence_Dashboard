@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T21:32:54.811Z",
+  "updatedAt": "2026-12-31T02:52:02.808Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 13,
+  "confirmedCount": 14,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 24 December (base: OpenAI HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: OpenAI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "MarketWatch",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VUeGFHVE5FVG9HVUlYTkVoMjQydlctUG9VcVltQnFvZUpOQ2R5NlYxM3dQQUdMYlZyc1pUN096bi0zZG9uT1lqSzd4VmQ3MTdxSzdFSHMwRXJ1MkNtUnp5TmhIbTRXcEZuVFZLZ1VEeVdEb29QUjk4NjRESTdfN0tjcGJqamxmSFdfMjJfa3pyazJxbWQycHZKdW9NcEdtX1lrdk5WWVN0QmpHc2Zrb2k5V0pnbUJnNy1XdUdvM2xSajVZMHQzWXVR?oc=5",
-      "headline": "AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails",
-      "evidenceSummary": "MarketWatch report (24 Dec): AI is getting smarter than people, Sam Altman warns — as he pitches new federal guardrails.",
+      "sourceName": "Business Insider",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRzFsbU9BeWItcGhwX0ZoQTZTSjdyaXhvbV9paWNOYkVKVEpPbEpaM1F6WmlPejlOekd5bUJmb1R2cnEzRERLWFBzRGNsc2s4TktqRGFKRDRKTEtmYkRyaFY1dWZiWXpza1lzdDJWZVZ1R3NUbkkzUUk5RmY3XzJuYlZ4WnZBRjVqdnd0VGR1dzVSWEMyd0Nid1lIdzE5RU1BUGZ0dktfQQ?oc=5",
+      "headline": "Here’s what the real people portrayed in the new Sam Altman movie have said about it",
+      "evidenceSummary": "Business Insider report (25 Dec): Here’s what the real people portrayed in the new Sam Altman movie have said about it.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-24T13:05:00.000Z",
-      "reportedAt": "2026-12-24T13:05:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:52.693Z"
+      "confirmedAt": "2026-12-25T10:17:00.000Z",
+      "reportedAt": "2026-12-25T10:17:00.000Z",
+      "verifiedAt": "2026-12-31T02:52:00.672Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2026-12-30T21:32:52.693Z"
+      "verifiedAt": "2026-12-31T02:52:00.673Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T20:32:02.000Z",
       "reportedAt": "2026-12-30T20:32:02.000Z",
-      "verifiedAt": "2026-12-30T21:32:52.693Z"
+      "verifiedAt": "2026-12-31T02:52:00.673Z"
     },
     {
       "id": "tech-musk",
@@ -120,14 +120,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo! Finance Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdEZYbDNxTDM0SHhTdWxHSHBYYTJxUUxaNF9JTmtpVVVYdkdMRGhuZ05WTHlDS1ZLWTlaeER2bmNUbmlYODJuclVLR0U5N1U4UC1rNDQ2OWFzTWxyN3hGZmJwUmFQbVFBdW5Pa3JzcEE1eU9yYWRDS29GWHd0YnJEZ2hLUU1FN0RX?oc=5",
-      "headline": "From Elon Musk’s retirement advice to Jensen Huang’s Senate grilling, these are the finance quotes that stuck with us in 2026.",
-      "evidenceSummary": "Yahoo! Finance Canada report (30 Dec): From Elon Musk’s retirement advice to Jensen Huang’s Senate grilling, these are the finance quotes that stuck with us in 2026..",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRF81aGU5d2Njb0hPdkRza2VhUDUzLWgwRzJsRUN5Z0FtcFZtaTVPeFZWamxXSE1peHVFUjdOVy1HWUsybzYwdEprWEFHWE9CQmJBVVhGLVVXU2lHbWNLSWs4ajAxWG42SFhXQ3hQS0YwYjByN21SWWlVYkVQU2pHOVdsUU1MdVA4ZnVidTY1WHFmeGNjUGl3SE5CdXJFQkd2ZkJYMTc3TXpkb1JuREV2UFZvODN0SHM1aHpMVXhsa2Q?oc=5",
+      "headline": "Elon Musk Says SpaceX’s Anthropic Access Restored After Dispute",
+      "evidenceSummary": "Bloomberg.com report (30 Dec): Elon Musk Says SpaceX’s Anthropic Access Restored After Dispute.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T20:32:02.000Z",
-      "reportedAt": "2026-12-30T20:32:02.000Z",
-      "verifiedAt": "2026-12-30T21:32:52.694Z"
+      "confirmedAt": "2026-12-30T20:49:05.000Z",
+      "reportedAt": "2026-12-30T20:49:05.000Z",
+      "verifiedAt": "2026-12-31T02:52:00.673Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:52.694Z",
-      "verifiedAt": "2026-12-30T21:32:52.694Z"
+      "reportedAt": "2026-12-31T02:52:00.673Z",
+      "verifiedAt": "2026-12-31T02:52:00.673Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2026-12-30T21:32:52.694Z"
+      "verifiedAt": "2026-12-31T02:52:00.674Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T16:11:00.000Z",
       "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:53.047Z"
+      "verifiedAt": "2026-12-31T02:52:01.047Z"
     },
     {
       "id": "tech-zuck",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Meta Menlo Park Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "South China Morning Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdlB4ZHhMTVVWcXk5TFJVcW1jVjV5aWZQWmd2QzdTVUpERU52VWxBdkxFbzh5SWVUT2NQZUR0Q3Q4ajRSdWU5dVV3cXo1czliWXZjb3JyT0NMaVRoWEJaZ0Nfb0xXWWtsd2FJNUJnQjVPUEZuNUZ6QXhRNTBrRHJtdXdBUDlUNWljMExxcUtGTHhXelBRQkI2SnJJeU16dE9zeXA4R3hCS3U3dEg5S2Nla0JzUUNKWHE4UDBRZG5ESjJjTl9VNnpRZ9IByAFBVV95cUxPb2p2ekNTTkZmUml0V0Q1NktrUmtOZDdZc1p3RVhmdUd4Q3JubkxXRmRQOHo4QzFHN09YTDJxZzdOQWNaTmRNX0pzZ2dkRzVKMjNQSnJWbjRlTWU3OG5ENVlPTVlGM3ZDSjBsX0dlWlJrUUl0ZGJsdFhxUHBxQl9Hd0cxN3RHSm5IeVFiTDhsY0FmVUQwMFJMbTdhMzk3cDNwZTVVN3R3UmpqM3k5YzdlMFBUY0xjak5WRWZZbHhSQnhJOEpBdjNTbQ?oc=5",
-      "headline": "Musk, Zuckerberg, Altman and others to face US Congress AI hearing",
-      "evidenceSummary": "South China Morning Post report (29 Dec): Musk, Zuckerberg, Altman and others to face US Congress AI hearing.",
+      "sourceName": "The Hill",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWXdBY0wxNWhBenBIRE1FZWNiTFFOTEhoSUI1ZVppbE1UVFBDX2NvQkRQT011dTZYWVhnVEZhaXdxQ2tnTlhPcm5fQlFFLWRON3Z3M2VJQXlzX0E4ZTROOS1fckFvbU1oRjRMMkV1NUl1LVNqNEZsUTlNeXBBOXdxSGRhNGtlMEZxalJkb25Qak1RbGdOU0tmX1JjUVhJOUQ0SGstN0NVSk9FMXpP?oc=5",
+      "headline": "Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress",
+      "evidenceSummary": "The Hill report (30 Dec): Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T22:00:04.000Z",
-      "reportedAt": "2026-12-29T22:00:04.000Z",
-      "verifiedAt": "2026-12-30T21:32:53.160Z"
+      "confirmedAt": "2026-12-30T19:25:00.000Z",
+      "reportedAt": "2026-12-30T19:25:00.000Z",
+      "verifiedAt": "2026-12-31T02:52:01.147Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:53.210Z",
-      "verifiedAt": "2026-12-30T21:32:53.210Z"
+      "reportedAt": "2026-12-31T02:52:01.206Z",
+      "verifiedAt": "2026-12-31T02:52:01.206Z"
     },
     {
       "id": "tech-bezos",
@@ -299,21 +299,21 @@
       "cityCountry": "Miami, Florida, USA",
       "displayLocation": "Blue Origin / Miami HQ, Miami, Florida, USA",
       "locationName": "Blue Origin / Miami HQ, Miami, Florida, USA",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 25.7907,
       "lon": -80.13,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Blue Origin / Miami HQ).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "aboutamazon.com",
-      "sourceUrl": "https://www.aboutamazon.com/news",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:53.217Z",
-      "verifiedAt": "2026-12-30T21:32:53.217Z"
+      "sourceType": "News",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVTRfSi1OSFJnaHI1MVJ6Wms4Z21GcTYtSnNWRTl3QkNLUGpYNzBhSVlDMEVvdGhkTzMwVFc1MmJkMTZ6TTZfX1d5emZlV2kwU2NjUnU2b3ZLWFBqeFZDNWFVUjM4VGEtZXFXUUsxQnZJa0didk8yOXIzNUJRdlE2TWEtQ2tfUVNheXQ1MEhCckxfLUhT?oc=5",
+      "headline": "Jeff Bezos Says His AI Startup Does in 12 Hours What Takes a Team of Engineers 6 to 9 Months",
+      "evidenceSummary": "Yahoo Finance report (30 Dec): Jeff Bezos Says His AI Startup Does in 12 Hours What Takes a Team of Engineers 6 to 9 Months.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-30T15:00:06.000Z",
+      "reportedAt": "2026-12-30T15:00:06.000Z",
+      "verifiedAt": "2026-12-31T02:52:01.214Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:53.222Z",
-      "verifiedAt": "2026-12-30T21:32:53.222Z"
+      "reportedAt": "2026-12-31T02:52:01.259Z",
+      "verifiedAt": "2026-12-31T02:52:01.259Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T17:50:00.000Z",
       "reportedAt": "2026-12-30T17:50:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:53.374Z"
+      "verifiedAt": "2026-12-31T02:52:01.274Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-30T21:32:53.664Z"
+      "verifiedAt": "2026-12-31T02:52:01.680Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:53.676Z",
-      "verifiedAt": "2026-12-30T21:32:53.676Z"
+      "reportedAt": "2026-12-31T02:52:01.698Z",
+      "verifiedAt": "2026-12-31T02:52:01.698Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2026-12-30T21:32:53.685Z"
+      "verifiedAt": "2026-12-31T02:52:01.705Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T19:03:48.000Z",
       "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2026-12-30T21:32:53.758Z"
+      "verifiedAt": "2026-12-31T02:52:01.750Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:53.785Z",
-      "verifiedAt": "2026-12-30T21:32:53.785Z"
+      "reportedAt": "2026-12-31T02:52:01.799Z",
+      "verifiedAt": "2026-12-31T02:52:01.799Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T07:23:42.000Z",
       "reportedAt": "2026-12-29T07:23:42.000Z",
-      "verifiedAt": "2026-12-30T21:32:53.835Z"
+      "verifiedAt": "2026-12-31T02:52:01.804Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:54.064Z",
-      "verifiedAt": "2026-12-30T21:32:54.064Z"
+      "reportedAt": "2026-12-31T02:52:02.105Z",
+      "verifiedAt": "2026-12-31T02:52:02.105Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:54.117Z",
-      "verifiedAt": "2026-12-30T21:32:54.117Z"
+      "reportedAt": "2026-12-31T02:52:02.192Z",
+      "verifiedAt": "2026-12-31T02:52:02.192Z"
     },
     {
       "id": "tech-fouquet",
@@ -654,7 +654,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T10:09:48.000Z",
       "reportedAt": "2026-12-24T10:09:48.000Z",
-      "verifiedAt": "2026-12-30T21:32:54.141Z"
+      "verifiedAt": "2026-12-31T02:52:02.202Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:54.251Z",
-      "verifiedAt": "2026-12-30T21:32:54.251Z"
+      "reportedAt": "2026-12-31T02:52:02.259Z",
+      "verifiedAt": "2026-12-31T02:52:02.259Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:54.341Z",
-      "verifiedAt": "2026-12-30T21:32:54.341Z"
+      "reportedAt": "2026-12-31T02:52:02.330Z",
+      "verifiedAt": "2026-12-31T02:52:02.330Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:54.358Z",
-      "verifiedAt": "2026-12-30T21:32:54.358Z"
+      "reportedAt": "2026-12-31T02:52:02.381Z",
+      "verifiedAt": "2026-12-31T02:52:02.381Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:54.430Z",
-      "verifiedAt": "2026-12-30T21:32:54.430Z"
+      "reportedAt": "2026-12-31T02:52:02.399Z",
+      "verifiedAt": "2026-12-31T02:52:02.399Z"
     }
   ]
 }

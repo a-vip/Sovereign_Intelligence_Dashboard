@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T21:32:54.811Z",
+  "updatedAt": "2026-12-31T02:52:02.808Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 27,
+  "confirmedCount": 28,
   "verifiedTravelCount": 2,
   "items": [
     {
@@ -28,13 +28,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "The White House",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcEI0X0JWMHZNOFBaekxxeHd5UTYzSXNtZjZ2M1NhTlRzdllKVkRVWkk3Yk5tcTViM3M2VzltTEFVU2RaNkJpTVpzTHNkU2ZGa2xUeURMdkZGbTNrdEJYX1FqSE1iczJ1eXhORk8waE1tVWNEMUl3bEVlMlZFaEZLb3l3dGlKRTRnbEV2RlEwYXdUcFBucmJtV3BHQnRRU2VyYWNBVVpncmdTcFNZTkdNTnFHNWdVUWR2M0E0Q3htSnhrOEFPZi1oelo4Y3k?oc=5",
-      "headline": "President Trump Signed 103 Congressional Bills Into Law and Issued 3 Vetoes",
-      "evidenceSummary": "The White House release (30 Dec): President Trump Signed 103 Congressional Bills Into Law and Issued 3 Vetoes.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQY3E2ZW43SjlvNHVZb2tHbTdpYWVwUkN6N2hzTGV1UHpJMUVaS1BmNG1SM3lqcXNIeVhHNG1Mc0hiZ29xOUJJWWVRZ2VaSnpMS1EwTXdmRTJpcndnRmE4OUxVVTRhaWZReVFVRDBXRlYtVjBCS0t6dXhoVlRnSVBTRTlPakxISFR1YnVmcXctTU5KM0t0Umg1SmJKeW4wMElMbExUbFZ3SDQxcG1oLTl2QWJWR0RrWEE0QVl3?oc=5",
+      "headline": "President Trump Participates in a Meeting with Leaders of the Shield of the Americas",
+      "evidenceSummary": "The White House release (30 Dec): President Trump Participates in a Meeting with Leaders of the Shield of the Americas.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T20:26:20.000Z",
-      "reportedAt": "2026-12-30T20:26:20.000Z",
-      "verifiedAt": "2026-12-30T21:32:48.581Z"
+      "confirmedAt": "2026-12-30T01:46:23.000Z",
+      "reportedAt": "2026-12-30T01:46:23.000Z",
+      "verifiedAt": "2026-12-31T02:51:56.228Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:01:00.000Z",
       "reportedAt": "2026-12-30T00:01:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:48.631Z"
+      "verifiedAt": "2026-12-31T02:51:56.364Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T11:40:55.000Z",
       "reportedAt": "2026-12-29T11:40:55.000Z",
-      "verifiedAt": "2026-12-30T21:32:48.633Z"
+      "verifiedAt": "2026-12-31T02:51:56.367Z"
     },
     {
       "id": "vip-de",
@@ -113,21 +113,21 @@
       "cityCountry": "Berlin, Germany",
       "displayLocation": "Federal Chancellery, Berlin, Germany",
       "locationName": "Federal Chancellery, Berlin, Germany",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 52.52,
       "lon": 13.3694,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Federal Chancellery).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "bundeskanzler.de",
-      "sourceUrl": "https://www.bundeskanzler.de/bk-en",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:48.637Z",
-      "verifiedAt": "2026-12-30T21:32:48.637Z"
+      "sourceType": "News",
+      "sourceName": "DW.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOYnpkYjI2RnZVUGZHanFrVlhfbGlVMVdaQkRVLTF0TFVZRjlUR1pMc0dOWkpoeFYxLXhVUjhFRmJiM1ZIaF9sWmFfUUpKajFFbm5fTDA5cWlQbm9TckU5c2lTbUZtZ0tXQ3hVdDM2a1FrWU1PSFZhX1hxSHZJOGM1bFNtZGFEWDl5TjZKUVJ5ZUHSAZABQVVfeXFMTjhNd2Eyd0wtQlRNNTFtLTlmWlhlblhVcUk3NjhNTTZtWTdIeUlkZl9KYVJoUDgyUy02b0Y0TDNBU0RlQ2VBYXBia3h1OFNSa1AyTjNnRUJxVkhCbGtVWlVXSnloMHNSRk43aW5TT05JMl9nSmREbGxzRm5JTmI3bkJGTWZpT1NETDNQSTY4Mjlr?oc=5",
+      "headline": "'Germany sticks together' says Chancellor Friedrich Merz in New Year's address",
+      "evidenceSummary": "DW.com report (30 Dec): 'Germany sticks together' says Chancellor Friedrich Merz in New Year's address.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-30T23:47:04.000Z",
+      "reportedAt": "2026-12-30T23:47:04.000Z",
+      "verifiedAt": "2026-12-31T02:51:56.371Z"
     },
     {
       "id": "vip-it",
@@ -148,17 +148,17 @@
       "locationMode": "verified_in_capital",
       "lat": 41.9012,
       "lon": 12.48,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: Palazzo Chigi).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Palazzo Chigi).",
       "nextScheduledText": "Next: Reported schedule (29 December) — Italy’s Senate Passes Meloni’s Final Budget Ahead of Elections",
       "sourceType": "Official",
       "sourceName": "Governo.it",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1rb0V1ZktTdDVOYlhqZGtUOWpPLTREdVg2Q0JjWHBLdU9PM09RM2NObnhNZTRLOTdablFhRE10bWV4cktveHJhVl9kd1E?oc=5",
-      "headline": "President Meloni’s video message to the 19th Conference of Italian Ambassadors",
-      "evidenceSummary": "Governo.it release (29 Dec): President Meloni’s video message to the 19th Conference of Italian Ambassadors.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-29T21:01:39.000Z",
-      "reportedAt": "2026-12-29T21:01:39.000Z",
-      "verifiedAt": "2026-12-30T21:32:48.639Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWl9RbERqd3N3c1VaZlNQWjk4T2VSS2JDTFpFMlRSOUFfdE54dXoyanVnc2MyZEw1OTROZGkxWFdpVDkzOXZDbTZ2N25UMS0wN2FvbmJPc2l6YmNqcGlsTkZGMDRGcm9qSnhzRC00aHVKcGpPeUc3TUZYMldzeTh4RUVvTDVYX3hwYWZDU2pFdUg?oc=5",
+      "headline": "President Meloni visits Bosnia and Herzegovina",
+      "evidenceSummary": "Governo.it release (24 Dec): President Meloni visits Bosnia and Herzegovina.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-24T16:00:06.000Z",
+      "reportedAt": "2026-12-24T16:00:06.000Z",
+      "verifiedAt": "2026-12-31T02:51:56.373Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:48.641Z",
-      "verifiedAt": "2026-12-30T21:32:48.641Z"
+      "reportedAt": "2026-12-31T02:51:56.374Z",
+      "verifiedAt": "2026-12-31T02:51:56.374Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T12:00:00.000Z",
       "reportedAt": "2026-12-30T12:00:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.205Z"
+      "verifiedAt": "2026-12-31T02:51:57.351Z"
     },
     {
       "id": "vip-ru",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T16:04:11.000Z",
       "reportedAt": "2026-12-29T16:04:11.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.245Z"
+      "verifiedAt": "2026-12-31T02:51:57.373Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T13:28:51.000Z",
       "reportedAt": "2026-12-30T13:28:51.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.305Z"
+      "verifiedAt": "2026-12-31T02:51:57.387Z"
     },
     {
       "id": "vip-in",
@@ -303,17 +303,17 @@
       "locationMode": "verified_in_capital",
       "lat": 28.6143,
       "lon": 77.1994,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: 7, Lok Kalyan Marg).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 30 December (base: 7, Lok Kalyan Marg).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Press Information Bureau",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5ELW56SE85c2dqc1QzZy1PREl3ZEVTMldaaXZyTGUzcERQSkwzX1RjN0dhWUxrZTJQQTRobExscmhyaklLU3B1Yzg0T1hacmVDZGd2RGtiWllOTTJjX3BDQmFpd2lKRURFMXJ0bm13dHk2bVQxN0dhYjdORQ?oc=5",
-      "headline": "Parliament Passes National Anti-Doping (Amendment) Bill, 2026; Modi Government Reaffirms Commitment to Clean Sports: Dr. Mansukh Mandaviya",
-      "evidenceSummary": "Press Information Bureau release (29 Dec): Parliament Passes National Anti-Doping (Amendment) Bill, 2026; Modi Government Reaffirms Commitment to Clean Sports: Dr. Mansukh Mandaviya.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5mM2JiLXZxbUNBUDNhblowNEs5ODJJZlhuRy1TRHFSdHRGdnRqNThQa0Jad1laMlFESm5aQ202NVFpSjhHRGU5T0ViZjFZcGFQZVg4WXMtSFhWcmJpU1pNTFFkczhJNXN2UlVReEx4MUtVUWpoM1g3NlJB?oc=5",
+      "headline": "Prime Minister Shri Narendra Modi inaugurates five development projects worth ₹3,350 crore in Ladakh",
+      "evidenceSummary": "Press Information Bureau release (30 Dec): Prime Minister Shri Narendra Modi inaugurates five development projects worth ₹3,350 crore in Ladakh.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T13:24:00.000Z",
-      "reportedAt": "2026-12-29T13:24:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.321Z"
+      "confirmedAt": "2026-12-30T23:36:30.000Z",
+      "reportedAt": "2026-12-30T23:36:30.000Z",
+      "verifiedAt": "2026-12-31T02:51:57.392Z"
     },
     {
       "id": "vip-jp",
@@ -335,7 +335,7 @@
       "lat": 35.673,
       "lon": 139.7429,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Kantei (Prime Minister’s Office)).",
-      "nextScheduledText": "Next: Reported schedule (27 December) — Takaichi sticks to ‘proactive’ fiscal policy ahead of LDP presidential race",
+      "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Japan Wire by Kyodo News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE84WHlLcGlDWUlYWHZJLWRaY1V2UmYweU5kRmRmdGJldS1TTkFlRlBWTVczMVhhZXYyYkxiRlkxXzVKeGc3MGU5ajR1TmRDNkl2Zi1uYlJXSnZPZw?oc=5",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:01:00.000Z",
       "reportedAt": "2026-12-28T14:01:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.326Z"
+      "verifiedAt": "2026-12-31T02:51:57.393Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:49.440Z",
-      "verifiedAt": "2026-12-30T21:32:49.440Z"
+      "reportedAt": "2026-12-31T02:51:57.400Z",
+      "verifiedAt": "2026-12-31T02:51:57.400Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.832Z"
+      "verifiedAt": "2026-12-31T02:51:57.884Z"
     },
     {
       "id": "vip-au",
@@ -430,14 +430,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Parliament House).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObnFRUUVCMjI1RHJVV3hIMnZOOXg0UUhSWUVocjdDVzd0cGNQVy1HTVI5MGRKWFhaVnp3dWIzam1tVHREdVZRVjloV0lCT2llRkZINnpnUWNXU3p0VC1Nbmctd21oOUVtMkpGOHVoem44eFFzZ0JDQXo5dENXRE1yeDlIWGRJa2RvdWpkMFV6TmlHQVJyczR4b1dVWUZxRzAwRnZjMl92MWhPUmNUMENF?oc=5",
-      "headline": "Australia does not support US strikes on Cuba, PM Albanese says",
-      "evidenceSummary": "Reuters report (29 Dec): Australia does not support US strikes on Cuba, PM Albanese says.",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeXNMNFhlUU8yMldGRlp4NzV3RFJ6dWJKV2tyUDBEbEhWMmpMYUt1Wm9GUEFoNC05NkhRUkNLbm5hSUxLa3RaQlh0ZVdObTA0WkxpQ1RlNGlicjJZcXp4S250cnNvYjl3MjVEcXM0XzNzT20zY2ZIOWxDOUFZWnBIUnhZMGl6SDlFSS1mU1hvTU05bVVPblpBVGhlRmxaMWV4RnM0VmsxUzd1ZFJQSURYTXJjSVg2UFJBVzREV09hSVlwd2h3?oc=5",
+      "headline": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
+      "evidenceSummary": "The Guardian report (29 Dec): Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T08:45:24.000Z",
-      "reportedAt": "2026-12-29T08:45:24.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.843Z"
+      "confirmedAt": "2026-12-29T01:48:00.000Z",
+      "reportedAt": "2026-12-29T01:48:00.000Z",
+      "verifiedAt": "2026-12-31T02:51:57.943Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T14:37:21.000Z",
       "reportedAt": "2026-12-30T14:37:21.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.877Z"
+      "verifiedAt": "2026-12-31T02:51:57.955Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T18:59:19.000Z",
       "reportedAt": "2026-12-30T18:59:19.000Z",
-      "verifiedAt": "2026-12-30T21:32:49.954Z"
+      "verifiedAt": "2026-12-31T02:51:57.956Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2026-12-30T21:32:50.044Z"
+      "verifiedAt": "2026-12-31T02:51:57.967Z"
     },
     {
       "id": "vip-ae",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 24.4539,
       "lon": 54.3773,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 27 December (base: Qasr Al Watan).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 30 December (base: Qasr Al Watan).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "www.wam.ae",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTGFST0s3T2VyeWc0c0dYblFNZjNpYThLOGg5SGtVRGY5UTVjejFuUFlwdFdwM0NvYi1iQkkxd0xwMG9uM2FpUWVzNHZxeTBJTGJRVUx1T2dMd3Z2MWc1SU5Pc01paVZ3RDhnYnNMOTNOSU5oTFNieXVRbGV4THFnMFR2OUlBWWRfNThaUDJVVQ?oc=5",
-      "headline": "RAK Ruler attends Mohamed bin Zayed Festival for Purebred Arabian Camel Racing",
-      "evidenceSummary": "www.wam.ae release (27 Dec): RAK Ruler attends Mohamed bin Zayed Festival for Purebred Arabian Camel Racing.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-27T18:46:53.000Z",
-      "reportedAt": "2026-12-27T18:46:53.000Z",
-      "verifiedAt": "2026-12-30T21:32:50.106Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNlNQVFJkamt4SzlGYVFYU1M3QnZpQkpDNXFTdG5TYy1HNmloaUF3MzdhQjZ6clp2dGpIUVF0VE9lR3VsUVl1Umk3MmdFYVF4SmMtQ0otWWdsLUtaMEV6MU1Yd0hUOHU5RC0xVFllSTAtSUM3ZlM4VER5cXR1TzhjTmNqZjd0TFJSV1NiUw?oc=5",
+      "headline": "Winners crowned as Mohamed bin Zayed Camel Racing Festival concludes",
+      "evidenceSummary": "www.wam.ae release (30 Dec): Winners crowned as Mohamed bin Zayed Camel Racing Festival concludes.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-30T21:41:33.000Z",
+      "reportedAt": "2026-12-30T21:41:33.000Z",
+      "verifiedAt": "2026-12-31T02:51:57.973Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T15:20:27.000Z",
       "reportedAt": "2026-12-29T15:20:27.000Z",
-      "verifiedAt": "2026-12-30T21:32:50.356Z"
+      "verifiedAt": "2026-12-31T02:51:58.407Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T10:04:09.000Z",
       "reportedAt": "2026-12-29T10:04:09.000Z",
-      "verifiedAt": "2026-12-30T21:32:50.558Z"
+      "verifiedAt": "2026-12-31T02:51:58.448Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:50.604Z",
-      "verifiedAt": "2026-12-30T21:32:50.604Z"
+      "reportedAt": "2026-12-31T02:51:58.548Z",
+      "verifiedAt": "2026-12-31T02:51:58.548Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T18:05:00.000Z",
       "reportedAt": "2026-12-29T18:05:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:50.617Z"
+      "verifiedAt": "2026-12-31T02:51:58.579Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T14:18:54.000Z",
       "reportedAt": "2026-12-30T14:18:54.000Z",
-      "verifiedAt": "2026-12-30T21:32:50.626Z"
+      "verifiedAt": "2026-12-31T02:51:58.615Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:50.670Z",
-      "verifiedAt": "2026-12-30T21:32:50.670Z"
+      "reportedAt": "2026-12-31T02:51:58.629Z",
+      "verifiedAt": "2026-12-31T02:51:58.629Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:50.900Z",
-      "verifiedAt": "2026-12-30T21:32:50.900Z"
+      "reportedAt": "2026-12-31T02:51:58.991Z",
+      "verifiedAt": "2026-12-31T02:51:58.991Z"
     },
     {
       "id": "vip-za",
@@ -808,8 +808,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:51.142Z",
-      "verifiedAt": "2026-12-30T21:32:51.142Z"
+      "reportedAt": "2026-12-31T02:51:59.065Z",
+      "verifiedAt": "2026-12-31T02:51:59.065Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T21:24:29.000Z",
       "reportedAt": "2026-12-29T21:24:29.000Z",
-      "verifiedAt": "2026-12-30T21:32:51.153Z"
+      "verifiedAt": "2026-12-31T02:51:59.115Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T12:47:00.000Z",
       "reportedAt": "2026-12-29T12:47:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:51.176Z"
+      "verifiedAt": "2026-12-31T02:51:59.203Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:51.199Z",
-      "verifiedAt": "2026-12-30T21:32:51.199Z"
+      "reportedAt": "2026-12-31T02:51:59.215Z",
+      "verifiedAt": "2026-12-31T02:51:59.215Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:51.367Z",
-      "verifiedAt": "2026-12-30T21:32:51.367Z"
+      "reportedAt": "2026-12-31T02:51:59.217Z",
+      "verifiedAt": "2026-12-31T02:51:59.217Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T16:24:43.000Z",
       "reportedAt": "2026-12-24T16:24:43.000Z",
-      "verifiedAt": "2026-12-30T21:32:51.459Z"
+      "verifiedAt": "2026-12-31T02:51:59.505Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T12:29:00.000Z",
       "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:51.693Z"
+      "verifiedAt": "2026-12-31T02:51:59.585Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:51.704Z",
-      "verifiedAt": "2026-12-30T21:32:51.704Z"
+      "reportedAt": "2026-12-31T02:51:59.683Z",
+      "verifiedAt": "2026-12-31T02:51:59.683Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:51.738Z",
-      "verifiedAt": "2026-12-30T21:32:51.738Z"
+      "reportedAt": "2026-12-31T02:51:59.718Z",
+      "verifiedAt": "2026-12-31T02:51:59.718Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T02:26:50.000Z",
       "reportedAt": "2026-12-29T02:26:50.000Z",
-      "verifiedAt": "2026-12-30T21:32:51.787Z"
+      "verifiedAt": "2026-12-31T02:51:59.732Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:27:21.000Z",
       "reportedAt": "2026-12-30T00:27:21.000Z",
-      "verifiedAt": "2026-12-30T21:32:51.853Z"
+      "verifiedAt": "2026-12-31T02:51:59.757Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-30T07:11:00.000Z",
       "reportedAt": "2026-12-30T07:11:00.000Z",
-      "verifiedAt": "2026-12-30T21:32:51.882Z"
+      "verifiedAt": "2026-12-31T02:51:59.882Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-30T21:32:52.112Z"
+      "verifiedAt": "2026-12-31T02:52:00.049Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-30T21:32:52.190Z",
-      "verifiedAt": "2026-12-30T21:32:52.190Z"
+      "reportedAt": "2026-12-31T02:52:00.114Z",
+      "verifiedAt": "2026-12-31T02:52:00.114Z"
     }
   ]
 }
