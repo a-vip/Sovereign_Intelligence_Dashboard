@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T11:19:59.231Z",
+  "updatedAt": "2026-12-31T18:55:03.752Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 13,
+  "confirmedCount": 14,
   "verifiedTravelCount": 0,
   "items": [
     {
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: OpenAI HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: OpenAI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRzFsbU9BeWItcGhwX0ZoQTZTSjdyaXhvbV9paWNOYkVKVEpPbEpaM1F6WmlPejlOekd5bUJmb1R2cnEzRERLWFBzRGNsc2s4TktqRGFKRDRKTEtmYkRyaFY1dWZiWXpza1lzdDJWZVZ1R3NUbkkzUUk5RmY3XzJuYlZ4WnZBRjVqdnd0VGR1dzVSWEMyd0Nid1lIdzE5RU1BUGZ0dktfQQ?oc=5",
-      "headline": "Here’s what the real people portrayed in the new Sam Altman movie have said about it",
-      "evidenceSummary": "Business Insider report (25 Dec): Here’s what the real people portrayed in the new Sam Altman movie have said about it.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-25T10:17:00.000Z",
-      "reportedAt": "2026-12-25T10:17:00.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.227Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNWM4bml3RzhtZC10R1BhdkM5UTlNbVJHM0VudDd6Unc1ZzIzSHQwVGxlc3FlMHFCUUZaT21Ddk43SkZtVlRVV2d1SG9pYTZTVV9tQ0t2THE2YU9EYktLWncyQUxMZ3FMWF9GWTFKdjlhQWEtLUdzbTNYYjhSNmstN0o2bUJobnZ0YmtlQjlVVQ?oc=5",
+      "headline": "Andrew Garfield Reveals What He'd Ask Sam Altman Under Truth Serum",
+      "evidenceSummary": "Business Insider report (31 Dec): Andrew Garfield Reveals What He'd Ask Sam Altman Under Truth Serum.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-31T16:25:00.000Z",
+      "reportedAt": "2026-12-31T16:25:00.000Z",
+      "verifiedAt": "2026-12-31T18:55:01.692Z"
     },
     {
       "id": "tech-amodei",
@@ -58,14 +58,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOS1BzR2ZNN2NDRmpjbUNhbEwzRlVjdlZMbVluY0Rmbkk5ZlNqRTVjdTV2SXdzNmlHQy12NGNNXzROSnMzZGJjQnpIeDNQend1LTYtam9pM0xucWIySEhwMlQ0OUE1blQ1ODdpV2JhYXBZRFNxalR0LXJHUVJMYWgxSHU3bFppUGRZN3JGMTVB?oc=5",
-      "headline": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing",
-      "evidenceSummary": "Yahoo report (29 Dec): Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYkVGTmJadWN5V3JZM2xZV1lLR2dlZWJJSlRhMmJNMGZSci1ySmFCWmx3UGI3cURYUlNQdTdOMGs3R2luWExBVmpOVXV2SnN2WVRKVnk5d0ltMEctUEFhSEdXSEFHM3BDSlVkc1djNS1qMUxyd0F4aTB1UlFqR2g0MVhSejgwVjlwX3BxOTVnTURSMzA?oc=5",
+      "headline": "Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei",
+      "evidenceSummary": "Yahoo Finance report (29 Dec): Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T17:25:31.000Z",
-      "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.228Z"
+      "confirmedAt": "2026-12-29T05:45:45.000Z",
+      "reportedAt": "2026-12-29T05:45:45.000Z",
+      "verifiedAt": "2026-12-31T18:55:01.692Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T20:32:02.000Z",
       "reportedAt": "2026-12-30T20:32:02.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.228Z"
+      "verifiedAt": "2026-12-31T18:55:01.693Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T02:44:00.000Z",
       "reportedAt": "2026-12-31T02:44:00.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.228Z"
+      "verifiedAt": "2026-12-31T18:55:01.693Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:57.228Z",
-      "verifiedAt": "2026-12-31T11:19:57.228Z"
+      "reportedAt": "2026-12-31T18:55:01.693Z",
+      "verifiedAt": "2026-12-31T18:55:01.693Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.229Z"
+      "verifiedAt": "2026-12-31T18:55:01.693Z"
     },
     {
       "id": "tech-nadella",
@@ -217,10 +217,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
       "headline": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars",
       "evidenceSummary": "Fortune report (28 Dec): Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-28T16:11:00.000Z",
       "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.593Z"
+      "verifiedAt": "2026-12-31T18:55:02.067Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T09:37:15.000Z",
       "reportedAt": "2026-12-31T09:37:15.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.706Z"
+      "verifiedAt": "2026-12-31T18:55:02.150Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:57.731Z",
-      "verifiedAt": "2026-12-31T11:19:57.731Z"
+      "reportedAt": "2026-12-31T18:55:02.230Z",
+      "verifiedAt": "2026-12-31T18:55:02.230Z"
     },
     {
       "id": "tech-bezos",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T15:00:06.000Z",
       "reportedAt": "2026-12-30T15:00:06.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.734Z"
+      "verifiedAt": "2026-12-31T18:55:02.240Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:57.759Z",
-      "verifiedAt": "2026-12-31T11:19:57.759Z"
+      "reportedAt": "2026-12-31T18:55:02.245Z",
+      "verifiedAt": "2026-12-31T18:55:02.245Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T17:50:00.000Z",
       "reportedAt": "2026-12-30T17:50:00.000Z",
-      "verifiedAt": "2026-12-31T11:19:57.766Z"
+      "verifiedAt": "2026-12-31T18:55:02.329Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-31T11:19:58.086Z"
+      "verifiedAt": "2026-12-31T18:55:02.562Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.164Z",
-      "verifiedAt": "2026-12-31T11:19:58.164Z"
+      "reportedAt": "2026-12-31T18:55:02.682Z",
+      "verifiedAt": "2026-12-31T18:55:02.682Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2026-12-31T11:19:58.211Z"
+      "verifiedAt": "2026-12-31T18:55:02.725Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T19:03:48.000Z",
       "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2026-12-31T11:19:58.241Z"
+      "verifiedAt": "2026-12-31T18:55:02.746Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.264Z",
-      "verifiedAt": "2026-12-31T11:19:58.264Z"
+      "reportedAt": "2026-12-31T18:55:02.786Z",
+      "verifiedAt": "2026-12-31T18:55:02.786Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T22:15:26.000Z",
       "reportedAt": "2026-12-30T22:15:26.000Z",
-      "verifiedAt": "2026-12-31T11:19:58.329Z"
+      "verifiedAt": "2026-12-31T18:55:02.881Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.493Z",
-      "verifiedAt": "2026-12-31T11:19:58.493Z"
+      "reportedAt": "2026-12-31T18:55:03.002Z",
+      "verifiedAt": "2026-12-31T18:55:03.002Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.600Z",
-      "verifiedAt": "2026-12-31T11:19:58.600Z"
+      "reportedAt": "2026-12-31T18:55:03.156Z",
+      "verifiedAt": "2026-12-31T18:55:03.156Z"
     },
     {
       "id": "tech-fouquet",
@@ -640,21 +640,21 @@
       "cityCountry": "Veldhoven, Netherlands",
       "displayLocation": "ASML Veldhoven Campus, Veldhoven, Netherlands",
       "locationName": "ASML Veldhoven Campus, Veldhoven, Netherlands",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": 51.406,
       "lon": 5.4125,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: ASML Veldhoven Campus).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "asml.com",
-      "sourceUrl": "https://www.asml.com/en/news",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.664Z",
-      "verifiedAt": "2026-12-31T11:19:58.664Z"
+      "sourceType": "News",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaE5FX1V4TnAxTzBnVFYtVmtvVHRYQUJXVFo5ZVJwNFVPLVp0ZDJsX3BQbjNpa0M1Zm14bXY4NVZGQjBzendWWTFNWHJaYkFJN25vb3NyUm9DUTFvNGFRV29qeDRzQUx3eHBUYXZhN2c5ZEtTTjRQemU2VnhXd3NteEpvenNPakpkdVRoVzdDNXpEaUE?oc=5",
+      "headline": "SK hynix’s $15 Billion of ASML Orders This Year Says Korea Isn’t Planning for a Memory Peak",
+      "evidenceSummary": "Yahoo Finance report (31 Dec): SK hynix’s $15 Billion of ASML Orders This Year Says Korea Isn’t Planning for a Memory Peak.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-31T16:58:53.000Z",
+      "reportedAt": "2026-12-31T16:58:53.000Z",
+      "verifiedAt": "2026-12-31T18:55:03.168Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.666Z",
-      "verifiedAt": "2026-12-31T11:19:58.666Z"
+      "reportedAt": "2026-12-31T18:55:03.207Z",
+      "verifiedAt": "2026-12-31T18:55:03.207Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.762Z",
-      "verifiedAt": "2026-12-31T11:19:58.762Z"
+      "reportedAt": "2026-12-31T18:55:03.287Z",
+      "verifiedAt": "2026-12-31T18:55:03.287Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.795Z",
-      "verifiedAt": "2026-12-31T11:19:58.795Z"
+      "reportedAt": "2026-12-31T18:55:03.324Z",
+      "verifiedAt": "2026-12-31T18:55:03.324Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T11:19:58.796Z",
-      "verifiedAt": "2026-12-31T11:19:58.796Z"
+      "reportedAt": "2026-12-31T18:55:03.373Z",
+      "verifiedAt": "2026-12-31T18:55:03.373Z"
     }
   ]
 }
