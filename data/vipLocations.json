@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T02:52:02.808Z",
+  "updatedAt": "2026-12-31T11:19:59.231Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 28,
+  "confirmedCount": 29,
   "verifiedTravelCount": 2,
   "items": [
     {
@@ -25,16 +25,16 @@
       "lat": 38.8977,
       "lon": -77.0365,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 30 December (base: The White House).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (31 December) — President Trump meets with top advisers to discuss Iran conflict",
       "sourceType": "Official",
       "sourceName": "The White House",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQY3E2ZW43SjlvNHVZb2tHbTdpYWVwUkN6N2hzTGV1UHpJMUVaS1BmNG1SM3lqcXNIeVhHNG1Mc0hiZ29xOUJJWWVRZ2VaSnpMS1EwTXdmRTJpcndnRmE4OUxVVTRhaWZReVFVRDBXRlYtVjBCS0t6dXhoVlRnSVBTRTlPakxISFR1YnVmcXctTU5KM0t0Umg1SmJKeW4wMElMbExUbFZ3SDQxcG1oLTl2QWJWR0RrWEE0QVl3?oc=5",
-      "headline": "President Trump Participates in a Meeting with Leaders of the Shield of the Americas",
-      "evidenceSummary": "The White House release (30 Dec): President Trump Participates in a Meeting with Leaders of the Shield of the Americas.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc1ViNVY1RlVZMW4xZ0RuSjgtVk9Zd0R2Q2tGYUFFZXBMYW14X1MtQ3FVeFJvb1g4LXI4MlBmalVUVkxUUlQyUm5TYmkyX0daX0Q1VW5DVDBLcUtkdURBR2hzajl3TDRKemw0bmJGSS1lcFRoUExfSGs1UUEtTkRlRnlYLUxkZzR0UTl4YkJmQUtzSkFOTjBlLVlKeURkMVZiYVBJOXBpUWRJU05zRVoyOA?oc=5",
+      "headline": "President Trump Signed 65 Congressional Bills Into Law",
+      "evidenceSummary": "The White House release (30 Dec): President Trump Signed 65 Congressional Bills Into Law.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T01:46:23.000Z",
-      "reportedAt": "2026-12-30T01:46:23.000Z",
-      "verifiedAt": "2026-12-31T02:51:56.228Z"
+      "confirmedAt": "2026-12-30T22:56:31.000Z",
+      "reportedAt": "2026-12-30T22:56:31.000Z",
+      "verifiedAt": "2026-12-31T11:19:53.205Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:01:00.000Z",
       "reportedAt": "2026-12-30T00:01:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:56.364Z"
+      "verifiedAt": "2026-12-31T11:19:53.255Z"
     },
     {
       "id": "vip-fr",
@@ -86,17 +86,17 @@
       "locationMode": "verified_in_capital",
       "lat": 48.8704,
       "lon": 2.3168,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Élysée Palace).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Élysée Palace).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Anadolu Ajansı",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWHRLYmdHZFZCelhhdVNHelhFUEdHWDExV25UcS1TcmwxTS1iXzZGTUh3N2QzTmp1WGFmTmI5MkVTWVJ0MkdKNUYwTzBuMUZxS1NIZm45N3RkNTg4T2pMYlVDc1lHUUY5bzFJb3FuTGJJMXpldkhPRVl2Qkg1c2VRQnBHZnJFcjdnLXVQSy1KUmxEWmFDY1Rxd3U0bVBSbGN2dXJueHJGYWRkN3ZJR2d2Ykl5WXptbWllSzl5aUNJb04tbmM3NHltWWV1U3A2N1Np?oc=5",
-      "headline": "French left-wing parties urge Macron to demand ‘immediate cessation’ of US offensive against Cuba",
-      "evidenceSummary": "Anadolu Ajansı report (29 Dec): French left-wing parties urge Macron to demand ‘immediate cessation’ of US offensive against Cuba.",
+      "sourceName": "France 24",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTTQ1dzcyMFJnUy1mWEs2ZkMtdEVwTDdhd1JMNExNZFRDYmliN054WGtxZFhOaUVuYkd0UTRuc1diVC1yZ25faDBWMGk0Y3NvdmxMYU4yczZxdWpscnFXNkw4TmlNelpZbVVtNkxYNFJLOHhndjlVallHVXUzdEFGM2h4ZTVOaWEtWmZFYnNiWGlPNWZGVDYtWGNDck4zeU11VTh2RzVnSTlZTHNIWkhZOGlOby1RdDExYXNCeg?oc=5",
+      "headline": "Macron expected to address 'major challenges' ahead in final New Year's speech",
+      "evidenceSummary": "France 24 report (31 Dec): Macron expected to address 'major challenges' ahead in final New Year's speech.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T11:40:55.000Z",
-      "reportedAt": "2026-12-29T11:40:55.000Z",
-      "verifiedAt": "2026-12-31T02:51:56.367Z"
+      "confirmedAt": "2026-12-31T11:07:24.000Z",
+      "reportedAt": "2026-12-31T11:07:24.000Z",
+      "verifiedAt": "2026-12-31T11:19:53.259Z"
     },
     {
       "id": "vip-de",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 52.52,
       "lon": 13.3694,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Federal Chancellery).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Federal Chancellery).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "DW.com",
       "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOYnpkYjI2RnZVUGZHanFrVlhfbGlVMVdaQkRVLTF0TFVZRjlUR1pMc0dOWkpoeFYxLXhVUjhFRmJiM1ZIaF9sWmFfUUpKajFFbm5fTDA5cWlQbm9TckU5c2lTbUZtZ0tXQ3hVdDM2a1FrWU1PSFZhX1hxSHZJOGM1bFNtZGFEWDl5TjZKUVJ5ZUHSAZABQVVfeXFMTjhNd2Eyd0wtQlRNNTFtLTlmWlhlblhVcUk3NjhNTTZtWTdIeUlkZl9KYVJoUDgyUy02b0Y0TDNBU0RlQ2VBYXBia3h1OFNSa1AyTjNnRUJxVkhCbGtVWlVXSnloMHNSRk43aW5TT05JMl9nSmREbGxzRm5JTmI3bkJGTWZpT1NETDNQSTY4Mjlr?oc=5",
       "headline": "'Germany sticks together' says Chancellor Friedrich Merz in New Year's address",
-      "evidenceSummary": "DW.com report (30 Dec): 'Germany sticks together' says Chancellor Friedrich Merz in New Year's address.",
+      "evidenceSummary": "DW.com report (31 Dec): 'Germany sticks together' says Chancellor Friedrich Merz in New Year's address.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T23:47:04.000Z",
-      "reportedAt": "2026-12-30T23:47:04.000Z",
-      "verifiedAt": "2026-12-31T02:51:56.371Z"
+      "confirmedAt": "2026-12-31T08:08:20.000Z",
+      "reportedAt": "2026-12-31T08:08:20.000Z",
+      "verifiedAt": "2026-12-31T11:19:53.264Z"
     },
     {
       "id": "vip-it",
@@ -148,17 +148,17 @@
       "locationMode": "verified_in_capital",
       "lat": 41.9012,
       "lon": 12.48,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 24 December (base: Palazzo Chigi).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: Palazzo Chigi).",
       "nextScheduledText": "Next: Reported schedule (29 December) — Italy’s Senate Passes Meloni’s Final Budget Ahead of Elections",
       "sourceType": "Official",
       "sourceName": "Governo.it",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWl9RbERqd3N3c1VaZlNQWjk4T2VSS2JDTFpFMlRSOUFfdE54dXoyanVnc2MyZEw1OTROZGkxWFdpVDkzOXZDbTZ2N25UMS0wN2FvbmJPc2l6YmNqcGlsTkZGMDRGcm9qSnhzRC00aHVKcGpPeUc3TUZYMldzeTh4RUVvTDVYX3hwYWZDU2pFdUg?oc=5",
-      "headline": "President Meloni visits Bosnia and Herzegovina",
-      "evidenceSummary": "Governo.it release (24 Dec): President Meloni visits Bosnia and Herzegovina.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-24T16:00:06.000Z",
-      "reportedAt": "2026-12-24T16:00:06.000Z",
-      "verifiedAt": "2026-12-31T02:51:56.373Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1rb0V1ZktTdDVOYlhqZGtUOWpPLTREdVg2Q0JjWHBLdU9PM09RM2NObnhNZTRLOTdablFhRE10bWV4cktveHJhVl9kd1E?oc=5",
+      "headline": "President Meloni’s video message to the 19th Conference of Italian Ambassadors",
+      "evidenceSummary": "Governo.it release (29 Dec): President Meloni’s video message to the 19th Conference of Italian Ambassadors.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T21:01:39.000Z",
+      "reportedAt": "2026-12-29T21:01:39.000Z",
+      "verifiedAt": "2026-12-31T11:19:53.267Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:56.374Z",
-      "verifiedAt": "2026-12-31T02:51:56.374Z"
+      "reportedAt": "2026-12-31T11:19:53.269Z",
+      "verifiedAt": "2026-12-31T11:19:53.269Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T12:00:00.000Z",
       "reportedAt": "2026-12-30T12:00:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.351Z"
+      "verifiedAt": "2026-12-31T11:19:53.895Z"
     },
     {
       "id": "vip-ru",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 55.752,
       "lon": 37.6175,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: The Kremlin).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: The Kremlin).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Президент России",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBZQnZSa21QZG1hbXRkblZjdWNGT2dpa0ZVU2tjdS1RbU9YOWdvQ1Z3NXo2NkRkZ1I5WU1adXBOLVdfWGJ3OTljVnFWaWhoMVhvc3VkSnk1UVN6Z3Jy?oc=5",
-      "headline": "Vladimir Putin had a telephone conversation with President of the Republic of Cuba Miguel Diaz-Canel Bermudez",
-      "evidenceSummary": "Президент России release (29 Dec): Vladimir Putin had a telephone conversation with President of the Republic of Cuba Miguel Diaz-Canel Bermudez.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1MQXd2UHplZmJ2dlpfRk4tUGxVaW1kTGgwR01qakpOUkt6a1FIUkhPWnFsU19vLVRta053bm5PZlpENkNobENKWmNMMVlBaVBUT0RXLW9GT2M0RXdl?oc=5",
+      "headline": "Comment by Aide to the President Yury Ushakov following Vladimir Putin’s telephone conversation with US President Donald Trump",
+      "evidenceSummary": "Президент России release (31 Dec): Comment by Aide to the President Yury Ushakov following Vladimir Putin’s telephone conversation with US President Donald Trump.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T16:04:11.000Z",
-      "reportedAt": "2026-12-29T16:04:11.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.373Z"
+      "confirmedAt": "2026-12-31T06:49:15.000Z",
+      "reportedAt": "2026-12-31T06:49:15.000Z",
+      "verifiedAt": "2026-12-31T11:19:53.954Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T13:28:51.000Z",
       "reportedAt": "2026-12-30T13:28:51.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.387Z"
+      "verifiedAt": "2026-12-31T11:19:53.962Z"
     },
     {
       "id": "vip-in",
@@ -304,7 +304,7 @@
       "lat": 28.6143,
       "lon": 77.1994,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 30 December (base: 7, Lok Kalyan Marg).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (25 December) — Practice Positive Politics: PM Modi To BJP Workers Ahead Of Polls Season",
       "sourceType": "Official",
       "sourceName": "Press Information Bureau",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5mM2JiLXZxbUNBUDNhblowNEs5ODJJZlhuRy1TRHFSdHRGdnRqNThQa0Jad1laMlFESm5aQ202NVFpSjhHRGU5T0ViZjFZcGFQZVg4WXMtSFhWcmJpU1pNTFFkczhJNXN2UlVReEx4MUtVUWpoM1g3NlJB?oc=5",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T23:36:30.000Z",
       "reportedAt": "2026-12-30T23:36:30.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.392Z"
+      "verifiedAt": "2026-12-31T11:19:53.965Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:01:00.000Z",
       "reportedAt": "2026-12-28T14:01:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.393Z"
+      "verifiedAt": "2026-12-31T11:19:53.970Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:57.400Z",
-      "verifiedAt": "2026-12-31T02:51:57.400Z"
+      "reportedAt": "2026-12-31T11:19:54.095Z",
+      "verifiedAt": "2026-12-31T11:19:54.095Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T17:40:00.000Z",
       "reportedAt": "2026-12-24T17:40:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.884Z"
+      "verifiedAt": "2026-12-31T11:19:54.457Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T01:48:00.000Z",
       "reportedAt": "2026-12-29T01:48:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.943Z"
+      "verifiedAt": "2026-12-31T11:19:54.471Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T14:37:21.000Z",
       "reportedAt": "2026-12-30T14:37:21.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.955Z"
+      "verifiedAt": "2026-12-31T11:19:54.480Z"
     },
     {
       "id": "vip-il",
@@ -493,13 +493,13 @@
       "nextScheduledText": "Next: Reported schedule (29 December) — PM Eisenkot Speaks with Japanese PM Sanae Takaichi and invites her to visit Israel to mark 75 years of diplomatic relations",
       "sourceType": "Official",
       "sourceName": "Embassies.gov.il",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRk51M3BMXzJDYldGOW9VZzkxVDNQUFQ4MWYyOVAzd1pKSGw3OHlJWGxZTVBDWmRoVXhUZzlwUk41cmNfS3FYRk1MRGlrdDNZMTl4a1pvd29hX0RCWDQ1NWNqQjJHOXpCV2Q5SUh6OGpRdnhwVGNVX0ZzSG9JQmhtS0FpNmdDZ0w4RXRNNVBTZHZoenB2OUhkdU0yVDNwa2tmZGZuR2hpWU4tUVFyaEdkZDdzeVFOeTA0RFVwWnd3?oc=5",
-      "headline": "PM Eisenkot and FM Lapid hold their first working meeting",
-      "evidenceSummary": "Embassies.gov.il release (30 Dec): PM Eisenkot and FM Lapid hold their first working meeting.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdzZYT2xuWU1DR3Y4Q0hwV2FqRDFEdTJZcGU0bVBfUVRLalFSNEl4bFJ3Sms0dFRDcjZIYzZneVZVLUE5TlJDSUltbWZCaDllbEFacTBQU1U5STlDMnZ1ZWJGTVpyRE5oZWR2d3JCTDRiblJQZUtiYUZzTV9XQXh6bDZSSDlTZFV1blRkTktTVVBrZ2NMLV9xcUpFZk1aR2tZWEduNHRFQUV5NEVz?oc=5",
+      "headline": "PM Eisenkot meets with US Ambassador to Israel Mike Huckabee",
+      "evidenceSummary": "Embassies.gov.il release (30 Dec): PM Eisenkot meets with US Ambassador to Israel Mike Huckabee.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T18:59:19.000Z",
-      "reportedAt": "2026-12-30T18:59:19.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.956Z"
+      "confirmedAt": "2026-12-30T15:57:45.000Z",
+      "reportedAt": "2026-12-30T15:57:45.000Z",
+      "verifiedAt": "2026-12-31T11:19:54.523Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.967Z"
+      "verifiedAt": "2026-12-31T11:19:54.580Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T21:41:33.000Z",
       "reportedAt": "2026-12-30T21:41:33.000Z",
-      "verifiedAt": "2026-12-31T02:51:57.973Z"
+      "verifiedAt": "2026-12-31T11:19:54.703Z"
     },
     {
       "id": "vip-ir",
@@ -582,17 +582,17 @@
       "locationMode": "verified_in_capital",
       "lat": 35.6892,
       "lon": 51.389,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 29 December (base: Presidential Office).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 30 December (base: Presidential Office).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "ریاست جمهوری",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5aYzJUNE9CaDR2WlZBanRXM2R0TU9QLWF6RWltcEF1M01Mdk1BWjZ2RFFZRDFqdnNMZEthd3pSN2F1cDNG?oc=5",
-      "headline": "President Pezeshkian congratulates Christians on Christmas, New Year 2027",
-      "evidenceSummary": "ریاست جمهوری release (29 Dec): President Pezeshkian congratulates Christians on Christmas, New Year 2027.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5fTEFjMV9TbnExSlpjY3pWS1NRazdhaWhJdU90Qm05Q3pTUVptMnFjYS1MSlJYRDlycWhFc25fUXJFQjBq?oc=5",
+      "headline": "President Pezeshkian commends Iranian medalists, says nation’s resilience reflected in sports, other fields",
+      "evidenceSummary": "ریاست جمهوری release (30 Dec): President Pezeshkian commends Iranian medalists, says nation’s resilience reflected in sports, other fields.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T15:20:27.000Z",
-      "reportedAt": "2026-12-29T15:20:27.000Z",
-      "verifiedAt": "2026-12-31T02:51:58.407Z"
+      "confirmedAt": "2026-12-30T20:22:55.000Z",
+      "reportedAt": "2026-12-30T20:22:55.000Z",
+      "verifiedAt": "2026-12-31T11:19:55.000Z"
     },
     {
       "id": "vip-tr",
@@ -620,10 +620,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeXlhUFV1QnhoQTRUXzB6dkhuMFhCSlpyS1RlUjVLS2FBanR5UzF6NVprTThoaXQ0TW5ocnlFZGRzTnFyYUdaYkxKWldzZm5kNDRzVXFncjdEcm14VTh4Vl82VGVRTDlKdm9zNHV1QU9MMldld3Z3UlhZYVh2ODZWSC0wTFdvcEVvQ0NZcGJn?oc=5",
       "headline": "Erdoğan warns against uncontrolled AI growth",
       "evidenceSummary": "Hürriyet Daily News report (29 Dec): Erdoğan warns against uncontrolled AI growth.",
-      "confidence": "Low",
+      "confidence": "Medium",
       "confirmedAt": "2026-12-29T10:04:09.000Z",
       "reportedAt": "2026-12-29T10:04:09.000Z",
-      "verifiedAt": "2026-12-31T02:51:58.448Z"
+      "verifiedAt": "2026-12-31T11:19:55.125Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:58.548Z",
-      "verifiedAt": "2026-12-31T02:51:58.548Z"
+      "reportedAt": "2026-12-31T11:19:55.180Z",
+      "verifiedAt": "2026-12-31T11:19:55.180Z"
     },
     {
       "id": "vip-mx",
@@ -675,17 +675,17 @@
       "locationMode": "verified_in_capital",
       "lat": 19.4326,
       "lon": -99.131,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Palacio Nacional).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Palacio Nacional).",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "USA Today",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxON1cyaU9HUjlyM0d3TTRzSXRVRzlEblN4dGQxVndaQnlWbXFzejdvZW5idWdlNGpFWUpvSE5YNGktaGxtbHc3SHIxWERVMklLUWlGMFBvOC1Xcmx5SnNUc09DRWZoVTYzVUltVUJyTkZoUmR1LXJaRmZUS2toeWp1SFVZa25DYVRLU2pRSHk2bm8wZkFzYjczVUczTFNQS0ZTZjloS3ZzWndKeGIzb3I4SDJNSURFMVJua0VMYkV4QVZ4TnIwa2M0M0dkVWZmQzE2aTkycU1qYjNzRGQ5YWEtM1ZR?oc=5",
-      "headline": "Mexico's Sheinbaum backs Cuba, urges UN action after US strikes",
-      "evidenceSummary": "USA Today report (29 Dec): Mexico's Sheinbaum backs Cuba, urges UN action after US strikes.",
+      "sourceType": "Official",
+      "sourceName": "Gob MX",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObWhrVWlFaHc4SUM4Qm5GdWdmVFdraHRId3B5WGwzc3ZtSWY2OUN3UW9qQktKNDZnM19nX2MxNzdBS1A3dWZhQlV5NWEzVzlzeV9ZOHJDUWFubUtBaDVlVE1rVEtPcmFMUGozbHFqUGxEdXpDNWZ3M2UxRG1KdkF5NXhsbC1GblpiMUdhY21zUFZSZFpwZ3JTbFpxaUpiazRsM1BHZkFwcklVWHNlcG1aYldjZmoxbEpyQzVaWGFVeTFuQjZaTGFUNjN2ODV1dGFYc0V5Vw?oc=5",
+      "headline": "President Claudia Sheinbaum to Bring Mexico's Agenda for Economic Growth with Well-Being to the G20",
+      "evidenceSummary": "Gob MX release (31 Dec): President Claudia Sheinbaum to Bring Mexico's Agenda for Economic Growth with Well-Being to the G20.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T18:05:00.000Z",
-      "reportedAt": "2026-12-29T18:05:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:58.579Z"
+      "confirmedAt": "2026-12-31T02:43:00.000Z",
+      "reportedAt": "2026-12-31T02:43:00.000Z",
+      "verifiedAt": "2026-12-31T11:19:55.292Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T14:18:54.000Z",
       "reportedAt": "2026-12-30T14:18:54.000Z",
-      "verifiedAt": "2026-12-31T02:51:58.615Z"
+      "verifiedAt": "2026-12-31T11:19:55.306Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:58.629Z",
-      "verifiedAt": "2026-12-31T02:51:58.629Z"
+      "reportedAt": "2026-12-31T11:19:55.426Z",
+      "verifiedAt": "2026-12-31T11:19:55.426Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:58.991Z",
-      "verifiedAt": "2026-12-31T02:51:58.991Z"
+      "reportedAt": "2026-12-31T11:19:55.614Z",
+      "verifiedAt": "2026-12-31T11:19:55.614Z"
     },
     {
       "id": "vip-za",
@@ -795,21 +795,21 @@
       "cityCountry": "Pretoria, South Africa",
       "displayLocation": "Union Buildings, Pretoria, South Africa",
       "locationName": "Union Buildings, Pretoria, South Africa",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": -25.7402,
       "lon": 28.212,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Union Buildings).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "thepresidency.gov.za",
-      "sourceUrl": "https://www.thepresidency.gov.za/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
-      "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:59.065Z",
-      "verifiedAt": "2026-12-31T02:51:59.065Z"
+      "sourceType": "Official",
+      "sourceName": "South African Government News Agency",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdHVwUG8yS1I5Ti1jV2NSTjNCbDBmWDBMcUtrM2IzdUVQSkxPWkJDSmFfYk1yd3ozTjNKU3JWZkZSQ2p4d01FUzB5TzlHZE80eUR3MzBTTXNRZmctTjBIdHY3MGV5Y0o0Ui1qWElzdl8yNzA2Tl9hVW9ZOWpYdHhrMG85cW0yYm9zUDA0Ym1XZnZGZloyR0ZHUnYzUTkwOU9pZXZxWVlQOHRKNnpjTTZoc29kcw?oc=5",
+      "headline": "President Ramaphosa urges South Africans to enter 2027 with hope and determination",
+      "evidenceSummary": "South African Government News Agency release (31 Dec): President Ramaphosa urges South Africans to enter 2027 with hope and determination.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-31T08:10:39.000Z",
+      "reportedAt": "2026-12-31T08:10:39.000Z",
+      "verifiedAt": "2026-12-31T11:19:55.691Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T21:24:29.000Z",
       "reportedAt": "2026-12-29T21:24:29.000Z",
-      "verifiedAt": "2026-12-31T02:51:59.115Z"
+      "verifiedAt": "2026-12-31T11:19:55.750Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T12:47:00.000Z",
       "reportedAt": "2026-12-29T12:47:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:59.203Z"
+      "verifiedAt": "2026-12-31T11:19:55.796Z"
     },
     {
       "id": "vip-ke",
@@ -893,7 +893,7 @@
       "lat": -1.2921,
       "lon": 36.8219,
       "lastSeenText": "Unable to determine current location.",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (31 December) — Ruto to Sifuna: I'm ready to discuss my track record, from MP to president",
       "sourceType": "Default",
       "sourceName": "president.go.ke",
       "sourceUrl": "https://www.president.go.ke/",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:59.215Z",
-      "verifiedAt": "2026-12-31T02:51:59.215Z"
+      "reportedAt": "2026-12-31T11:19:55.828Z",
+      "verifiedAt": "2026-12-31T11:19:55.828Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:59.217Z",
-      "verifiedAt": "2026-12-31T02:51:59.217Z"
+      "reportedAt": "2026-12-31T11:19:56.070Z",
+      "verifiedAt": "2026-12-31T11:19:56.070Z"
     },
     {
       "id": "vip-rw",
@@ -964,7 +964,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-24T16:24:43.000Z",
       "reportedAt": "2026-12-24T16:24:43.000Z",
-      "verifiedAt": "2026-12-31T02:51:59.505Z"
+      "verifiedAt": "2026-12-31T11:19:56.114Z"
     },
     {
       "id": "vip-id",
@@ -992,10 +992,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOX3ZickpwY1ozTFFqWHIzZFN2ZDZOWGJjMlQ3ZHhFd3lDREtidjVkS0J0TFBidmlhZVBwZ1VUaktBdUE1anZtRHVxcDBwM3JsNFJfV01BMWRDRE5QMEpXQnFsVFAxMFhJSk9IZ21raXJIM3ExOEZIdWpzMEliLUJyN0VwcW5CVnpqQ3pWaXloZGV5Q0EtMmhOYkN5RQ?oc=5",
       "headline": "Prabowo Launches Ambitious Plan to Build 400 Hospitals in 2.5 Years",
       "evidenceSummary": "Jakarta Globe report (28 Dec): Prabowo Launches Ambitious Plan to Build 400 Hospitals in 2.5 Years.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-28T12:29:00.000Z",
       "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:59.585Z"
+      "verifiedAt": "2026-12-31T11:19:56.230Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:59.683Z",
-      "verifiedAt": "2026-12-31T02:51:59.683Z"
+      "reportedAt": "2026-12-31T11:19:56.323Z",
+      "verifiedAt": "2026-12-31T11:19:56.323Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:51:59.718Z",
-      "verifiedAt": "2026-12-31T02:51:59.718Z"
+      "reportedAt": "2026-12-31T11:19:56.338Z",
+      "verifiedAt": "2026-12-31T11:19:56.338Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T02:26:50.000Z",
       "reportedAt": "2026-12-29T02:26:50.000Z",
-      "verifiedAt": "2026-12-31T02:51:59.732Z"
+      "verifiedAt": "2026-12-31T11:19:56.388Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:27:21.000Z",
       "reportedAt": "2026-12-30T00:27:21.000Z",
-      "verifiedAt": "2026-12-31T02:51:59.757Z"
+      "verifiedAt": "2026-12-31T11:19:56.524Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-30T07:11:00.000Z",
       "reportedAt": "2026-12-30T07:11:00.000Z",
-      "verifiedAt": "2026-12-31T02:51:59.882Z"
+      "verifiedAt": "2026-12-31T11:19:56.567Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2026-12-31T02:52:00.049Z"
+      "verifiedAt": "2026-12-31T11:19:56.684Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T02:52:00.114Z",
-      "verifiedAt": "2026-12-31T02:52:00.114Z"
+      "reportedAt": "2026-12-31T11:19:56.716Z",
+      "verifiedAt": "2026-12-31T11:19:56.716Z"
     }
   ]
 }
