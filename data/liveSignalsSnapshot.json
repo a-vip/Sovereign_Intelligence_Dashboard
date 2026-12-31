@@ -1,10 +1,880 @@
 {
-  "updatedAt": "2026-12-30T23:54:28.873Z",
+  "updatedAt": "2026-12-31T06:07:09.812Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "619ac0d7e668029d712fb4dde8371ed3",
+      "title": "23 dead, more than two dozen injured in Turkey bus accident",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wzb3ucrj2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-31T06:05:06.000Z",
+      "original_post_time": "2026-12-31T06:05:06.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Ankara, Turkey",
+      "lat": 39.9334,
+      "lon": 32.8597,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "23 dead, more than two dozen injured in Turkey bus accident"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4lxoVLP",
+        "sourceChannel": "x_osint",
+        "summary": "At least 23 people were killed, and ​25 others injured when a ‌tourist bus left the road in icy conditions and rolled down a cliff ​near Turkey's eastern province ​of Erzurum, the province's governor said ⁠on Thursday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+            "caption": "23 dead, more than two dozen injured in Turkey bus accident"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "bf843612fd22374272f7ce1edc93a33f",
+      "title": "Malaysian royals' growing influence tests limits of constitutional power",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wyyndfl723",
+      "source": "@Reuters",
+      "timestamp": "2026-12-31T06:00:23.000Z",
+      "original_post_time": "2026-12-31T06:00:23.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Kuala Lumpur, Malaysia",
+      "lat": 3.139,
+      "lon": 101.6869,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibmevph56f3kycmkrdc6gdxmublve2yfxnfzg44vspde5z2pvqjwu@jpeg",
+          "caption": "Malaysian royals' growing influence tests limits of constitutional power"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4DsyORw",
+        "sourceChannel": "x_osint",
+        "summary": "Malaysia's monarchy is becoming increasingly influential in politics, with the king's latest ​efforts to preserve Prime Minister Anwar Ibrahim's government sparking questions about the limits of royal power in the parliamentary democracy.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibmevph56f3kycmkrdc6gdxmublve2yfxnfzg44vspde5z2pvqjwu@jpeg",
+            "caption": "Malaysian royals' growing influence tests limits of constitutional power"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "084f8ee5bb4f2e147e17e22ac75d8291",
+      "title": "Trump's Taiwan comments become backdrop to annual speech by China's Xi",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wyge6ypz2p",
+      "source": "@Reuters",
+      "timestamp": "2026-12-31T05:50:09.000Z",
+      "original_post_time": "2026-12-31T05:50:09.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Taipei, Taiwan",
+      "lat": 25.033,
+      "lon": 121.5654,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiewwahcefzhjsmcshmituhgfkt3pdc6qbwrtszr3zscmi3c7pbvv4@jpeg",
+          "caption": "Trump's Taiwan comments become backdrop to annual speech by China's Xi"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4apmPXp",
+        "sourceChannel": "x_osint",
+        "summary": "Comments by US President Donald Trump on Taiwan have become the backdrop to an annual speech later on Thursday by Chinese President ​Xi Jinping, with analysts watching for signs that Beijing may step up its claims to the island.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiewwahcefzhjsmcshmituhgfkt3pdc6qbwrtszr3zscmi3c7pbvv4@jpeg",
+            "caption": "Trump's Taiwan comments become backdrop to annual speech by China's Xi"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "d3b6d12b3da6cf7fc23bd3eca95c9256",
+      "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wxuhn2tb2o",
+      "source": "@Reuters",
+      "timestamp": "2026-12-31T05:40:09.000Z",
+      "original_post_time": "2026-12-31T05:40:09.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiccvbvjpmg7vexlx3ubrriqvkjmpyppbe6qrfuebx2zjhkd2raqda@jpeg",
+          "caption": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kFENuF",
+        "sourceChannel": "x_osint",
+        "summary": "US intelligence assessments do not support a claim by President Donald ​Trump this week that Cuba is developing missiles that can hit the United States, three people familiar with the findings told Reuters.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiccvbvjpmg7vexlx3ubrriqvkjmpyppbe6qrfuebx2zjhkd2raqda@jpeg",
+            "caption": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "d170e012daf7d2e76cb6b6a7cf2425b7",
+      "title": "A 'Wallace & Gromit' triumph: Nick Park knighted in UK New Year honors",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5wxcqfoer2j",
+      "source": "@AP",
+      "timestamp": "2026-12-31T05:30:14.000Z",
+      "original_post_time": "2026-12-31T05:30:14.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "London, UK",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidg4ix2gstgbea45idqyeinbhwnm2kvemtcwotl652dva6xotj6bu@jpeg",
+          "caption": "A 'Wallace & Gromit' triumph: Nick Park knighted in UK New Year honors"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4B23dnq",
+        "sourceChannel": "x_osint",
+        "summary": "The Oscar-winning creator of “Wallace & Gromit” is being knighted for his contributions to animation.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidg4ix2gstgbea45idqyeinbhwnm2kvemtcwotl652dva6xotj6bu@jpeg",
+            "caption": "A 'Wallace & Gromit' triumph: Nick Park knighted in UK New Year honors"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f02001637ab6e27320f68ae0fbab6afe",
+      "title": "India's RBI likely tapped $5 bln of FX swaps to ease cash crunch and hedging costs, bankers say",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wwqtkhxi2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-31T05:20:13.000Z",
+      "original_post_time": "2026-12-31T05:20:13.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "New Delhi, India",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiglicbc6xqzfsvvv53pkbwjm6fqdsac4q5ayypckxpqd2pcrh6evi@jpeg",
+          "caption": "India's RBI likely tapped $5 bln of FX swaps to ease cash crunch and hedging costs, bankers say"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4B8WTuX",
+        "sourceChannel": "x_osint",
+        "summary": "India's central bank has likely conducted at least $5 billion in short-term dollar-rupee buy/sell swaps over the past two weeks, easing the banking ​system's cash shortage and lowering currency hedging costs, six bankers said.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiglicbc6xqzfsvvv53pkbwjm6fqdsac4q5ayypckxpqd2pcrh6evi@jpeg",
+            "caption": "India's RBI likely tapped $5 bln of FX swaps to ease cash crunch and hedging costs, bankers say"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "36a375a99109716a90f51c6934f0be70",
+      "title": "India's Yes Bank shares drop after $7.5 billion SMBC deal sparks dilution concerns",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ww6r6pvr2f",
+      "source": "@Reuters",
+      "timestamp": "2026-12-31T05:10:07.000Z",
+      "original_post_time": "2026-12-31T05:10:07.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "New Delhi, India",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicg6c645ugcuz22jzsiu57ldbyheveet6jis5t25d4umj7uhhrouq@jpeg",
+          "caption": "India's Yes Bank shares drop after $7.5 billion SMBC deal sparks dilution concerns"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4k6itKK",
+        "sourceChannel": "x_osint",
+        "summary": "Shares of Indian lender Yes Bank tumbled more than 8% on Thursday after unveiling a deal worth up to $7.5 billion that would ​hand control to Japan's Sumitomo Mitsui Banking Corp and nearly double its ‌share count.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicg6c645ugcuz22jzsiu57ldbyheveet6jis5t25d4umj7uhhrouq@jpeg",
+            "caption": "India's Yes Bank shares drop after $7.5 billion SMBC deal sparks dilution concerns"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "a00178de7cb0f0506954da7a88044a48",
+      "title": "Oil top gainer among commodities in 2026, precious metals take a beating",
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wvnl6rzy2q",
+      "source": "@Reuters",
+      "timestamp": "2026-12-31T05:00:30.000Z",
+      "original_post_time": "2026-12-31T05:00:30.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicr3vpgecthucpkcxdwrvjgw27oldsk7bdnq3tew65khwte4wemb4@jpeg",
+          "caption": "Oil top gainer among commodities in 2026, precious metals take a beating"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4Dt0rtE",
+        "sourceChannel": "x_osint",
+        "summary": "Oil is set to emerge as the biggest gainer in commodities this year as the Iran war triggered a historic energy supply crisis, while precious metals suffered some of the steepest losses ​on rising interest rates and a stronger US dollar.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicr3vpgecthucpkcxdwrvjgw27oldsk7bdnq3tew65khwte4wemb4@jpeg",
+            "caption": "Oil top gainer among commodities in 2026, precious metals take a beating"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-cc8faf5ae12a780dc4c729b6fa87581a",
+      "title": "Cash is king again? AI cyberattacks give physical money a new lease of life",
+      "url": "https://www.scmp.com/economy/policy/article/3379890/cash-king-again-ai-cyberattacks-give-physical-money-new-lease-life",
+      "source": "South China Morning Post Tech",
+      "timestamp": "2026-12-31T05:00:23.000Z",
+      "original_post_time": "2026-12-31T05:00:23.000Z",
+      "category": "Surveillance",
+      "severity": 3,
+      "location": "Paris, France",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "details": {
+        "summary": "After decades of moving towards an increasingly cashless society, the world is being reminded of the value of physical money as artificial intelligence-powered cyberattacks raise the risk of disruptions to digital banking and payment systems. French Prime Minister Sebastien Lecornu warned on Wednesday that the country was facing a wave of cyberattacks of “unprecedented” scale…",
+        "source": "South China Morning Post Tech",
+        "sid": "scmp-tech",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-05c7ca7cc94f96fe685456a39272db1b",
+      "title": "Perspectives of Teachers and Parents on Cyber Security Education for Children in England",
+      "url": "https://arxiv.org/abs/2612.47473",
+      "source": "arXiv Computers & Society",
+      "timestamp": "2026-12-31T05:00:00.000Z",
+      "original_post_time": "2026-12-31T05:00:00.000Z",
+      "category": "Surveillance",
+      "severity": 1,
+      "location": "London, UK",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "details": {
+        "summary": "arXiv:2612.47473v1 Announce Type: cross Abstract: The importance of cyber security education for children is increasing due to the risks associated with their interaction with digital platforms and the need to introduce technical cyber security concepts early. As teachers and parents are at the forefront of this mission, their perspectives are important to identifying gaps and…",
+        "source": "arXiv Computers & Society",
+        "sid": "arxiv",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "be0178553e07c46978912dfe3d8bba71",
+      "title": "Dampier accounts for 3 TDs, No. 2 Utah beats No. 6 Miami 35-18 to reach CFP semifinals",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5wtdqqwum2j",
+      "source": "@AP",
+      "timestamp": "2026-12-31T04:19:13.000Z",
+      "original_post_time": "2026-12-31T04:19:13.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Miami, USA",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicfo5kx2lynke7yktmrbm7i3fcsavwop2w4zeatx2zhjrbdja6ucm@jpeg",
+          "caption": "Dampier accounts for 3 TDs, No. 2 Utah beats No. 6 Miami 35-18 to reach CFP semifinals"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/49J6rAX",
+        "sourceChannel": "x_osint",
+        "summary": "Devon Dampier accounted for three second-half touchdowns to outduel fellow Heisman Trophy finalist Darian Mensah and No. 2 Utah advanced to the College Football Playoff semifinals with a 35–18 victory over No. 6 Miami on Wednesday night in the Fiesta Bowl.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicfo5kx2lynke7yktmrbm7i3fcsavwop2w4zeatx2zhjrbdja6ucm@jpeg",
+            "caption": "Dampier accounts for 3 TDs, No. 2 Utah beats No. 6 Miami 35-18 to reach CFP semifinals"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "9121279c73ae648acf4a0f49c6a737f9",
+      "title": "Minister of National Defense Wellington Koo led military personnel in paying tribute to General Shen Yi-ming, the late Chief of the General Staff, and seven fellow service members who lost their lives in the Black Hawk helicopter crash...",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1vZVduTVp2alJ4NnVaZkVrbGFRMHpXT3l6RzNxLU4zai1DTkpSejE1WVZ6WmtFN1ZMLWlQSHFvcmIwaWFLUjllanpnNUVmUFctWHRQc29VU2l6RVBlZk1Hdw?oc=5",
+      "source": "@MoNDefense",
+      "timestamp": "2026-12-31T04:08:58.000Z",
+      "original_post_time": "2026-12-31T04:08:58.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Wellington, New Zealand",
+      "lat": -41.2865,
+      "lon": 174.7762,
+      "details": {
+        "source": "@MoNDefense",
+        "socialHandle": "@MoNDefense",
+        "sourceChannel": "x_osint",
+        "summary": "Minister of National Defense Wellington Koo led military personnel in paying tribute to General Shen Yi-ming, the late Chief of the General Staff, and seven fellow service members who lost their lives in the Black Hawk helicopter crash on January 2, 2020. Sev",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "f3dd76ccaf209012c4dff6a1196cb522",
+      "title": "Man fatally shoots 9-year-old Roma girl in Hungary after alleged racist threats",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5wsc6jhlx2b",
+      "source": "@AP",
+      "timestamp": "2026-12-31T04:00:26.000Z",
+      "original_post_time": "2026-12-31T04:00:26.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Budapest, Hungary",
+      "lat": 47.4979,
+      "lon": 19.0402,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+          "caption": "Man fatally shoots 9-year-old Roma girl in Hungary after alleged racist threats"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4DswFVO",
+        "sourceChannel": "x_osint",
+        "summary": "A 56-year-old man has shot and killed a 9-year-old Roma girl in southwestern Hungary. The country's prime minister said Wednesday that the suspect walked to his neighbor's house in the village of Zalaszentbalázs Wednesday evening and shot the girl in the head with an illegally possessed shotgun.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiel66fl7jwsopij22zg35rdzdss7yipgk6chw4pfwqlgfr2ft6cpe@jpeg",
+            "caption": "Man fatally shoots 9-year-old Roma girl in Hungary after alleged racist threats"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "0d9badc07ea6099b55ad43d66beb1eb0",
+      "title": "Discover why standing further from Burj Khalifa might offer the best view of Dubai's NYE 2027 fireworks, with insights from a 3D map simulation.",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBibUhIWmNfTlh5Tk1HRjZyal9RZTFVbTFuemNVTWFvbHJRM25uZUpPU1JOQUZyUjNWUkNnTl9ncG9RMVQzM2ljaTBJTlNULTV0ZUgwbzdzUkIxdzZBNDJV?oc=5",
+      "source": "@gulf_news",
+      "timestamp": "2026-12-31T03:01:07.000Z",
+      "original_post_time": "2026-12-31T03:01:07.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Dubai, UAE",
+      "lat": 25.2048,
+      "lon": 55.2708,
+      "details": {
+        "source": "@gulf_news",
+        "socialHandle": "@gulf_news",
+        "sourceChannel": "x_osint",
+        "summary": "Discover why standing further from Burj Khalifa might offer the best view of Dubai's NYE 2027 fireworks, with insights from a 3D map simulation. Reported via @gulf_news in Dubai, UAE.",
+        "media": [],
+        "domainPillar": "Economic Intelligence"
+      }
+    },
+    {
+      "id": "rss-4af8834e847e399436093116352920e6",
+      "title": "Nvidia deepens Taiwan presence with US$45 million office investment",
+      "url": "https://www.channelnewsasia.com/east-asia/nvidia-taiwan-investment-headquarters-office-jensen-huang-6744016",
+      "source": "Channel NewsAsia Tech & Policy",
+      "timestamp": "2026-12-31T02:45:30.000Z",
+      "original_post_time": "2026-12-31T02:45:30.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Taipei, Taiwan",
+      "lat": 25.033,
+      "lon": 121.5654,
+      "details": {
+        "summary": "Company CEO Jensen Huang previously described Taiwan as the epicentre of the AI revolution, with the chip giant’s annual spending on the island expected to reach US$150 billion.",
+        "source": "Channel NewsAsia Tech & Policy",
+        "sid": "cna-asia",
+        "domainPillar": "Compute & Semiconductors",
+        "mitRisk": {
+          "code": "D6",
+          "id": "socioeconomic-environmental",
+          "label": "Socioeconomic & Environmental",
+          "shortLabel": "Socioecon & Energy",
+          "color": "#facc15",
+          "causalIntent": "Structural / Economic",
+          "timing": "Pre- & Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://dam.mediacorp.sg/image/upload/s--WYUvXOIP--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2026-11-17T204814Z_3_LYNXNPEMAG0XA_RTROPTP_3_NVIDIA-CEO.JPG?itok=ekcf1v6w",
+            "caption": "Nvidia deepens Taiwan presence with US$45 million office investment"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://dam.mediacorp.sg/image/upload/s--WYUvXOIP--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2026-11-17T204814Z_3_LYNXNPEMAG0XA_RTROPTP_3_NVIDIA-CEO.JPG?itok=ekcf1v6w",
+          "caption": "Nvidia deepens Taiwan presence with US$45 million office investment"
+        }
+      ]
+    },
+    {
+      "id": "51b2a4cc97e683ca385e8525b604d671",
+      "title": "Rio de Janeiro residents face scorching heat and power cuts in lead up to New Year's Eve festivities",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5wnawm4o22b",
+      "source": "@AP",
+      "timestamp": "2026-12-31T02:30:16.000Z",
+      "original_post_time": "2026-12-31T02:30:16.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Rio de Janeiro, Brazil",
+      "lat": -22.912,
+      "lon": -43.2302,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiewzjdmk54r2sgperyq5rv42dirwwrlvfn3byd6tvr72gdbfmodoq@jpeg",
+          "caption": "Rio de Janeiro residents face scorching heat and power cuts in lead up to New Year's Eve festivities"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4AUe4j5",
+        "sourceChannel": "x_osint",
+        "summary": "Rio de Janeiro is experiencing a severe heat wave, causing power cuts across the city as it prepares for New Year's Eve celebrations.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiewzjdmk54r2sgperyq5rv42dirwwrlvfn3byd6tvr72gdbfmodoq@jpeg",
+            "caption": "Rio de Janeiro residents face scorching heat and power cuts in lead up to New Year's Eve festivities"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "45b7ab6093c856aca7a064456401091b",
+      "title": "A number of American tankers continue to provide refueling support to USAF fighters off the coast of Cuba tonight.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lRVhhbFFWdE5GS0NyRnRnb0JFYVNHbHJhd1d3ZmJJdUtUR2xwZWNuNU93N3V2em1QNS1kYVQ1TzZIcUdZZTd4TjFOUUltcm1kaHdhcUs4WE9CZVJjdkE4dm5TMi01QQ?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2026-12-31T02:21:41.000Z",
+      "original_post_time": "2026-12-31T02:21:41.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "The eastern Cuban no-fly zone for US operators has been extended for another 48 hours by the FAA.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "rss-b2709515cc14bd5ba5db917dbac1ba9e",
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "source": "The Hacker News",
+      "timestamp": "2026-12-31T02:17:50.000Z",
+      "original_post_time": "2026-12-31T02:17:50.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Washington D.C., USA",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving…",
+        "source": "The Hacker News",
+        "sid": "thn",
+        "domainPillar": "Cyber & Espionage",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQbqt77OhwCGxuGimqJlbPN53vt-v2XsTxhqGXnD-Q8VLt0t56h8IKxSKkxucGI9prjoeYzuQR_8t_Hq4JPpihiyiHw9EYHum6yFeMTxHwKAAT44DcgY_CmY9vz-vlBxgzX1PInzRSIKEivj0yyTtczOT_kR3KenR1cFrxGuj6aC0bjGF8vSXSJ9UO2LE/s1700-nu-rw-lo-l85-e365/nsa-2.jpg",
+            "caption": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries (The Hacker News)"
+          },
+          {
+            "type": "image",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWypk5aSrjVVXdRpyJaxKDe9VERLYId6cVdoZUwHGSe-EMh90qROsc-jk3uEKqB8-L4eSpBaka7err1zF86IrsEA4S2IZ8yyEsoZTsiGq2YvGuaCtdFvE8-ej7uEBhLbYJNENjs9umU6qmZCJ1aAzvG-ZDO0NtTVddy5hIGv4FBpDJp8UeOxYEzF5AeuK1/s727-nu-rw-lo-l85-e365/core-d.png",
+            "caption": "The Hacker News"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQbqt77OhwCGxuGimqJlbPN53vt-v2XsTxhqGXnD-Q8VLt0t56h8IKxSKkxucGI9prjoeYzuQR_8t_Hq4JPpihiyiHw9EYHum6yFeMTxHwKAAT44DcgY_CmY9vz-vlBxgzX1PInzRSIKEivj0yyTtczOT_kR3KenR1cFrxGuj6aC0bjGF8vSXSJ9UO2LE/s1700-nu-rw-lo-l85-e365/nsa-2.jpg",
+          "caption": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries (The Hacker News)"
+        },
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWypk5aSrjVVXdRpyJaxKDe9VERLYId6cVdoZUwHGSe-EMh90qROsc-jk3uEKqB8-L4eSpBaka7err1zF86IrsEA4S2IZ8yyEsoZTsiGq2YvGuaCtdFvE8-ej7uEBhLbYJNENjs9umU6qmZCJ1aAzvG-ZDO0NtTVddy5hIGv4FBpDJp8UeOxYEzF5AeuK1/s727-nu-rw-lo-l85-e365/core-d.png",
+          "caption": "The Hacker News"
+        }
+      ]
+    },
+    {
+      "id": "usgs-us7000u9hv",
+      "title": "M6.0 Earthquake — 144 km S of Boyolangu, Indonesia",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hv",
+      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
+      "timestamp": "2026-12-31T02:17:00.127Z",
+      "original_post_time": "2026-12-31T02:17:00.127Z",
+      "category": "Disaster",
+      "severity": 4,
+      "location": "144 km S of Boyolangu, Indonesia",
+      "lat": -9.4194,
+      "lon": 111.8264,
+      "details": {
+        "domainPillar": "Seismic & Geophysical Disaster",
+        "source": "US Geological Survey (earthquake.usgs.gov)",
+        "summary": "Magnitude 6.0 earthquake recorded 144 km S of Boyolangu, Indonesia at 67.0 km depth. Alert level: GREEN."
+      }
+    },
+    {
+      "id": "rss-1e6973aeaf2ebdc3cb5d6f76800ac3d1",
+      "title": "Demand surges, but bottlenecks persist. How far can China’s chip supply chain go in 2027?",
+      "url": "https://www.scmp.com/tech/big-tech/article/3379007/demand-surges-bottlenecks-persist-how-far-can-chinas-chip-supply-chain-go-2027",
+      "source": "South China Morning Post Tech",
+      "timestamp": "2026-12-31T02:00:18.000Z",
+      "original_post_time": "2026-12-31T02:00:18.000Z",
+      "category": "Economic",
+      "severity": 2,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "details": {
+        "summary": "China’s semiconductor self-sufficiency drive is entering a pivotal phase in 2027, as tightening US export controls force local tech firms to rely more heavily on domestic chips. While Beijing’s push is helping local suppliers capture a larger market share in sectors including artificial intelligence processors and chip equipment, severe bottlenecks in advanced foundry capacity…",
+        "source": "South China Morning Post Tech",
+        "sid": "scmp-tech",
+        "domainPillar": "Compute & Semiconductors",
+        "mitRisk": {
+          "code": "D6",
+          "id": "socioeconomic-environmental",
+          "label": "Socioeconomic & Environmental",
+          "shortLabel": "Socioecon & Energy",
+          "color": "#facc15",
+          "causalIntent": "Structural / Economic",
+          "timing": "Pre- & Post-deployment"
+        }
+      }
+    },
+    {
+      "id": "rss-5134ccda29c2d344ee4d0b66c6175d94",
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "source": "The Hacker News",
+      "timestamp": "2026-12-31T01:14:13.000Z",
+      "original_post_time": "2026-12-31T01:14:13.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when…",
+        "source": "The Hacker News",
+        "sid": "thn",
+        "domainPillar": "AI Governance & Policy",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1700-nu-rw-lo-l85-e365/halo-tickets.jpg",
+            "caption": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure (The Hacker News)"
+          },
+          {
+            "type": "image",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRzudnuZAFEH8K6TqK3qO7CueP4XYMJQRgX2LYJFyWcdd2svB9n6TBfzB73jzCb4boBFneHiDHEmNkIkDYo894nVttPaxLddLYsLFQun88krsCcKzUaG2FKeLfXrZgP4bvGcFJmGpeQ0vNLn-7iJDMbBy-uaaFajnlXtN6z6apRIWAO7iHpLdS8pBZq95U/s1700-nu-rw-lo-l85-e365/1.png",
+            "caption": "The Hacker News"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1700-nu-rw-lo-l85-e365/halo-tickets.jpg",
+          "caption": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure (The Hacker News)"
+        },
+        {
+          "type": "image",
+          "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRzudnuZAFEH8K6TqK3qO7CueP4XYMJQRgX2LYJFyWcdd2svB9n6TBfzB73jzCb4boBFneHiDHEmNkIkDYo894nVttPaxLddLYsLFQun88krsCcKzUaG2FKeLfXrZgP4bvGcFJmGpeQ0vNLn-7iJDMbBy-uaaFajnlXtN6z6apRIWAO7iHpLdS8pBZq95U/s1700-nu-rw-lo-l85-e365/1.png",
+          "caption": "The Hacker News"
+        }
+      ]
+    },
+    {
+      "id": "rss-4e7ac76755734f9342f734b8e02c581e",
+      "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2026-12-31T00:45:45.000Z",
+      "original_post_time": "2026-12-31T00:45:45.000Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Damascus, Syria",
+      "lat": 33.5138,
+      "lon": 36.2765,
+      "details": {
+        "summary": "An Israeli drone struck a Syrian passenger bus in northern Lebanon, allegedly carrying weapons destined for Hezbollah.",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Kinetic Conflict & Security",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798677938.jpg?resize=1920%2C1080&quality=80",
+            "caption": "Israeli drone strikes Syrian passenger bus in north Lebanon"
+          },
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798677938.jpg?resize=730%2C410&quality=80",
+            "caption": "Al Jazeera Tech Wire"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798677938.jpg?resize=1920%2C1080&quality=80",
+          "caption": "Israeli drone strikes Syrian passenger bus in north Lebanon"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798677938.jpg?resize=730%2C410&quality=80",
+          "caption": "Al Jazeera Tech Wire"
+        }
+      ]
+    },
+    {
+      "id": "rss-9567d1df058ce7fc27fcfab11069dd76",
+      "title": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan",
+      "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2026-12-31T00:40:46.000Z",
+      "original_post_time": "2026-12-31T00:40:46.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Khartoum, Sudan",
+      "lat": 15.5007,
+      "lon": 32.5599,
+      "details": {
+        "summary": "Sudanese army source says there are indications Al Jazeera team was deliberately targeted in drone attack on hotel.",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Kinetic Conflict & Security",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/Screenshot-2026-12-30-180632-1798679243.png?resize=1200%2C675",
+            "caption": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan"
+          },
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/Screenshot-2026-12-30-180632-1798679243.png?resize=770%2C513&quality=80",
+            "caption": "Al Jazeera Tech Wire"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/Screenshot-2026-12-30-180632-1798679243.png?resize=1200%2C675",
+          "caption": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/Screenshot-2026-12-30-180632-1798679243.png?resize=770%2C513&quality=80",
+          "caption": "Al Jazeera Tech Wire"
+        }
+      ]
+    },
+    {
+      "id": "2d4ddfe81eb7bd1998a112b38841b44b",
+      "title": "Powerful storm forces unprecedented postponement of California’s Rose Parade",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5wgni7q3r2r",
+      "source": "@AP",
+      "timestamp": "2026-12-31T00:32:01.000Z",
+      "original_post_time": "2026-12-31T00:32:01.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Sacramento, California, USA",
+      "lat": 38.5816,
+      "lon": -121.4944,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihjykzazo2ytx57iypie43afae6xug5ytrigxm3htx4loh2knf57u@jpeg",
+          "caption": "Powerful storm forces unprecedented postponement of California’s Rose Parade"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4a6LvUN",
+        "sourceChannel": "x_osint",
+        "summary": "Organizers have postponed the New Year’s Day Rose Parade due to a storm expected to bring heavy rain and dangerous winds to Southern California.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihjykzazo2ytx57iypie43afae6xug5ytrigxm3htx4loh2knf57u@jpeg",
+            "caption": "Powerful storm forces unprecedented postponement of California’s Rose Parade"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "f3097a08876199166ba8ec973c0529f3",
+      "title": "No new psychiatric exam for Lindsay Clancy before murder retrial, judge says",
+      "url": "https://bsky.app/profile/apnews.com/post/3n5wev2g4lt2s",
+      "source": "@AP",
+      "timestamp": "2026-12-31T00:00:27.000Z",
+      "original_post_time": "2026-12-31T00:00:27.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Boston, USA",
+      "lat": 42.3601,
+      "lon": -71.0942,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihmpfprrjwgq34pyjcjgghme2stmtrs7kkeap57srqv4qa4g3enua@jpeg",
+          "caption": "No new psychiatric exam for Lindsay Clancy before murder retrial, judge says"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4k9QloE",
+        "sourceChannel": "x_osint",
+        "summary": "A Massachusetts judge ruled that Lindsay Clancy, at least for now, won’t have to undergo another psychiatric examination ahead of her second trial in the killings of her three children.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreihmpfprrjwgq34pyjcjgghme2stmtrs7kkeap57srqv4qa4g3enua@jpeg",
+            "caption": "No new psychiatric exam for Lindsay Clancy before murder retrial, judge says"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
     {
       "id": "d20fcdde08114cd607ad929d362dca3c",
       "title": "South Korea inflation quickens to 2.7% in 2026, keeps policy tightening bias alive",
@@ -73,6 +943,27 @@
           }
         ],
         "domainPillar": "Cyber & Espionage"
+      }
+    },
+    {
+      "id": "f7f920c605c17775fcf79ea0c0c4bb31",
+      "title": "Russian crews are struggling to move a replacement distillation tower to the Omsk oil refinery after detouring through Omsk and repeatedly snagging overhead wires from the city's trolleybus network.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNVo3MU5ONDQ1aEV3RGNGY2RHazBCVlAyR0hjR0N4bk56Z3VzMHg0M0lTWFpDY2lFZEx5U2hQMDdGYjE2ZnRaX01JWWpjMXZxeXE1T3dET1ZkWktFbi0yR0EzOFBZQQ?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2026-12-30T23:27:33.000Z",
+      "original_post_time": "2026-12-30T23:27:33.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "The original tower was knocked out by a Ukrainian drone att",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -146,6 +1037,27 @@
       }
     },
     {
+      "id": "1ae152bf315bb70b3c55b87ae9a89329",
+      "title": "🔴🇮🇷🇸🇦NOW: The Houthis just urged for the immediate evacuation of Al-Majdoul Commercial Tower in Riyadh, the Saudi Capital.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5WQWxPOVUteElmeWtHVGV5Z01jZGFZWU5LckNwWHVtZ3FvQy1hdHNNQXBkaVRlTktnQk9tTDhLR1BtOTdMbWpBU2hQbktMcV9OMFg5U1J0UURhcEJkUGI0WnF1NA?oc=5",
+      "source": "@BeamTracker_",
+      "timestamp": "2026-12-30T23:02:01.000Z",
+      "original_post_time": "2026-12-30T23:02:01.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Riyadh, Saudi Arabia",
+      "lat": 24.7136,
+      "lon": 46.6753,
+      "details": {
+        "source": "@BeamTracker_",
+        "socialHandle": "@BeamTracker_",
+        "sourceChannel": "x_osint",
+        "summary": "According to the release, this comes in retaliation for the persistent Saudi airstrike.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
       "id": "rss-91bb92bab22411fe0a4d062dbd64da77",
       "title": "How are Cubans reacting to the US attack on Havana?",
       "url": "https://www.aljazeera.com/news-analysis/2026/12/30/how-are-cubans-reacting-to-the-us-attack-on-havana?traffic_source=rss",
@@ -157,6 +1069,18 @@
       "location": "Havana, Cuba",
       "lat": 23.1136,
       "lon": -82.3666,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b35751cf1bc-1798665501.jpg?resize=1920%2C1440",
+          "caption": "How are Cubans reacting to the US attack on Havana?"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b35751cf1bc-1798665501.jpg?resize=1920%2C1080",
+          "caption": "How are Cubans reacting to the US attack on Havana?"
+        }
+      ],
       "details": {
         "summary": "Cuban leaders rally against US attacks, call for unity as uncertainty lingers over capital.",
         "source": "Al Jazeera Tech Wire",
@@ -183,19 +1107,7 @@
             "caption": "How are Cubans reacting to the US attack on Havana?"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b35751cf1bc-1798665501.jpg?resize=1920%2C1440",
-          "caption": "How are Cubans reacting to the US attack on Havana?"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b35751cf1bc-1798665501.jpg?resize=1920%2C1080",
-          "caption": "How are Cubans reacting to the US attack on Havana?"
-        }
-      ]
+      }
     },
     {
       "id": "8aace4883789bd009b404c20d4324315",
@@ -279,6 +1191,18 @@
       "location": "Washington D.C., USA",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cms.therecord.media/uploads/paul_campbell_BTV_Mk_Bwi_T88_unsplash_76264f7989.jpg",
+          "caption": "Intelligence and security agencies specify four cryptologic algorithms that need attention now"
+        },
+        {
+          "type": "image",
+          "url": "https://cms.therecord.media/uploads/large_paul_campbell_BTV_Mk_Bwi_T88_unsplash_76264f7989.jpg",
+          "caption": "The Record (Recorded Future)"
+        }
+      ],
       "details": {
         "summary": "The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption.",
         "source": "The Record (Recorded Future)",
@@ -305,19 +1229,7 @@
             "caption": "The Record (Recorded Future)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/paul_campbell_BTV_Mk_Bwi_T88_unsplash_76264f7989.jpg",
-          "caption": "Intelligence and security agencies specify four cryptologic algorithms that need attention now"
-        },
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/large_paul_campbell_BTV_Mk_Bwi_T88_unsplash_76264f7989.jpg",
-          "caption": "The Record (Recorded Future)"
-        }
-      ]
+      }
     },
     {
       "id": "01c8df593db14a83e48667f17444ea00",
@@ -428,6 +1340,27 @@
       }
     },
     {
+      "id": "29acf3520df639df2c74ef4607fb2eb2",
+      "title": "A plane reportedly belonging to the Ecuadorian Air Force crashed near Mariscal La Mar Airport in Cuenca, Ecuador, earlier this afternoon.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9DbXdrTV90bE9tOF9MVGJEZU84RlIxVWNUYURZVkZ1eUpieW5aT202NGJPbDJ2b21oVFFBYnpzZzJCRGdiV2NqaTF0RGFDTEVHTm1wdUdFck4zTFdDUmdla1NvNA?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2026-12-30T21:35:17.000Z",
+      "original_post_time": "2026-12-30T21:35:17.000Z",
+      "category": "Conflict",
+      "severity": 1,
+      "location": "Quito, Ecuador",
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Ecuador's emergency service, ECU 911, received the report at 3:10 p.m. local time for a plane fire near the south end of t",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "f8f91b093b1c2e0cfeb06d268d32131e",
       "title": "‼️Ukraine and Russia began the second New Year ceasefire agreement, marking the start of this latest pause in hostilities between the two.",
       "url": "https://bsky.app/profile/noelreports.com/post/3n5w4h7pkcs2d",
@@ -495,6 +1428,18 @@
       "location": "Athens, Greece",
       "lat": 37.9838,
       "lon": 23.7275,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6af1e872-1794238578.jpg?resize=1920%2C1440",
+          "caption": "Greece to enforce social media ban for under-15s from January 1"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6af1e872-1794238578.jpg?resize=1920%2C1080",
+          "caption": "Greece to enforce social media ban for under-15s from January 1"
+        }
+      ],
       "details": {
         "summary": "Countries including Australia, the UK, Italy, France and Norway have already adopted or announced bans on social media.",
         "source": "Al Jazeera Tech Wire",
@@ -521,19 +1466,7 @@
             "caption": "Greece to enforce social media ban for under-15s from January 1"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6af1e872-1794238578.jpg?resize=1920%2C1440",
-          "caption": "Greece to enforce social media ban for under-15s from January 1"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6af1e872-1794238578.jpg?resize=1920%2C1080",
-          "caption": "Greece to enforce social media ban for under-15s from January 1"
-        }
-      ]
+      }
     },
     {
       "id": "usgs-us7000u9f6",
@@ -575,6 +1508,27 @@
       }
     },
     {
+      "id": "42314f6b306e0f79df059fdfb83b52ad",
+      "title": "A US Air Force Special Operations Command CASA/IPTN CN-235 special operations and ISR aircraft landed at MacDill AFB, Florida, approximately 90 minutes ago.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JOVlzQUk5TjRwb0V4emVMelR1U05DNElON3FNczN4aFlDQXhZUXlnSGlpVmk4d3gzdGxfNTdRODVFQkdWd2cteDJXZktZRUYtY29BT3RyNG5SNmFmTDBxRk1VT2lkbWFwRFVFVklwcmc?oc=5",
+      "source": "@Conflict_Radar",
+      "timestamp": "2026-12-30T20:05:12.000Z",
+      "original_post_time": "2026-12-30T20:05:12.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@Conflict_Radar",
+        "socialHandle": "@Conflict_Radar",
+        "sourceChannel": "x_osint",
+        "summary": "A US Air Force Special Operations Command CASA/IPTN CN-235 special operations and ISR aircraft landed at MacDill AFB, Florida, approximately 90 minutes ago. Reported via @Conflict_Radar in United States.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "rss-fdbd4b952d1997500d6dc0a25cc81de5",
       "title": "Facial recognition has become routine in the US. Has oversight caught up?",
       "url": "https://www.biometricupdate.com/202612/facial-recognition-has-become-routine-in-the-us-has-oversight-caught-up",
@@ -586,6 +1540,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2022/10/11164502/police-scaled.jpg",
+          "caption": "Facial recognition has become routine in the US. Has oversight caught up?"
+        },
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2022/10/11164502/police-1024x396.jpg",
+          "caption": "Biometric Update & Digital ID"
+        }
+      ],
       "details": {
         "summary": "In 2026, U.S. immigration agents used facial recognition to identify people on American streets, federal investigators bought access to billions of photographs collected online, and local police enlisted other departments to run searches for them. The expansion has made it possible for one agency to collect a photograph, another to search it, and a third to make an arrest. A…",
         "source": "Biometric Update & Digital ID",
@@ -612,19 +1578,7 @@
             "caption": "Biometric Update & Digital ID"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2022/10/11164502/police-scaled.jpg",
-          "caption": "Facial recognition has become routine in the US. Has oversight caught up?"
-        },
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2022/10/11164502/police-1024x396.jpg",
-          "caption": "Biometric Update & Digital ID"
-        }
-      ]
+      }
     },
     {
       "id": "5eeed5bd9e41b350875cfd2ab2b79bcb",
@@ -745,6 +1699,18 @@
       "location": "Singapore",
       "lat": 1.3521,
       "lon": 103.8198,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cms.therecord.media/uploads/Singapore_23fda7d4e3.jpg",
+          "caption": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand"
+        },
+        {
+          "type": "image",
+          "url": "https://cms.therecord.media/uploads/large_Singapore_23fda7d4e3.jpg",
+          "caption": "The Record (Recorded Future)"
+        }
+      ],
       "details": {
         "summary": "A Singapore nonprofit providing HIV prevention and treatment said it received a ransom demand from a hacker claiming to have breached its testing registration system, the latest in a string of cyber incidents affecting the country.",
         "source": "The Record (Recorded Future)",
@@ -771,19 +1737,7 @@
             "caption": "The Record (Recorded Future)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/Singapore_23fda7d4e3.jpg",
-          "caption": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand"
-        },
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/large_Singapore_23fda7d4e3.jpg",
-          "caption": "The Record (Recorded Future)"
-        }
-      ]
+      }
     },
     {
       "id": "a5d56378d33c8ed8d632edcc4c829027",
@@ -854,6 +1808,18 @@
       "location": "United States",
       "lat": 38.9072,
       "lon": -77.0369,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/30131037/tsa-precheck-touchless-id.png",
+          "caption": "TSA launches its own digital ID and expands access to biometric screening"
+        },
+        {
+          "type": "image",
+          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/30131037/tsa-precheck-touchless-id-1024x561.png",
+          "caption": "Biometric Update & Digital ID"
+        }
+      ],
       "details": {
         "summary": "The U.S. Transportation Security Administration (TSA) has launched its first digital identity credential for PreCheck travelers while separately expanding automatic eligibility for facial recognition-based identity verification at 65 airports nationwide. The agency announced Tuesday that MyTSA PreCheck ID allows eligible travelers to create and store a government-issued…",
         "source": "Biometric Update & Digital ID",
@@ -880,19 +1846,7 @@
             "caption": "Biometric Update & Digital ID"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/30131037/tsa-precheck-touchless-id.png",
-          "caption": "TSA launches its own digital ID and expands access to biometric screening"
-        },
-        {
-          "type": "image",
-          "url": "https://d1sr9z1pdl3mb7.cloudfront.net/wp-content/uploads/2026/12/30131037/tsa-precheck-touchless-id-1024x561.png",
-          "caption": "Biometric Update & Digital ID"
-        }
-      ]
+      }
     },
     {
       "id": "ebc159fe75985e7acce81d19390c0ff4",
@@ -3183,8 +4137,32 @@
           "color": "#10b981",
           "causalIntent": "Safety & Governance",
           "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/30/b335204e-8fff-443f-96e3-fdc4a662fe20_4b504c3f.jpg",
+            "caption": "China eyes AI breakthrough in chip design, but US models remain crucial to progress"
+          },
+          {
+            "type": "image",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/30/b335204e-8fff-443f-96e3-fdc4a662fe20_4b504c3f.jpg?itok=wd7xm9EZ&v=1798604807",
+            "caption": "China eyes AI breakthrough in chip design, but US models remain crucial to progress (South China Morning Post Tech)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/30/b335204e-8fff-443f-96e3-fdc4a662fe20_4b504c3f.jpg",
+          "caption": "China eyes AI breakthrough in chip design, but US models remain crucial to progress"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/30/b335204e-8fff-443f-96e3-fdc4a662fe20_4b504c3f.jpg?itok=wd7xm9EZ&v=1798604807",
+          "caption": "China eyes AI breakthrough in chip design, but US models remain crucial to progress (South China Morning Post Tech)"
         }
-      }
+      ]
     },
     {
       "id": "rss-4a328bc74c64d3270469efd137cc9f41",
@@ -8732,6 +9710,18 @@
       "location": "New Delhi, India",
       "lat": 28.6139,
       "lon": 77.209,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.medianama.com/wp-content/uploads/2024/12/AI-regulation-1.jpg",
+          "caption": "What could India’s AI regulation look like? Answers from MeitY’s AI consultation paper (MediaNama India Digital Policy)"
+        },
+        {
+          "type": "image",
+          "url": "https://www.medianama.com/wp-content/uploads/2024/12/AI-regulation-1-1024x559.jpg",
+          "caption": "MediaNama India Digital Policy"
+        }
+      ],
       "details": {
         "summary": "The MeitY's consultation paper for AI framework has proposed 15 foundational principles to guide future AI legislation and covers evidence-based, adaptive governance, regulatory coordination along with call for setting an AI Safety Institute and AI Safety Fund. The post What could India’s AI regulation look like? Answers from MeitY’s AI consultation paper appeared first on…",
         "source": "MediaNama India Digital Policy",
@@ -8758,19 +9748,7 @@
             "caption": "MediaNama India Digital Policy"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.medianama.com/wp-content/uploads/2024/12/AI-regulation-1.jpg",
-          "caption": "What could India’s AI regulation look like? Answers from MeitY’s AI consultation paper (MediaNama India Digital Policy)"
-        },
-        {
-          "type": "image",
-          "url": "https://www.medianama.com/wp-content/uploads/2024/12/AI-regulation-1-1024x559.jpg",
-          "caption": "MediaNama India Digital Policy"
-        }
-      ]
+      }
     },
     {
       "id": "1b872fadd9737c8571475a24351d6a8d",
@@ -10812,6 +11790,27 @@
           }
         ],
         "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "187b22b7a336e4039134e5a164a5a86a",
+      "title": "Anti-American protesters gathered in Havana, Cuba, chanting “Homeland or death, we will prevail!”",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA3SXFlX2JoZ09ZVkM5VGhuVVRDMjVWbU5YckVqYmNsT0V4TzhrMmNBcFdEejczN1dPZ09scVJRTVZvTGNqYmJZUXlOQTdsMTMwelFZbGF5V1BYQlpjSFNSbkNJT0o?oc=5",
+      "source": "@Worldsource24",
+      "timestamp": "2026-12-28T20:12:59.000Z",
+      "original_post_time": "2026-12-28T20:12:59.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@Worldsource24",
+        "socialHandle": "@Worldsource24",
+        "sourceChannel": "x_osint",
+        "summary": "Anti-American protesters gathered in Havana, Cuba, chanting “Homeland or death, we will prevail!” Reported via @Worldsource24 in United States.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -19316,6 +20315,24 @@
       }
     },
     {
+      "id": "disaster-ai-us-grid-ferc",
+      "title": "NERC Winter Grid Adequacy Alert Over Hyperscale AI Data Center Surge",
+      "url": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx",
+      "source": "North American Electric Reliability Corp (NERC)",
+      "timestamp": "2026-12-27T06:07:11.696Z",
+      "original_post_time": "2026-12-27T06:07:11.696Z",
+      "category": "Disaster",
+      "severity": 4,
+      "location": "Northern Virginia, USA",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "details": {
+        "domainPillar": "AI Infrastructure & Grid Resilience",
+        "source": "NERC Reliability Assessment",
+        "summary": "NERC warns PJM & ERCOT transmission corridors face elevated blackout risk from rapid multi-gigawatt AI training cluster clustering."
+      }
+    },
+    {
       "id": "45d5c99a5aa4b6dbcc8c9f6e746d41d3",
       "title": "BREAKING: Hezbollah confirms death of its chief of staff in an Israeli strike 🔴 LIVE updates",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB3Z3pRbHhCSlFoaktSQ2F0X01QZVd3YllVRHNGTVhKQk11dVlfcGhwUHRGZFhLanItNlk1dDJ4TjF2S2NVZTM4N0RQSkRrYmI5THgyUHBXNkJNRWlsY2FhRHFCd015NGc?oc=5",
@@ -21288,992 +22305,399 @@
           }
         ]
       }
-    },
-    {
-      "id": "90e333c6cd63e26fd71cefe5c0af61cd",
-      "title": "After the border: In recent immigration surge, AP data shows a dramatic shift of more women and kids",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5lsaox6bw2j",
-      "source": "@AP",
-      "timestamp": "2026-12-26T19:00:19.000Z",
-      "original_post_time": "2026-12-26T19:00:19.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiexjipn7a7x2sgm7spvoobamen2ggoso2ny2v6ph5x4u2ydtet4ou@jpeg",
-          "caption": "After the border: In recent immigration surge, AP data shows a dramatic shift of more women and kids"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/49C442P",
-        "sourceChannel": "x_osint",
-        "summary": "Federal data analyzed by The Associated Press show that more women and children crossed the border into U.S. cities during a recent increase in migration.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiexjipn7a7x2sgm7spvoobamen2ggoso2ny2v6ph5x4u2ydtet4ou@jpeg",
-            "caption": "After the border: In recent immigration surge, AP data shows a dramatic shift of more women and kids"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "45926fb25f56c3b496575dbec86d3bb6",
-      "title": "Multiple local media outlets are reporting that the Serbian Armed Forces have shot down an unidentified drone inside the restricted \"red zone\" around the Prva Iskra Namenska explosives plant in Barić, southwest of Belgrade.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE03azVEVHloN1JNNGJtbEt0SmR4QjhJdUlQT0JWOHJIa3REVVZYOFNOenh1eDkwWE1mZ1d0ZVNMWHVFQTY5MHNUMlU5Ylh1blEwVXZhRHBZbTdTeUp6QldXRllNYw?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-26T18:43:39.000Z",
-      "original_post_time": "2026-12-26T18:43:39.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Belgrade, Serbia",
-      "lat": 44.7866,
-      "lon": 20.4489,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "Authorities are reportedly searchi",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "362f52716086a84ece3634acd878cf73",
-      "title": "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5lppw5yaw2a",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T18:15:09.000Z",
-      "original_post_time": "2026-12-26T18:15:09.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Ottawa, Canada",
-      "lat": 45.4215,
-      "lon": -75.6972,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigw7blhtqpe4bwzwncmm2eliquszaibwidvzfppbb4aitq2szx554@jpeg",
-          "caption": "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/3XTir04",
-        "sourceChannel": "x_osint",
-        "summary": "Canada's Rogers Communications said on Saturday that ​it identified a cybersecurity incident ‌that impacted some of its internet and television customers.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigw7blhtqpe4bwzwncmm2eliquszaibwidvzfppbb4aitq2szx554@jpeg",
-            "caption": "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed"
-          }
-        ],
-        "domainPillar": "Cyber & Espionage"
-      }
-    },
-    {
-      "id": "1fead3e6871242ae7c36b26c85aafae5",
-      "title": "Fox hunts are a contentious post-Christmas tradition in Britain",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5lov4rz652s",
-      "source": "@AP",
-      "timestamp": "2026-12-26T18:00:10.000Z",
-      "original_post_time": "2026-12-26T18:00:10.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "London, UK",
-      "lat": 51.5074,
-      "lon": -0.1278,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiawyru5k2en64vzkfjksasv7h5jrehx7prg37kvsbueu2rreiywhe@jpeg",
-          "caption": "Fox hunts are a contentious post-Christmas tradition in Britain"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/49G2VY6",
-        "sourceChannel": "x_osint",
-        "summary": "Scarlet-clad riders on horseback have pursued packs of hounds at scores of Boxing Day fox hunts across the U.K.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiawyru5k2en64vzkfjksasv7h5jrehx7prg37kvsbueu2rreiywhe@jpeg",
-            "caption": "Fox hunts are a contentious post-Christmas tradition in Britain"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "c5e86310b19c360b99da351aeb63757b",
-      "title": "Brazil's Lula to return to Davos after 20 years, push for multilateralism",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5ln7oya3u24",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T17:30:17.000Z",
-      "original_post_time": "2026-12-26T17:30:17.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Brasília, Brazil",
-      "lat": -15.7975,
-      "lon": -47.8919,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicpvx4fat5gsauzvktq5dr2gqzd3gec2dvvf4z5jndohtv6ckuree@jpeg",
-          "caption": "Brazil's Lula to return to Davos after 20 years, push for multilateralism"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4fPdThq",
-        "sourceChannel": "x_osint",
-        "summary": "Brazilian President Luiz Inacio Lula da Silva said on Saturday he would attend the World Economic Forum's annual meeting in Davos, Switzerland, ​for the first time in two decades, where he plans to advocate ‌for multilateralism, according to a person familiar with the plans.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicpvx4fat5gsauzvktq5dr2gqzd3gec2dvvf4z5jndohtv6ckuree@jpeg",
-            "caption": "Brazil's Lula to return to Davos after 20 years, push for multilateralism"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "37d66ee80db630d14198cd05e620f9c7",
-      "title": "Penguins place D Samuel Girard on injured reserve",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5lmwgtw2h2o",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T17:25:07.000Z",
-      "original_post_time": "2026-12-26T17:25:07.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Pittsburgh, USA",
-      "lat": 40.4406,
-      "lon": -79.9959,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia2zxstrhz4w2k432z2lcbfvvp4e4ov2bfiyw4h2vxnebewuvjjwq@jpeg",
-          "caption": "Penguins place D Samuel Girard on injured reserve"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4Dkin9B",
-        "sourceChannel": "x_osint",
-        "summary": "The Pittsburgh Penguins placed defenseman Samuel Girard ​on injured reserve ‌Saturday with a lower-body injury.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreia2zxstrhz4w2k432z2lcbfvvp4e4ov2bfiyw4h2vxnebewuvjjwq@jpeg",
-            "caption": "Penguins place D Samuel Girard on injured reserve"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "207e6f6e08d9fdf774b49479c3188afd",
-      "title": "Polish fighter jets intercept Russian aircraft over Baltic Sea",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5llvucktc2n",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-26T17:06:54.085Z",
-      "original_post_time": "2026-12-26T17:06:54.085Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Warsaw, Poland",
-      "lat": 52.2297,
-      "lon": 21.0122,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihv3susl6ehm24knsoaiewwh2nnpcpq4ek5hkghbqwtat2f2uchdy@jpeg",
-          "caption": "Polish fighter jets intercept Russian aircraft over Baltic Sea"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/polish-fighter-jets-intercept-russian-aircraft-over-baltic-sea/",
-        "sourceChannel": "x_osint",
-        "summary": "The Polish air force deployed two fighter jets from a base in the town of Malbork, which intercepted the Russian aircraft around 140 kilometers (87 miles) north of the coastal town of Leba. Polish air...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihv3susl6ehm24knsoaiewwh2nnpcpq4ek5hkghbqwtat2f2uchdy@jpeg",
-            "caption": "Polish fighter jets intercept Russian aircraft over Baltic Sea"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "fc18fb72f2590585e7290a466df5549b",
-      "title": "Hezbollah stages longest sit-in yet outside Beirut airport, disrupting travelers’ access",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5llkox46a23",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T17:00:39.000Z",
-      "original_post_time": "2026-12-26T17:00:39.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Beirut, Lebanon",
-      "lat": 33.8886,
-      "lon": 35.4955,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiemizitaexj2sjml23uuxc5l2fnjsvsm6taajeu6bk53ykgjwg7r4@jpeg",
-          "caption": "Hezbollah stages longest sit-in yet outside Beirut airport, disrupting travelers’ access"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4k83xMd",
-        "sourceChannel": "x_osint",
-        "summary": "Hezbollah on Saturday staged its longest sit-in yet outside ​Lebanon’s main airport, blocking travelers’ access ‌for hours.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiemizitaexj2sjml23uuxc5l2fnjsvsm6taajeu6bk53ykgjwg7r4@jpeg",
-            "caption": "Hezbollah stages longest sit-in yet outside Beirut airport, disrupting travelers’ access"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "15a60fc122c00eed0643365917c0b02a",
-      "title": "In the cold dark after Christmas, runners will honor 38 Dakota men executed in 1862",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5llkcm5ef2b",
-      "source": "@AP",
-      "timestamp": "2026-12-26T17:00:26.000Z",
-      "original_post_time": "2026-12-26T17:00:26.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicq4r2kgabtbvzgzl42ygbwkyacanuno4wp5rzcz7og6pah6y3vuq@jpeg",
-          "caption": "In the cold dark after Christmas, runners will honor 38 Dakota men executed in 1862"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4ulh0Uf",
-        "sourceChannel": "x_osint",
-        "summary": "Dozens of runners are honoring the 38 Dakota men hanged in Mankato, Minnesota, in the largest single-day mass execution in U.S. history.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicq4r2kgabtbvzgzl42ygbwkyacanuno4wp5rzcz7og6pah6y3vuq@jpeg",
-            "caption": "In the cold dark after Christmas, runners will honor 38 Dakota men executed in 1862"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "3db0215f8372bc6fc2222884599d8a1c",
-      "title": "More than 2 dozen aircraft have made a trip to Florida since yesterday evening, many visible on flight tracking sites, concentrated in four movements.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB2RklSWUM0Tm5OSmhXQ0hSX011b2VndmZnNmZFRDJ3ZWRkNVpQSU9XaHdBdFdsSTV6NEdNNGFSdlpKaWpjWDMxRnpsbDVPM3hlVHFqQk9PUVEtNmI5SVlrMU90QQ?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-26T16:54:06.000Z",
-      "original_post_time": "2026-12-26T16:54:06.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Miami, USA",
-      "lat": 25.7617,
-      "lon": -80.1918,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "➡️At least 8 U.S. Air Force KC-135 \"Stratotankers\" have positioned from Fairchild Air Force Base near Spoka",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-5d157c83bdc5f00674b66f6591658ee5",
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "source": "BleepingComputer Security",
-      "timestamp": "2026-12-26T16:49:38.000Z",
-      "original_post_time": "2026-12-26T16:49:38.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Miami, USA",
-      "lat": 25.7617,
-      "lon": -80.1918,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.bleepstatic.com/content/hl-images/2026/12/26/orlando-health.jpg",
-          "caption": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack"
-        }
-      ],
-      "details": {
-        "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
-        "source": "BleepingComputer Security",
-        "sid": "bleeping",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.bleepstatic.com/content/hl-images/2026/12/26/orlando-health.jpg",
-            "caption": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack"
-          }
-        ]
-      }
-    },
-    {
-      "id": "9fc4ccb4a23774a6b123f4c7a37692c6",
-      "title": "A trio of Ohio Air National Guard KC-135R tankers are heading to Florida this morning, the latest in a surge of US refueling aircraft to the state as the Trump administration weighs military options against Cuba.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mYURoclRFNW03bDhMb2Y1eUs0OU1IdXNqY0hET3QzaVZqSnk4dk9kQ3VPNGdRYUc3VlRZV2s2TDJrMWxpbm5KS1c1LVBGbU1qX3RtTU5rNzFmd2tKWklQaEZ3SlRodw?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-26T16:42:47.000Z",
-      "original_post_time": "2026-12-26T16:42:47.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Miami, USA",
-      "lat": 25.7617,
-      "lon": -80.1918,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "A trio of Ohio Air National Guard KC-135R tankers are heading to Florida this morning, the latest in a surge of US refueling aircraft to the state as the Trump administration weighs military options against Cuba. Reported via @Osinttechnical in Miami, USA.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "8f04eb14da5623d1b57e7709273ae3b7",
-      "title": "Austin Abrams' anxious autumn, amid zombies and in the belly of a whale",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5lju5ocvy2t",
-      "source": "@AP",
-      "timestamp": "2026-12-26T16:30:09.000Z",
-      "original_post_time": "2026-12-26T16:30:09.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Austin, Texas, USA",
-      "lat": 30.2672,
-      "lon": -97.7431,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifto2ves2bmrgmsic5yfeclacvbgyvukmfuize73focb44vzqmmsi@jpeg",
-          "caption": "Austin Abrams' anxious autumn, amid zombies and in the belly of a whale"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4B3DURX",
-        "sourceChannel": "x_osint",
-        "summary": "Holding the screen largely alone in two leading roles, he's one of The Associated Press' Breakthrough Entertainers of 2026.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreifto2ves2bmrgmsic5yfeclacvbgyvukmfuize73focb44vzqmmsi@jpeg",
-            "caption": "Austin Abrams' anxious autumn, amid zombies and in the belly of a whale"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "bbfd2c5642c6daef7ee0c6c97a62f2d8",
-      "title": "NOW: A fire has broken out at the Baiji refinery in Iraq. The cause is unknown.",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5GV3FuNTFZS3VwbGs4Mk9IM1BZek1DXzczeHFqUEl0Q29IRFN1YTNYWTc5R2pvb2c4M1h5dWgwUHQ0SUdpZFQwc2hHa2VwTzBFVWtJaTdxQUZiWkpkS1lIdFJuVTB6eVM5cmFOWjIxdmc?oc=5",
-      "source": "@Conflict_Radar",
-      "timestamp": "2026-12-26T15:56:00.000Z",
-      "original_post_time": "2026-12-26T15:56:00.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Baghdad, Iraq",
-      "lat": 33.3152,
-      "lon": 44.3661,
-      "details": {
-        "source": "@Conflict_Radar",
-        "socialHandle": "@Conflict_Radar",
-        "sourceChannel": "x_osint",
-        "summary": "NOW: A fire has broken out at the Baiji refinery in Iraq. The cause is unknown. Reported via @Conflict_Radar in Baghdad, Iraq.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "0d1c83891251b898d0ba7fc1b0ffe927",
-      "title": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5lfsljiwc26",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-26T15:17:41.764Z",
-      "original_post_time": "2026-12-26T15:17:41.764Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Helsinki, Finland",
-      "lat": 60.1699,
-      "lon": 24.9384,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihekqnlncev62vamdx6ztvak46ajd2jbo32zs4iovknud5fw7rjom@jpeg",
-          "caption": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/finland-investigates-suspected-russian-airspace-violation-on-christmas-evening-minister-says/",
-        "sourceChannel": "x_osint",
-        "summary": "The suspected Russian airspace violation occurred in the Gulf of Finland in the southern part of the country, off the coast of Porvoo, according to Hakkanen.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreihekqnlncev62vamdx6ztvak46ajd2jbo32zs4iovknud5fw7rjom@jpeg",
-            "caption": "Finland investigates suspected Russian airspace violation on Christmas evening, minister says"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "c70b5a484bd046ba2a0f51b51c526ee4",
-      "title": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5lf44wse42s",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T15:05:08.000Z",
-      "original_post_time": "2026-12-26T15:05:08.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Sanaa, Yemen",
-      "lat": 15.3694,
-      "lon": 44.191,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-          "caption": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4AGNvxu",
-        "sourceChannel": "x_osint",
-        "summary": "Two women were killed ​and 24 people were ‌injured after shrapnel from an intercepted Houthi cruise missile fell in ​Saudi Arabia's Riyadh region, ​the Saudi Civil Defence said on ⁠Saturday.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
-            "caption": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say"
-          }
-        ],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "1784b81e653e1b261ce0e73fb71fe738",
-      "title": "Cuban military has been put on high alert many armed security officials are being deployed in plane clothes to major Cuban cities In order to confuse US troops in the event of an operation.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9YeXZZSmQ5VlFRYUpiMVhWSUtRcGl6QmxFWWdxbDRnMl94MnFqX3R6RndZdEFiczl3QzVMWkVjZ3gydWN1ZnNjdjJmckF0S3l1amJOOTVCNGUyTWV2VUYzbllB?oc=5",
-      "source": "@WarMonitor3",
-      "timestamp": "2026-12-26T14:43:16.000Z",
-      "original_post_time": "2026-12-26T14:43:16.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@WarMonitor3",
-        "socialHandle": "@WarMonitor3",
-        "sourceChannel": "x_osint",
-        "summary": "Cuban military has been put on high alert many armed security officials are being deployed in plane clothes to major Cuban cities In order to confuse US troops in the event of an operation. Reported via @WarMonitor3 in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "30440edfc11dff13e3a9b78b0d1cbed0",
-      "title": "BREAKING: Falling debris from interception of Houthi missile kills 2 women in Riyadh region, says Saudi Civil Defence 🔴 LIVE updates",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4tR3FQS2Rzb0dDSlBqclZpdXFQVTVCX0FkR0d3MTJCZ296b1ZBZnBkQmVWbkYtQlJIeEJQbjEyWTctdVllY3UxYTlZQjJERGtKLWhPbWlVNmViU2o3?oc=5",
-      "source": "@AJENews",
-      "timestamp": "2026-12-26T14:42:29.000Z",
-      "original_post_time": "2026-12-26T14:42:29.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Sanaa, Yemen",
-      "lat": 15.3694,
-      "lon": 44.191,
-      "details": {
-        "source": "@AJENews",
-        "socialHandle": "@AJENews",
-        "sourceChannel": "x_osint",
-        "summary": "BREAKING: Falling debris from interception of Houthi missile kills 2 women in Riyadh region, says Saudi Civil Defence 🔴 LIVE updates Reported via @AJENews in Sanaa, Yemen.",
-        "media": [],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "baa4bdeec70e10a813333b53848b09da",
-      "title": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5lbzs4a5m2f",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T14:10:08.000Z",
-      "original_post_time": "2026-12-26T14:10:08.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Baghdad, Iraq",
-      "lat": 33.3152,
-      "lon": 44.3661,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihdzrtjvbx2dm7ayoq5gkowfzmehfznft3sxppstgmyvtisarnmjy@jpeg",
-          "caption": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4BUDu0U",
-        "sourceChannel": "x_osint",
-        "summary": "Iraq ordered its security and ​military forces to ‌raise their alert and combat readiness ​to the highest ​levels nationwide on Saturday ⁠and intensify ​intelligence efforts, the Security ​Media Cell said.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreihdzrtjvbx2dm7ayoq5gkowfzmehfznft3sxppstgmyvtisarnmjy@jpeg",
-            "caption": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "69675bbf1a20c056d78d51a3a813f2ab",
-      "title": "Kuwait mourns its Land Forces' First Deputy \"Ibrahim Dukhayil Muhayyur Al-Anzi\", who passed away after suffering a \"heart attack\".",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Sc2h5ZVYzdnd2MmxpZWZoXzF2MmhLSThZaFZ2TzJaYUZ3amdOQlpmQy03SmRYcjNySWliZmg0MkpaU3JBX0pzMktWaXB1UkJLWk14YVQ0cUE0a05DZ3gyMw?oc=5",
-      "source": "@MenchOsint",
-      "timestamp": "2026-12-26T13:48:22.000Z",
-      "original_post_time": "2026-12-26T13:48:22.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Kuwait City, Kuwait",
-      "lat": 29.3759,
-      "lon": 47.9774,
-      "details": {
-        "source": "@MenchOsint",
-        "socialHandle": "@MenchOsint",
-        "sourceChannel": "x_osint",
-        "summary": "Kuwait mourns its Land Forces' First Deputy \"Ibrahim Dukhayil Muhayyur Al-Anzi\", who passed away after suffering a \"heart attack\". Reported via @MenchOsint in Kuwait City, Kuwait.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "5ca88bab2ad46e9ed3d879c086ec68c9",
-      "title": "Maldives reassures tourists over Christmas celebrations after ban drew criticism",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5lan4nf732q",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T13:45:09.000Z",
-      "original_post_time": "2026-12-26T13:45:09.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifl6kzyz65bwn6ghg7u7elfwuzailciusabpqoqxfrf2g5ngpjthq@jpeg",
-          "caption": "Maldives reassures tourists over Christmas celebrations after ban drew criticism"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4ugdVER",
-        "sourceChannel": "x_osint",
-        "summary": "The Maldives said on Saturday that tourists could continue Christmas and New Year celebrations as usual, after ​a government notice restricting festivities drew criticism from ‌the United States.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifl6kzyz65bwn6ghg7u7elfwuzailciusabpqoqxfrf2g5ngpjthq@jpeg",
-            "caption": "Maldives reassures tourists over Christmas celebrations after ban drew criticism"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "eb44bc8cb16c319785e9cff1a54a3e5e",
-      "title": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5l7sjt72z2p",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T13:30:17.000Z",
-      "original_post_time": "2026-12-26T13:30:17.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Abuja, Nigeria",
-      "lat": 9.0765,
-      "lon": 7.3986,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaxjwjvz3pvswvxndbrqpcncpoec2k42sn36analikokecgm3g2de@jpeg",
-          "caption": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4BMXMJA",
-        "sourceChannel": "x_osint",
-        "summary": "A crowd crush killed at least 20 people and ​injured several others in Nigeria's northern Bauchi state ‌on Saturday as people gathered for an annual Christmas event where gifts were to be distributed, the state governor said.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaxjwjvz3pvswvxndbrqpcncpoec2k42sn36analikokecgm3g2de@jpeg",
-            "caption": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "1d36f1b8bdda79fb15e5e943f83b1537",
-      "title": "Seven killed in strike on school in Yemen's Taiz, medical sources say",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5l7jb5kej24",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T13:25:06.000Z",
-      "original_post_time": "2026-12-26T13:25:06.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Sanaa, Yemen",
-      "lat": 15.3694,
-      "lon": 44.191,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidu6j4iw5jdqk2xc4ywpmknyrkverd2wmrwnupqaodi2blvluz2s4@jpeg",
-          "caption": "Seven killed in strike on school in Yemen's Taiz, medical sources say"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4gVCYaL",
-        "sourceChannel": "x_osint",
-        "summary": "Seven people were ​killed in ‌a strike on a school ​in ​Yemen's central city ⁠of Taiz ​on Saturday, ​two medical sources told Reuters, amid ​escalating ​fighting between Yemen's Iran-aligned ‌Houthis ⁠and the Saudi-backed government.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidu6j4iw5jdqk2xc4ywpmknyrkverd2wmrwnupqaodi2blvluz2s4@jpeg",
-            "caption": "Seven killed in strike on school in Yemen's Taiz, medical sources say"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "50171536a9da120f9da4128cca44547e",
-      "title": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5l64y5qr52v",
-      "source": "@AP",
-      "timestamp": "2026-12-26T13:00:20.000Z",
-      "original_post_time": "2026-12-26T13:00:20.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Islamabad, Pakistan",
-      "lat": 33.6844,
-      "lon": 73.0479,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicfhdh2klducfs5rdyzjg22suf2ez2eqcnkmnu7pbwcgvw4giftbq@jpeg",
-          "caption": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4jYSvZy",
-        "sourceChannel": "x_osint",
-        "summary": "Pakistan has stopped Al Jazeera from operating its office in the country, citing regulatory issues. This decision follows a dispute over the network's coverage of a militant attack that killed eight hostages.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicfhdh2klducfs5rdyzjg22suf2ez2eqcnkmnu7pbwcgvw4giftbq@jpeg",
-            "caption": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "3ff3f7be0cff6660b88ec902ed0a1c63",
-      "title": "A ground robot from Ukraine's 58th Motorized Infantry Brigade cleared an evacuation route by destroying Russian drones lying in wait.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n5l5x5mm222e",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-26T12:57:05.025Z",
-      "original_post_time": "2026-12-26T12:57:05.025Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiecoffm7fkuchet3tb7v2jvlod4c2cnxg2jyewk7tnegcad7hv23u/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiecoffm7fkuchet3tb7v2jvlod4c2cnxg2jyewk7tnegcad7hv23u/thumbnail.jpg",
-          "caption": "@NOELreports video clip"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "The unit used a Canik M2 12.7mm machine gun to neutralize the waiting drones before retrieving a wounded soldier. #Ukraine",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiecoffm7fkuchet3tb7v2jvlod4c2cnxg2jyewk7tnegcad7hv23u/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiecoffm7fkuchet3tb7v2jvlod4c2cnxg2jyewk7tnegcad7hv23u/thumbnail.jpg",
-            "caption": "@NOELreports video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "7f9411cad1101129573eb9a318b3e1ee",
-      "title": "US airforce is moving a huge amount of aerial refuelling tankers to bases near Cuba and has been over the last couple days building its strike capacity rapidly. What is going on...",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE43ZGx6eWF6c2pQbUhlUGN0anlvd1hvVHprd3h5a0VIVHNLUHRwaFdKRGNITHRPSVNQYVdWUVpOVk1hRFlFOVh4RDlVbTByRy1vRkprRkxJVVBuRnRTTGdZX3Bn?oc=5",
-      "source": "@WarMonitor3",
-      "timestamp": "2026-12-26T12:55:02.000Z",
-      "original_post_time": "2026-12-26T12:55:02.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@WarMonitor3",
-        "socialHandle": "@WarMonitor3",
-        "sourceChannel": "x_osint",
-        "summary": "US airforce is moving a huge amount of aerial refuelling tankers to bases near Cuba and has been over the last couple days building its strike capacity rapidly. What is going on... Reported via @WarMonitor3 in United States.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "8aabb7b99779eaf02780b50598f81311",
-      "title": "President of Ukraine Volodymyr Zelenskyy reported that Russian forces launched 11 ballistic missiles and dozens of drones against energy, water, and logistics infrastructure.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n5l5mikru22e",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-26T12:51:07.398Z",
-      "original_post_time": "2026-12-26T12:51:07.398Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihrybzdgwmmlihyme5mjuqiiurdzelnwvwcvvzn4s2tzk5p7ckzoi@jpeg",
-          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihrybzdgwmmlihyme5mjuqiiurdzelnwvwcvvzn4s2tzk5p7ckzoi@jpeg",
-          "caption": "@NOELreports (via @noelreports.com)"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "At least 3,000 apartment buildings in Kyiv are without heating following the strikes. #Ukraine",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihrybzdgwmmlihyme5mjuqiiurdzelnwvwcvvzn4s2tzk5p7ckzoi@jpeg",
-            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihrybzdgwmmlihyme5mjuqiiurdzelnwvwcvvzn4s2tzk5p7ckzoi@jpeg",
-            "caption": "@NOELreports (via @noelreports.com)"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "1b643e7ec26f4432a6e4a590b901e48f",
-      "title": "Iraq's Kataib Hezbollah warns residents near US embassy to move away",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5l45xkzgt2s",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T12:25:05.000Z",
-      "original_post_time": "2026-12-26T12:25:05.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Baghdad, Iraq",
-      "lat": 33.3152,
-      "lon": 44.3661,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicwbszl7yofhjvopgmwswyaya33axu7yx4fbfp6o6feaeimkts2hy@jpeg",
-          "caption": "Iraq's Kataib Hezbollah warns residents near US embassy to move away"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4BQWoWe",
-        "sourceChannel": "x_osint",
-        "summary": "Iraq's Kataib Hezbollah, a powerful Iran-backed armed group, warned people living near the ​US embassy in Baghdad to move away and threatened ‌business partners of Washington-backed Prime Minister Ali al-Zaidi in a statement on Saturday.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicwbszl7yofhjvopgmwswyaya33axu7yx4fbfp6o6feaeimkts2hy@jpeg",
-            "caption": "Iraq's Kataib Hezbollah warns residents near US embassy to move away"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "1eb954c35ae5f69296572031a59ec0c2",
-      "title": "Russian attacks across Ukraine kill 4, injure 25 as Moscow targets energy infrastructure in Kyiv",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5l3yjwgs226",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-26T12:22:03.999Z",
-      "original_post_time": "2026-12-26T12:22:03.999Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicgjalpeqaxutraeaibka5lxs5yq5trxnbk5drnlme7rxmgu3zlhm@jpeg",
-          "caption": "Russian attacks across Ukraine kill 4, injure 25 as Moscow targets energy infrastructure in Kyiv"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/russian-attacks-across-ukraine-kill-4-injure-25-as-moscow-targets-energy-infrastructure-in-kyiv/",
-        "sourceChannel": "x_osint",
-        "summary": "The Air Force said in the morning that Russian forces launched an unspecified number of Iskander-M, S-400 and KN-23 ballistic missiles and 73 Shahed-type attack drones. It reported downing 56 of the S...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreicgjalpeqaxutraeaibka5lxs5yq5trxnbk5drnlme7rxmgu3zlhm@jpeg",
-            "caption": "Russian attacks across Ukraine kill 4, injure 25 as Moscow targets energy infrastructure in Kyiv"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "73edaecaef9c54406cd96524f993b287",
-      "title": "Russian forces struck the center of Sloviansk with an aerial bomb, killing 1 person.",
-      "url": "https://bsky.app/profile/noelreports.com/post/3n5l32twtok2e",
-      "source": "@NOELreports",
-      "timestamp": "2026-12-26T12:05:27.867Z",
-      "original_post_time": "2026-12-26T12:05:27.867Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Moscow, Russia",
-      "lat": 55.7558,
-      "lon": 37.6173,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiewm7ecw5cvjfzgpquf3r4nngsqjcgjnmigiga5byslmm7g47ywhm/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiewm7ecw5cvjfzgpquf3r4nngsqjcgjnmigiga5byslmm7g47ywhm/thumbnail.jpg",
-          "caption": "@NOELreports video clip"
-        }
-      ],
-      "details": {
-        "source": "@NOELreports",
-        "socialHandle": "@NOELreports",
-        "sourceChannel": "x_osint",
-        "summary": "Emergency crews rescued a woman from the rubble and transported her to a hospital, with search operations continuing for others potentially trapped. #Ukraine",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiewm7ecw5cvjfzgpquf3r4nngsqjcgjnmigiga5byslmm7g47ywhm/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreiewm7ecw5cvjfzgpquf3r4nngsqjcgjnmigiga5byslmm7g47ywhm/thumbnail.jpg",
-            "caption": "@NOELreports video clip"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "46d74e54fb06c310dd1a0c2638168401",
-      "title": "Ousted Bangladeshi PM Hasina reaffirms return plan, government dismisses it",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5l2rjnjy724",
-      "source": "@Reuters",
-      "timestamp": "2026-12-26T12:00:14.000Z",
-      "original_post_time": "2026-12-26T12:00:14.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Dhaka, Bangladesh",
-      "lat": 23.8103,
-      "lon": 90.4125,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreie4gtmv4kyzp4msri6b4vrrwtj4cbgz6gtu4yumjk5qakuygcojna@jpeg",
-          "caption": "Ousted Bangladeshi PM Hasina reaffirms return plan, government dismisses it"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4kdLbIt",
-        "sourceChannel": "x_osint",
-        "summary": "Bangladesh's ousted and exiled former Prime ​Minister Sheikh Hasina said she would not be deterred by a death warrant ‌and would return home on Monday, while the government dismissed her plan as political theatre.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreie4gtmv4kyzp4msri6b4vrrwtj4cbgz6gtu4yumjk5qakuygcojna@jpeg",
-            "caption": "Ousted Bangladeshi PM Hasina reaffirms return plan, government dismisses it"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "1f500603a812a8f8c67f2b7c7cf484ef",
+      "title": "‘Our deep soul need for intimacy gets buried by AI rubble’: Andrew Garfield on cults, daddies and doomsday",
+      "url": "https://www.theguardian.com/film/2026/dec/31/andrew-garfield-simon-rich-artificial-interview-ai-sam-altman",
+      "source": "The Guardian AI & Society",
+      "sid": "guardian-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T05:00:44.000Z",
+      "summary": "Garfield plays OpenAI head Sam Altman in Artificial, Simon Rich’s extraordinary story of the tech titan’s rise to power. They talk about vampirism, recipes and the ‘glacial’ speed of awareness about the AI apocalypse The reasons people write films are generally quite self-serving. Money. Fame. To be the one who gets to share an amazing story. Simon Rich did it to save our…"
+    },
+    {
+      "id": "cc8faf5ae12a780dc4c729b6fa87581a",
+      "title": "Cash is king again? AI cyberattacks give physical money a new lease of life",
+      "url": "https://www.scmp.com/economy/policy/article/3379890/cash-king-again-ai-cyberattacks-give-physical-money-new-lease-life",
+      "source": "South China Morning Post Tech",
+      "sid": "scmp-tech",
+      "location": "Paris, France",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 3,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T05:00:23.000Z",
+      "summary": "After decades of moving towards an increasingly cashless society, the world is being reminded of the value of physical money as artificial intelligence-powered cyberattacks raise the risk of disruptions to digital banking and payment systems. French Prime Minister Sebastien Lecornu warned on Wednesday that the country was facing a wave of cyberattacks of “unprecedented” scale…"
+    },
+    {
+      "id": "363bb25ea3f76c82439b0f1ff5fff8c6",
+      "title": "Catalog of Field-specific Ethical Requirements for AI Certification",
+      "url": "https://arxiv.org/abs/2612.48153",
+      "source": "arXiv Computers & Society",
+      "sid": "arxiv",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 1,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D2",
+        "id": "privacy-security",
+        "label": "Privacy & Security",
+        "shortLabel": "Privacy & Security",
+        "color": "#38bdf8",
+        "causalIntent": "Mixed",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-31T05:00:00.000Z",
+      "summary": "arXiv:2612.48153v1 Announce Type: new Abstract: How to deal with ethical challenges when using artificial intelligence (AI) applications in the fields of arts, biometric profiling, industry and critical infrastructure, law enforcement, medicine and care and social networks? The \"Catalog of Field-specific ethical requirements\" offers guidance and provides a basis for ethical…"
+    },
+    {
+      "id": "05c7ca7cc94f96fe685456a39272db1b",
+      "title": "Perspectives of Teachers and Parents on Cyber Security Education for Children in England",
+      "url": "https://arxiv.org/abs/2612.47473",
+      "source": "arXiv Computers & Society",
+      "sid": "arxiv",
+      "location": "London, UK",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 1,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-31T05:00:00.000Z",
+      "summary": "arXiv:2612.47473v1 Announce Type: cross Abstract: The importance of cyber security education for children is increasing due to the risks associated with their interaction with digital platforms and the need to introduce technical cyber security concepts early. As teachers and parents are at the forefront of this mission, their perspectives are important to identifying gaps and…"
+    },
+    {
+      "id": "398914be260d221dfd196ff358d2fe53",
+      "title": "AIGENT: AI Governance Enforcement via Non-Invasive Classification of Machine Learning Workloads",
+      "url": "https://arxiv.org/abs/2612.48724",
+      "source": "arXiv Computers & Society",
+      "sid": "arxiv",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 1,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-31T05:00:00.000Z",
+      "summary": "arXiv:2612.48724v1 Announce Type: cross Abstract: Recent artificial intelligence regulations increasingly set legal obligations on governance-relevant properties of machine learning workloads. Determining these properties is particularly challenging in cloud and high-performance computing infrastructures, where virtual machines and containers conceal workload semantics from…"
+    },
+    {
+      "id": "1b9fd2ccf46d1f84967cb4cc2db688fa",
+      "title": "The Broken-Window Effect: Post-Failure Safety Degradation in Language Models",
+      "url": "https://arxiv.org/abs/2612.48235",
+      "source": "arXiv Artificial Intelligence",
+      "sid": "arxiv-ai",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 1,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Pre-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-31T05:00:00.000Z",
+      "summary": "arXiv:2612.48235v1 Announce Type: new Abstract: AI safety research on large language models (LLMs) has largely focused on eliciting, characterizing, and preventing initial safety failures. Safety after a completed unsafe response remains less studied. We profile post-failure safety degradation (PFSD), the increase in follow-up attack success after an unsafe response relative…"
+    },
+    {
+      "id": "31e1d2b868949b925062e6f9f6d2b049",
+      "title": "Human-in-the-Loop, Telemetry-Assisted Risk Assessment for Cyber and AI Risks",
+      "url": "https://arxiv.org/abs/2612.47437",
+      "source": "arXiv Cryptography & Security",
+      "sid": "arxiv-cr",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Political",
+      "severity": 1,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-31T05:00:00.000Z",
+      "summary": "arXiv:2612.47437v1 Announce Type: new Abstract: We have entered an era where, alongside traditional cyber risks, new and even more sophisticated AI-related risks have emerged. These must be taken into account so that computer systems and networks are prepared for the latest cyber and AI threats. Companies and institutions often rush to implement artificial intelligence to…"
+    },
+    {
+      "id": "4d41426197844ae60b9f7ae6f916eac5",
+      "title": "What You See Is What You Fix: Measuring the Blind Spots of Concept Drift Adaptation",
+      "url": "https://arxiv.org/abs/2612.47456",
+      "source": "arXiv Cryptography & Security",
+      "sid": "arxiv-cr",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 1,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D4",
+        "id": "malicious-actors",
+        "label": "Malicious Actors & Dual-Use Misuse",
+        "shortLabel": "Malicious / Dual-Use",
+        "color": "#ff2d55",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-31T05:00:00.000Z",
+      "summary": "arXiv:2612.47456v1 Announce Type: new Abstract: Machine learning-based malware detectors degrade in performance over time as malware and benign software evolve, a phenomenon known as concept drift. While a decade of research has produced numerous adaptation techniques to keep a detector reliable by updating it with new samples, some malware is still missed after the update. In…"
+    },
+    {
+      "id": "a2fb1d886f70fedc46267a5743292b4f",
+      "title": "TrapFL: Targeted Backdoor Attack against NLP-based Differentially Private Federated Learning",
+      "url": "https://arxiv.org/abs/2612.47826",
+      "source": "arXiv Cryptography & Security",
+      "sid": "arxiv-cr",
+      "location": "Global / Multilateral",
+      "latitude": null,
+      "longitude": null,
+      "hasExplicitLocation": false,
+      "category": "Surveillance",
+      "severity": 1,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D2",
+        "id": "privacy-security",
+        "label": "Privacy & Security",
+        "shortLabel": "Privacy & Security",
+        "color": "#38bdf8",
+        "causalIntent": "Intentional",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": true,
+      "published_at": "2026-12-31T05:00:00.000Z",
+      "summary": "arXiv:2612.47826v1 Announce Type: new Abstract: Federated learning (FL) enables clients to train a shared model without sharing their data: clients send their local updates to a server, which aggregates them into a global update. However, these updates can still leak training data through inference attacks, which motivates differential privacy (DP). Since the server cannot…"
+    },
+    {
+      "id": "4af8834e847e399436093116352920e6",
+      "title": "Nvidia deepens Taiwan presence with US$45 million office investment",
+      "url": "https://www.channelnewsasia.com/east-asia/nvidia-taiwan-investment-headquarters-office-jensen-huang-6744016",
+      "source": "Channel NewsAsia Tech & Policy",
+      "sid": "cna-asia",
+      "location": "Taipei, Taiwan",
+      "latitude": 25.033,
+      "longitude": 121.5654,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T02:45:30.000Z",
+      "summary": "Company CEO Jensen Huang previously described Taiwan as the epicentre of the AI revolution, with the chip giant’s annual spending on the island expected to reach US$150 billion."
+    },
+    {
+      "id": "b2709515cc14bd5ba5db917dbac1ba9e",
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "source": "The Hacker News",
+      "sid": "thn",
+      "location": "Washington D.C., USA",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "hasExplicitLocation": true,
+      "category": "Surveillance",
+      "severity": 4,
+      "domainPillar": "Cyber & Espionage",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T02:17:50.000Z",
+      "summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving…"
+    },
+    {
+      "id": "1e6973aeaf2ebdc3cb5d6f76800ac3d1",
+      "title": "Demand surges, but bottlenecks persist. How far can China’s chip supply chain go in 2027?",
+      "url": "https://www.scmp.com/tech/big-tech/article/3379007/demand-surges-bottlenecks-persist-how-far-can-chinas-chip-supply-chain-go-2027",
+      "source": "South China Morning Post Tech",
+      "sid": "scmp-tech",
+      "location": "Beijing, China",
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "hasExplicitLocation": true,
+      "category": "Economic",
+      "severity": 2,
+      "domainPillar": "Compute & Semiconductors",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T02:00:18.000Z",
+      "summary": "China’s semiconductor self-sufficiency drive is entering a pivotal phase in 2027, as tightening US export controls force local tech firms to rely more heavily on domestic chips. While Beijing’s push is helping local suppliers capture a larger market share in sectors including artificial intelligence processors and chip equipment, severe bottlenecks in advanced foundry capacity…"
+    },
+    {
+      "id": "5134ccda29c2d344ee4d0b66c6175d94",
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "source": "The Hacker News",
+      "sid": "thn",
+      "location": "Moscow, Russia",
+      "latitude": 55.7558,
+      "longitude": 37.6173,
+      "hasExplicitLocation": true,
+      "category": "Political",
+      "severity": 2,
+      "domainPillar": "AI Governance & Policy",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T01:14:13.000Z",
+      "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when…"
+    },
+    {
+      "id": "4e7ac76755734f9342f734b8e02c581e",
+      "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Damascus, Syria",
+      "latitude": 33.5138,
+      "longitude": 36.2765,
+      "hasExplicitLocation": true,
+      "category": "Conflict",
+      "severity": 3,
+      "domainPillar": "Kinetic Conflict & Security",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T00:45:45.000Z",
+      "summary": "An Israeli drone struck a Syrian passenger bus in northern Lebanon, allegedly carrying weapons destined for Hezbollah."
+    },
+    {
+      "id": "9567d1df058ce7fc27fcfab11069dd76",
+      "title": "Drone attack kills Al Jazeera cameraman Eltayib Hassan in Sudan",
+      "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Khartoum, Sudan",
+      "latitude": 15.5007,
+      "longitude": 32.5599,
+      "hasExplicitLocation": true,
+      "category": "Conflict",
+      "severity": 4,
+      "domainPillar": "Kinetic Conflict & Security",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2026-12-31T00:40:46.000Z",
+      "summary": "Sudanese army source says there are indications Al Jazeera team was deliberately targeted in drone attack on hotel."
+    },
     {
       "id": "91bb92bab22411fe0a4d062dbd64da77",
       "title": "How are Cubans reacting to the US attack on Havana?",
@@ -27531,380 +27955,6 @@
       "isAcademic": false,
       "published_at": "2026-12-28T06:02:48.000Z",
       "summary": "The Centre views companies developing generative AI applications as service providers rather than intermediaries, Union Electronics and IT Minister Ashwini…"
-    },
-    {
-      "id": "f4dad11980448a42a87053f8009bb9b6",
-      "title": "Global News Podcast | Trump won't sign, or veto, China AI chip bill",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0zNmhKTWJjN3BlY2p4ekQ0MldEUFh4Mi1Ia2MxR0tsNkJJNnNmWGNYYUpyMTFlZEtTOUZSMTFsbm1FNVdNMGNNblZsRU0tTjB1?oc=5",
-      "source": "BBC",
-      "sid": "tier1-gnews",
-      "location": "Beijing, China",
-      "latitude": 39.9042,
-      "longitude": 116.4074,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 2,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": null,
-      "isAcademic": false,
-      "published_at": "2026-12-28T05:46:01.000Z",
-      "summary": "Global News Podcast | Trump won't sign, or veto, China AI chip bill BBC"
-    },
-    {
-      "id": "954947c00eb2307861d84780eb5d60d2",
-      "title": "Axis Bank Joins Growing List Of Indian Banks Hit By Cyberattacks",
-      "url": "https://inc42.com/buzz/axis-bank-joins-growing-list-of-indian-banks-hit-by-cyberattacks/",
-      "source": "Inc42 India AI & Compute Wire",
-      "sid": "inc42-india",
-      "location": "New Delhi, India",
-      "latitude": 28.6139,
-      "longitude": 77.209,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T05:40:35.000Z",
-      "summary": "Axis Bank disclosed a cybersecurity incident yesterday, joining several Indian financial institutions that have reported security incidents in recent weeks.…"
-    },
-    {
-      "id": "7ff05b64d2f3351c11ea8879fcdb9953",
-      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
-      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-      "source": "The Hacker News",
-      "sid": "thn",
-      "location": "Paris, France",
-      "latitude": 48.8566,
-      "longitude": 2.3522,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T04:34:56.000Z",
-      "summary": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks. Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files…"
-    },
-    {
-      "id": "8944e1c63ff40f5b9c2282608cf5da07",
-      "title": "US Democrats, some Republicans warn against Trump attack on Cuba",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaEcxNjRUNGtmeW1Hc3pBMFZNV29hQlU3Vk1XSW92SmFaS2R3QVZCN0ZFRDJNbGlZQTZzZ3ZfSDdSWGxKMlhNS2s4UEpXVEZXOFFwOVlTelJWRERybDEzRXVoWWZFX0pINVBiNVQ3cHJEY3hIMXI0dzhyZTMxWGpfZWctd3NVQ0Jva0Jpb191dkp2UE0zSkI4SVZxVXpWX25MMllBRnNzTVY?oc=5",
-      "source": "Reuters",
-      "sid": "tier1-gnews",
-      "location": "Havana, Cuba",
-      "latitude": 23.1136,
-      "longitude": -82.3666,
-      "hasExplicitLocation": true,
-      "category": "Conflict",
-      "severity": 4,
-      "domainPillar": "Kinetic Conflict & Security",
-      "mitRisk": null,
-      "isAcademic": false,
-      "published_at": "2026-12-28T03:37:20.000Z",
-      "summary": "US Democrats, some Republicans warn against Trump attack on Cuba Reuters"
-    },
-    {
-      "id": "f2fba9b43676ecf2d57c58a530ac2288",
-      "title": "Singapore charges Megaspeed with illegally transferring Nvidia chips",
-      "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "sid": "aje",
-      "location": "Singapore",
-      "latitude": 1.3521,
-      "longitude": 103.8198,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 2,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D6",
-        "id": "socioeconomic-environmental",
-        "label": "Socioeconomic & Environmental",
-        "shortLabel": "Socioecon & Energy",
-        "color": "#facc15",
-        "causalIntent": "Structural / Economic",
-        "timing": "Pre- & Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T03:36:30.000Z",
-      "summary": "City-state is first jurisdiction to bring charges against firm at centre of Nvidia chip-smuggling scandal."
-    },
-    {
-      "id": "b7039e684f7c6ef0713903857f95aa8f",
-      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-      "source": "The Hacker News",
-      "sid": "thn",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T03:04:29.000Z",
-      "summary": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated…"
-    },
-    {
-      "id": "8d8b19402a751aa2eb323064cd3ce77c",
-      "title": "After turbulent 2026, the global AI boom’s reality check for 2027: memory, money and megawatts",
-      "url": "https://www.scmp.com/tech/big-tech/article/3379441/after-turbulent-2026-global-ai-booms-reality-check-2027-memory-money-and-megawatts",
-      "source": "South China Morning Post Tech",
-      "sid": "scmp-tech",
-      "location": "United States",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 2,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D6",
-        "id": "socioeconomic-environmental",
-        "label": "Socioeconomic & Environmental",
-        "shortLabel": "Socioecon & Energy",
-        "color": "#facc15",
-        "causalIntent": "Structural / Economic",
-        "timing": "Pre- & Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T02:00:05.000Z",
-      "summary": "2026 saw Nvidia face its most turbulent test since the artificial intelligence boom began. Co-founder Jensen Huang briefly stepped down as CEO before being reinstated in late November, only to face pointed questions from US lawmakers over the suspected diversion of restricted chips to China – all while the company’s new Vera Rubin line hauled in nearly US$20 billion in its…"
-    },
-    {
-      "id": "b56df45867072d7d50ad93b285cb91cb",
-      "title": "Trump says he will not veto bill to toughen controls on AI chip exports",
-      "url": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
-      "source": "The Guardian AI & Society",
-      "sid": "guardian-ai",
-      "location": "United States",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 3,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D6",
-        "id": "socioeconomic-environmental",
-        "label": "Socioeconomic & Environmental",
-        "shortLabel": "Socioecon & Energy",
-        "color": "#facc15",
-        "causalIntent": "Structural / Economic",
-        "timing": "Pre- & Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T00:39:46.000Z",
-      "summary": "President says he will allow ‘misguided legislation’ to advance but will not sign it because it is ‘dangerous’ for US Donald Trump said on Sunday that he will not sign new chip export control legislation, a reversal of his previous position, but will also not veto it, allowing the measure to become law. “I am not going to sign the Export Controls Modernization Act of 2026…"
-    },
-    {
-      "id": "3fa807b9776e46b5014ef6b8a52d98c4",
-      "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
-      "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "sid": "aje",
-      "location": "Washington D.C., USA",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 2,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T00:09:28.000Z",
-      "summary": "The president accused the Export Controls Modernization Act of 2026 of harming the US's relationship with China."
-    },
-    {
-      "id": "6dc81d13d884a8253e8dc47a844ef4e0",
-      "title": "Protecting Allstate's Customers",
-      "url": "https://www.allstate.com/serviceupdate",
-      "source": "AI Incident Database (AIID)",
-      "sid": "aiid",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T00:00:00.000Z",
-      "summary": "To our customers, Artificial intelligence advances are here and offer both benefits and risks to our daily lives. Allstate has the technology expertise to protect and deliver value to our customers in this new world. Over the last several... ("
-    },
-    {
-      "id": "736a5e73f957ac6d90d1a608bd0adaf8",
-      "title": "Företaget använde AI – för att stoppa AI-baserad cyberattack",
-      "url": "https://www.svt.se/nyheter/inrikes/foretaget-anvande-ai-for-att-stoppa-ai-baserad-cyberattack",
-      "source": "AI Incident Database (AIID)",
-      "sid": "aiid",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D4",
-        "id": "malicious-actors",
-        "label": "Malicious Actors & Dual-Use Misuse",
-        "shortLabel": "Malicious / Dual-Use",
-        "color": "#ff2d55",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T00:00:00.000Z",
-      "summary": "Statistik från Integritetsskyddsmyndigheten, IMY, visar hur antalet dataintrång med läckta personuppgifter som följd, inom privat sektor, har gått från i genomsnitt 0,9 incidenter per dag första halvåret – till 19 per dag hittills i decembe... ("
-    },
-    {
-      "id": "8d9fa47fe910bc233d2ccff621aa6fd2",
-      "title": "Information about a data breach at our e-commerce platform provider",
-      "url": "https://rum21.dixa.help/no/article/ffc583-information-about-a-data-breach-at-our-e-commerce-platform-provider",
-      "source": "AI Incident Database (AIID)",
-      "sid": "aiid",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-28T00:00:00.000Z",
-      "summary": "Norce, which provides our e-commerce platform, has had a data breach. An unauthorised party gained access to personal data belonging to some of our customers. We are sorry this has happened and take it very seriously. What happened? Betwe... ("
-    },
-    {
-      "id": "f1be339b14042ed98e841c89b105b526",
-      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "source": "TechCrunch AI",
-      "sid": "techcrunch-ai",
-      "location": "Taipei, Taiwan",
-      "latitude": 25.033,
-      "longitude": 121.5654,
-      "hasExplicitLocation": true,
-      "category": "Economic",
-      "severity": 4,
-      "domainPillar": "Compute & Semiconductors",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-27T22:15:00.000Z",
-      "summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\""
-    },
-    {
-      "id": "41c92a4d6119cbf7e824b6438c8b1ba8",
-      "title": "Vodafone data breach exposes banking details of some UK customers",
-      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-      "source": "BleepingComputer Security",
-      "sid": "bleeping",
-      "location": "London, UK",
-      "latitude": 51.5074,
-      "longitude": -0.1278,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-27T16:40:59.000Z",
-      "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]"
-    },
-    {
-      "id": "7ebb91e14fbc3af3f2d799ed1c47c870",
-      "title": "Rogers warns of data breach impacting internet and TV customers",
-      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "source": "BleepingComputer Security",
-      "sid": "bleeping",
-      "location": "Ottawa, Canada",
-      "latitude": 45.4215,
-      "longitude": -75.6972,
-      "hasExplicitLocation": true,
-      "category": "Surveillance",
-      "severity": 3,
-      "domainPillar": "Cyber & Espionage",
-      "mitRisk": {
-        "code": "D2",
-        "id": "privacy-security",
-        "label": "Privacy & Security",
-        "shortLabel": "Privacy & Security",
-        "color": "#38bdf8",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-27T15:37:46.000Z",
-      "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]"
     }
   ]
 }
