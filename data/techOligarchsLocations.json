@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T00:50:24.438Z",
+  "updatedAt": "2027-01-01T08:35:47.561Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 13,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T16:25:00.000Z",
       "reportedAt": "2026-12-31T16:25:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:22.512Z"
+      "verifiedAt": "2027-01-01T08:35:45.643Z"
     },
     {
       "id": "tech-amodei",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2027-01-01T00:50:22.513Z"
+      "verifiedAt": "2027-01-01T08:35:45.643Z"
     },
     {
       "id": "tech-huang",
@@ -78,25 +78,25 @@
       "country": "United States",
       "countryCode": "us",
       "seatVenue": "NVIDIA Voyager Campus",
-      "venueName": null,
-      "cityCountry": "Beijing, China",
-      "displayLocation": "Beijing, China",
-      "locationName": "Beijing, China",
-      "locationPrecision": "city",
-      "locationMode": "verified_travel",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "lastSeenText": "Last seen in talks in Beijing, China on 30 December; city-level location (event time unspecified).",
+      "venueName": "NVIDIA Voyager Campus",
+      "cityCountry": "Santa Clara, California, USA",
+      "displayLocation": "NVIDIA Voyager Campus, Santa Clara, California, USA",
+      "locationName": "NVIDIA Voyager Campus, Santa Clara, California, USA",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
+      "lat": 37.3708,
+      "lon": -122.0375,
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 26 December (base: NVIDIA Voyager Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYjJFVlN3VVloOWhDT3hQajN6QjFIMjQ3Nk5scWdraUsxRVBrUkxodnU4dnFtcV81d0JDc1Rvckw1ME4wTUJsQktNXzU3TTRNYkF0OUtJY1lnRmNSQm00V05KZXIwdmVYaFl5LUozVDlkeXowYmJyWU45VEdmQmZQTmdpSVRCcF9Pck40?oc=5",
-      "headline": "Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: ‘We had a short celebration’",
-      "evidenceSummary": "Yahoo report (30 Dec): Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: ‘We had a short celebration’.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-30T18:13:09.000Z",
-      "reportedAt": "2026-12-30T18:13:09.000Z",
-      "verifiedAt": "2027-01-01T00:50:22.513Z"
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPME1wcnFONG9YVVVrRHVsajBtNHphcGIwbVRsUkYyOUVyR3NFNHhzUVpVdW9OaldQNlpOSG4tR3l6am9WTmFqLXF2WEQxX3Z2bmJNVkJraW5ic0Z2ZDJWS2pTUlZKLXJKdExEX3BRbTBfTTVzNmFfVm9id3BoYzY2cUpNTDNQOElxMS01S0t4YWgtcGtNN0E?oc=5",
+      "headline": "Jensen Huang Says AI Models Need to Be ‘Practically Free’ to Keep Us Safe as Cybersecurity Threats Mount",
+      "evidenceSummary": "Yahoo Finance report (26 Dec): Jensen Huang Says AI Models Need to Be ‘Practically Free’ to Keep Us Safe as Cybersecurity Threats Mount.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-26T22:30:05.000Z",
+      "reportedAt": "2026-12-26T22:30:05.000Z",
+      "verifiedAt": "2027-01-01T08:35:45.644Z"
     },
     {
       "id": "tech-musk",
@@ -109,25 +109,25 @@
       "country": "United States",
       "countryCode": "us",
       "seatVenue": "Gigafactory Texas",
-      "venueName": "Gigafactory Texas",
-      "cityCountry": "Austin, Texas, USA",
-      "displayLocation": "Gigafactory Texas, Austin, Texas, USA",
-      "locationName": "Gigafactory Texas, Austin, Texas, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
-      "lat": 30.2672,
-      "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Gigafactory Texas).",
+      "venueName": "Mar-a-Lago",
+      "cityCountry": "Palm Beach, Florida, USA",
+      "displayLocation": "Mar-a-Lago, Palm Beach, Florida, USA",
+      "locationName": "Mar-a-Lago, Palm Beach, Florida, USA",
+      "locationPrecision": "venue",
+      "locationMode": "verified_travel",
+      "lat": 26.6771,
+      "lon": -80.037,
+      "lastSeenText": "Last seen at Mar-a-Lago on 1 January; event time unspecified.",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Forbes",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPSjl5UWlQWExJTEhIOHJCM09CbnVydE9TYUY4dnhkSWNWcDB2WHA0OW1fZG1JUTgwSzdJQzdTakxueTRxM2g2bHRIOVlvZ1BubUpWSVFwOG5xWWQ0TUJCMWZISGlVUjRNVXJqS3pISVUxanlFdnJ5V2VKUFZHZldXNTQ0YmZtbG40MTQ4S0NpM280aFpXSWRpOV9VTDBRMTJsamNTRmI2VXQxTWd6VUdjLXFJX0ZaT0VqMGRVNk5IaEJMZEYwTm5xOVZyd1B2Zw?oc=5",
-      "headline": "Elon Musk’s SpaceX Caught Using Rival AI Models to Train Grok, Report Says",
-      "evidenceSummary": "Forbes report (30 Dec): Elon Musk’s SpaceX Caught Using Rival AI Models to Train Grok, Report Says.",
+      "sourceName": "USA Today",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxObGRBeUJ3SkhBanBRMFNhYmFvYXdhdklSNWYwSlhVSjA2TjlVVUVHZ0paeldwYnRJcTdzX3hjVEZrZ25DalZIUko3Z2Z1dmJERmtHT3JhWF9qd1lzblJiSE91UVNDeTM5ZC01SWsxQ3UxNnAwWW5KaF9aaVNweFRhNFZJZkRTYi0wblBKZ3pEUlZsa0RFczdlaldBUXJOZ3M0ZmhCVWw2MHNLRzRpRHJoU3BERG10aThuNUlJR1BFMkNNYTVTOGlQLUlKemlXeW1TVUR6MVNLazA?oc=5",
+      "headline": "Elon Musk, Marco Rubio walk red carpet at Trump's NYE party at Mar-a-Lago",
+      "evidenceSummary": "USA Today report (1 Jan): Elon Musk, Marco Rubio walk red carpet at Trump's NYE party at Mar-a-Lago.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T18:14:04.000Z",
-      "reportedAt": "2026-12-30T18:14:04.000Z",
-      "verifiedAt": "2027-01-01T00:50:22.513Z"
+      "confirmedAt": "2027-01-01T03:50:31.000Z",
+      "reportedAt": "2027-01-01T03:50:31.000Z",
+      "verifiedAt": "2027-01-01T08:35:45.644Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:22.513Z",
-      "verifiedAt": "2027-01-01T00:50:22.513Z"
+      "reportedAt": "2027-01-01T08:35:45.644Z",
+      "verifiedAt": "2027-01-01T08:35:45.644Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2027-01-01T00:50:22.513Z"
+      "verifiedAt": "2027-01-01T08:35:45.645Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Fortune",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
-      "headline": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars",
-      "evidenceSummary": "Fortune report (28 Dec): Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-28T16:11:00.000Z",
-      "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:22.880Z"
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYlhYN3R0dVpHTnBLeFlteWcyRnFmZFREamFhcldILXppRU95bHQzcDI5Qi1YVzVyZTJnRVpzSkdpQ0llQzRXY2RtaUwyeENXSk9lWkdVYWp2RFNNYlJOSzhLVnB6dTdCRVU4Vm1HQmoxQ1dlVkRHanYwbmt5ZmRWbFpzM2s5YURDUTNLZUtsWG9MbXhBblVGcDg5RTMtdw?oc=5",
+      "headline": "Microsoft CEO Satya Nadella Warns of Growing Global AI Risks",
+      "evidenceSummary": "Yahoo Finance report (29 Dec): Microsoft CEO Satya Nadella Warns of Growing Global AI Risks.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-29T11:38:53.000Z",
+      "reportedAt": "2026-12-29T11:38:53.000Z",
+      "verifiedAt": "2027-01-01T08:35:46.013Z"
     },
     {
       "id": "tech-zuck",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Meta Menlo Park Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "The Hill",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWXdBY0wxNWhBenBIRE1FZWNiTFFOTEhoSUI1ZVppbE1UVFBDX2NvQkRQT011dTZYWVhnVEZhaXdxQ2tnTlhPcm5fQlFFLWRON3Z3M2VJQXlzX0E4ZTROOS1fckFvbU1oRjRMMkV1NUl1LVNqNEZsUTlNeXBBOXdxSGRhNGtlMEZxalJkb25Qak1RbGdOU0tmX1JjUVhJOUQ0SGstN0NVSk9FMXpP?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQc29DOVk1d0U2aWZaRlhpZ19kM3pBSC12cTVULXhwVkhkWU1iYUpVeE1DT0pqeVZDbWRaTzlmck9VQ29pQ2dzUDlxVlJFSm1VRUhSRkp2VzhJOFQ4ZHpsWXk5Wk5ydlBEaWhvcUlETkZYYTExOVFUbGJiRmVsMVFzVW93YU9aUEltSE5ocDF5YzFRR21EQ3VZU0dwN1MtSG9BaVo0UC1hamNGMWd2M0l4aWtVODVrNzl40gG-AUFVX3lxTE5lMlpQamNrN2JpUkRQejR3RnUtMWtGYjI3Wm14Z0NNMkNRQU1rM0QzcUU3bEU4MFlNSzRmOTliX0drT2dkQ1J2OUk1UlJScHJheTNBRjZUbGxCdkV6a2xlLXdGQWItMm5lOWpMWExvY3pZQU15Ujk1ZDBWRWstaGRlcGx2R0R3by1FSlJkaU1MczRmeFgxTzA5TmIySUdpWVFYQXR4cjJDSElIZnlINlZPOVp5UGhrVnVab3hEeGc?oc=5",
       "headline": "Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress",
-      "evidenceSummary": "The Hill report (30 Dec): Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress.",
+      "evidenceSummary": "The Hill report (31 Dec): Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T19:25:00.000Z",
-      "reportedAt": "2026-12-30T19:25:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:22.974Z"
+      "confirmedAt": "2026-12-31T22:00:00.000Z",
+      "reportedAt": "2026-12-31T22:00:00.000Z",
+      "verifiedAt": "2027-01-01T08:35:46.082Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:22.999Z",
-      "verifiedAt": "2027-01-01T00:50:22.999Z"
+      "reportedAt": "2027-01-01T08:35:46.112Z",
+      "verifiedAt": "2027-01-01T08:35:46.112Z"
     },
     {
       "id": "tech-bezos",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T15:00:06.000Z",
       "reportedAt": "2026-12-30T15:00:06.000Z",
-      "verifiedAt": "2027-01-01T00:50:23.032Z"
+      "verifiedAt": "2027-01-01T08:35:46.123Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:23.046Z",
-      "verifiedAt": "2027-01-01T00:50:23.046Z"
+      "reportedAt": "2027-01-01T08:35:46.194Z",
+      "verifiedAt": "2027-01-01T08:35:46.194Z"
     },
     {
       "id": "tech-karp",
@@ -368,14 +368,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Palantir HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo! Finance Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORldSSmo0dkZQdzN4NndfWWVGd2JSNG1CUVJJR1Zsd1ZPMlgteVNyaWQ0c2llUnZkTnd4ZkZaSW1wT0pnalNuTE1iVk1NTS1YVFQ2WnlnOGVoaFBEN0pXbXUxS2FJSlkxZWtGbkZPSEFBNmp0dDAwZmRtal9zZzdNckN1cllpNXJnSV9jaVMxVGZKcF90Wi1vWQ?oc=5",
-      "headline": "What Do Palantir's Contract Liabilities Reveal About Future Growth?",
-      "evidenceSummary": "Yahoo! Finance Canada report (30 Dec): What Do Palantir's Contract Liabilities Reveal About Future Growth?.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSi12ZjZHcF91ZG9CVVdrMTd1OFdUOXhuVHVfdFJYMWROMjhSTXpsV1NJeWVSQjBuTTY3SGxYWkFNQ0VUUkdSV01iZzlxZV9PTmtXZ3dKSHpGZm0wV19zYUEyZW1VdXZkQVFxUEYwXzd4SkF4RV9CR1hpTEtyVERoX2NaSzUzQjI4RnBmaUR3SmNfOTBoR1lv?oc=5",
+      "headline": "Palantir CEO Alex Karp Warns the AI Boom Could Spark a Backlash if Only Billionaires Get Rich. What It Means for PLTR Stock.",
+      "evidenceSummary": "Yahoo Finance report (30 Dec): Palantir CEO Alex Karp Warns the AI Boom Could Spark a Backlash if Only Billionaires Get Rich. What It Means for PLTR Stock..",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T17:50:00.000Z",
-      "reportedAt": "2026-12-30T17:50:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:23.054Z"
+      "confirmedAt": "2026-12-30T18:29:03.000Z",
+      "reportedAt": "2026-12-30T18:29:03.000Z",
+      "verifiedAt": "2027-01-01T08:35:46.224Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2027-01-01T00:50:23.334Z"
+      "verifiedAt": "2027-01-01T08:35:46.465Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:23.491Z",
-      "verifiedAt": "2027-01-01T00:50:23.491Z"
+      "reportedAt": "2027-01-01T08:35:46.552Z",
+      "verifiedAt": "2027-01-01T08:35:46.552Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2027-01-01T00:50:23.494Z"
+      "verifiedAt": "2027-01-01T08:35:46.565Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T19:03:48.000Z",
       "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2027-01-01T00:50:23.506Z"
+      "verifiedAt": "2027-01-01T08:35:46.595Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:23.521Z",
-      "verifiedAt": "2027-01-01T00:50:23.521Z"
+      "reportedAt": "2027-01-01T08:35:46.664Z",
+      "verifiedAt": "2027-01-01T08:35:46.664Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T07:10:50.000Z",
       "reportedAt": "2026-12-31T07:10:50.000Z",
-      "verifiedAt": "2027-01-01T00:50:23.570Z"
+      "verifiedAt": "2027-01-01T08:35:46.743Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:23.730Z",
-      "verifiedAt": "2027-01-01T00:50:23.730Z"
+      "reportedAt": "2027-01-01T08:35:46.845Z",
+      "verifiedAt": "2027-01-01T08:35:46.845Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:23.916Z",
-      "verifiedAt": "2027-01-01T00:50:23.916Z"
+      "reportedAt": "2027-01-01T08:35:46.985Z",
+      "verifiedAt": "2027-01-01T08:35:46.985Z"
     },
     {
       "id": "tech-fouquet",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:23.975Z",
-      "verifiedAt": "2027-01-01T00:50:23.975Z"
+      "reportedAt": "2027-01-01T08:35:46.988Z",
+      "verifiedAt": "2027-01-01T08:35:46.988Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:24.001Z",
-      "verifiedAt": "2027-01-01T00:50:24.001Z"
+      "reportedAt": "2027-01-01T08:35:47.048Z",
+      "verifiedAt": "2027-01-01T08:35:47.048Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:24.006Z",
-      "verifiedAt": "2027-01-01T00:50:24.006Z"
+      "reportedAt": "2027-01-01T08:35:47.104Z",
+      "verifiedAt": "2027-01-01T08:35:47.104Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:24.012Z",
-      "verifiedAt": "2027-01-01T00:50:24.012Z"
+      "reportedAt": "2027-01-01T08:35:47.134Z",
+      "verifiedAt": "2027-01-01T08:35:47.134Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:24.034Z",
-      "verifiedAt": "2027-01-01T00:50:24.034Z"
+      "reportedAt": "2027-01-01T08:35:47.185Z",
+      "verifiedAt": "2027-01-01T08:35:47.185Z"
     }
   ]
 }

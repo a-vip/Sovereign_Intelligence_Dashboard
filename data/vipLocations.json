@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T00:50:24.438Z",
+  "updatedAt": "2027-01-01T08:35:47.561Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
   "confirmedCount": 28,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T15:00:50.000Z",
       "reportedAt": "2026-12-31T15:00:50.000Z",
-      "verifiedAt": "2027-01-01T00:50:18.654Z"
+      "verifiedAt": "2027-01-01T08:35:41.680Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:01:00.000Z",
       "reportedAt": "2026-12-30T00:01:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:18.690Z"
+      "verifiedAt": "2027-01-01T08:35:41.731Z"
     },
     {
       "id": "vip-fr",
@@ -86,17 +86,17 @@
       "locationMode": "verified_in_capital",
       "lat": 48.8704,
       "lon": 2.3168,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Élysée Palace).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: Élysée Palace).",
       "nextScheduledText": "Next: Reported schedule (31 December) — Macron looks to the future ahead of final New Year's Eve address",
       "sourceType": "News",
-      "sourceName": "The Straits Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQX3BIQ1N4RUs2ZWRoQjNpSHRIWDJnS0VKYmVPdmFZSmNVVGRGLXdVWFh4b1k5c3lWeS0yVXNUUnZqYTBKX0RiWGstYUFIYnZGQ0dYSVhWSTRnQTNQNlY5R0NTN3BWakpBbmtDUDhkaVU1Z0lGMWZrYjBpZ0s1TFhwNjlYbjhtVVlTUU9XM1d5TVdlTXJZc1Z1ODZtdGhxdzVqdHZpbERseG5DSlZtLVpYbQ?oc=5",
-      "headline": "'History shall judge': Macron defends his record in last New Year speech",
-      "evidenceSummary": "The Straits Times report (31 Dec): 'History shall judge': Macron defends his record in last New Year speech.",
+      "sourceName": "RFI",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORXRVYVR3WGhqbndSQ2VWN0ZMN1Z3c253YzBlUHVpU1Mza2NWT0VnY1hYd09ySV90WXBWTndZa3drbDlib05FcGFacE85SmVwU1ZwYUNLR1hObHhqdEFhd0R3OUpGSDAwekQ3M1NfWEtER0JHZzd3dVJIdTRwOWdhRnpyX0MybEViMVJfc1dxODVrNVRMZjRYblIwWVd5S0wtS2x6R19SZEVScHZ6WE1veUduTk9MWUE?oc=5",
+      "headline": "France's Macron says 'history will judge' his record in final New Year's address",
+      "evidenceSummary": "RFI report (1 Jan): France's Macron says 'history will judge' his record in final New Year's address.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T20:49:00.000Z",
-      "reportedAt": "2026-12-31T20:49:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:18.691Z"
+      "confirmedAt": "2027-01-01T08:19:20.000Z",
+      "reportedAt": "2027-01-01T08:19:20.000Z",
+      "verifiedAt": "2027-01-01T08:35:41.735Z"
     },
     {
       "id": "vip-de",
@@ -120,14 +120,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Federal Chancellery).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "DW.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOYnpkYjI2RnZVUGZHanFrVlhfbGlVMVdaQkRVLTF0TFVZRjlUR1pMc0dOWkpoeFYxLXhVUjhFRmJiM1ZIaF9sWmFfUUpKajFFbm5fTDA5cWlQbm9TckU5c2lTbUZtZ0tXQ3hVdDM2a1FrWU1PSFZhX1hxSHZJOGM1bFNtZGFEWDl5TjZKUVJ5ZUHSAZABQVVfeXFMTjhNd2Eyd0wtQlRNNTFtLTlmWlhlblhVcUk3NjhNTTZtWTdIeUlkZl9KYVJoUDgyUy02b0Y0TDNBU0RlQ2VBYXBia3h1OFNSa1AyTjNnRUJxVkhCbGtVWlVXSnloMHNSRk43aW5TT05JMl9nSmREbGxzRm5JTmI3bkJGTWZpT1NETDNQSTY4Mjlr?oc=5",
-      "headline": "'Germany sticks together' says Chancellor Friedrich Merz in New Year's address",
-      "evidenceSummary": "DW.com report (31 Dec): 'Germany sticks together' says Chancellor Friedrich Merz in New Year's address.",
+      "sourceName": "The New York Times",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYTRiTFA3Q1k3WXFpLTdDNDY2M0N5YU4yd2xadXBZdTd5ZWZra0RGckRVSzlsNUFnbmhDN3ZuWW42UDBkT2tqeDlFLU5LLVpZZV8yUHVHRTQ4S1ZxQTJkMThHS2sydlh5T3l5Xy1DXzZwZXZkeUJHcDhSajRBM1p4MG90VTVyWTgt?oc=5",
+      "headline": "Chancellor Friedrich Merz of Germany Delivers New Year’s Speech",
+      "evidenceSummary": "The New York Times report (31 Dec): Chancellor Friedrich Merz of Germany Delivers New Year’s Speech.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T22:53:01.000Z",
-      "reportedAt": "2026-12-31T22:53:01.000Z",
-      "verifiedAt": "2027-01-01T00:50:18.694Z"
+      "confirmedAt": "2026-12-31T15:48:21.000Z",
+      "reportedAt": "2026-12-31T15:48:21.000Z",
+      "verifiedAt": "2027-01-01T08:35:41.739Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T11:08:43.000Z",
       "reportedAt": "2026-12-31T11:08:43.000Z",
-      "verifiedAt": "2027-01-01T00:50:18.696Z"
+      "verifiedAt": "2027-01-01T08:35:41.741Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:18.697Z",
-      "verifiedAt": "2027-01-01T00:50:18.697Z"
+      "reportedAt": "2027-01-01T08:35:41.743Z",
+      "verifiedAt": "2027-01-01T08:35:41.743Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T12:00:00.000Z",
       "reportedAt": "2026-12-30T12:00:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.357Z"
+      "verifiedAt": "2027-01-01T08:35:42.329Z"
     },
     {
       "id": "vip-ru",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T06:49:15.000Z",
       "reportedAt": "2026-12-31T06:49:15.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.385Z"
+      "verifiedAt": "2027-01-01T08:35:42.397Z"
     },
     {
       "id": "vip-cn",
@@ -275,14 +275,14 @@
       "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Zhongnanhai).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "中华人民共和国外交部",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB5NFpDTFVWeXZpd3llMzRLN05qVUxXdkpaUndTM0VBRmxZU0RfWlpyeWlYRnFwWUdxRFk3cDctcFk5QWlxTmloQndsSGdWcnItZjE1Yzc2VlRhODFUekh4U3h1RTVNZTJ4UkJGbmNUT0JRSWo0NWc?oc=5",
-      "headline": "President Xi Jinping's 2027 New Year Message_Ministry of Foreign Affairs of the People's Republic of China",
-      "evidenceSummary": "中华人民共和国外交部 release (31 Dec): President Xi Jinping's 2027 New Year Message_Ministry of Foreign Affairs of the People's Republic of China.",
+      "sourceName": "English.gov.cn",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNLWF3UW1iVUFoM0NqcUdZNTFBTkFoRDNZb2tjX3Rqdk9KU0EyLXY2cUVNc0Vocm13SEYxeWNob082S3Zkckh2ZEFhanNaYmVQR0JvTURZam9qMlJ3X0Z1cXpyZG9lZ09LM2gzNFFBWlpJSTB6X2l4QUQtUUZQRFd5dFNSMzFxWlNv?oc=5",
+      "headline": "Full text: President Xi Jinping's 2027 New Year Message",
+      "evidenceSummary": "English.gov.cn release (31 Dec): Full text: President Xi Jinping's 2027 New Year Message.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T11:29:00.000Z",
-      "reportedAt": "2026-12-31T11:29:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.397Z"
+      "confirmedAt": "2026-12-31T11:48:00.000Z",
+      "reportedAt": "2026-12-31T11:48:00.000Z",
+      "verifiedAt": "2027-01-01T08:35:42.405Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T23:36:30.000Z",
       "reportedAt": "2026-12-30T23:36:30.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.401Z"
+      "verifiedAt": "2027-01-01T08:35:42.414Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T15:09:36.000Z",
       "reportedAt": "2026-12-31T15:09:36.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.410Z"
+      "verifiedAt": "2027-01-01T08:35:42.422Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:19.414Z",
-      "verifiedAt": "2027-01-01T00:50:19.414Z"
+      "reportedAt": "2027-01-01T08:35:42.435Z",
+      "verifiedAt": "2027-01-01T08:35:42.435Z"
     },
     {
       "id": "vip-ca",
@@ -404,9 +404,9 @@
       "headline": "Statement by Prime Minister Carney on proposed U.S. auto tariffs",
       "evidenceSummary": "Prime Minister of Canada release (1 Jan): Statement by Prime Minister Carney on proposed U.S. auto tariffs.",
       "confidence": "Medium",
-      "confirmedAt": "2027-01-01T00:29:06.000Z",
-      "reportedAt": "2027-01-01T00:29:06.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.880Z"
+      "confirmedAt": "2027-01-01T00:31:36.000Z",
+      "reportedAt": "2027-01-01T00:31:36.000Z",
+      "verifiedAt": "2027-01-01T08:35:42.841Z"
     },
     {
       "id": "vip-au",
@@ -434,10 +434,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeXNMNFhlUU8yMldGRlp4NzV3RFJ6dWJKV2tyUDBEbEhWMmpMYUt1Wm9GUEFoNC05NkhRUkNLbm5hSUxLa3RaQlh0ZVdObTA0WkxpQ1RlNGlicjJZcXp4S250cnNvYjl3MjVEcXM0XzNzT20zY2ZIOWxDOUFZWnBIUnhZMGl6SDlFSS1mU1hvTU05bVVPblpBVGhlRmxaMWV4RnM0VmsxUzd1ZFJQSURYTXJjSVg2UFJBVzREV09hSVlwd2h3?oc=5",
       "headline": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
       "evidenceSummary": "The Guardian report (29 Dec): Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-29T01:48:00.000Z",
       "reportedAt": "2026-12-29T01:48:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.890Z"
+      "verifiedAt": "2027-01-01T08:35:42.898Z"
     },
     {
       "id": "vip-ua",
@@ -459,7 +459,7 @@
       "lat": 50.4443,
       "lon": 30.529,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Bankova Street (Presidential Office)).",
-      "nextScheduledText": "Next: Reported schedule (30 December) — Russia Bombards Kyiv Ahead of New Year Truce, Hours After Zelensky’s Warning",
+      "nextScheduledText": "Next: Reported schedule (26 December) — Russia preparing 'massive' strikes on Ukraine ahead of New Year's ceasefire, Zelensky says",
       "sourceType": "Official",
       "sourceName": "Офіційне інтернет-представництво Президента України",
       "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQnlQSEx2ekgyZ1hHSUVIbGM4dy1oUW12cXc0bFVmYUtEYlpqNmpmdXFtVmNjdVk1UXpycFhwUzNTM2tCaEJpUFhQRDdHdWhDSDZVa3FCOFdHMzdfSmtYUUdxNjZ5cHZTdzBFRUNERXJPRGpHV3pJU3Rfa2dIQmlvVFBRYTRXWkNwT1pYQ2VxclptOVVuY1ZaLWRXSjJKQm5zOE5tbDJUVQ?oc=5",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T21:34:00.000Z",
       "reportedAt": "2026-12-31T21:34:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.893Z"
+      "verifiedAt": "2027-01-01T08:35:42.906Z"
     },
     {
       "id": "vip-il",
@@ -482,24 +482,24 @@
       "countryCode": "il",
       "seatVenue": "Prime Minister’s Office",
       "venueName": null,
-      "cityCountry": "Damascus, Syria",
-      "displayLocation": "Damascus, Syria",
-      "locationName": "Damascus, Syria",
+      "cityCountry": "Tel Aviv, Israel",
+      "displayLocation": "Tel Aviv, Israel",
+      "locationName": "Tel Aviv, Israel",
       "locationPrecision": "city",
       "locationMode": "verified_travel",
-      "lat": 33.5138,
-      "lon": 36.2765,
-      "lastSeenText": "Last seen returning to in Damascus, Syria on 31 December; city-level location (event time unspecified).",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "lastSeenText": "Last seen visiting in Tel Aviv, Israel on 29 December; city-level location (event time unspecified).",
       "nextScheduledText": "Next: Reported schedule (29 December) — PM Eisenkot Speaks with Japanese PM Sanae Takaichi and invites her to visit Israel to mark 75 years of diplomatic relations",
-      "sourceType": "News",
-      "sourceName": "The Times of Israel",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRGdGNXRXTllhUmhTWWY4R1lveHczMFl6YTVXZXFNYUt3YXZhSGg4MVp4OHU3YkpKQl9Oa2ZtRlRBamhuQmhwcWJrWjVJcnNyYXIyaFVkRkRyTjVyYnVJVkMwYndwSDN6Z29GUmQ5R0xEUzVGNGRlbzBDSFpXc1Z6Vm1WZldVYm1McWh6c2tZcm9fM0pnczFubGxiY1o1b3hBZFU4X2cydzJJa1JyOEFpeXN1Sjcza21PbGU4QmZfYzJENldOMnfSAcsBQVVfeXFMTUhkZXpBMkEzMm12SGRsOHNaSXNiNTBqZE1HeFp0SEJWTmtVY0JscWVGRDRWbzN3N2o4cXMyUHRsZU5IVG92a2NwMXUzRlBMb2NEMmNYMWUxRnA3R0RvQ0t1bHpsMWhYeTAwZFJRMHFRZU53V0xIQ0xvQWpSZ0tIZWlMMUxGSXZOZlJUeEZMeTJFUmNyX05mVm9rNWR4V2xXOVdoSWEyYndWMWpGRzZrcDhxWTNxd1lXcXB1WnpKSUY5MHZTUGlTNHBDN2c?oc=5",
-      "headline": "27 years after Shepherdstown, Eisenkot returns to the Syrian question, this time as prime minister",
-      "evidenceSummary": "The Times of Israel report (31 Dec): 27 years after Shepherdstown, Eisenkot returns to the Syrian question, this time as prime minister.",
+      "sourceType": "Official",
+      "sourceName": "GOV.IL",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxY2t2VE9oYzM3MDJ3REFpUUhPX0N6VXV2UHhsNWkxWVJHcmR5TXJOaks5UFpZYXdKanRVWVRpLUFTTDJFZU1wVWtFMXRiMmJBLWJYNEY1SVlBdw?oc=5",
+      "headline": "PM Eisenkot Visits Israel Security Agency (ISA) Headquarters and Holds an In-Depth Discussion with ISA Director David Zini",
+      "evidenceSummary": "GOV.IL release (29 Dec): PM Eisenkot Visits Israel Security Agency (ISA) Headquarters and Holds an In-Depth Discussion with ISA Director David Zini.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T19:26:11.000Z",
-      "reportedAt": "2026-12-31T19:26:11.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.909Z"
+      "confirmedAt": "2026-12-29T08:00:00.000Z",
+      "reportedAt": "2026-12-29T08:00:00.000Z",
+      "verifiedAt": "2027-01-01T08:35:43.005Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.951Z"
+      "verifiedAt": "2027-01-01T08:35:43.063Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T21:41:33.000Z",
       "reportedAt": "2026-12-30T21:41:33.000Z",
-      "verifiedAt": "2027-01-01T00:50:19.960Z"
+      "verifiedAt": "2027-01-01T08:35:43.155Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T20:22:55.000Z",
       "reportedAt": "2026-12-30T20:22:55.000Z",
-      "verifiedAt": "2027-01-01T00:50:20.391Z"
+      "verifiedAt": "2027-01-01T08:35:43.352Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T10:04:09.000Z",
       "reportedAt": "2026-12-29T10:04:09.000Z",
-      "verifiedAt": "2027-01-01T00:50:20.435Z"
+      "verifiedAt": "2027-01-01T08:35:43.571Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:20.465Z",
-      "verifiedAt": "2027-01-01T00:50:20.465Z"
+      "reportedAt": "2027-01-01T08:35:43.656Z",
+      "verifiedAt": "2027-01-01T08:35:43.656Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T02:43:00.000Z",
       "reportedAt": "2026-12-31T02:43:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:20.480Z"
+      "verifiedAt": "2027-01-01T08:35:43.679Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T14:18:54.000Z",
       "reportedAt": "2026-12-30T14:18:54.000Z",
-      "verifiedAt": "2027-01-01T00:50:20.487Z"
+      "verifiedAt": "2027-01-01T08:35:43.866Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:20.489Z",
-      "verifiedAt": "2027-01-01T00:50:20.489Z"
+      "reportedAt": "2027-01-01T08:35:43.879Z",
+      "verifiedAt": "2027-01-01T08:35:43.879Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:20.911Z",
-      "verifiedAt": "2027-01-01T00:50:20.911Z"
+      "reportedAt": "2027-01-01T08:35:43.888Z",
+      "verifiedAt": "2027-01-01T08:35:43.888Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T10:36:46.000Z",
       "reportedAt": "2026-12-31T10:36:46.000Z",
-      "verifiedAt": "2027-01-01T00:50:20.930Z"
+      "verifiedAt": "2027-01-01T08:35:44.100Z"
     },
     {
       "id": "vip-ng",
@@ -830,17 +830,17 @@
       "locationMode": "verified_in_capital",
       "lat": 9.0579,
       "lon": 7.4951,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Aso Rock Presidential Villa).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 1 January (base: Aso Rock Presidential Villa).",
       "nextScheduledText": "Next: Reported schedule (29 December) — Nigeria's Tinubu says election body must remain independent ahead of Jan 16 vote",
       "sourceType": "Official",
       "sourceName": "The State House, Abuja",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTmtUbVJIRnZ4N1dnMWZfS2lIUnFXZlk1X180MWl6NVVzYm5Ob25WMnIzNzYxN0I3RmhzSU5yS0VKT09WSU5IMEREM2paYW9XN0o2WjdXdWpYWFhfbG1DcUstUVJacDhvTXN0N052XzFmVVNRZjhGTjU4bm55Tzh6ekM3U1dqaEVMbzFadnJpeUktOVMtM2lVT0Z4NEtBdzNYRDNNb2Fac3Q?oc=5",
-      "headline": "PRESIDENT TINUBU REJOICES WITH VERSATILE PUBLIC SERVANT, MALAM MUSA YASHI, AT 70",
-      "evidenceSummary": "The State House, Abuja release (31 Dec): PRESIDENT TINUBU REJOICES WITH VERSATILE PUBLIC SERVANT, MALAM MUSA YASHI, AT 70.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSkVSWU5MTW82VHFZMGJvanN6YlBCMWprdWctdXV1UFQtaU5McU1KMGdxTFpaUTZia0N5U3k5RF95eW5Uam1BSVVyX1JIT3BSVmtwdGhhaVZhYWJtQmdJMkZCTVgxSUF3UTg4d01vb2RCcmN2UHQ1TWFlLWd6WDdKVE9LcDBUSTlveDQ5dExKNDA?oc=5",
+      "headline": "NEW YEAR MESSAGE TO NIGERIANS BY PRESIDENT BOLA AHMED TINUBU",
+      "evidenceSummary": "The State House, Abuja release (1 Jan): NEW YEAR MESSAGE TO NIGERIANS BY PRESIDENT BOLA AHMED TINUBU.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T14:05:29.000Z",
-      "reportedAt": "2026-12-31T14:05:29.000Z",
-      "verifiedAt": "2027-01-01T00:50:20.957Z"
+      "confirmedAt": "2027-01-01T08:35:06.000Z",
+      "reportedAt": "2027-01-01T08:35:06.000Z",
+      "verifiedAt": "2027-01-01T08:35:44.179Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T18:24:00.000Z",
       "reportedAt": "2026-12-31T18:24:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:20.994Z"
+      "verifiedAt": "2027-01-01T08:35:44.194Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:20.998Z",
-      "verifiedAt": "2027-01-01T00:50:20.998Z"
+      "reportedAt": "2027-01-01T08:35:44.330Z",
+      "verifiedAt": "2027-01-01T08:35:44.330Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:21.051Z",
-      "verifiedAt": "2027-01-01T00:50:21.051Z"
+      "reportedAt": "2027-01-01T08:35:44.414Z",
+      "verifiedAt": "2027-01-01T08:35:44.414Z"
     },
     {
       "id": "vip-rw",
@@ -963,8 +963,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:21.370Z",
-      "verifiedAt": "2027-01-01T00:50:21.370Z"
+      "reportedAt": "2027-01-01T08:35:44.487Z",
+      "verifiedAt": "2027-01-01T08:35:44.487Z"
     },
     {
       "id": "vip-id",
@@ -995,7 +995,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T12:29:00.000Z",
       "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:21.443Z"
+      "verifiedAt": "2027-01-01T08:35:44.627Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:21.657Z",
-      "verifiedAt": "2027-01-01T00:50:21.657Z"
+      "reportedAt": "2027-01-01T08:35:44.646Z",
+      "verifiedAt": "2027-01-01T08:35:44.646Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:21.659Z",
-      "verifiedAt": "2027-01-01T00:50:21.659Z"
+      "reportedAt": "2027-01-01T08:35:44.671Z",
+      "verifiedAt": "2027-01-01T08:35:44.671Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T02:26:50.000Z",
       "reportedAt": "2026-12-29T02:26:50.000Z",
-      "verifiedAt": "2027-01-01T00:50:21.661Z"
+      "verifiedAt": "2027-01-01T08:35:44.858Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:27:21.000Z",
       "reportedAt": "2026-12-30T00:27:21.000Z",
-      "verifiedAt": "2027-01-01T00:50:21.662Z"
+      "verifiedAt": "2027-01-01T08:35:44.883Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-30T07:11:00.000Z",
       "reportedAt": "2026-12-30T07:11:00.000Z",
-      "verifiedAt": "2027-01-01T00:50:21.768Z"
+      "verifiedAt": "2027-01-01T08:35:44.900Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T18:01:39.000Z",
       "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2027-01-01T00:50:21.922Z"
+      "verifiedAt": "2027-01-01T08:35:45.009Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T00:50:21.992Z",
-      "verifiedAt": "2027-01-01T00:50:21.992Z"
+      "reportedAt": "2027-01-01T08:35:45.163Z",
+      "verifiedAt": "2027-01-01T08:35:45.163Z"
     }
   ]
 }
