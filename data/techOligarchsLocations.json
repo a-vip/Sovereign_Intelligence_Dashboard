@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-31T18:55:03.752Z",
+  "updatedAt": "2027-01-01T00:50:24.438Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 14,
-  "verifiedTravelCount": 0,
+  "confirmedCount": 13,
+  "verifiedTravelCount": 1,
   "items": [
     {
       "id": "tech-altman",
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T16:25:00.000Z",
       "reportedAt": "2026-12-31T16:25:00.000Z",
-      "verifiedAt": "2026-12-31T18:55:01.692Z"
+      "verifiedAt": "2027-01-01T00:50:22.512Z"
     },
     {
       "id": "tech-amodei",
@@ -58,14 +58,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYkVGTmJadWN5V3JZM2xZV1lLR2dlZWJJSlRhMmJNMGZSci1ySmFCWmx3UGI3cURYUlNQdTdOMGs3R2luWExBVmpOVXV2SnN2WVRKVnk5d0ltMEctUEFhSEdXSEFHM3BDSlVkc1djNS1qMUxyd0F4aTB1UlFqR2g0MVhSejgwVjlwX3BxOTVnTURSMzA?oc=5",
-      "headline": "Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei",
-      "evidenceSummary": "Yahoo Finance report (29 Dec): Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei.",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOS1BzR2ZNN2NDRmpjbUNhbEwzRlVjdlZMbVluY0Rmbkk5ZlNqRTVjdTV2SXdzNmlHQy12NGNNXzROSnMzZGJjQnpIeDNQend1LTYtam9pM0xucWIySEhwMlQ0OUE1blQ1ODdpV2JhYXBZRFNxalR0LXJHUVJMYWgxSHU3bFppUGRZN3JGMTVB?oc=5",
+      "headline": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing",
+      "evidenceSummary": "Yahoo report (29 Dec): Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-29T05:45:45.000Z",
-      "reportedAt": "2026-12-29T05:45:45.000Z",
-      "verifiedAt": "2026-12-31T18:55:01.692Z"
+      "confirmedAt": "2026-12-29T17:25:31.000Z",
+      "reportedAt": "2026-12-29T17:25:31.000Z",
+      "verifiedAt": "2027-01-01T00:50:22.513Z"
     },
     {
       "id": "tech-huang",
@@ -78,25 +78,25 @@
       "country": "United States",
       "countryCode": "us",
       "seatVenue": "NVIDIA Voyager Campus",
-      "venueName": "NVIDIA Voyager Campus",
-      "cityCountry": "Santa Clara, California, USA",
-      "displayLocation": "NVIDIA Voyager Campus, Santa Clara, California, USA",
-      "locationName": "NVIDIA Voyager Campus, Santa Clara, California, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
-      "lat": 37.3708,
-      "lon": -122.0375,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: NVIDIA Voyager Campus).",
+      "venueName": null,
+      "cityCountry": "Beijing, China",
+      "displayLocation": "Beijing, China",
+      "locationName": "Beijing, China",
+      "locationPrecision": "city",
+      "locationMode": "verified_travel",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "lastSeenText": "Last seen in talks in Beijing, China on 30 December; city-level location (event time unspecified).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo! Finance Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdEZYbDNxTDM0SHhTdWxHSHBYYTJxUUxaNF9JTmtpVVVYdkdMRGhuZ05WTHlDS1ZLWTlaeER2bmNUbmlYODJuclVLR0U5N1U4UC1rNDQ2OWFzTWxyN3hGZmJwUmFQbVFBdW5Pa3JzcEE1eU9yYWRDS29GWHd0YnJEZ2hLUU1FN0RX?oc=5",
-      "headline": "From Elon Musk’s retirement advice to Jensen Huang’s Senate grilling, these are the finance quotes that stuck with us in 2026.",
-      "evidenceSummary": "Yahoo! Finance Canada report (30 Dec): From Elon Musk’s retirement advice to Jensen Huang’s Senate grilling, these are the finance quotes that stuck with us in 2026..",
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYjJFVlN3VVloOWhDT3hQajN6QjFIMjQ3Nk5scWdraUsxRVBrUkxodnU4dnFtcV81d0JDc1Rvckw1ME4wTUJsQktNXzU3TTRNYkF0OUtJY1lnRmNSQm00V05KZXIwdmVYaFl5LUozVDlkeXowYmJyWU45VEdmQmZQTmdpSVRCcF9Pck40?oc=5",
+      "headline": "Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: ‘We had a short celebration’",
+      "evidenceSummary": "Yahoo report (30 Dec): Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: ‘We had a short celebration’.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T20:32:02.000Z",
-      "reportedAt": "2026-12-30T20:32:02.000Z",
-      "verifiedAt": "2026-12-31T18:55:01.693Z"
+      "confirmedAt": "2026-12-30T18:13:09.000Z",
+      "reportedAt": "2026-12-30T18:13:09.000Z",
+      "verifiedAt": "2027-01-01T00:50:22.513Z"
     },
     {
       "id": "tech-musk",
@@ -117,17 +117,17 @@
       "locationMode": "verified_in_capital",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Gigafactory Texas).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Gigafactory Texas).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance UK",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hMmxJamJIUjF5U2lzMWhjZW5ia3FJczV5c3JrWHFHN0NWRC1udXpQN2tZQndwRWhmdFZ0MkhnNnk0QmJCeUUtSWZDVkp2ajBXXy1VOEVXWl91OE5ScFlrcFRuQ0NuVUJQem9IRkpRbzNObVRONG40UWRWaw?oc=5",
-      "headline": "'I Cut Them Off': Elon Musk Says Tesla and SpaceX Lost Anthropic Access Over 'Tainted Data', but Got It Back Within Days",
-      "evidenceSummary": "Yahoo Finance UK report (31 Dec): 'I Cut Them Off': Elon Musk Says Tesla and SpaceX Lost Anthropic Access Over 'Tainted Data', but Got It Back Within Days.",
+      "sourceName": "Forbes",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPSjl5UWlQWExJTEhIOHJCM09CbnVydE9TYUY4dnhkSWNWcDB2WHA0OW1fZG1JUTgwSzdJQzdTakxueTRxM2g2bHRIOVlvZ1BubUpWSVFwOG5xWWQ0TUJCMWZISGlVUjRNVXJqS3pISVUxanlFdnJ5V2VKUFZHZldXNTQ0YmZtbG40MTQ4S0NpM280aFpXSWRpOV9VTDBRMTJsamNTRmI2VXQxTWd6VUdjLXFJX0ZaT0VqMGRVNk5IaEJMZEYwTm5xOVZyd1B2Zw?oc=5",
+      "headline": "Elon Musk’s SpaceX Caught Using Rival AI Models to Train Grok, Report Says",
+      "evidenceSummary": "Forbes report (30 Dec): Elon Musk’s SpaceX Caught Using Rival AI Models to Train Grok, Report Says.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T02:44:00.000Z",
-      "reportedAt": "2026-12-31T02:44:00.000Z",
-      "verifiedAt": "2026-12-31T18:55:01.693Z"
+      "confirmedAt": "2026-12-30T18:14:04.000Z",
+      "reportedAt": "2026-12-30T18:14:04.000Z",
+      "verifiedAt": "2027-01-01T00:50:22.513Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:01.693Z",
-      "verifiedAt": "2026-12-31T18:55:01.693Z"
+      "reportedAt": "2027-01-01T00:50:22.513Z",
+      "verifiedAt": "2027-01-01T00:50:22.513Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2026-12-31T18:55:01.693Z"
+      "verifiedAt": "2027-01-01T00:50:22.513Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T16:11:00.000Z",
       "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.067Z"
+      "verifiedAt": "2027-01-01T00:50:22.880Z"
     },
     {
       "id": "tech-zuck",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Meta Menlo Park Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Hindustan Times",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPTEdxM2VYZF9WcFFpTkRzTGxaTFFuWjlpd2JmVlpKa01Na1B2d3p1T0hVN2hubEVYdzlmWEpSTlhCRF9ZNjJzUk12Rk53UGtRS1Qxa01GSlZTcE5qNDN0d3IxNXpaSDhXOGx1azRRYkE0d3Z4WExoVkFCZ0xWU2E3TkhHMmxXdVozaUNOd05ZUmtXTVBQUkpRRHFyMUV3OFRxQmFaMmFVMkpYY0x6WEVVTDdiUjh5cERqSzVLRDl3XzRqTW96UDRaQW9pRFlmV2VJd2FGcmtMbVp1MVZSeWdtcVpSelZQZTJST0ZJeTN3OGdVVGNka2ZHaERMQmNuRTZkNFhZY3cxS1pvbTJDQk1R0gGUAkFVX3lxTE9nbHN0NU95Q2FfeFNFalN3WTg2YkJjczA2Q0w1RVYySUNNSjRNc3JySVZubzY5YTJRUGdBWnJsc1pxWllSaldmZVhNNUhEMWliRmJkdUgxbjI2U1hLTXUyUGhFZS1ORHg0YUVhbGszSjR5QXhPUWRNbHVpUUFJX1Q3RDBhWnEtX1R5V0VPeGFObUdKVEdjRFBYekF6a1VpV3VweUVkbmx3U2Y0V3hIVUNmdVZyMXlBM0E3dVdyVU12UlRrXzNoTVF6UGkwT1JrNE15empIT1Z1S2xwMjZDLWl5LWRQdWNyVzJDbTJ2eW90a2JuVHQ1QmFOZkRBYUZUc0kxRl9UWXdvYjlSMkJSZE5odXRrVA?oc=5",
-      "headline": "Ro Khanna calls for Alexandr Wang's removal from Meta AI role over controversial remarks, says 'Zuckerberg must apologise' | Hindustan Times",
-      "evidenceSummary": "Hindustan Times report (31 Dec): Ro Khanna calls for Alexandr Wang's removal from Meta AI role over controversial remarks, says 'Zuckerberg must apologise' | Hindustan Times.",
+      "sourceName": "The Hill",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWXdBY0wxNWhBenBIRE1FZWNiTFFOTEhoSUI1ZVppbE1UVFBDX2NvQkRQT011dTZYWVhnVEZhaXdxQ2tnTlhPcm5fQlFFLWRON3Z3M2VJQXlzX0E4ZTROOS1fckFvbU1oRjRMMkV1NUl1LVNqNEZsUTlNeXBBOXdxSGRhNGtlMEZxalJkb25Qak1RbGdOU0tmX1JjUVhJOUQ0SGstN0NVSk9FMXpP?oc=5",
+      "headline": "Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress",
+      "evidenceSummary": "The Hill report (30 Dec): Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T09:37:15.000Z",
-      "reportedAt": "2026-12-31T09:37:15.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.150Z"
+      "confirmedAt": "2026-12-30T19:25:00.000Z",
+      "reportedAt": "2026-12-30T19:25:00.000Z",
+      "verifiedAt": "2027-01-01T00:50:22.974Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:02.230Z",
-      "verifiedAt": "2026-12-31T18:55:02.230Z"
+      "reportedAt": "2027-01-01T00:50:22.999Z",
+      "verifiedAt": "2027-01-01T00:50:22.999Z"
     },
     {
       "id": "tech-bezos",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T15:00:06.000Z",
       "reportedAt": "2026-12-30T15:00:06.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.240Z"
+      "verifiedAt": "2027-01-01T00:50:23.032Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:02.245Z",
-      "verifiedAt": "2026-12-31T18:55:02.245Z"
+      "reportedAt": "2027-01-01T00:50:23.046Z",
+      "verifiedAt": "2027-01-01T00:50:23.046Z"
     },
     {
       "id": "tech-karp",
@@ -368,14 +368,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Palantir HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance Singapore",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNLXpISWFaUDRValRoYmUwMVNYU0V1eGRSc1RSb1N4SXp6QlM2YUhSV2dvaG55akp5bjlHdWc3Z0YwR01NV1VBUUdEUEhGQXBJbE5jM192V3dzVVdZeXNSMHlBVmFuY0Ewd2MwTjh5MEphU0NLdlFFdXZOMkJGX1cySFg1bGtKR1Q1WnNCZmpzRjRKVkVOUGIydA?oc=5",
+      "sourceName": "Yahoo! Finance Canada",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORldSSmo0dkZQdzN4NndfWWVGd2JSNG1CUVJJR1Zsd1ZPMlgteVNyaWQ0c2llUnZkTnd4ZkZaSW1wT0pnalNuTE1iVk1NTS1YVFQ2WnlnOGVoaFBEN0pXbXUxS2FJSlkxZWtGbkZPSEFBNmp0dDAwZmRtal9zZzdNckN1cllpNXJnSV9jaVMxVGZKcF90Wi1vWQ?oc=5",
       "headline": "What Do Palantir's Contract Liabilities Reveal About Future Growth?",
-      "evidenceSummary": "Yahoo Finance Singapore report (30 Dec): What Do Palantir's Contract Liabilities Reveal About Future Growth?.",
+      "evidenceSummary": "Yahoo! Finance Canada report (30 Dec): What Do Palantir's Contract Liabilities Reveal About Future Growth?.",
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T17:50:00.000Z",
       "reportedAt": "2026-12-30T17:50:00.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.329Z"
+      "verifiedAt": "2027-01-01T00:50:23.054Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.562Z"
+      "verifiedAt": "2027-01-01T00:50:23.334Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:02.682Z",
-      "verifiedAt": "2026-12-31T18:55:02.682Z"
+      "reportedAt": "2027-01-01T00:50:23.491Z",
+      "verifiedAt": "2027-01-01T00:50:23.491Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.725Z"
+      "verifiedAt": "2027-01-01T00:50:23.494Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T19:03:48.000Z",
       "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.746Z"
+      "verifiedAt": "2027-01-01T00:50:23.506Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:02.786Z",
-      "verifiedAt": "2026-12-31T18:55:02.786Z"
+      "reportedAt": "2027-01-01T00:50:23.521Z",
+      "verifiedAt": "2027-01-01T00:50:23.521Z"
     },
     {
       "id": "tech-robinli",
@@ -551,17 +551,17 @@
       "locationMode": "verified_in_capital",
       "lat": 40.0569,
       "lon": 116.3075,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 30 December (base: Baidu Campus).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Baidu Campus).",
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1TRTFFMnlza0x0MnFtcDdqVFREb2RvQl9xR3Y1QTNfczB1MzkwZzBfbTg1MmU1S0tINy12MVpkeU9UWk82ajgxeS13dG15b3d0dzVoLTA1RkRZTTdW?oc=5",
-      "headline": "Li Guo（Teacher at Yidong Town Central Primary School, Hanyuan County, Ya'an City）_Baiduwiki",
-      "evidenceSummary": "百度百科 release (30 Dec): Li Guo（Teacher at Yidong Town Central Primary School, Hanyuan County, Ya'an City）_Baiduwiki.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5nY2x2dGZsYUdaTTE3VW1ZMGhodUg5aTdMalA1LWhiY3BxY0JtNV9XeUk2N215V1k0eGlCR2xCem1MeHBrajVjc1hYaFVrbnA3SEswZ0VfYnhpMTlxN2Y0?oc=5",
+      "headline": "Li Sihao（Artist and photographer participating in the PhotoVOGUE China Photography Exhibition）_Baiduwiki",
+      "evidenceSummary": "百度百科 release (31 Dec): Li Sihao（Artist and photographer participating in the PhotoVOGUE China Photography Exhibition）_Baiduwiki.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T22:15:26.000Z",
-      "reportedAt": "2026-12-30T22:15:26.000Z",
-      "verifiedAt": "2026-12-31T18:55:02.881Z"
+      "confirmedAt": "2026-12-31T07:10:50.000Z",
+      "reportedAt": "2026-12-31T07:10:50.000Z",
+      "verifiedAt": "2027-01-01T00:50:23.570Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:03.002Z",
-      "verifiedAt": "2026-12-31T18:55:03.002Z"
+      "reportedAt": "2027-01-01T00:50:23.730Z",
+      "verifiedAt": "2027-01-01T00:50:23.730Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:03.156Z",
-      "verifiedAt": "2026-12-31T18:55:03.156Z"
+      "reportedAt": "2027-01-01T00:50:23.916Z",
+      "verifiedAt": "2027-01-01T00:50:23.916Z"
     },
     {
       "id": "tech-fouquet",
@@ -640,21 +640,21 @@
       "cityCountry": "Veldhoven, Netherlands",
       "displayLocation": "ASML Veldhoven Campus, Veldhoven, Netherlands",
       "locationName": "ASML Veldhoven Campus, Veldhoven, Netherlands",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 51.406,
       "lon": 5.4125,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: ASML Veldhoven Campus).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaE5FX1V4TnAxTzBnVFYtVmtvVHRYQUJXVFo5ZVJwNFVPLVp0ZDJsX3BQbjNpa0M1Zm14bXY4NVZGQjBzendWWTFNWHJaYkFJN25vb3NyUm9DUTFvNGFRV29qeDRzQUx3eHBUYXZhN2c5ZEtTTjRQemU2VnhXd3NteEpvenNPakpkdVRoVzdDNXpEaUE?oc=5",
-      "headline": "SK hynix’s $15 Billion of ASML Orders This Year Says Korea Isn’t Planning for a Memory Peak",
-      "evidenceSummary": "Yahoo Finance report (31 Dec): SK hynix’s $15 Billion of ASML Orders This Year Says Korea Isn’t Planning for a Memory Peak.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-31T16:58:53.000Z",
-      "reportedAt": "2026-12-31T16:58:53.000Z",
-      "verifiedAt": "2026-12-31T18:55:03.168Z"
+      "sourceType": "Default",
+      "sourceName": "asml.com",
+      "sourceUrl": "https://www.asml.com/en/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2027-01-01T00:50:23.975Z",
+      "verifiedAt": "2027-01-01T00:50:23.975Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:03.207Z",
-      "verifiedAt": "2026-12-31T18:55:03.207Z"
+      "reportedAt": "2027-01-01T00:50:24.001Z",
+      "verifiedAt": "2027-01-01T00:50:24.001Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:03.287Z",
-      "verifiedAt": "2026-12-31T18:55:03.287Z"
+      "reportedAt": "2027-01-01T00:50:24.006Z",
+      "verifiedAt": "2027-01-01T00:50:24.006Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:03.324Z",
-      "verifiedAt": "2026-12-31T18:55:03.324Z"
+      "reportedAt": "2027-01-01T00:50:24.012Z",
+      "verifiedAt": "2027-01-01T00:50:24.012Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2026-12-31T18:55:03.373Z",
-      "verifiedAt": "2026-12-31T18:55:03.373Z"
+      "reportedAt": "2027-01-01T00:50:24.034Z",
+      "verifiedAt": "2027-01-01T00:50:24.034Z"
     }
   ]
 }
