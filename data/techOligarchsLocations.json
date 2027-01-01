@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:35:47.561Z",
+  "updatedAt": "2027-01-01T17:37:31.627Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
   "confirmedCount": 13,
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T16:25:00.000Z",
       "reportedAt": "2026-12-31T16:25:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:45.643Z"
+      "verifiedAt": "2027-01-01T17:37:29.483Z"
     },
     {
       "id": "tech-amodei",
@@ -58,14 +58,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOS1BzR2ZNN2NDRmpjbUNhbEwzRlVjdlZMbVluY0Rmbkk5ZlNqRTVjdTV2SXdzNmlHQy12NGNNXzROSnMzZGJjQnpIeDNQend1LTYtam9pM0xucWIySEhwMlQ0OUE1blQ1ODdpV2JhYXBZRFNxalR0LXJHUVJMYWgxSHU3bFppUGRZN3JGMTVB?oc=5",
-      "headline": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing",
-      "evidenceSummary": "Yahoo report (29 Dec): Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-29T17:25:31.000Z",
-      "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2027-01-01T08:35:45.643Z"
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYkVGTmJadWN5V3JZM2xZV1lLR2dlZWJJSlRhMmJNMGZSci1ySmFCWmx3UGI3cURYUlNQdTdOMGs3R2luWExBVmpOVXV2SnN2WVRKVnk5d0ltMEctUEFhSEdXSEFHM3BDSlVkc1djNS1qMUxyd0F4aTB1UlFqR2g0MVhSejgwVjlwX3BxOTVnTURSMzA?oc=5",
+      "headline": "Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei",
+      "evidenceSummary": "Yahoo Finance report (29 Dec): Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-29T05:45:45.000Z",
+      "reportedAt": "2026-12-29T05:45:45.000Z",
+      "verifiedAt": "2027-01-01T17:37:29.484Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-26T22:30:05.000Z",
       "reportedAt": "2026-12-26T22:30:05.000Z",
-      "verifiedAt": "2027-01-01T08:35:45.644Z"
+      "verifiedAt": "2027-01-01T17:37:29.484Z"
     },
     {
       "id": "tech-musk",
@@ -122,12 +122,12 @@
       "sourceType": "News",
       "sourceName": "USA Today",
       "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxObGRBeUJ3SkhBanBRMFNhYmFvYXdhdklSNWYwSlhVSjA2TjlVVUVHZ0paeldwYnRJcTdzX3hjVEZrZ25DalZIUko3Z2Z1dmJERmtHT3JhWF9qd1lzblJiSE91UVNDeTM5ZC01SWsxQ3UxNnAwWW5KaF9aaVNweFRhNFZJZkRTYi0wblBKZ3pEUlZsa0RFczdlaldBUXJOZ3M0ZmhCVWw2MHNLRzRpRHJoU3BERG10aThuNUlJR1BFMkNNYTVTOGlQLUlKemlXeW1TVUR6MVNLazA?oc=5",
-      "headline": "Elon Musk, Marco Rubio walk red carpet at Trump's NYE party at Mar-a-Lago",
-      "evidenceSummary": "USA Today report (1 Jan): Elon Musk, Marco Rubio walk red carpet at Trump's NYE party at Mar-a-Lago.",
+      "headline": "Elon Musk, Hegseth walk red carpet at Trump's New Year's Eve party at Mar-a-Lago",
+      "evidenceSummary": "USA Today report (1 Jan): Elon Musk, Hegseth walk red carpet at Trump's New Year's Eve party at Mar-a-Lago.",
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T03:50:31.000Z",
       "reportedAt": "2027-01-01T03:50:31.000Z",
-      "verifiedAt": "2027-01-01T08:35:45.644Z"
+      "verifiedAt": "2027-01-01T17:37:29.484Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:45.644Z",
-      "verifiedAt": "2027-01-01T08:35:45.644Z"
+      "reportedAt": "2027-01-01T17:37:29.484Z",
+      "verifiedAt": "2027-01-01T17:37:29.484Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2027-01-01T08:35:45.645Z"
+      "verifiedAt": "2027-01-01T17:37:29.485Z"
     },
     {
       "id": "tech-nadella",
@@ -210,17 +210,17 @@
       "locationMode": "verified_in_capital",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Microsoft Redmond Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYlhYN3R0dVpHTnBLeFlteWcyRnFmZFREamFhcldILXppRU95bHQzcDI5Qi1YVzVyZTJnRVpzSkdpQ0llQzRXY2RtaUwyeENXSk9lWkdVYWp2RFNNYlJOSzhLVnB6dTdCRVU4Vm1HQmoxQ1dlVkRHanYwbmt5ZmRWbFpzM2s5YURDUTNLZUtsWG9MbXhBblVGcDg5RTMtdw?oc=5",
-      "headline": "Microsoft CEO Satya Nadella Warns of Growing Global AI Risks",
-      "evidenceSummary": "Yahoo Finance report (29 Dec): Microsoft CEO Satya Nadella Warns of Growing Global AI Risks.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-29T11:38:53.000Z",
-      "reportedAt": "2026-12-29T11:38:53.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.013Z"
+      "sourceName": "Fortune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
+      "headline": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars",
+      "evidenceSummary": "Fortune report (28 Dec): Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars.",
+      "confidence": "Low",
+      "confirmedAt": "2026-12-28T16:11:00.000Z",
+      "reportedAt": "2026-12-28T16:11:00.000Z",
+      "verifiedAt": "2027-01-01T17:37:29.922Z"
     },
     {
       "id": "tech-zuck",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T22:00:00.000Z",
       "reportedAt": "2026-12-31T22:00:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.082Z"
+      "verifiedAt": "2027-01-01T17:37:29.991Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:46.112Z",
-      "verifiedAt": "2027-01-01T08:35:46.112Z"
+      "reportedAt": "2027-01-01T17:37:29.996Z",
+      "verifiedAt": "2027-01-01T17:37:29.996Z"
     },
     {
       "id": "tech-bezos",
@@ -303,17 +303,17 @@
       "locationMode": "verified_in_capital",
       "lat": 25.7907,
       "lon": -80.13,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Blue Origin / Miami HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: Blue Origin / Miami HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVTRfSi1OSFJnaHI1MVJ6Wms4Z21GcTYtSnNWRTl3QkNLUGpYNzBhSVlDMEVvdGhkTzMwVFc1MmJkMTZ6TTZfX1d5emZlV2kwU2NjUnU2b3ZLWFBqeFZDNWFVUjM4VGEtZXFXUUsxQnZJa0didk8yOXIzNUJRdlE2TWEtQ2tfUVNheXQ1MEhCckxfLUhT?oc=5",
-      "headline": "Jeff Bezos Says His AI Startup Does in 12 Hours What Takes a Team of Engineers 6 to 9 Months",
-      "evidenceSummary": "Yahoo Finance report (30 Dec): Jeff Bezos Says His AI Startup Does in 12 Hours What Takes a Team of Engineers 6 to 9 Months.",
+      "sourceName": "Fortune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPN2pTU0pkX0lZZUZjVE5wMjUtYnZHcmtDeGNHODA0akFfQ0x0ZTl5cWY5amoxUm03aGFjVk9ZTjBkcWdkWV84QUFZRW9YY2Qxand5S25CUEVaZmFBZXJWNWFWUW45NjVBM3JDYzZSeHBXNnZCQ3dXT0xzdlBEbUIwTVFneHhvQ0lFeHE5WGw4WjZOQWRDRWlKLU9QV3dFNUtXMVVzajZKajNRUUIxUnl1cVdJWFJnLUhPZjJWMnBwYnpWRi1BeDJvM3RRR1hvN1RPYTVvMF9NcW5wTXhy?oc=5",
+      "headline": "Jeff Bezos says a 3-day workweek and more single-income households are on the way thanks to AI",
+      "evidenceSummary": "Fortune report (1 Jan): Jeff Bezos says a 3-day workweek and more single-income households are on the way thanks to AI.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-30T15:00:06.000Z",
-      "reportedAt": "2026-12-30T15:00:06.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.123Z"
+      "confirmedAt": "2027-01-01T16:30:00.000Z",
+      "reportedAt": "2027-01-01T16:30:00.000Z",
+      "verifiedAt": "2027-01-01T17:37:30.008Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:46.194Z",
-      "verifiedAt": "2027-01-01T08:35:46.194Z"
+      "reportedAt": "2027-01-01T17:37:30.074Z",
+      "verifiedAt": "2027-01-01T17:37:30.074Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T18:29:03.000Z",
       "reportedAt": "2026-12-30T18:29:03.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.224Z"
+      "verifiedAt": "2027-01-01T17:37:30.092Z"
     },
     {
       "id": "tech-thiel",
@@ -406,7 +406,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-25T21:30:05.000Z",
       "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.465Z"
+      "verifiedAt": "2027-01-01T17:37:30.489Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:46.552Z",
-      "verifiedAt": "2027-01-01T08:35:46.552Z"
+      "reportedAt": "2027-01-01T17:37:30.495Z",
+      "verifiedAt": "2027-01-01T17:37:30.495Z"
     },
     {
       "id": "tech-mensch",
@@ -461,14 +461,14 @@
       "lastSeenText": "No foreign travel reported; latest news activity logged on 27 December (base: Mistral AI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Bloomberg",
+      "sourceName": "Bloomberg.com",
       "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS2dINm84VnJMMFE3WnVJazFOSDN2R1VfUGVFU1JCY1lzdXlXWDZSYzdLM0lLLWliYllzekE2NFJMaFE2amtpdldXUFRLeS1qSVM2Q1diWkt1MDdvZ3QtajRLNUdkbHo3YnRCSFItcEFidHktYTJoVVA0bmpXRjdIMmx2VF9NT3VFaXFPTl93OHkyR1RxMnhoQ09aVmFJc1U0WldzWmtKeENXaHpoalQ4d1Rn?oc=5",
       "headline": "France’s Mistral AI Suffered Cyberattack in November, AFP Says",
-      "evidenceSummary": "Bloomberg report (27 Dec): France’s Mistral AI Suffered Cyberattack in November, AFP Says.",
+      "evidenceSummary": "Bloomberg.com report (27 Dec): France’s Mistral AI Suffered Cyberattack in November, AFP Says.",
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.565Z"
+      "verifiedAt": "2027-01-01T17:37:30.509Z"
     },
     {
       "id": "tech-liang",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T19:03:48.000Z",
       "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.595Z"
+      "verifiedAt": "2027-01-01T17:37:30.530Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:46.664Z",
-      "verifiedAt": "2027-01-01T08:35:46.664Z"
+      "reportedAt": "2027-01-01T17:37:30.639Z",
+      "verifiedAt": "2027-01-01T17:37:30.639Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T07:10:50.000Z",
       "reportedAt": "2026-12-31T07:10:50.000Z",
-      "verifiedAt": "2027-01-01T08:35:46.743Z"
+      "verifiedAt": "2027-01-01T17:37:30.675Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:46.845Z",
-      "verifiedAt": "2027-01-01T08:35:46.845Z"
+      "reportedAt": "2027-01-01T17:37:30.877Z",
+      "verifiedAt": "2027-01-01T17:37:30.877Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:46.985Z",
-      "verifiedAt": "2027-01-01T08:35:46.985Z"
+      "reportedAt": "2027-01-01T17:37:30.920Z",
+      "verifiedAt": "2027-01-01T17:37:30.920Z"
     },
     {
       "id": "tech-fouquet",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:46.988Z",
-      "verifiedAt": "2027-01-01T08:35:46.988Z"
+      "reportedAt": "2027-01-01T17:37:30.988Z",
+      "verifiedAt": "2027-01-01T17:37:30.988Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:47.048Z",
-      "verifiedAt": "2027-01-01T08:35:47.048Z"
+      "reportedAt": "2027-01-01T17:37:31.057Z",
+      "verifiedAt": "2027-01-01T17:37:31.057Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:47.104Z",
-      "verifiedAt": "2027-01-01T08:35:47.104Z"
+      "reportedAt": "2027-01-01T17:37:31.092Z",
+      "verifiedAt": "2027-01-01T17:37:31.092Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:47.134Z",
-      "verifiedAt": "2027-01-01T08:35:47.134Z"
+      "reportedAt": "2027-01-01T17:37:31.174Z",
+      "verifiedAt": "2027-01-01T17:37:31.174Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:47.185Z",
-      "verifiedAt": "2027-01-01T08:35:47.185Z"
+      "reportedAt": "2027-01-01T17:37:31.254Z",
+      "verifiedAt": "2027-01-01T17:37:31.254Z"
     }
   ]
 }

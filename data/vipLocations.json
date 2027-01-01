@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T08:35:47.561Z",
+  "updatedAt": "2027-01-01T17:37:31.627Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 28,
+  "confirmedCount": 29,
   "verifiedTravelCount": 2,
   "items": [
     {
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 38.8977,
       "lon": -77.0365,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: The White House).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 1 January (base: The White House).",
       "nextScheduledText": "Next: Reported schedule (31 December) — President Trump meets with top advisers to discuss Iran conflict",
       "sourceType": "Official",
       "sourceName": "The White House",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMWZTb1drLVJxNThMZkJIakNvSUF2VFpNZ0ZEZ25LdG1RcjRlSnN4MFFYeUNWQVV5el95Q3BMd050Rl9QTkNMMXdiSDBnU0Q1RVd6eWw3UXNlTWQzWEhmb3pMNFVJRWhfSUNRM1I4U1JqbkRmdUdlSlRoNjV3WF9VNXo1SlpTaEFjUTNOQjFYMjRhdmRJLWw5STlWZjFSSlpJdmR2SXVSeVU5bzJLdmZr?oc=5",
-      "headline": "President Trump Signed 7 Congressional Bills Into Law",
-      "evidenceSummary": "The White House release (31 Dec): President Trump Signed 7 Congressional Bills Into Law.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWWEtdTk0SktDb1hxY0l5bW15YTZ5Y1hEcEdzd2hQc0pQUzBvZGt4WEQyWkJSQjRDbngxVGNxNkV6clVoOHhLend5TEQzS3dLQWNyWjVoM1ZXYnN5TThfdmdxb3ZKT0pMOTVPalRiLTAyaF9vREFTSHl3VHJ0SW52RThKanVzYkRZYlFQOFVkcw?oc=5",
+      "headline": "President Trump Attends a New Year’s Eve Celebration",
+      "evidenceSummary": "The White House release (1 Jan): President Trump Attends a New Year’s Eve Celebration.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T15:00:50.000Z",
-      "reportedAt": "2026-12-31T15:00:50.000Z",
-      "verifiedAt": "2027-01-01T08:35:41.680Z"
+      "confirmedAt": "2027-01-01T12:33:39.000Z",
+      "reportedAt": "2027-01-01T12:33:39.000Z",
+      "verifiedAt": "2027-01-01T17:37:25.532Z"
     },
     {
       "id": "vip-uk",
@@ -65,7 +65,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:01:00.000Z",
       "reportedAt": "2026-12-30T00:01:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:41.731Z"
+      "verifiedAt": "2027-01-01T17:37:25.582Z"
     },
     {
       "id": "vip-fr",
@@ -87,16 +87,16 @@
       "lat": 48.8704,
       "lon": 2.3168,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: Élysée Palace).",
-      "nextScheduledText": "Next: Reported schedule (31 December) — Macron looks to the future ahead of final New Year's Eve address",
+      "nextScheduledText": "Next: Reported schedule (1 January) — Macron delivers his final New Year's address ahead of departure this spring",
       "sourceType": "News",
       "sourceName": "RFI",
       "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORXRVYVR3WGhqbndSQ2VWN0ZMN1Z3c253YzBlUHVpU1Mza2NWT0VnY1hYd09ySV90WXBWTndZa3drbDlib05FcGFacE85SmVwU1ZwYUNLR1hObHhqdEFhd0R3OUpGSDAwekQ3M1NfWEtER0JHZzd3dVJIdTRwOWdhRnpyX0MybEViMVJfc1dxODVrNVRMZjRYblIwWVd5S0wtS2x6R19SZEVScHZ6WE1veUduTk9MWUE?oc=5",
-      "headline": "France's Macron says 'history will judge' his record in final New Year's address",
-      "evidenceSummary": "RFI report (1 Jan): France's Macron says 'history will judge' his record in final New Year's address.",
+      "headline": "Macron says 'history will judge' his decade in power in final New Year address",
+      "evidenceSummary": "RFI report (1 Jan): Macron says 'history will judge' his decade in power in final New Year address.",
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T08:19:20.000Z",
       "reportedAt": "2027-01-01T08:19:20.000Z",
-      "verifiedAt": "2027-01-01T08:35:41.735Z"
+      "verifiedAt": "2027-01-01T17:37:25.585Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T15:48:21.000Z",
       "reportedAt": "2026-12-31T15:48:21.000Z",
-      "verifiedAt": "2027-01-01T08:35:41.739Z"
+      "verifiedAt": "2027-01-01T17:37:25.589Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T11:08:43.000Z",
       "reportedAt": "2026-12-31T11:08:43.000Z",
-      "verifiedAt": "2027-01-01T08:35:41.741Z"
+      "verifiedAt": "2027-01-01T17:37:25.591Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:41.743Z",
-      "verifiedAt": "2027-01-01T08:35:41.743Z"
+      "reportedAt": "2027-01-01T17:37:25.593Z",
+      "verifiedAt": "2027-01-01T17:37:25.593Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T12:00:00.000Z",
       "reportedAt": "2026-12-30T12:00:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.329Z"
+      "verifiedAt": "2027-01-01T17:37:26.232Z"
     },
     {
       "id": "vip-ru",
@@ -251,7 +251,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T06:49:15.000Z",
       "reportedAt": "2026-12-31T06:49:15.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.397Z"
+      "verifiedAt": "2027-01-01T17:37:26.250Z"
     },
     {
       "id": "vip-cn",
@@ -272,17 +272,17 @@
       "locationMode": "verified_in_capital",
       "lat": 39.911,
       "lon": 116.3806,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Zhongnanhai).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 1 January (base: Zhongnanhai).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "English.gov.cn",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNLWF3UW1iVUFoM0NqcUdZNTFBTkFoRDNZb2tjX3Rqdk9KU0EyLXY2cUVNc0Vocm13SEYxeWNob082S3Zkckh2ZEFhanNaYmVQR0JvTURZam9qMlJ3X0Z1cXpyZG9lZ09LM2gzNFFBWlpJSTB6X2l4QUQtUUZQRFd5dFNSMzFxWlNv?oc=5",
+      "sourceName": "China's State Council Information Office",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBVVUhHUE0zdkxIalJLbFpiXzB4ZFdOWlo2X2JZVHdHTjdYTk5zZnZZaG9HRjJnbC16cjVyekc0TWpaR1FMVmNRdE5kQ09VOGdETENhYXB6RGdjUGtHWEFBZFlyeEZmUEg1X2wtSlRXWGl1UFZDdW1B?oc=5",
       "headline": "Full text: President Xi Jinping's 2027 New Year Message",
-      "evidenceSummary": "English.gov.cn release (31 Dec): Full text: President Xi Jinping's 2027 New Year Message.",
+      "evidenceSummary": "China's State Council Information Office release (1 Jan): Full text: President Xi Jinping's 2027 New Year Message.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T11:48:00.000Z",
-      "reportedAt": "2026-12-31T11:48:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.405Z"
+      "confirmedAt": "2027-01-01T07:26:59.000Z",
+      "reportedAt": "2027-01-01T07:26:59.000Z",
+      "verifiedAt": "2027-01-01T17:37:26.264Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T23:36:30.000Z",
       "reportedAt": "2026-12-30T23:36:30.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.414Z"
+      "verifiedAt": "2027-01-01T17:37:26.271Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T15:09:36.000Z",
       "reportedAt": "2026-12-31T15:09:36.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.422Z"
+      "verifiedAt": "2027-01-01T17:37:26.280Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:42.435Z",
-      "verifiedAt": "2027-01-01T08:35:42.435Z"
+      "reportedAt": "2027-01-01T17:37:26.288Z",
+      "verifiedAt": "2027-01-01T17:37:26.288Z"
     },
     {
       "id": "vip-ca",
@@ -400,13 +400,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Prime Minister of Canada",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUEgtLUNvU21qMloyamY5eTcyeHhBekVuaHlDUXJrU2pqaVU5azU4YURhSWZNLVFTYURydWxhaFZhaUZ1cktHY2FsWHY5alBOZWVKSU1PNjVZUDhCcWx6WUNtdWgwSlRMSi1uNV85VHdIUTROdFhJYlVPRWt5X3dnRzNRd2RETzVyclRHQnM2ZHBDMUVTTmlZYjNjQktfcXA4QVhrWXNzN2ktMVU?oc=5",
-      "headline": "Statement by Prime Minister Carney on proposed U.S. auto tariffs",
-      "evidenceSummary": "Prime Minister of Canada release (1 Jan): Statement by Prime Minister Carney on proposed U.S. auto tariffs.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcGxNSG5XVW5BbmFiTi12emk2RS1wZlN2N2U5a3c0dWxobW0tR3htbE1yOFM1VjVMNmdJV0FPbUotNmxqcHdDVVk3bXZfWDBYYnIyWU95VzVZUktKQU1WRFB3bUxhOEVLVnFMY1RpR252QjgxQUdkWS1zWk9obUUyam5vd1RlNmR1eER6eThHOG92S29jM0FqVUZ6SzBUdUVuS1Q3akNJWTJsWEpjZmllUGFWZXpWVUxHZkhqWA?oc=5",
+      "headline": "Statement by Prime Minister Carney on the 80th anniversary of Canadian citizenship",
+      "evidenceSummary": "Prime Minister of Canada release (1 Jan): Statement by Prime Minister Carney on the 80th anniversary of Canadian citizenship.",
       "confidence": "Medium",
-      "confirmedAt": "2027-01-01T00:31:36.000Z",
-      "reportedAt": "2027-01-01T00:31:36.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.841Z"
+      "confirmedAt": "2027-01-01T14:00:00.000Z",
+      "reportedAt": "2027-01-01T14:00:00.000Z",
+      "verifiedAt": "2027-01-01T17:37:26.774Z"
     },
     {
       "id": "vip-au",
@@ -437,7 +437,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T01:48:00.000Z",
       "reportedAt": "2026-12-29T01:48:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.898Z"
+      "verifiedAt": "2027-01-01T17:37:26.784Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T21:34:00.000Z",
       "reportedAt": "2026-12-31T21:34:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:42.906Z"
+      "verifiedAt": "2027-01-01T17:37:26.806Z"
     },
     {
       "id": "vip-il",
@@ -499,7 +499,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-29T08:00:00.000Z",
       "reportedAt": "2026-12-29T08:00:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:43.005Z"
+      "verifiedAt": "2027-01-01T17:37:26.821Z"
     },
     {
       "id": "vip-sa",
@@ -530,7 +530,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2027-01-01T08:35:43.063Z"
+      "verifiedAt": "2027-01-01T17:37:26.858Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T21:41:33.000Z",
       "reportedAt": "2026-12-30T21:41:33.000Z",
-      "verifiedAt": "2027-01-01T08:35:43.155Z"
+      "verifiedAt": "2027-01-01T17:37:26.969Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T20:22:55.000Z",
       "reportedAt": "2026-12-30T20:22:55.000Z",
-      "verifiedAt": "2027-01-01T08:35:43.352Z"
+      "verifiedAt": "2027-01-01T17:37:27.385Z"
     },
     {
       "id": "vip-tr",
@@ -623,7 +623,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T10:04:09.000Z",
       "reportedAt": "2026-12-29T10:04:09.000Z",
-      "verifiedAt": "2027-01-01T08:35:43.571Z"
+      "verifiedAt": "2027-01-01T17:37:27.402Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:43.656Z",
-      "verifiedAt": "2027-01-01T08:35:43.656Z"
+      "reportedAt": "2027-01-01T17:37:27.416Z",
+      "verifiedAt": "2027-01-01T17:37:27.416Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T02:43:00.000Z",
       "reportedAt": "2026-12-31T02:43:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:43.679Z"
+      "verifiedAt": "2027-01-01T17:37:27.420Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T14:18:54.000Z",
       "reportedAt": "2026-12-30T14:18:54.000Z",
-      "verifiedAt": "2027-01-01T08:35:43.866Z"
+      "verifiedAt": "2027-01-01T17:37:27.452Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:43.879Z",
-      "verifiedAt": "2027-01-01T08:35:43.879Z"
+      "reportedAt": "2027-01-01T17:37:27.468Z",
+      "verifiedAt": "2027-01-01T17:37:27.468Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:43.888Z",
-      "verifiedAt": "2027-01-01T08:35:43.888Z"
+      "reportedAt": "2027-01-01T17:37:27.874Z",
+      "verifiedAt": "2027-01-01T17:37:27.874Z"
     },
     {
       "id": "vip-za",
@@ -799,17 +799,17 @@
       "locationMode": "verified_in_capital",
       "lat": -25.7402,
       "lon": 28.212,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Union Buildings).",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 1 January (base: Union Buildings).",
       "nextScheduledText": null,
       "sourceType": "Official",
-      "sourceName": "The Presidency",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORDNYNEhqWVJwSEdiTUN6dTdmWWx1dDBsOWxhbk4zc241NEQxdWxTb0o5M0xMSjRMdzFIRjlpajdKcE1QcmlRcnE5TDA2dHl0S2ZvOVkyeEpmWFdDTDJkekIzcEdueUZHQy1KNG5WZXBNZWNkN2RUaUg0elg0UnBMOFNySQ?oc=5",
-      "headline": "New Year message by President Cyril Ramaphosa",
-      "evidenceSummary": "The Presidency release (31 Dec): New Year message by President Cyril Ramaphosa.",
+      "sourceName": "South African Government",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaVpFNHFUU1loTVFSRlk3Um1mVEswRjZtY3NiejFKNmFKb01YMk5iazhkNjAtNFNmNVJGSC04X2FpcmQ3UWpOQkp6RlJkRXhzbVZXaVNPYjBXdklna1drd3FVZnhIeUw2aG1vck9NdUhPV1I2TlZoaFhjMTJnUWg2aU0tclM4YXJxM3c3eHR0elY3Y05yUjFrcVZGaDZ0RzYtblN1WmFMRjNka2JTR3NoT0llVQ?oc=5",
+      "headline": "President Cyril Ramaphosa saddened by the passing of Queen Ka Mayisela",
+      "evidenceSummary": "South African Government release (1 Jan): President Cyril Ramaphosa saddened by the passing of Queen Ka Mayisela.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T10:36:46.000Z",
-      "reportedAt": "2026-12-31T10:36:46.000Z",
-      "verifiedAt": "2027-01-01T08:35:44.100Z"
+      "confirmedAt": "2027-01-01T12:00:00.000Z",
+      "reportedAt": "2027-01-01T12:00:00.000Z",
+      "verifiedAt": "2027-01-01T17:37:27.924Z"
     },
     {
       "id": "vip-ng",
@@ -834,13 +834,13 @@
       "nextScheduledText": "Next: Reported schedule (29 December) — Nigeria's Tinubu says election body must remain independent ahead of Jan 16 vote",
       "sourceType": "Official",
       "sourceName": "The State House, Abuja",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSkVSWU5MTW82VHFZMGJvanN6YlBCMWprdWctdXV1UFQtaU5McU1KMGdxTFpaUTZia0N5U3k5RF95eW5Uam1BSVVyX1JIT3BSVmtwdGhhaVZhYWJtQmdJMkZCTVgxSUF3UTg4d01vb2RCcmN2UHQ1TWFlLWd6WDdKVE9LcDBUSTlveDQ5dExKNDA?oc=5",
-      "headline": "NEW YEAR MESSAGE TO NIGERIANS BY PRESIDENT BOLA AHMED TINUBU",
-      "evidenceSummary": "The State House, Abuja release (1 Jan): NEW YEAR MESSAGE TO NIGERIANS BY PRESIDENT BOLA AHMED TINUBU.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbjBuVVAyN2pHb3pZd1RJSk51bE9jdHN2RFd2OXh3UG9fTGNub2RLNEpxaG8tODE3OVVjQzE3ZWJ1Nko3cERnQzFEX3lnbnRTVklVd2lHTHBTT0pmRVV0SzNDRlZiTDNOb1FHbjBUUmt2LXlSWGFqZnBwSXl6ZEVMYXU3Unc0SUxmeGlNSVJKQ29VeE0?oc=5",
+      "headline": "PRESIDENT TINUBU CONGRATULATES KOGI GOVERNOR AHMED ODODO AT 49",
+      "evidenceSummary": "The State House, Abuja release (1 Jan): PRESIDENT TINUBU CONGRATULATES KOGI GOVERNOR AHMED ODODO AT 49.",
       "confidence": "Medium",
-      "confirmedAt": "2027-01-01T08:35:06.000Z",
-      "reportedAt": "2027-01-01T08:35:06.000Z",
-      "verifiedAt": "2027-01-01T08:35:44.179Z"
+      "confirmedAt": "2027-01-01T17:07:09.000Z",
+      "reportedAt": "2027-01-01T17:07:09.000Z",
+      "verifiedAt": "2027-01-01T17:37:27.948Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T18:24:00.000Z",
       "reportedAt": "2026-12-31T18:24:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:44.194Z"
+      "verifiedAt": "2027-01-01T17:37:27.952Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:44.330Z",
-      "verifiedAt": "2027-01-01T08:35:44.330Z"
+      "reportedAt": "2027-01-01T17:37:27.962Z",
+      "verifiedAt": "2027-01-01T17:37:27.962Z"
     },
     {
       "id": "vip-et",
@@ -932,8 +932,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:44.414Z",
-      "verifiedAt": "2027-01-01T08:35:44.414Z"
+      "reportedAt": "2027-01-01T17:37:27.992Z",
+      "verifiedAt": "2027-01-01T17:37:27.992Z"
     },
     {
       "id": "vip-rw",
@@ -950,21 +950,21 @@
       "cityCountry": "Kigali, Rwanda",
       "displayLocation": "Urugwiro Village, Kigali, Rwanda",
       "locationName": "Urugwiro Village, Kigali, Rwanda",
-      "locationPrecision": "default",
-      "locationMode": "official_seat_baseline",
+      "locationPrecision": "seat_inferred",
+      "locationMode": "verified_in_capital",
       "lat": -1.9441,
       "lon": 30.0619,
-      "lastSeenText": "Unable to determine current location.",
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: Urugwiro Village).",
       "nextScheduledText": null,
-      "sourceType": "Default",
-      "sourceName": "paulkagame.com",
-      "sourceUrl": "https://www.paulkagame.com/",
-      "headline": null,
-      "evidenceSummary": "No recent public confirmation",
+      "sourceType": "Official",
+      "sourceName": "rwandanationalarchives.gov.rw",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQQVJfb2V3dUg3RzBNa0hqWVhzd1dFQVo1ZzNOZFVuN1VESEgwZllOY2plMDYtcWpNaGxMUERBT0NTSl9INlVwN1I5OGtDSkxrMzBJZGZGaE92T3lfbEdTblBldW9UWlAwRjBwM2NZNlItbGhjRFJ3VXQxQjRhdUFJVFM0RkhGYWVhTm1Qa0ZJRDBPeG5ISXNmNUJzcHJhS19JbURkVzNFM3JJSW9Cbmxmb2tLcy04N256Z09mb1N6SUNHbV9WZ0E?oc=5",
+      "headline": "Request a document copy: Rapport du Colloque International Alexis Kagame",
+      "evidenceSummary": "rwandanationalarchives.gov.rw release (28 Dec): Request a document copy: Rapport du Colloque International Alexis Kagame.",
       "confidence": "Low",
-      "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:44.487Z",
-      "verifiedAt": "2027-01-01T08:35:44.487Z"
+      "confirmedAt": "2026-12-28T13:58:50.000Z",
+      "reportedAt": "2026-12-28T13:58:50.000Z",
+      "verifiedAt": "2027-01-01T17:37:28.407Z"
     },
     {
       "id": "vip-id",
@@ -985,17 +985,17 @@
       "locationMode": "verified_in_capital",
       "lat": -6.1702,
       "lon": 106.824,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Merdeka Palace).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: Merdeka Palace).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Jakarta Globe",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOX3ZickpwY1ozTFFqWHIzZFN2ZDZOWGJjMlQ3ZHhFd3lDREtidjVkS0J0TFBidmlhZVBwZ1VUaktBdUE1anZtRHVxcDBwM3JsNFJfV01BMWRDRE5QMEpXQnFsVFAxMFhJSk9IZ21raXJIM3ExOEZIdWpzMEliLUJyN0VwcW5CVnpqQ3pWaXloZGV5Q0EtMmhOYkN5RQ?oc=5",
-      "headline": "Prabowo Launches Ambitious Plan to Build 400 Hospitals in 2.5 Years",
-      "evidenceSummary": "Jakarta Globe report (28 Dec): Prabowo Launches Ambitious Plan to Build 400 Hospitals in 2.5 Years.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-28T12:29:00.000Z",
-      "reportedAt": "2026-12-28T12:29:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:44.627Z"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZlpJZGIzUXAxQS05TkhsVWF2T29pTUtuVXpWWHdYZVdZSTZMN05Ub01oWktDNlRnM2ZuYmVxbDM0bTlWT1ZKdG51dndNVDVZSWhGeXliSkJUSC1DcGlzbEF6LXVCZk5BOFkyNlRvcGFIY2gweUNaTDBDM3RGNFc4X0hhOWFqdmdaTE1SNg?oc=5",
+      "headline": "Prabowo Urges Indonesians to Welcome 2027 With Optimism",
+      "evidenceSummary": "Jakarta Globe report (1 Jan): Prabowo Urges Indonesians to Welcome 2027 With Optimism.",
+      "confidence": "Medium",
+      "confirmedAt": "2027-01-01T14:00:00.000Z",
+      "reportedAt": "2027-01-01T14:00:00.000Z",
+      "verifiedAt": "2027-01-01T17:37:28.452Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:44.646Z",
-      "verifiedAt": "2027-01-01T08:35:44.646Z"
+      "reportedAt": "2027-01-01T17:37:28.486Z",
+      "verifiedAt": "2027-01-01T17:37:28.486Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:44.671Z",
-      "verifiedAt": "2027-01-01T08:35:44.671Z"
+      "reportedAt": "2027-01-01T17:37:28.494Z",
+      "verifiedAt": "2027-01-01T17:37:28.494Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T02:26:50.000Z",
       "reportedAt": "2026-12-29T02:26:50.000Z",
-      "verifiedAt": "2027-01-01T08:35:44.858Z"
+      "verifiedAt": "2027-01-01T17:37:28.507Z"
     },
     {
       "id": "vip-ph",
@@ -1119,7 +1119,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T00:27:21.000Z",
       "reportedAt": "2026-12-30T00:27:21.000Z",
-      "verifiedAt": "2027-01-01T08:35:44.883Z"
+      "verifiedAt": "2027-01-01T17:37:28.590Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-30T07:11:00.000Z",
       "reportedAt": "2026-12-30T07:11:00.000Z",
-      "verifiedAt": "2027-01-01T08:35:44.900Z"
+      "verifiedAt": "2027-01-01T17:37:28.839Z"
     },
     {
       "id": "vip-pk",
@@ -1171,17 +1171,17 @@
       "locationMode": "verified_in_capital",
       "lat": 33.6844,
       "lon": 73.0479,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Prime Minister’s Office).",
-      "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "NDTV",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOGpFdXBNeHRHbjhMNjdra2RlZ2dLT29MSllZaGFhWGN2RlNvMnhFcWZNdkQzNUNTbExvT3hJa1gtei1fLXNDalFERjk0WF9aS1Vza2o2bGlIeURuYkJQdTQzOE9sWnVDeC1JVGZlRkptUkNZNzQ2V2FqUlpSY0hRaGtCY29nWVVMR2VQLVlteDgtMzBmeTNMX09iYUxYQUxOczlfWFk1Vm5kdDBleXRXVUt2LVR6SFBy?oc=5",
-      "headline": "Viral Video: Pakistan PM Shehbaz Sharif Bangs Podium During Animated Speech In Oman",
-      "evidenceSummary": "NDTV report (25 Dec): Viral Video: Pakistan PM Shehbaz Sharif Bangs Podium During Animated Speech In Oman.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-25T18:01:39.000Z",
-      "reportedAt": "2026-12-25T18:01:39.000Z",
-      "verifiedAt": "2027-01-01T08:35:45.009Z"
+      "lastSeenText": "No foreign travel reported; latest official activity logged on 1 January (base: Prime Minister’s Office).",
+      "nextScheduledText": "Next: Reported schedule (31 December) — Pakistan PM Shehbaz Sharif to visit Russia, hold talks with Putin",
+      "sourceType": "Official",
+      "sourceName": "pmo.gov.pk",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9zYWJTUE5CTE42WEkxNEdyNHdmTlNvUVA4SnRiM2pNdi1EaVo0cktuRGVxSGZHNnVZbjE0WmFldmpIc0dQSXZ3VzZlUkg0RUJXbi1qZjFhNkdMS3FlX2NoSzhRTHlDV1hSM0ZJNA?oc=5",
+      "headline": "Prime Minister Muhammad Shehbaz Sharif's Message on New Year, 1 January 2027",
+      "evidenceSummary": "pmo.gov.pk release (1 Jan): Prime Minister Muhammad Shehbaz Sharif's Message on New Year, 1 January 2027.",
+      "confidence": "Medium",
+      "confirmedAt": "2027-01-01T10:50:11.000Z",
+      "reportedAt": "2027-01-01T10:50:11.000Z",
+      "verifiedAt": "2027-01-01T17:37:28.864Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T08:35:45.163Z",
-      "verifiedAt": "2027-01-01T08:35:45.163Z"
+      "reportedAt": "2027-01-01T17:37:28.923Z",
+      "verifiedAt": "2027-01-01T17:37:28.923Z"
     }
   ]
 }
