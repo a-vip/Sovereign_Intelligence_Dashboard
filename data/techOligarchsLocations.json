@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01T17:37:31.627Z",
+  "updatedAt": "2027-01-01T23:55:16.713Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 13,
-  "verifiedTravelCount": 1,
+  "confirmedCount": 12,
+  "verifiedTravelCount": 2,
   "items": [
     {
       "id": "tech-altman",
@@ -24,17 +24,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: OpenAI HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: OpenAI HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNWM4bml3RzhtZC10R1BhdkM5UTlNbVJHM0VudDd6Unc1ZzIzSHQwVGxlc3FlMHFCUUZaT21Ddk43SkZtVlRVV2d1SG9pYTZTVV9tQ0t2THE2YU9EYktLWncyQUxMZ3FMWF9GWTFKdjlhQWEtLUdzbTNYYjhSNmstN0o2bUJobnZ0YmtlQjlVVQ?oc=5",
-      "headline": "Andrew Garfield Reveals What He'd Ask Sam Altman Under Truth Serum",
-      "evidenceSummary": "Business Insider report (31 Dec): Andrew Garfield Reveals What He'd Ask Sam Altman Under Truth Serum.",
+      "sourceName": "Yahoo Finance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQX01Qd1ZNUGkwalA4c2p3MVRUNGpGWTN5MFJEWU82QTB4N05tZ2IwMDZTeGtUQlpmZ2c2YW1PWGlxM3BTQTZkVGJyOEJnZ2x5ZGIyNlNWVHRCZVJmeW5LWmY0TVZsbzdSRlRFcC15cmgtTDVZQXhBM0c3eGNHNk52OUdrRF9Pal96RmNGMmZjNTRSUQ?oc=5",
+      "headline": "Sam Altman Says He'd Feel 'Very Uncomfortable' Locking Up Money for 10 Years Because of AI",
+      "evidenceSummary": "Yahoo Finance report (1 Jan): Sam Altman Says He'd Feel 'Very Uncomfortable' Locking Up Money for 10 Years Because of AI.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T16:25:00.000Z",
-      "reportedAt": "2026-12-31T16:25:00.000Z",
-      "verifiedAt": "2027-01-01T17:37:29.483Z"
+      "confirmedAt": "2027-01-01T13:00:06.000Z",
+      "reportedAt": "2027-01-01T13:00:06.000Z",
+      "verifiedAt": "2027-01-01T23:55:14.817Z"
     },
     {
       "id": "tech-amodei",
@@ -55,17 +55,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.7905,
       "lon": -122.4005,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Anthropic HQ).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Anthropic HQ).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYkVGTmJadWN5V3JZM2xZV1lLR2dlZWJJSlRhMmJNMGZSci1ySmFCWmx3UGI3cURYUlNQdTdOMGs3R2luWExBVmpOVXV2SnN2WVRKVnk5d0ltMEctUEFhSEdXSEFHM3BDSlVkc1djNS1qMUxyd0F4aTB1UlFqR2g0MVhSejgwVjlwX3BxOTVnTURSMzA?oc=5",
-      "headline": "Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei",
-      "evidenceSummary": "Yahoo Finance report (29 Dec): Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOV2w2NVBtd0JlQ1BLMGl6czZhLTBsZW5CR2xxeExjNWMwcmMzbFZ2VFRFZkh2ZHlWanlYTlZ0RUZydUxZajF6c0pqQkdiM0NORWh3cExjNjFwM1NmcW55a1dBbGFVQVdWcHZTU3hCZ0RYeGQ4YjZGcC0xRm1vcXRRUnBCSFJDd2RqR0pVZU1zTHVRYXhM?oc=5",
+      "headline": "ANT Stock Alert: What to Know as Dario Amodei Says Anthropic Just Defeated Hacking Attempts",
+      "evidenceSummary": "Yahoo Finance report (31 Dec): ANT Stock Alert: What to Know as Dario Amodei Says Anthropic Just Defeated Hacking Attempts.",
       "confidence": "Low",
-      "confirmedAt": "2026-12-29T05:45:45.000Z",
-      "reportedAt": "2026-12-29T05:45:45.000Z",
-      "verifiedAt": "2027-01-01T17:37:29.484Z"
+      "confirmedAt": "2026-12-31T18:28:33.000Z",
+      "reportedAt": "2026-12-31T18:28:33.000Z",
+      "verifiedAt": "2027-01-01T23:55:14.818Z"
     },
     {
       "id": "tech-huang",
@@ -78,25 +78,25 @@
       "country": "United States",
       "countryCode": "us",
       "seatVenue": "NVIDIA Voyager Campus",
-      "venueName": "NVIDIA Voyager Campus",
-      "cityCountry": "Santa Clara, California, USA",
-      "displayLocation": "NVIDIA Voyager Campus, Santa Clara, California, USA",
-      "locationName": "NVIDIA Voyager Campus, Santa Clara, California, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
-      "lat": 37.3708,
-      "lon": -122.0375,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 26 December (base: NVIDIA Voyager Campus).",
+      "venueName": null,
+      "cityCountry": "Beijing, China",
+      "displayLocation": "Beijing, China",
+      "locationName": "Beijing, China",
+      "locationPrecision": "city",
+      "locationMode": "verified_travel",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "lastSeenText": "Last seen in talks in Beijing, China on 30 December; city-level location (event time unspecified).",
       "nextScheduledText": null,
       "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPME1wcnFONG9YVVVrRHVsajBtNHphcGIwbVRsUkYyOUVyR3NFNHhzUVpVdW9OaldQNlpOSG4tR3l6am9WTmFqLXF2WEQxX3Z2bmJNVkJraW5ic0Z2ZDJWS2pTUlZKLXJKdExEX3BRbTBfTTVzNmFfVm9id3BoYzY2cUpNTDNQOElxMS01S0t4YWgtcGtNN0E?oc=5",
-      "headline": "Jensen Huang Says AI Models Need to Be ‘Practically Free’ to Keep Us Safe as Cybersecurity Threats Mount",
-      "evidenceSummary": "Yahoo Finance report (26 Dec): Jensen Huang Says AI Models Need to Be ‘Practically Free’ to Keep Us Safe as Cybersecurity Threats Mount.",
-      "confidence": "Low",
-      "confirmedAt": "2026-12-26T22:30:05.000Z",
-      "reportedAt": "2026-12-26T22:30:05.000Z",
-      "verifiedAt": "2027-01-01T17:37:29.484Z"
+      "sourceName": "Yahoo",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYjJFVlN3VVloOWhDT3hQajN6QjFIMjQ3Nk5scWdraUsxRVBrUkxodnU4dnFtcV81d0JDc1Rvckw1ME4wTUJsQktNXzU3TTRNYkF0OUtJY1lnRmNSQm00V05KZXIwdmVYaFl5LUozVDlkeXowYmJyWU45VEdmQmZQTmdpSVRCcF9Pck40?oc=5",
+      "headline": "Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: ‘We had a short celebration’",
+      "evidenceSummary": "Yahoo report (30 Dec): Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: ‘We had a short celebration’.",
+      "confidence": "Medium",
+      "confirmedAt": "2026-12-30T18:13:09.000Z",
+      "reportedAt": "2026-12-30T18:13:09.000Z",
+      "verifiedAt": "2027-01-01T23:55:14.818Z"
     },
     {
       "id": "tech-musk",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T03:50:31.000Z",
       "reportedAt": "2027-01-01T03:50:31.000Z",
-      "verifiedAt": "2027-01-01T17:37:29.484Z"
+      "verifiedAt": "2027-01-01T23:55:14.818Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:29.484Z",
-      "verifiedAt": "2027-01-01T17:37:29.484Z"
+      "reportedAt": "2027-01-01T23:55:14.818Z",
+      "verifiedAt": "2027-01-01T23:55:14.818Z"
     },
     {
       "id": "tech-pichai",
@@ -189,7 +189,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T17:25:31.000Z",
       "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2027-01-01T17:37:29.485Z"
+      "verifiedAt": "2027-01-01T23:55:14.818Z"
     },
     {
       "id": "tech-nadella",
@@ -220,7 +220,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T16:11:00.000Z",
       "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2027-01-01T17:37:29.922Z"
+      "verifiedAt": "2027-01-01T23:55:15.163Z"
     },
     {
       "id": "tech-zuck",
@@ -241,17 +241,17 @@
       "locationMode": "verified_in_capital",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Meta Menlo Park Campus).",
+      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Meta Menlo Park Campus).",
       "nextScheduledText": null,
       "sourceType": "News",
       "sourceName": "The Hill",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQc29DOVk1d0U2aWZaRlhpZ19kM3pBSC12cTVULXhwVkhkWU1iYUpVeE1DT0pqeVZDbWRaTzlmck9VQ29pQ2dzUDlxVlJFSm1VRUhSRkp2VzhJOFQ4ZHpsWXk5Wk5ydlBEaWhvcUlETkZYYTExOVFUbGJiRmVsMVFzVW93YU9aUEltSE5ocDF5YzFRR21EQ3VZU0dwN1MtSG9BaVo0UC1hamNGMWd2M0l4aWtVODVrNzl40gG-AUFVX3lxTE5lMlpQamNrN2JpUkRQejR3RnUtMWtGYjI3Wm14Z0NNMkNRQU1rM0QzcUU3bEU4MFlNSzRmOTliX0drT2dkQ1J2OUk1UlJScHJheTNBRjZUbGxCdkV6a2xlLXdGQWItMm5lOWpMWExvY3pZQU15Ujk1ZDBWRWstaGRlcGx2R0R3by1FSlJkaU1MczRmeFgxTzA5TmIySUdpWVFYQXR4cjJDSElIZnlINlZPOVp5UGhrVnVab3hEeGc?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWXdBY0wxNWhBenBIRE1FZWNiTFFOTEhoSUI1ZVppbE1UVFBDX2NvQkRQT011dTZYWVhnVEZhaXdxQ2tnTlhPcm5fQlFFLWRON3Z3M2VJQXlzX0E4ZTROOS1fckFvbU1oRjRMMkV1NUl1LVNqNEZsUTlNeXBBOXdxSGRhNGtlMEZxalJkb25Qak1RbGdOU0tmX1JjUVhJOUQ0SGstN0NVSk9FMXpP?oc=5",
       "headline": "Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress",
-      "evidenceSummary": "The Hill report (31 Dec): Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress.",
+      "evidenceSummary": "The Hill report (30 Dec): Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T22:00:00.000Z",
-      "reportedAt": "2026-12-31T22:00:00.000Z",
-      "verifiedAt": "2027-01-01T17:37:29.991Z"
+      "confirmedAt": "2026-12-30T19:25:00.000Z",
+      "reportedAt": "2026-12-30T19:25:00.000Z",
+      "verifiedAt": "2027-01-01T23:55:15.268Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:29.996Z",
-      "verifiedAt": "2027-01-01T17:37:29.996Z"
+      "reportedAt": "2027-01-01T23:55:15.270Z",
+      "verifiedAt": "2027-01-01T23:55:15.270Z"
     },
     {
       "id": "tech-bezos",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T16:30:00.000Z",
       "reportedAt": "2027-01-01T16:30:00.000Z",
-      "verifiedAt": "2027-01-01T17:37:30.008Z"
+      "verifiedAt": "2027-01-01T23:55:15.320Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:30.074Z",
-      "verifiedAt": "2027-01-01T17:37:30.074Z"
+      "reportedAt": "2027-01-01T23:55:15.338Z",
+      "verifiedAt": "2027-01-01T23:55:15.338Z"
     },
     {
       "id": "tech-karp",
@@ -375,7 +375,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T18:29:03.000Z",
       "reportedAt": "2026-12-30T18:29:03.000Z",
-      "verifiedAt": "2027-01-01T17:37:30.092Z"
+      "verifiedAt": "2027-01-01T23:55:15.354Z"
     },
     {
       "id": "tech-thiel",
@@ -392,21 +392,21 @@
       "cityCountry": "Los Angeles, California, USA",
       "displayLocation": "Founders Fund Office, Los Angeles, California, USA",
       "locationName": "Founders Fund Office, Los Angeles, California, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 34.0522,
       "lon": -118.2437,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 25 December (base: Founders Fund Office).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeDkyV0VNbFR1clNwRkExZklkNHRjbk1iejJ0aHJfcy0zcExaVGptMUJFSk5xOE5XM21NNWhlbWJ3RWNJWFlpVlJNdENYY0VKWkx1a1Y1dGVNZlFSc1I4bzdTQjZDdjZLUVUteDg2NWtVV0RqRmlsc19fdHpvVV81cTBRYkFtdjd0ZERBS1luX3RyS2MwM2t4RWpvcGFYWGo1SkxF?oc=5",
-      "headline": "Coinbase CEO Brian Armstrong Reveals How Elon Musk, Peter Thiel and Paul Graham Find Startup Ideas",
-      "evidenceSummary": "Yahoo Finance report (25 Dec): Coinbase CEO Brian Armstrong Reveals How Elon Musk, Peter Thiel and Paul Graham Find Startup Ideas.",
+      "sourceType": "Default",
+      "sourceName": "foundersfund.com",
+      "sourceUrl": "https://foundersfund.com/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-25T21:30:05.000Z",
-      "reportedAt": "2026-12-25T21:30:05.000Z",
-      "verifiedAt": "2027-01-01T17:37:30.489Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-01T23:55:15.611Z",
+      "verifiedAt": "2027-01-01T23:55:15.611Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:30.495Z",
-      "verifiedAt": "2027-01-01T17:37:30.495Z"
+      "reportedAt": "2027-01-01T23:55:15.714Z",
+      "verifiedAt": "2027-01-01T23:55:15.714Z"
     },
     {
       "id": "tech-mensch",
@@ -468,7 +468,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-27T23:35:51.000Z",
       "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2027-01-01T17:37:30.509Z"
+      "verifiedAt": "2027-01-01T23:55:15.716Z"
     },
     {
       "id": "tech-liang",
@@ -496,10 +496,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPdzhGbHdMdmU2WFR3LXFrcXJ6aW1pVHA2LVBYX1dyN05BaWdVejBFemhQdjhpcW1jRGdNdXBqaUhJenUtdTMzRlBvajBUR0dKNUgxLWQtM2dmRm9ibENySko0UUFqdnhoVWVibUl2aDVaS2Z0S2U3XzNEV0p5YWZjWVRiWmhRSUdkZ0llU1Nsam5KYTBDUnBjekpubW1SRlo5cUtRYXhEbDJlcmRWYUxoMEh1LVBoY2hNNE1mb0QyaWoxMnc5cjgxS0NpTG5DWEFuREsydzRKeGx2QTZEWHpBVkVGSGZNdEFsc2NiMk1VYmx5YXBsMkFF?oc=5",
       "headline": "DeepSeek beat OpenAI and Anthropic in a $1,000 test. Here's what one economist says that means for the AI trade.",
       "evidenceSummary": "Yahoo Finance report (29 Dec): DeepSeek beat OpenAI and Anthropic in a $1,000 test. Here's what one economist says that means for the AI trade..",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-29T19:03:48.000Z",
       "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2027-01-01T17:37:30.530Z"
+      "verifiedAt": "2027-01-01T23:55:15.771Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:30.639Z",
-      "verifiedAt": "2027-01-01T17:37:30.639Z"
+      "reportedAt": "2027-01-01T23:55:15.810Z",
+      "verifiedAt": "2027-01-01T23:55:15.810Z"
     },
     {
       "id": "tech-robinli",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T07:10:50.000Z",
       "reportedAt": "2026-12-31T07:10:50.000Z",
-      "verifiedAt": "2027-01-01T17:37:30.675Z"
+      "verifiedAt": "2027-01-01T23:55:15.836Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:30.877Z",
-      "verifiedAt": "2027-01-01T17:37:30.877Z"
+      "reportedAt": "2027-01-01T23:55:15.996Z",
+      "verifiedAt": "2027-01-01T23:55:15.996Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:30.920Z",
-      "verifiedAt": "2027-01-01T17:37:30.920Z"
+      "reportedAt": "2027-01-01T23:55:16.091Z",
+      "verifiedAt": "2027-01-01T23:55:16.091Z"
     },
     {
       "id": "tech-fouquet",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:30.988Z",
-      "verifiedAt": "2027-01-01T17:37:30.988Z"
+      "reportedAt": "2027-01-01T23:55:16.122Z",
+      "verifiedAt": "2027-01-01T23:55:16.122Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:31.057Z",
-      "verifiedAt": "2027-01-01T17:37:31.057Z"
+      "reportedAt": "2027-01-01T23:55:16.184Z",
+      "verifiedAt": "2027-01-01T23:55:16.184Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:31.092Z",
-      "verifiedAt": "2027-01-01T17:37:31.092Z"
+      "reportedAt": "2027-01-01T23:55:16.256Z",
+      "verifiedAt": "2027-01-01T23:55:16.256Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:31.174Z",
-      "verifiedAt": "2027-01-01T17:37:31.174Z"
+      "reportedAt": "2027-01-01T23:55:16.273Z",
+      "verifiedAt": "2027-01-01T23:55:16.273Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T17:37:31.254Z",
-      "verifiedAt": "2027-01-01T17:37:31.254Z"
+      "reportedAt": "2027-01-01T23:55:16.323Z",
+      "verifiedAt": "2027-01-01T23:55:16.323Z"
     }
   ]
 }
