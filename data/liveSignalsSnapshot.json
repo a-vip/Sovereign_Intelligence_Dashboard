@@ -1,10 +1,1283 @@
 {
-  "updatedAt": "2027-01-01T22:56:52.351Z",
+  "updatedAt": "2027-01-02T03:24:14.746Z",
   "eventCount": 650,
   "rssCount": 220,
   "d7Count": 650,
   "d21Count": 650,
   "events": [
+    {
+      "id": "c96b12d5197d0f1d810cc4f3ce33583d",
+      "title": "Live updates: US and Israel launch fresh strikes against Iran as unpopular war intensifies",
+      "url": "https://bsky.app/profile/apnews.com/post/3n63pxfrcdt2g",
+      "source": "@AP",
+      "timestamp": "2027-01-02T03:01:56.000Z",
+      "original_post_time": "2027-01-02T03:01:56.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4AP6syb",
+        "sourceChannel": "x_osint",
+        "summary": "President Donald Trump said Friday that the U.S. and Israel have launched new joint strikes against Iran, marking an apparent return to major operations after a months-long lull in the 10-month-old conflict.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicu6wpvx5m675d2xpnrwqdn4tuvfekv2vwuggiwp5i7vn3njkt2ke@jpeg",
+            "caption": "Live updates: US and Israel launch fresh strikes against Iran as unpopular war intensifies"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreicu6wpvx5m675d2xpnrwqdn4tuvfekv2vwuggiwp5i7vn3njkt2ke@jpeg",
+          "caption": "Live updates: US and Israel launch fresh strikes against Iran as unpopular war intensifies"
+        }
+      ]
+    },
+    {
+      "id": "16adab215dc20368a426a26c7a4476da",
+      "title": "Iran's Supreme Leader Ayatollah Mojtaba Khamenei is a secretive figure, not seen since the war began",
+      "url": "https://bsky.app/profile/apnews.com/post/3n63psglori2r",
+      "source": "@AP",
+      "timestamp": "2027-01-02T02:59:09.000Z",
+      "original_post_time": "2027-01-02T02:59:09.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreigplkdugdl4v5op5sc4cz5j4gxnc6h33yohtboqnyx5klalclh3h4@jpeg",
+          "caption": "Iran's Supreme Leader Ayatollah Mojtaba Khamenei is a secretive figure, not seen since the war began"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4lGQqTd",
+        "sourceChannel": "x_osint",
+        "summary": "The status of Iran’s Supreme Leader Ayatollah Mojtaba Khamenei is not immediately clear after the latest U.S. and Israeli strikes against the Islamic Republic.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreigplkdugdl4v5op5sc4cz5j4gxnc6h33yohtboqnyx5klalclh3h4@jpeg",
+            "caption": "Iran's Supreme Leader Ayatollah Mojtaba Khamenei is a secretive figure, not seen since the war began"
+          }
+        ],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "rss-0c1eb6550c3b0f7dccc9d73600b5fd4a",
+      "title": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-rock-baghdads-green-zone-after-strikes-on-pmf-headquarters?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2027-01-02T02:47:19.000Z",
+      "original_post_time": "2027-01-02T02:47:19.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Baghdad, Iraq",
+      "lat": 33.3152,
+      "lon": 44.3661,
+      "details": {
+        "summary": "Footage shows smoke rising over Baghdad as explosions and sirens are heard in the Iraqi capital’s Green Zone",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Kinetic Conflict & Security",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798857898.jpg?resize=1920%2C1080&quality=80",
+            "caption": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters"
+          },
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798853302.jpg?resize=730%2C410&quality=80",
+            "caption": "Al Jazeera Tech Wire"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798857898.jpg?resize=1920%2C1080&quality=80",
+          "caption": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798853302.jpg?resize=730%2C410&quality=80",
+          "caption": "Al Jazeera Tech Wire"
+        }
+      ]
+    },
+    {
+      "id": "7f8458da3beb9e112d4ea00e87a6f40c",
+      "title": "Israel says Iran assault will take time",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63oqi6fw623",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T02:40:10.000Z",
+      "original_post_time": "2027-01-02T02:40:10.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidusxdsnrkngznuah6hzqunl7x7feq3uuehls3qujxx7jgkjtlsca@jpeg",
+          "caption": "Israel says Iran assault will take time"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kbOcdl",
+        "sourceChannel": "x_osint",
+        "summary": "Israeli Prime Minister Gadi Eisenkot said on Saturday that the military operation against Iran would take time and that it was launched because ​Tehran had accelerated efforts to arm itself with nuclear weapons and \"mass destruction capabilities\".",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidusxdsnrkngznuah6hzqunl7x7feq3uuehls3qujxx7jgkjtlsca@jpeg",
+            "caption": "Israel says Iran assault will take time"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "e40b6b7288bf195dec92a0417f259a36",
+      "title": "Democrats preparing war powers resolutions to halt Trump in Iran, Cuba",
+      "url": "https://bsky.app/profile/apnews.com/post/3n63oj7p77p2k",
+      "source": "@AP",
+      "timestamp": "2027-01-02T02:36:06.000Z",
+      "original_post_time": "2027-01-02T02:36:06.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreictvwbs742cclqct24m7ntnvqnka5bcjzjojzfm66wswrvhiunwtu@jpeg",
+          "caption": "Democrats preparing war powers resolutions to halt Trump in Iran, Cuba"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/3XWaBTs",
+        "sourceChannel": "x_osint",
+        "summary": "President Donald Trump’s decision to renew U.S. military strikes on Iran has drawn swift condemnation from Democrats taking control of Congress.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreictvwbs742cclqct24m7ntnvqnka5bcjzjojzfm66wswrvhiunwtu@jpeg",
+            "caption": "Democrats preparing war powers resolutions to halt Trump in Iran, Cuba"
+          }
+        ],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "5eb823ba66fcb8df4e82bd078b8089ed",
+      "title": "Propane tank on truck's makeshift stove blamed for NYC explosion that injured 8",
+      "url": "https://bsky.app/profile/apnews.com/post/3n63o6niotj26",
+      "source": "@AP",
+      "timestamp": "2027-01-02T02:30:12.000Z",
+      "original_post_time": "2027-01-02T02:30:12.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "New York, USA",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreig7rwpwwcj4cevjbqlnbigqt3tfdkf4v2mtg7qo4bm6nrkguckwni@jpeg",
+          "caption": "Propane tank on truck's makeshift stove blamed for NYC explosion that injured 8"
+        }
+      ],
+      "details": {
+        "source": "@AP",
+        "socialHandle": "@AP",
+        "articleUrl": "https://bit.ly/4ASQNxY",
+        "sourceChannel": "x_osint",
+        "summary": "New York City police say an explosion in a small truck that severely injured two people occurred when a propane tank attached to a makeshift stove blew up.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreig7rwpwwcj4cevjbqlnbigqt3tfdkf4v2mtg7qo4bm6nrkguckwni@jpeg",
+            "caption": "Propane tank on truck's makeshift stove blamed for NYC explosion that injured 8"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "e6ed529376289bcbcd19cc76e94581c5",
+      "title": "⚡️BREAKING: US-Israeli strikes have begun crippling Iran's domestic transit and supply infrastructure from east to west.",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9VbEVielE1LXF0NnNjV0ZwWTN1alZ1NGF0MFJnY2VaUDFTMjBXZTdCN1BCYlJmenk2dXhMeDJWQzkwVm96QzZub1lneTZZM2M3UWIxZnNiUWZuRTMyR3RzSEV5LUY?oc=5",
+      "source": "@IranObserver0",
+      "timestamp": "2027-01-02T02:12:09.000Z",
+      "original_post_time": "2027-01-02T02:12:09.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@IranObserver0",
+        "socialHandle": "@IranObserver0",
+        "sourceChannel": "x_osint",
+        "summary": "In the past few hours: • Mashhad railway line damaged; all passenger trains suspended until noon (ISNA). • Two major national highways i",
+        "media": [],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "740fd59a25cf9365e63a4e6d8d503639",
+      "title": "Penguins scratch standout Evgeni Malkin for missing meeting",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63mjwducs2f",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T02:00:43.000Z",
+      "original_post_time": "2027-01-02T02:00:43.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Pittsburgh, USA",
+      "lat": 40.4406,
+      "lon": -79.9959,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigjihqbimwva5mn3abx3oz4j3igozio5kp44uya3a4axzdsqxztyq@jpeg",
+          "caption": "Penguins scratch standout Evgeni Malkin for missing meeting"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kJ6SBp",
+        "sourceChannel": "x_osint",
+        "summary": "Longtime Pittsburgh Penguins standout Evgeni Malkin was scratched from Friday night's home game against the Minnesota Wild after missing a team meeting earlier in ​the day, the team said.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigjihqbimwva5mn3abx3oz4j3igozio5kp44uya3a4axzdsqxztyq@jpeg",
+            "caption": "Penguins scratch standout Evgeni Malkin for missing meeting"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "374d77fc7afe06e269c7df7c4cdf361a",
+      "title": "Taiwan vice president made rare visit to Austria - senior official",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63lx3s4ua2o",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T01:50:11.000Z",
+      "original_post_time": "2027-01-02T01:50:11.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Taipei, Taiwan",
+      "lat": 25.033,
+      "lon": 121.5654,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigaxcshqy5bhcpt4oe2yntkimhlhbft5jc5c2dkouyjavhew623oy@jpeg",
+          "caption": "Taiwan vice president made rare visit to Austria - senior official"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4Be7swK",
+        "sourceChannel": "x_osint",
+        "summary": "Taiwan Vice President Hsiao Bi-khim made ​a rare visit to ‌Austria, returning to Taipei on Saturday morning, a senior ​Taiwan official briefed on ​the matter told Reuters.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigaxcshqy5bhcpt4oe2yntkimhlhbft5jc5c2dkouyjavhew623oy@jpeg",
+            "caption": "Taiwan vice president made rare visit to Austria - senior official"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2150ab13f5fc363b9210430b71bcfd94",
+      "title": "According to CNN, citing U.S. officials, the U.S.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1idENOMUJGTGVnWk9MVjhuckxNVkFyUGxRU2FBQWtydU5DNUhjM3J0N0lRckM3VXc3d3lUTndpRlBaSjIyVS1UQ0QycURqaEFTSGFIOENmVG16Q1ZmcTR0c3VXNA?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2027-01-02T01:42:51.000Z",
+      "original_post_time": "2027-01-02T01:42:51.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "used a GBU-43/B Massive Ordnance Air Blast bomb (MOAB) in the opening wave of tonight’s strikes on Iran. Joint U.S.-Israeli are ongoing across the Persian nation.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "52398907c39586912176657f6a9b2298",
+      "title": "People have been killed in attacks on Iraq Popular Mobilisation Forces, it says",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63lfahryo2s",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T01:40:12.000Z",
+      "original_post_time": "2027-01-02T01:40:12.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Baghdad, Iraq",
+      "lat": 33.3152,
+      "lon": 44.3661,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibdvcukcsba5nuskv7fvlpvsd6awpnelxfzyw3lspzeitm4mmoaji@jpeg",
+          "caption": "People have been killed in attacks on Iraq Popular Mobilisation Forces, it says"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3XW9y5Y",
+        "sourceChannel": "x_osint",
+        "summary": "Iraq's Popular Mobilisation Forces said on Saturday that ​four of its locations had ‌been targeted in attacks, including the Chief of Staff headquarters of the ​PMF in Baghdad's Green ​Zone, adding that the strikes caused ⁠casualties.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibdvcukcsba5nuskv7fvlpvsd6awpnelxfzyw3lspzeitm4mmoaji@jpeg",
+            "caption": "People have been killed in attacks on Iraq Popular Mobilisation Forces, it says"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "539438e00c2dbbd0bc474273bca20750",
+      "title": "US-Israel attacks raise question over fate of Iran’s new supreme leader",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63jpj5hwo2o",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T01:10:09.000Z",
+      "original_post_time": "2027-01-02T01:10:09.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiggnxl6zjaazvb4umw6vbuqwif7373gh33hapdbivs4tmwlyngpre@jpeg",
+          "caption": "US-Israel attacks raise question over fate of Iran’s new supreme leader"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/3W37KaK",
+        "sourceChannel": "x_osint",
+        "summary": "Saturday's renewed US and Israeli strikes on Iran targeted senior leadership, according to a person familiar with the plan, ‌raising new questions over the fate and whereabouts of the reclusive Supreme Leader Mojtaba Khamenei.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiggnxl6zjaazvb4umw6vbuqwif7373gh33hapdbivs4tmwlyngpre@jpeg",
+            "caption": "US-Israel attacks raise question over fate of Iran’s new supreme leader"
+          }
+        ],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "723e761abe9359fab8cb07e7fee066f6",
+      "title": "🇺🇸🇮🇷⚡️- Trump alleged that Iran was planning to spray aerosolized fentanyl over major US cities as one of the major reasons for launching Operation True Alliance and re-launching the war.",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBhMmtiYUlXNGZoTTBJdm83d3dzOFVOTUdsc0pUREZMUGlKSmVnVzNTbEUzUl9yd2ZxNmdHNVVFMnlGaWU0QTUxZlRuUTlWNXVsUlVfd1M1ZlVzNTNZVS11dkRPbHdQd2s?oc=5",
+      "source": "@officialrnintel",
+      "timestamp": "2027-01-02T00:59:39.000Z",
+      "original_post_time": "2027-01-02T00:59:39.000Z",
+      "category": "Surveillance",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@officialrnintel",
+        "socialHandle": "@officialrnintel",
+        "sourceChannel": "x_osint",
+        "summary": "🇺🇸🇮🇷⚡️- Trump alleged that Iran was planning to spray aerosolized fentanyl over major US cities as one of the major reasons for launching Operation True Alliance and re-launching the war. Reported via @officialrnintel in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
+      }
+    },
+    {
+      "id": "56dc0c49108fecccac7ce0fea7a06d6b",
+      "title": "Ex-WilmerHale lawyer denies spying for China",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63hqta4vc2f",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T00:35:05.000Z",
+      "original_post_time": "2027-01-02T00:35:05.000Z",
+      "category": "Political",
+      "severity": 2,
+      "location": "Beijing, China",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibcbrj3ip7lq4syay3jv6r5cwlckyn6er7gx24uw5pt6t4t5rsi7a@jpeg",
+          "caption": "Ex-WilmerHale lawyer denies spying for China"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kIDdrZ",
+        "sourceChannel": "x_osint",
+        "summary": "The Chinese lawyer reportedly at ​the center of a US Justice Department espionage investigation on Thursday denied being a spy and said she never betrayed ‌clients or colleagues while employed at the Beijing office of the US-based law firm WilmerHale.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibcbrj3ip7lq4syay3jv6r5cwlckyn6er7gx24uw5pt6t4t5rsi7a@jpeg",
+            "caption": "Ex-WilmerHale lawyer denies spying for China"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "2cc4dedbc2fed0798d80b8c6409e450e",
+      "title": "At least six killed, dozens injured in Bangladesh violence, local media says",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63h6yktqo2o",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T00:25:07.000Z",
+      "original_post_time": "2027-01-02T00:25:07.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Dhaka, Bangladesh",
+      "lat": 23.8103,
+      "lon": 90.4125,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+          "caption": "At least six killed, dozens injured in Bangladesh violence, local media says"
+        }
+      ],
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4g2ynmR",
+        "sourceChannel": "x_osint",
+        "summary": "At least six people were killed and dozens injured when Bangladesh army-led security forces opened fire on supporters ​of exiled former Prime Minister Sheikh Hasina during a ‌crackdown, local media reported on Saturday.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm@jpeg",
+            "caption": "At least six killed, dozens injured in Bangladesh violence, local media says"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "rss-f8a42d2f038a2a5ea85e970600a536da",
+      "title": "Explosions reported in Tel Aviv and Jerusalem",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-reported-in-tel-aviv-and-jerusalem?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2027-01-02T00:24:43.000Z",
+      "original_post_time": "2027-01-02T00:24:43.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "summary": "Loud explosions have been heard in Tel Aviv, Jerusalem after the US and Israel resumed strikes on Iran.",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Kinetic Conflict & Security",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798849472.jpg?resize=1920%2C1080&quality=80",
+            "caption": "Explosions reported in Tel Aviv and Jerusalem"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798849472.jpg?resize=1920%2C1080&quality=80",
+          "caption": "Explosions reported in Tel Aviv and Jerusalem"
+        }
+      ]
+    },
+    {
+      "id": "rss-c79b18c2ff1769c1e0e217bc0340021c",
+      "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
+      "url": "https://e.vnexpress.net/news/news/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting-5162737.html",
+      "source": "VnExpress International",
+      "timestamp": "2027-01-02T00:15:56.000Z",
+      "original_post_time": "2027-01-02T00:15:56.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "summary": "U.S. and Israel struck targets in Iran on Friday in a major resumption of military hostilities after months of deadlocked talks over the Strait of Hormuz and Tehran's nuclear program.",
+        "source": "VnExpress International",
+        "sid": "vnexpress-intl",
+        "domainPillar": "Kinetic Conflict & Security",
+        "mitRisk": {
+          "code": "D6",
+          "id": "socioeconomic-environmental",
+          "label": "Socioeconomic & Environmental",
+          "shortLabel": "Socioecon & Energy",
+          "color": "#facc15",
+          "causalIntent": "Structural / Economic",
+          "timing": "Pre- & Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://vcdn1-english.vnecdn.net/2027/01/02/afp-e3te3f6-v2-midres-topshoti-3905-5674-1798848440.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=RUcRoiXfWzbXSkkiiPZu5g",
+            "caption": "US, Israel launch new airstrikes against Iran after months-long lull in fighting"
+          },
+          {
+            "type": "image",
+            "url": "https://vcdn1-english.vnecdn.net/2027/01/02/afp-e3te3f6-v2-midres-topshoti-3905-5674-1798848440.jpg?w=680&h=0&q=100&dpr=1&fit=crop&s=kcbBZNmfkz1H3QJ4cA3DpQ",
+            "caption": "US, Israel launch new airstrikes against Iran after months-long lull in fighting (VnExpress International)"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://vcdn1-english.vnecdn.net/2027/01/02/afp-e3te3f6-v2-midres-topshoti-3905-5674-1798848440.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=RUcRoiXfWzbXSkkiiPZu5g",
+          "caption": "US, Israel launch new airstrikes against Iran after months-long lull in fighting"
+        },
+        {
+          "type": "image",
+          "url": "https://vcdn1-english.vnecdn.net/2027/01/02/afp-e3te3f6-v2-midres-topshoti-3905-5674-1798848440.jpg?w=680&h=0&q=100&dpr=1&fit=crop&s=kcbBZNmfkz1H3QJ4cA3DpQ",
+          "caption": "US, Israel launch new airstrikes against Iran after months-long lull in fighting (VnExpress International)"
+        }
+      ]
+    },
+    {
+      "id": "60494f0eb8976e3b96d67685d3e85b63",
+      "title": "Iran war live: US and Israel launche new wave of major air attacks on Tehran",
+      "url": "https://bsky.app/profile/reuters.com/post/3n63gn6lhjl2q",
+      "source": "@Reuters",
+      "timestamp": "2027-01-02T00:15:09.000Z",
+      "original_post_time": "2027-01-02T00:15:09.000Z",
+      "category": "Political",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@Reuters",
+        "socialHandle": "@Reuters",
+        "articleUrl": "https://reut.rs/4kJ47jx",
+        "sourceChannel": "x_osint",
+        "summary": "Blasts rocked Iran's capital Tehran and other cities ​early on Saturday as US President Donald Trump said the military had begun major missile attacks after months of stalemate ⁠in the conflict.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiepvhcfh7dn4in4seerb2uny6swbiouehpbhvrgs6efnc7pkhyb6y@jpeg",
+            "caption": "Iran war live: US and Israel launche new wave of major air attacks on Tehran"
+          }
+        ],
+        "domainPillar": "Political Intelligence"
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiepvhcfh7dn4in4seerb2uny6swbiouehpbhvrgs6efnc7pkhyb6y@jpeg",
+          "caption": "Iran war live: US and Israel launche new wave of major air attacks on Tehran"
+        }
+      ]
+    },
+    {
+      "id": "386428d0726187f5688fdc3c7092e07f",
+      "title": "🇮🇷🇮🇱⚡- AN IMPACT IN JERUSALEM, ISRAEL!",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0xTzRjT2JPU180YmpBMDUxdGE3YU1ZckdpR2k2NEtCZ0JYNlp3eHZQRFdTVGlHeVBVeTE4YVlkRzVicEJab1RDYkt0YUJ1aW5VaG9WSmozX3pzWmNXa0puaVVOS0s4Sms?oc=5",
+      "source": "@officialrnintel",
+      "timestamp": "2027-01-02T00:13:27.000Z",
+      "original_post_time": "2027-01-02T00:13:27.000Z",
+      "category": "Surveillance",
+      "severity": 2,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@officialrnintel",
+        "socialHandle": "@officialrnintel",
+        "sourceChannel": "x_osint",
+        "summary": "🇮🇷🇮🇱⚡- AN IMPACT IN JERUSALEM, ISRAEL! Reported via @officialrnintel in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
+      }
+    },
+    {
+      "id": "0c8c0f64ba8fbb53e710aa542dd56a53",
+      "title": "🔴🇮🇷🇺🇸NOW: Heavy explosions heard above Dubai, United Arab Emirates, according to my sources.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1VTGJBQ1pTT3ViVm1ndmJRN0hNTmU0SmhyazBhOHRFcVlDenc0MW5EaExFN3pBR09LR2NBYng0SFZEYjZGbWFDc2VaSzdqUlMyUEt5RDBNbzNXeGlGV2kwSnhwUQ?oc=5",
+      "source": "@BeamTracker_",
+      "timestamp": "2027-01-02T00:11:32.000Z",
+      "original_post_time": "2027-01-02T00:11:32.000Z",
+      "category": "Surveillance",
+      "severity": 2,
+      "location": "Dubai, UAE",
+      "lat": 25.2048,
+      "lon": 55.2708,
+      "details": {
+        "source": "@BeamTracker_",
+        "socialHandle": "@BeamTracker_",
+        "sourceChannel": "x_osint",
+        "summary": "Air defences are currently very active.",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
+      }
+    },
+    {
+      "id": "4b0083b5cb133211f6ca616a977130c3",
+      "title": "US has just declassified Intelligence showing Iran launched a large and concentrated campaign to assassinate US officials-Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ZZXhmdmNLSEpqak5oWjNMbjVkVmh3b0l0dWVxRXkwbzNRclF3WTdDNlRoOUJ4X01yMUtiUmJzcFdUaDRQclYwbDYyZmV5OXhydWZPNlhxNVpVMHBTY3kzVlR3?oc=5",
+      "source": "@WarMonitor3",
+      "timestamp": "2027-01-02T00:08:00.000Z",
+      "original_post_time": "2027-01-02T00:08:00.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@WarMonitor3",
+        "socialHandle": "@WarMonitor3",
+        "sourceChannel": "x_osint",
+        "summary": "US has just declassified Intelligence showing Iran launched a large and concentrated campaign to assassinate US officials-Reuters Reported via @WarMonitor3 in United States.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "89352f8b308967d1705a18b4bbdcdfa2",
+      "title": "Waves of sirens have sounded across Israel, followed by interceptions visible.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBqQ2RsRGR0TS1rcWpSOUdJS3dvY1lndmZoTHN2WEVsQlplRkVlanB3RGNuaEROV3JoZlBRczE1aU9PRy1MNHhFaGpaczJlUThHbXB0ZjQyVGYwTkQ1SmNOcHgwRQ?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2027-01-02T00:02:54.000Z",
+      "original_post_time": "2027-01-02T00:02:54.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Waves of sirens have sounded across Israel, followed by interceptions visible. Reported via @sentdefender in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "rss-949a7a5f6dd8e82e96a5f3a021a4d2fc",
+      "title": "Iran war live: US, Israel launch air strikes as blasts rock Iran",
+      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2027-01-02T00:00:00.000Z",
+      "original_post_time": "2027-01-02T00:00:00.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "summary": "The US and Israel launch air strikes on Iran as explosions rock cities across the country, including Tehran.",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Kinetic Conflict & Security",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP27001467187565-1798842374.jpg?resize=1920%2C1440",
+            "caption": "Iran war live: US, Israel launch air strikes as blasts rock Iran"
+          },
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP27001467187565-1798842374.jpg?resize=1920%2C1080",
+            "caption": "Iran war live: US, Israel launch air strikes as blasts rock Iran"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP27001467187565-1798842374.jpg?resize=1920%2C1440",
+          "caption": "Iran war live: US, Israel launch air strikes as blasts rock Iran"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP27001467187565-1798842374.jpg?resize=1920%2C1080",
+          "caption": "Iran war live: US, Israel launch air strikes as blasts rock Iran"
+        }
+      ]
+    },
+    {
+      "id": "8ea0cf957e46b8f81e64e9f28ccd50e3",
+      "title": "The Israeli government plane, \"Wing of Zion,\" has recently taken off from Israel.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5tdmZmOWozdmFnT1V0Y2NUTGZlaVlVTnV2d1ZVUE1vREJqVWx0OVE1OVItejNCTjJ2d1diTTJLWkxKVm9vLUNEbmQ4LWt4LVh4Ui00N1gyTEJWbEJpTThTaTNWVnEzZw?oc=5",
+      "source": "@Conflict_Radar",
+      "timestamp": "2027-01-01T23:51:50.000Z",
+      "original_post_time": "2027-01-01T23:51:50.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@Conflict_Radar",
+        "socialHandle": "@Conflict_Radar",
+        "sourceChannel": "x_osint",
+        "summary": "The Israeli government plane, \"Wing of Zion,\" has recently taken off from Israel. Reported via @Conflict_Radar in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "428caf5c4238fa9cd052be411f4db703",
+      "title": "B-1 bombers reportedly flew a secret mission from US bases carrying a large payload, a US official says.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n63fbhba222d",
+      "source": "@NOELreports",
+      "timestamp": "2027-01-01T23:50:42.689Z",
+      "original_post_time": "2027-01-01T23:50:42.689Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "United States",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Hundreds of US and Israeli warplanes are involved in a large-scale resumption of Operation Epic Fury, expected to last days. #Iran",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "4eee7536e159b3673683611be804504f",
+      "title": "New footage of the target after it was struck in Mashhad, Iran",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1kbDhpc1dmamM3b0t0VTBoSEV6b0NtV000REVDSW9hX09zWWZjRTF4YWpLdVhvWDdHRndnM1FEcDdQMlV4ZUhSVzVuRjIyU3FpUEx6bFcybGdxelYtaV90LUFzWl9lZw?oc=5",
+      "source": "@Conflict_Radar",
+      "timestamp": "2027-01-01T23:49:47.000Z",
+      "original_post_time": "2027-01-01T23:49:47.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@Conflict_Radar",
+        "socialHandle": "@Conflict_Radar",
+        "sourceChannel": "x_osint",
+        "summary": "New footage of the target after it was struck in Mashhad, Iran Reported via @Conflict_Radar in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "9f11d150b715a43dced5980a6354cd60",
+      "title": "Targeted US/Israeli airstrike on an apartment building in Iran's capital, Tehran, this morning.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5nelN5Ny1wMFVvY05QajBvRDJZRzBrUWVUVmUtZ2R5YzU3U21sX180b2hYVC12OHkwZUY5d2lLZHY4TFhNQ3k1RnBScThvdHpLWG9TMTA3X0ZnUVlGLTlFNXJObHAwdw?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2027-01-01T23:49:22.000Z",
+      "original_post_time": "2027-01-01T23:49:22.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "The strike destroyed at least one unit.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "f0e5727f83a952b51b912f4b351c8bf1",
+      "title": "‼️Ukrainian drone activity is reported over Russian territory.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n63f44xjg22d",
+      "source": "@NOELreports",
+      "timestamp": "2027-01-01T23:47:44.113Z",
+      "original_post_time": "2027-01-01T23:47:44.113Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Kyiv, Ukraine",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Explosions were noted in Bryansk and Belgorod regions, while strong blasts were also reported in Melitopol. #Ukraine",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "rss-1c7abda3045233a76a759ceba611e081",
+      "title": "Trump says US and Israel have resumed strikes on Iran",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/trump-says-us-and-israel-have-resumed-strikes-on-iran?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "timestamp": "2027-01-01T23:42:40.000Z",
+      "original_post_time": "2027-01-01T23:42:40.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "summary": "US President Donald Trump says the US and Israel have resumed strikes on Iran.",
+        "source": "Al Jazeera Tech Wire",
+        "sid": "aje",
+        "domainPillar": "Kinetic Conflict & Security",
+        "mitRisk": {
+          "code": "D7",
+          "id": "ai-safety-failures",
+          "label": "AI System Safety, Failures & Limitations",
+          "shortLabel": "System Safety & Eval",
+          "color": "#10b981",
+          "causalIntent": "Safety & Governance",
+          "timing": "Post-deployment"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798846951.jpg?resize=1920%2C1080&quality=80",
+            "caption": "Trump says US and Israel have resumed strikes on Iran"
+          },
+          {
+            "type": "image",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798846951.jpg?resize=730%2C410&quality=80",
+            "caption": "Al Jazeera Tech Wire"
+          }
+        ]
+      },
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798846951.jpg?resize=1920%2C1080&quality=80",
+          "caption": "Trump says US and Israel have resumed strikes on Iran"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798846951.jpg?resize=730%2C410&quality=80",
+          "caption": "Al Jazeera Tech Wire"
+        }
+      ]
+    },
+    {
+      "id": "9bd20a38341e0773fce0a424759320f3",
+      "title": "Israeli air defence now operating over Tel Aviv.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n63ekvpmu22d",
+      "source": "@NOELreports",
+      "timestamp": "2027-01-01T23:38:06.086Z",
+      "original_post_time": "2027-01-01T23:38:06.086Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreibndduh2r7g67izlcne4qrctkdbovviru26twqa5c4pxnaua2gkdq@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreibndduh2r7g67izlcne4qrctkdbovviru26twqa5c4pxnaua2gkdq@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Iran has launched a barrage of missiles at Israel. Explosions are heard in the city. #Israel",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreibndduh2r7g67izlcne4qrctkdbovviru26twqa5c4pxnaua2gkdq@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreibndduh2r7g67izlcne4qrctkdbovviru26twqa5c4pxnaua2gkdq@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "c721090d693c6c6d3a07c7f0c2169cde",
+      "title": "Large ballistic missile engagement seen moments ago over Tel Aviv, Israel.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwU1hKenhLMGFKV1RleWVUVmJEek1IbGFVZXpDS1VTV2xCSHMwNXBPT0ljbDFpYWFfRlIyMXVIWDl0SzZ5aEtkS0tmTmIxOElTQjEwcmhCUU9YZzdVTGgwNXd6dmRLZw?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2027-01-01T23:37:24.000Z",
+      "original_post_time": "2027-01-01T23:37:24.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "Large ballistic missile engagement seen moments ago over Tel Aviv, Israel. Reported via @Osinttechnical in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "8d79236380e51da3f8731a12d6ddcb23",
+      "title": "Direct hit reported in Tel Aviv, Israeli channels are asking settlers not to publish.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBGMHB4VmJHTlJLYU1BSXpqV3JxdFJvRk80bG4yN0t4cGVMbm55MnNFaWNFUFNqNnBxYV94T0dKRFBYNlI2OGhLY2VmZ1JYMWZkWVdvR2pLYUQ4SXZ1djJMUFd5elhZamxYcVRZ?oc=5",
+      "source": "@MenchOsint",
+      "timestamp": "2027-01-01T23:35:17.000Z",
+      "original_post_time": "2027-01-01T23:35:17.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@MenchOsint",
+        "socialHandle": "@MenchOsint",
+        "sourceChannel": "x_osint",
+        "summary": "Direct hit reported in Tel Aviv, Israeli channels are asking settlers not to publish. Reported via @MenchOsint in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "5ad7237a2fdfeccf9e10553237e99b83",
+      "title": "Footage of US-Israeli strikes inside Iran is beginning to emerge, with explosions continuing in several cities.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n63dzejug22d",
+      "source": "@NOELreports",
+      "timestamp": "2027-01-01T23:28:17.647Z",
+      "original_post_time": "2027-01-01T23:28:17.647Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiehkfwhr3x7hx22b4tqe4yms2iwbbc7xrhgqk6jg7divsbppg5twi@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiehkfwhr3x7hx22b4tqe4yms2iwbbc7xrhgqk6jg7divsbppg5twi@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "Trump warned Tehran that any attack on regional energy infrastructure would result in Iranian energy and other infrastructure being destroyed. #Iran",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiehkfwhr3x7hx22b4tqe4yms2iwbbc7xrhgqk6jg7divsbppg5twi@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreiehkfwhr3x7hx22b4tqe4yms2iwbbc7xrhgqk6jg7divsbppg5twi@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "5eb16850b321c6935316ba4a5802901c",
+      "title": "Two reported precision strikes targeted Iranian officials in separate Tehran residential complexes.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n63du4es3c2d",
+      "source": "@NOELreports",
+      "timestamp": "2027-01-01T23:25:21.312Z",
+      "original_post_time": "2027-01-01T23:25:21.312Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigmnfcdozg7f2fusfzgdipjjxtt6dtaceantcvlzrlljtueae5piq@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigmnfcdozg7f2fusfzgdipjjxtt6dtaceantcvlzrlljtueae5piq@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigyicsyuc7fqsebz7ynoysvxs4f3enff4esf34ktpsvaj7i4wajga@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigyicsyuc7fqsebz7ynoysvxs4f3enff4esf34ktpsvaj7i4wajga@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "One reportedly hit a tower at the Shahid Kharrazi complex in northwestern Tehran; the second reportedly targeted the Shaghayegh Building in the northeastern Shahid Mahallati district. #Iran",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigmnfcdozg7f2fusfzgdipjjxtt6dtaceantcvlzrlljtueae5piq@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigmnfcdozg7f2fusfzgdipjjxtt6dtaceantcvlzrlljtueae5piq@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          },
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigyicsyuc7fqsebz7ynoysvxs4f3enff4esf34ktpsvaj7i4wajga@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigyicsyuc7fqsebz7ynoysvxs4f3enff4esf34ktpsvaj7i4wajga@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "abdea10bdca6c738893c43d346bf84fd",
+      "title": "⭕️ Early Warning Alerts in central Israel following Ballistic Missile launches from Iran.",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJSW5vT2JEamRISFVGLWlfX1UySlUzSndYSlNieUxyQ2hESUtjVHFsdFpGSDZrdmQ1WnBTWUQwc3BLeWhXRWRsS25FVVZwZTlZeDFTNktIUE5OWl9NUXEtc1ZjVU9Qb0NNREVr?oc=5",
+      "source": "@MenchOsint",
+      "timestamp": "2027-01-01T23:23:51.000Z",
+      "original_post_time": "2027-01-01T23:23:51.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@MenchOsint",
+        "socialHandle": "@MenchOsint",
+        "sourceChannel": "x_osint",
+        "summary": "⭕️ Early Warning Alerts in central Israel following Ballistic Missile launches from Iran. Reported via @MenchOsint in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "2d89859c4607799eecd78d83658fc6dd",
+      "title": "Insane photo of a US pinpoint strike on a high ranking Iranian officials apartment in the Kharrazi tower tonight.",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8wdUNWaXJwSm1NMURIZHJBbFRyelItc0NUeHMwcWpiSlZHUEpYYzZ5OEJjdVhKVUJkVXZVNjYtNkk3SW1fdGpHazZKTUVqYnFZbmpNeVF4WXZIdmo4OUxtdkNB?oc=5",
+      "source": "@WarMonitor3",
+      "timestamp": "2027-01-01T23:20:12.000Z",
+      "original_post_time": "2027-01-01T23:20:12.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@WarMonitor3",
+        "socialHandle": "@WarMonitor3",
+        "sourceChannel": "x_osint",
+        "summary": "Insane photo of a US pinpoint strike on a high ranking Iranian officials apartment in the Kharrazi tower tonight. Reported via @WarMonitor3 in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "90da0325394d018a58eab54221f9d77d",
+      "title": "In retaliation, Iran has launched missiles towards Israel and reportedly also towards US-allied Gulf States.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n63dfsxjis2d",
+      "source": "@NOELreports",
+      "timestamp": "2027-01-01T23:17:21.687Z",
+      "original_post_time": "2027-01-01T23:17:21.687Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihi3bm5yhfofn763roekynsq4uyrs7xbptle4rtchcnwbyarulygy/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihi3bm5yhfofn763roekynsq4uyrs7xbptle4rtchcnwbyarulygy/thumbnail.jpg",
+          "caption": "@NOELreports video clip"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "The operation against Iran is named \"True Alliance\", according to Israeli media. #Iran",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihi3bm5yhfofn763roekynsq4uyrs7xbptle4rtchcnwbyarulygy/playlist.m3u8",
+            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreihi3bm5yhfofn763roekynsq4uyrs7xbptle4rtchcnwbyarulygy/thumbnail.jpg",
+            "caption": "@NOELreports video clip"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "5de9b369f5cfa760b948796749e19787",
+      "title": "Israeli forces attempted to assassinate Iran's Supreme Leader, Mojtaba Khamenei, in a strike this morning - Axios He was reportedly targeted by an airstrike in the northeastern Iranian city of Mashhad.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5oczdrS2plMW9PSy1nYUtVQ2p6Ukd5aURtaUZyNENFWGsyNE9TNFA2YWFaQTItMFM0RmVuaXI5X285c1ExWFlHdHk2WXVBN09fZXlEUmEtS0plMS1YSVNCZ05zQ0JlZw?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2027-01-01T23:11:47.000Z",
+      "original_post_time": "2027-01-01T23:11:47.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tel Aviv, Israel",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "Israeli forces attempted to assassinate Iran's Supreme Leader, Mojtaba Khamenei, in a strike this morning - Axios He was reportedly targeted by an airstrike in the northeastern Iranian city of Mashhad. Reported via @Osinttechnical in Tel Aviv, Israel.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "9ced04890881334039c6f59b030886cd",
+      "title": "⚡️BREAKING: The following Iranian cities have been attacked by the US and Israel – Mashhad – Tehran – Esfahan – Qom – Karaj – Tabriz – Kermanshah – Sanandaj – Khorramshahr – Qazwin – Kangavar – Bandar Abbas – Rasht – Ilam – Ahvaz...",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5FUXJDYkNWRlNrTkVQdG9ubUUtSnpLZjk2N3BDV2F5bzhqUklhSTB6Mm9DQ3V5YUlzalV5QWp5NkQ1bTNzTlBqWFhIWVJzYTNmVEMtUmV2ZjZ0aS1pejFicTZGTzc?oc=5",
+      "source": "@IranObserver0",
+      "timestamp": "2027-01-01T23:00:54.000Z",
+      "original_post_time": "2027-01-01T23:00:54.000Z",
+      "category": "Conflict",
+      "severity": 5,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@IranObserver0",
+        "socialHandle": "@IranObserver0",
+        "sourceChannel": "x_osint",
+        "summary": "⚡️BREAKING: The following Iranian cities have been attacked by the US and Israel – Mashhad – Tehran – Esfahan – Qom – Karaj – Tabriz – Kermanshah – Sanandaj – Khorramshahr – Qazwin – Kangavar – Bandar Abbas – Rasht – Ilam – Ahvaz Universitie",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "31230f6f5a855f54a68a89c9db4e0791",
+      "title": "Explosions are continuing across Iranian cities, including Isfahan, Sanandaj, Ahvaz, Dezful, Bandar Abbas and Tehran.",
+      "url": "https://bsky.app/profile/noelreports.com/post/3n63cdxnouc2d",
+      "source": "@NOELreports",
+      "timestamp": "2027-01-01T22:58:25.757Z",
+      "original_post_time": "2027-01-01T22:58:25.757Z",
+      "category": "Conflict",
+      "severity": 3,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigbpypkdfi4xn5i6k4yjef4r5brrn45yg7sek675qhlsiahmfti7u@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigbpypkdfi4xn5i6k4yjef4r5brrn45yg7sek675qhlsiahmfti7u@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihd5udvizck2a2aht2fgskp3xtzy3ckilagcwvmfzwbrszuwdlw5y@jpeg",
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihd5udvizck2a2aht2fgskp3xtzy3ckilagcwvmfzwbrszuwdlw5y@jpeg",
+          "caption": "@NOELreports (via @noelreports.com)"
+        }
+      ],
+      "details": {
+        "source": "@NOELreports",
+        "socialHandle": "@NOELreports",
+        "sourceChannel": "x_osint",
+        "summary": "At least 20 explosions were reported in the Karaj area. MEHR reports that hospitals, medical centres and emergency response bases nationwide have been placed on maximum alert.",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigbpypkdfi4xn5i6k4yjef4r5brrn45yg7sek675qhlsiahmfti7u@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreigbpypkdfi4xn5i6k4yjef4r5brrn45yg7sek675qhlsiahmfti7u@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          },
+          {
+            "type": "image",
+            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihd5udvizck2a2aht2fgskp3xtzy3ckilagcwvmfzwbrszuwdlw5y@jpeg",
+            "thumbnailUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4aqzua5vsewimmusg66fyajl/bafkreihd5udvizck2a2aht2fgskp3xtzy3ckilagcwvmfzwbrszuwdlw5y@jpeg",
+            "caption": "@NOELreports (via @noelreports.com)"
+          }
+        ],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "f231e09a8a38701b7ee2c97672f3deb9",
+      "title": "Update: Following reports of explosions in Iran, the Israeli municipality of Dimona has opened its public shelters. Source: N12",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zUmRPUFFyZUgybXVPb3dvWFUxb28yV3pKRjBlOGUtZno4OUY3VHlRM2FyUE9EcGpyODNfcDZyWUo1b2lJZHlKWFhvMEx5bWo4eFpYOWZsWUoyaGlMb3lLaQ?oc=5",
+      "source": "@EndGameWW3",
+      "timestamp": "2027-01-01T22:56:21.000Z",
+      "original_post_time": "2027-01-01T22:56:21.000Z",
+      "category": "Conflict",
+      "severity": 1,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@EndGameWW3",
+        "socialHandle": "@EndGameWW3",
+        "sourceChannel": "x_osint",
+        "summary": "Update: Following reports of explosions in Iran, the Israeli municipality of Dimona has opened its public shelters. Source: N12 Reported via @EndGameWW3 in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
     {
       "id": "84decf79501bc071a038eed17dcab899",
       "title": "Iranian state media reports explosions in Tehran and Mashhad as US-Iran tensions ratchet up",
@@ -38,6 +1311,27 @@
           }
         ],
         "domainPillar": "Political Intelligence"
+      }
+    },
+    {
+      "id": "7a26b0e968e23984e10080563e864a43",
+      "title": "Strikes, ostensibly joint U.S.Israeli ones, have now been reported across Iran in Mashad, Tehran, and other areas in Khuzestan Province as well, as major combat operations against Iran are again underway.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9zTHJ4Zjd1b3J5SVNYbFF4dkxCWm50NXlXT0FsdEZKdjNjbS0wQTl1cXRyMjNFY3RfU3FUMzA2c0RMb2ttRFhKNkRSQ3lqZkVJVll3UjduSmdHbjBiRnlpd0RQbw?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2027-01-01T22:49:35.000Z",
+      "original_post_time": "2027-01-01T22:49:35.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Strikes, ostensibly joint U.S.Israeli ones, have now been reported across Iran in Mashad, Tehran, and other areas in Khuzestan Province as well, as major combat operations against Iran are again underway. Reported via @sentdefender in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
       }
     },
     {
@@ -77,6 +1371,27 @@
       }
     },
     {
+      "id": "961786698f191be9d3f44767beaf16dd",
+      "title": "Reports of explosions in numerous cities across Iran in recent moments.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBtbXFsaHZHYmJYMzlwRk1kSTBwNFJhRGoyUGV2Z08tTEZaYmQxSjQyX1BDT185MExpVXRHaFRTUzRUN2FGZUE3YTFzSXlwLUQyU3lJNjY2clh1QlcxcTBHLVBBY3FkQQ?oc=5",
+      "source": "@Osinttechnical",
+      "timestamp": "2027-01-01T22:44:42.000Z",
+      "original_post_time": "2027-01-01T22:44:42.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@Osinttechnical",
+        "socialHandle": "@Osinttechnical",
+        "sourceChannel": "x_osint",
+        "summary": "Reports of explosions in numerous cities across Iran in recent moments. Reported via @Osinttechnical in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
       "id": "72038acf43f9864da2279b262ef19005",
       "title": "‼️Multiple explosions are being reported across Tehran and Karaj, Iran, with further reports from Abhar in Zanjan province and Qazvin.",
       "url": "https://bsky.app/profile/noelreports.com/post/3n63bkcb7ds2d",
@@ -93,6 +1408,45 @@
         "socialHandle": "@NOELreports",
         "sourceChannel": "x_osint",
         "summary": "Iranian opposition channels report more than 20 blasts in northeastern Tehran, over 12 in western Tehran and additional explosions in Narmak, Mehrabad and Mehrshahr.",
+        "media": [],
+        "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "usgs-us7000u9tn",
+      "title": "M5.4 Earthquake — 80 km WNW of Kirakira, Solomon Islands",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tn",
+      "source": "USGS Earthquake Hazards (30-Day M4.5+)",
+      "timestamp": "2027-01-01T22:43:33.385Z",
+      "original_post_time": "2027-01-01T22:43:33.385Z",
+      "category": "Disaster",
+      "severity": 3,
+      "location": "80 km WNW of Kirakira, Solomon Islands",
+      "lat": -10.2383,
+      "lon": 161.2215,
+      "details": {
+        "domainPillar": "Seismic & Geophysical Disaster",
+        "source": "US Geological Survey (earthquake.usgs.gov)",
+        "summary": "Magnitude 5.4 earthquake recorded 80 km WNW of Kirakira, Solomon Islands at 48.9 km depth. Alert level: GREEN."
+      }
+    },
+    {
+      "id": "94fbce58fef400784c8aa4165a86f852",
+      "title": "Following strikes in Mashad, Iran, early reports indicate that Iranian Supreme Leader Mojtaba Khamenei was at the location that was struck. More to come.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lNUl1YUhrMkNLOFhaUWJlR21YRl81YXFpV0tjSE84V3lfVW04RElfQ29IUU10dWR5X2ZvTnY4dkVMa3p2ZVZoVS1VcFZYT3lSQ2RGLWJkWFJPdWRFZ3NFNmYtNA?oc=5",
+      "source": "@sentdefender",
+      "timestamp": "2027-01-01T22:41:59.000Z",
+      "original_post_time": "2027-01-01T22:41:59.000Z",
+      "category": "Conflict",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@sentdefender",
+        "socialHandle": "@sentdefender",
+        "sourceChannel": "x_osint",
+        "summary": "Following strikes in Mashad, Iran, early reports indicate that Iranian Supreme Leader Mojtaba Khamenei was at the location that was struck. More to come. Reported via @sentdefender in Tehran, Iran.",
         "media": [],
         "domainPillar": "Conflict Intelligence"
       }
@@ -168,6 +1522,27 @@
       }
     },
     {
+      "id": "a0c2db61a3c62bd3d857c99c477ec4d8",
+      "title": "⚡️BREAKING: Footage has emerged showing American/Israeli airstrikes hitting Mashhad, northeastern Iran The Iran War has restarted",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoNGhDelBTMkI4THVKTWxNTk5XbFBQcE5YQUt3UzFxRmFmMEtWNGt6M0h3bjhacEozWnY0d2tnWWRZUU44T29fdXNOelJZaFdzTjcwWnd3bndFMmt3a0hhNHdpODA?oc=5",
+      "source": "@IranObserver0",
+      "timestamp": "2027-01-01T22:32:18.000Z",
+      "original_post_time": "2027-01-01T22:32:18.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@IranObserver0",
+        "socialHandle": "@IranObserver0",
+        "sourceChannel": "x_osint",
+        "summary": "⚡️BREAKING: Footage has emerged showing American/Israeli airstrikes hitting Mashhad, northeastern Iran The Iran War has restarted Reported via @IranObserver0 in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
       "id": "4e76028257273c5ea6dd9df397f12f13",
       "title": "Explosions happened near Tabarsi Boulevard in Mashhad, Iran, with strikes reportedly hitting a hotel.",
       "url": "https://bsky.app/profile/noelreports.com/post/3n63au2ensk2d",
@@ -179,6 +1554,14 @@
       "location": "Tehran, Iran",
       "lat": 35.6892,
       "lon": 51.389,
+      "media": [
+        {
+          "type": "video",
+          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreib4oemat7njoln44omidln53w2w5i5lccxrgo4fzdad27vznhsnhe/playlist.m3u8",
+          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreib4oemat7njoln44omidln53w2w5i5lccxrgo4fzdad27vznhsnhe/thumbnail.jpg",
+          "caption": "Explosions happened near Tabarsi Boulevard in Mashhad, Iran, with strikes reportedly hitting a hotel."
+        }
+      ],
       "details": {
         "source": "@NOELreports",
         "socialHandle": "@NOELreports",
@@ -193,15 +1576,7 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
-      },
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreib4oemat7njoln44omidln53w2w5i5lccxrgo4fzdad27vznhsnhe/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3A4aqzua5vsewimmusg66fyajl/bafkreib4oemat7njoln44omidln53w2w5i5lccxrgo4fzdad27vznhsnhe/thumbnail.jpg",
-          "caption": "Explosions happened near Tabarsi Boulevard in Mashhad, Iran, with strikes reportedly hitting a hotel."
-        }
-      ]
+      }
     },
     {
       "id": "574f4a7e3242f4a90ac2bcfa756a1b99",
@@ -296,6 +1671,27 @@
           }
         ],
         "domainPillar": "Conflict Intelligence"
+      }
+    },
+    {
+      "id": "4c9eea34dcfc88c73fd0053f80b1441a",
+      "title": "🔴🇮🇷🇺🇸CONFIRMED: Three explosions heard in Mashhad, northeastern Iran.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBCdUppMFhnVHJvOUpMd2dxZEVrNGlKdHE4SzMwcUhncWQ4aTNQU3RuQnM4UzI0ZEdtZTJaTmhmQlA3MzBnUnhfVWphOHVoR1V4aFQ3M1hkeU1vS29Eb25ONm9Jbw?oc=5",
+      "source": "@BeamTracker_",
+      "timestamp": "2027-01-01T22:14:03.000Z",
+      "original_post_time": "2027-01-01T22:14:03.000Z",
+      "category": "Surveillance",
+      "severity": 2,
+      "location": "Tehran, Iran",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "details": {
+        "source": "@BeamTracker_",
+        "socialHandle": "@BeamTracker_",
+        "sourceChannel": "x_osint",
+        "summary": "🔴🇮🇷🇺🇸CONFIRMED: Three explosions heard in Mashhad, northeastern Iran. Reported via @BeamTracker_ in Tehran, Iran.",
+        "media": [],
+        "domainPillar": "Surveillance Intelligence"
       }
     },
     {
@@ -803,6 +2199,18 @@
       "location": "Sanaa, Yemen",
       "lat": 15.3694,
       "lon": 44.191,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/reuters_6b37d09f-1798819999.jpg?resize=1920%2C1440",
+          "caption": "Government accuses Houthis of shelling mosque in Yemen’s Taiz"
+        },
+        {
+          "type": "image",
+          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/reuters_6b37d09f-1798819999.jpg?resize=1920%2C1080",
+          "caption": "Government accuses Houthis of shelling mosque in Yemen’s Taiz"
+        }
+      ],
       "details": {
         "summary": "Yemen’s army says it has launched a counterattack in Mashraa and Hadnan, in the mountains overlooking Taiz.",
         "source": "Al Jazeera Tech Wire",
@@ -829,19 +2237,7 @@
             "caption": "Government accuses Houthis of shelling mosque in Yemen’s Taiz"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/reuters_6b37d09f-1798819999.jpg?resize=1920%2C1440",
-          "caption": "Government accuses Houthis of shelling mosque in Yemen’s Taiz"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/reuters_6b37d09f-1798819999.jpg?resize=1920%2C1080",
-          "caption": "Government accuses Houthis of shelling mosque in Yemen’s Taiz"
-        }
-      ]
+      }
     },
     {
       "id": "4a8446d461bdde86b47f0d243f98cfd4",
@@ -2874,6 +4270,13 @@
       "location": "Beijing, China",
       "lat": 39.9042,
       "lon": 116.4074,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/eb674a7e-c040-4a9f-8ef4-e683e679d254_a49e5d74.jpg?itok=YXSbbBcD&v=1798528508",
+          "caption": "Capex trend: Will Chinese tech giants keep going with their massive AI spending in 2027? (South China Morning Post Tech)"
+        }
+      ],
       "details": {
         "summary": "Chinese tech giants’ massive spending spree on artificial intelligence – estimated by global equity research firm Bernstein to be US$174 billion in 2026 – is expected to reach a turning point in 2027, as uncertainty over how strictly the US will enforce new curbs on overseas chip access leaves analysts divided on the sector’s capital expenditure outlook. With a 90-day…",
         "source": "South China Morning Post Tech",
@@ -2895,14 +4298,7 @@
             "caption": "Capex trend: Will Chinese tech giants keep going with their massive AI spending in 2027? (South China Morning Post Tech)"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/29/eb674a7e-c040-4a9f-8ef4-e683e679d254_a49e5d74.jpg?itok=YXSbbBcD&v=1798528508",
-          "caption": "Capex trend: Will Chinese tech giants keep going with their massive AI spending in 2027? (South China Morning Post Tech)"
-        }
-      ]
+      }
     },
     {
       "id": "4bc9f48d54453dd153f60c866b810299",
@@ -3175,6 +4571,13 @@
       "location": "Canberra, Australia",
       "lat": -35.2809,
       "lon": 149.13,
+      "media": [
+        {
+          "type": "image",
+          "url": "https://storage.ghost.io/c/74/61/74615420-70b9-4919-91a2-99b7ad27a026/content/images/size/w1200/2026/12/HF_Y23_M_Evergreen_PL-213_Box_Shot_-145_Recipe_Card_Insert_green--6-.webp",
+          "caption": "HelloFresh Joins Growing List of Brands Hit by Hackers"
+        }
+      ],
       "details": {
         "summary": "HelloFresh has become the latest big brand to tell customers their personal information may have been caught up in a data breach. The meal kit company emailed Australian customers today, Saturday 26 December, five days after it discovered... (",
         "source": "AI Incident Database (AIID)",
@@ -3196,14 +4599,7 @@
             "caption": "HelloFresh Joins Growing List of Brands Hit by Hackers"
           }
         ]
-      },
-      "media": [
-        {
-          "type": "image",
-          "url": "https://storage.ghost.io/c/74/61/74615420-70b9-4919-91a2-99b7ad27a026/content/images/size/w1200/2026/12/HF_Y23_M_Evergreen_PL-213_Box_Shot_-145_Recipe_Card_Insert_green--6-.webp",
-          "caption": "HelloFresh Joins Growing List of Brands Hit by Hackers"
-        }
-      ]
+      }
     },
     {
       "id": "f9d5ff24fa15a0b9ebb1ea0fb2ddf88f",
@@ -5531,6 +6927,27 @@
         "socialHandle": "@Osinttechnical",
         "sourceChannel": "x_osint",
         "summary": "Ukrainian forces successfully carried out a cruise missile strike on Russia’s Kanskaya Airbase yesterday, with new overhead imagery via AviVector showing the remains of a destroyed Russian Su-34 fighter-bomber in its revetment. Reported via @Osinttechnical in Moscow, Russia.",
+        "media": [],
+        "domainPillar": "Kinetic Conflict & Security"
+      }
+    },
+    {
+      "id": "282d082cf1ab18d659d530fb18d66732",
+      "title": "And now we have visual confirmation of the destruction of a Russian Sukhoi Su-34 bomber as a result of the Ukrainian missile strikes on the Khanskaya Air Base in southern Russia on December 29/30.",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA0RV9UM2xQR3VSd0tqZUxKTGs1WmdRNldqb2s2bmhza1hScXFtNlZUTkUzX1BkcUZ1R1ZQck5BdlZ4U3RLSXBoVGJ3aDIxeVJvS1BGZ1AxaUtEQ25WYUJRRFhQNA?oc=5",
+      "source": "@Archer83Able",
+      "timestamp": "2026-12-31T11:36:01.000Z",
+      "original_post_time": "2026-12-31T11:36:01.000Z",
+      "category": "Conflict",
+      "severity": 4,
+      "location": "Moscow, Russia",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "details": {
+        "source": "@Archer83Able",
+        "socialHandle": "@Archer83Able",
+        "sourceChannel": "x_osint",
+        "summary": "Sat imagery via @avivector",
         "media": [],
         "domainPillar": "Kinetic Conflict & Security"
       }
@@ -17643,6 +19060,24 @@
       }
     },
     {
+      "id": "disaster-ai-us-grid-ferc",
+      "title": "NERC Winter Grid Adequacy Alert Over Hyperscale AI Data Center Surge",
+      "url": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx",
+      "source": "North American Electric Reliability Corp (NERC)",
+      "timestamp": "2026-12-29T03:24:16.138Z",
+      "original_post_time": "2026-12-29T03:24:16.138Z",
+      "category": "Disaster",
+      "severity": 4,
+      "location": "Northern Virginia, USA",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "details": {
+        "domainPillar": "AI Infrastructure & Grid Resilience",
+        "source": "NERC Reliability Assessment",
+        "summary": "NERC warns PJM & ERCOT transmission corridors face elevated blackout risk from rapid multi-gigawatt AI training cluster clustering."
+      }
+    },
+    {
       "id": "rss-47522ae02d4c676a6bb562ecb54827dd",
       "title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
       "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
@@ -21103,1668 +22538,139 @@
         "media": [],
         "domainPillar": "Conflict Intelligence"
       }
-    },
-    {
-      "id": "71fadb44cf5f62b55b0517cd21740860",
-      "title": "Cuban Foreign Minister: Migrant return flights from the United States to Cuba are cancelled.",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5sbVJSR0Vaa3NBTWhWMUMzZDZXTmI5MFBiX1pTcWNHSk4xdnRQNVM0eVlxTG9mcTl1Wkd6SHVTRHhCU3d3MG81a1hkamJuZkRDYTZ4SVc3d2c2VEFpWmdXVWRnbzg?oc=5",
-      "source": "@Worldsource24",
-      "timestamp": "2026-12-28T14:11:17.000Z",
-      "original_post_time": "2026-12-28T14:11:17.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Worldsource24",
-        "socialHandle": "@Worldsource24",
-        "sourceChannel": "x_osint",
-        "summary": "Cuban Foreign Minister: Migrant return flights from the United States to Cuba are cancelled. Reported via @Worldsource24 in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "fd5867f65152b768db1ecf62232a288a",
-      "title": "Cuba has announced a total severance of diplomatic relations with the United States.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9ZYUhiNzdTX3o5Z1FvY0I4ZWJKY1cxbDJjMUU4UzNCRmE1djVGUmowa0dKa3RZTzZRQ2tLNFJhMTNGNkZyRU1PdWgtQUtEc2kxQXY4S0sxMW9hdVZBODM5Zk5tSQ?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-28T14:09:34.000Z",
-      "original_post_time": "2026-12-28T14:09:34.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "Cuba has announced a total severance of diplomatic relations with the United States. Reported via @sentdefender in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "9c3cc960a00e2cb730029020b6c88fb8",
-      "title": "PWHL rescinds 1-game suspension of Sirens' Roberts for illegal check and issues a warning",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5qcgadazu2v",
-      "source": "@AP",
-      "timestamp": "2026-12-28T14:00:24.000Z",
-      "original_post_time": "2026-12-28T14:00:24.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "New York, USA",
-      "lat": 40.758,
-      "lon": -73.9855,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibf3wx3gqvlxme23xv7zxxz3vidutjetvzvrfzvxirzv4nmnsq3rm@jpeg",
-          "caption": "PWHL rescinds 1-game suspension of Sirens' Roberts for illegal check and issues a warning"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4AO6O8j",
-        "sourceChannel": "x_osint",
-        "summary": "The Professional Women’s Hockey League on Sunday rescinded a one-game suspension assessed to New York Sirens forward Katelyn Roberts and replaced it with a warning.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreibf3wx3gqvlxme23xv7zxxz3vidutjetvzvrfzvxirzv4nmnsq3rm@jpeg",
-            "caption": "PWHL rescinds 1-game suspension of Sirens' Roberts for illegal check and issues a warning"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "rss-b6935ff2053da71e8361be790e036c15",
-      "title": "Panama Corrects Trans Ocean One Cable Landing Details",
-      "url": "https://subtelforum.com/panama-trans-ocean-one-cable-landing-details/",
-      "source": "Submarine Telecoms Forum",
-      "timestamp": "2026-12-28T14:00:00.000Z",
-      "original_post_time": "2026-12-28T14:00:00.000Z",
-      "category": "Economic",
-      "severity": 2,
-      "location": "Panama City, Panama",
-      "lat": 8.9824,
-      "lon": -79.5199,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://subtelforum.com/wp-content/uploads/2026/10/pisces-istock-1144531248.jpg",
-          "caption": "Panama Corrects Trans Ocean One Cable Landing Details (Submarine Telecoms Forum)"
-        }
-      ],
-      "details": {
-        "summary": "Panama Corrects Trans Ocean One Cable Landing Details SubTel Forum StaffDecember 24, 2026 Submarine cable cross-section, shown for illustration. Credit: iStock. Panama has corrected the Pacific landing location listed in the concession documents for the Trans Ocean One submarine cable. Cabinet Resolution 142, dated December 9 and published in the official gazette on December…",
-        "source": "Submarine Telecoms Forum",
-        "sid": "subtelforum",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://subtelforum.com/wp-content/uploads/2026/10/pisces-istock-1144531248.jpg",
-            "caption": "Panama Corrects Trans Ocean One Cable Landing Details (Submarine Telecoms Forum)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-ff522d4110f833dee303c01546be2965",
-      "title": "The US chip bill’s real danger for China? A little-known maintenance ban",
-      "url": "https://www.scmp.com/tech/policy/article/3379577/us-chip-bills-real-danger-china-little-known-maintenance-ban",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-28T13:30:06.000Z",
-      "original_post_time": "2026-12-28T13:30:06.000Z",
-      "category": "Economic",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/28/99400846-310f-49f4-9d40-2919b5098a6b_1c6a150b.jpg?itok=xo9thkdV&v=1798457733",
-          "caption": "The US chip bill’s real danger for China? A little-known maintenance ban (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "While Washington’s latest chip legislation has drawn widespread attention for barring China from buying new lithography machines, a less-noticed provision targeting the maintenance of existing tools could pose a more immediate threat to Chinese foundries and global equipment makers. The servicing rules sit at the heart of the Match Act, a key pillar of the Export Controls…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/28/99400846-310f-49f4-9d40-2919b5098a6b_1c6a150b.jpg?itok=xo9thkdV&v=1798457733",
-            "caption": "The US chip bill’s real danger for China? A little-known maintenance ban (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "9211d815c0c0748ddb0b7223678f915b",
-      "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5q7v7g5zq2b",
-      "source": "@AP",
-      "timestamp": "2026-12-28T13:15:05.000Z",
-      "original_post_time": "2026-12-28T13:15:05.000Z",
-      "category": "Political",
-      "severity": 4,
-      "location": "Tel Aviv, Israel",
-      "lat": 32.0853,
-      "lon": 34.7915,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidn4s4rrmugnoez5uuoeihn5nn2cwaqgjoh7dnwlbjesjq4zksj24@jpeg",
-          "caption": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4B44cEb",
-        "sourceChannel": "x_osint",
-        "summary": "Gaza health officials say that the Palestinian death toll from the Israel-Hamas war has reached 75,000.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreidn4s4rrmugnoez5uuoeihn5nn2cwaqgjoh7dnwlbjesjq4zksj24@jpeg",
-            "caption": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "rss-fe14f8b06e5291e764f5d946598dfad1",
-      "title": "China warns of countermeasures over proposed US AI chip restrictions",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/china-warns-of-countermeasures-over-proposed-us-ai-chip-restrictions?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-28T13:11:35.000Z",
-      "original_post_time": "2026-12-28T13:11:35.000Z",
-      "category": "Economic",
-      "severity": 1,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798463353.jpg?resize=1920%2C1080&quality=80",
-          "caption": "China warns of countermeasures over proposed US AI chip restrictions"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798463353.jpg?resize=730%2C410&quality=80",
-          "caption": "Al Jazeera Tech Wire"
-        }
-      ],
-      "details": {
-        "summary": "China has warned of ‘resolute countermeasures’ if the US implements proposed restrictions on AI chip exports.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798463353.jpg?resize=1920%2C1080&quality=80",
-            "caption": "China warns of countermeasures over proposed US AI chip restrictions"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798463353.jpg?resize=730%2C410&quality=80",
-            "caption": "Al Jazeera Tech Wire"
-          }
-        ]
-      }
-    },
-    {
-      "id": "f9dad482649d20047f843183bc5b939c",
-      "title": "MORE: Cubans on Miami celebrate in the streets following U.S. airstrikes on Cuba.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBndzZzdUtuQTAxdF9qdXhLQ1lTSjdreFJVU3BmS0hiTkNRNnBwelNmRUJONEI1dHhXQU10aWRnQlhVTllYU0lFSkx3LVNwYll5NEpDYXZzblhTMkk3blZEbFRn?oc=5",
-      "source": "@Breaking911",
-      "timestamp": "2026-12-28T13:04:24.000Z",
-      "original_post_time": "2026-12-28T13:04:24.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Breaking911",
-        "socialHandle": "@Breaking911",
-        "sourceChannel": "x_osint",
-        "summary": "MORE: Cubans on Miami celebrate in the streets following U.S. airstrikes on Cuba. Reported via @Breaking911 in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "rss-43c2bd79ed9c735c347c31eab2a0d1bd",
-      "title": "Cuba cuts diplomatic ties with US after attacks, vows to respond forcefully",
-      "url": "https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-28T13:03:58.000Z",
-      "original_post_time": "2026-12-28T13:03:58.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26362321659225-1798450833.jpg?resize=1920%2C1440",
-          "caption": "Cuba cuts diplomatic ties with US after attacks, vows to respond forcefully"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26362321659225-1798450833.jpg?resize=1920%2C1080",
-          "caption": "Cuba cuts diplomatic ties with US after attacks, vows to respond forcefully"
-        }
-      ],
-      "details": {
-        "summary": "Cuba's President Miguel Diaz-Canel says 'completely unjustified' US attack on Havana injured one person.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Kinetic Conflict & Security",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26362321659225-1798450833.jpg?resize=1920%2C1440",
-            "caption": "Cuba cuts diplomatic ties with US after attacks, vows to respond forcefully"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26362321659225-1798450833.jpg?resize=1920%2C1080",
-            "caption": "Cuba cuts diplomatic ties with US after attacks, vows to respond forcefully"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-e998281e959c6dc52eef38437bd851da",
-      "title": "Christmas cyberattack on Krakow disrupts parking payments, municipal services",
-      "url": "https://therecord.media/krakow-poland-cyberattack-outages",
-      "source": "The Record (Recorded Future)",
-      "timestamp": "2026-12-28T13:00:00.000Z",
-      "original_post_time": "2026-12-28T13:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Warsaw, Poland",
-      "lat": 52.2297,
-      "lon": 21.0122,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/Krakow_Poland_ec19b40baf.jpg",
-          "caption": "Christmas cyberattack on Krakow disrupts parking payments, municipal services"
-        },
-        {
-          "type": "image",
-          "url": "https://cms.therecord.media/uploads/large_Krakow_Poland_ec19b40baf.jpg",
-          "caption": "The Record (Recorded Future)"
-        }
-      ],
-      "details": {
-        "summary": "A cyberattack on city hall in Krakow, Poland’s second-largest city, has disrupted most of the municipal administration’s electronic services, leaving residents struggling to obtain official documents, make payments and access public transportation services.",
-        "source": "The Record (Recorded Future)",
-        "sid": "therecord",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cms.therecord.media/uploads/Krakow_Poland_ec19b40baf.jpg",
-            "caption": "Christmas cyberattack on Krakow disrupts parking payments, municipal services"
-          },
-          {
-            "type": "image",
-            "url": "https://cms.therecord.media/uploads/large_Krakow_Poland_ec19b40baf.jpg",
-            "caption": "The Record (Recorded Future)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "74f32ea3e5bfb3409be22b9d400219d8",
-      "title": "Live updates: Trump says US has launched strikes on Cuba's drone and missile program",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5q6rq6j4d27",
-      "source": "@AP",
-      "timestamp": "2026-12-28T12:55:15.000Z",
-      "original_post_time": "2026-12-28T12:55:15.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreieqeztj4djlqjc3ckxvs42b6n6o6ji5byj3oto2ztiqspnohvjxnq@jpeg",
-          "caption": "Live updates: Trump says US has launched strikes on Cuba's drone and missile program"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/4ChNTnJ",
-        "sourceChannel": "x_osint",
-        "summary": "President Donald Trump said in a post on social media early Monday that the military facility and naval shipyard in the Port of Havana had ben destroyed",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreieqeztj4djlqjc3ckxvs42b6n6o6ji5byj3oto2ztiqspnohvjxnq@jpeg",
-            "caption": "Live updates: Trump says US has launched strikes on Cuba's drone and missile program"
-          }
-        ],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "57281f424784efc54d08ecf38babe4e4",
-      "title": "BREAKING: US tells citizens in Cuba to ‘shelter in place and remain out of visibility’ 🔴 LIVE updates",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14LXlGX3Y2ejRQWnJLMFUxblF5WktIN0tWZ25wMzExRXVpWXp2eWJvMndnNEN0UkhVSGtyYi1YNHd0N0dzYW9hOHlIU0RIcnlEdmtvRFZrX0poOFpZ?oc=5",
-      "source": "@AJENews",
-      "timestamp": "2026-12-28T12:43:36.000Z",
-      "original_post_time": "2026-12-28T12:43:36.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "details": {
-        "source": "@AJENews",
-        "socialHandle": "@AJENews",
-        "sourceChannel": "x_osint",
-        "summary": "BREAKING: US tells citizens in Cuba to ‘shelter in place and remain out of visibility’ 🔴 LIVE updates Reported via @AJENews in United States.",
-        "media": [],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "52512a55db6ae0a8fcef8ae242164e6e",
-      "title": "BREAKING: A UK Government spokesperson says it is \"vital to uphold international law\" in response to Donald Trump's strike on Cuba \"The Government is concerned about developments overnight in Cuba.",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5BOTY5MXhwLWM0WEJ5dnVieEE1bzRDeGMzbkt0UkpDRzVBdjc3Um1ZRmRTWDFtZ05tcGZ3ZG5TZlJOX09NRjhXMlUyTEpUeEI3amFNVUhIYUU3cGp4VXhDdzJQY2E?oc=5",
-      "source": "@Worldsource24",
-      "timestamp": "2026-12-28T12:36:50.000Z",
-      "original_post_time": "2026-12-28T12:36:50.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Worldsource24",
-        "socialHandle": "@Worldsource24",
-        "sourceChannel": "x_osint",
-        "summary": "We were not involved in the US military operation.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "019d8520365f5ef61fa85a59d12f7567",
-      "title": "Havana’s streets remain unusually quiet following reported U.S.",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5q5ikwnki2v",
-      "source": "@AP",
-      "timestamp": "2026-12-28T12:32:14.000Z",
-      "original_post_time": "2026-12-28T12:32:14.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "video",
-          "url": "https://video.bsky.app/watch/did%3Aplc%3Aa67zdrt4nl2tv2qojpngogbq/bafkreihu4horgxkrjdk6eib6dtitkwbtznoa24fc5x2ulgvoax3wboo7h4/playlist.m3u8",
-          "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3Aa67zdrt4nl2tv2qojpngogbq/bafkreihu4horgxkrjdk6eib6dtitkwbtznoa24fc5x2ulgvoax3wboo7h4/thumbnail.jpg",
-          "caption": "@AP video clip"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "sourceChannel": "x_osint",
-        "summary": "airstrikes on a naval shipyard in the Cuban capital. The AP is on the ground in Havana, where residents living near the facility reportedly heard explosions, while much of the city remained undisturbed.",
-        "media": [
-          {
-            "type": "video",
-            "url": "https://video.bsky.app/watch/did%3Aplc%3Aa67zdrt4nl2tv2qojpngogbq/bafkreihu4horgxkrjdk6eib6dtitkwbtznoa24fc5x2ulgvoax3wboo7h4/playlist.m3u8",
-            "thumbnailUrl": "https://video.bsky.app/watch/did%3Aplc%3Aa67zdrt4nl2tv2qojpngogbq/bafkreihu4horgxkrjdk6eib6dtitkwbtznoa24fc5x2ulgvoax3wboo7h4/thumbnail.jpg",
-            "caption": "@AP video clip"
-          }
-        ],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "rss-3ee056011a737b150be53efbecc3b3da",
-      "title": "AI cyberattacks pummel Indian banks; Axis Bank, Saraswat Co-operative report fresh incidents",
-      "url": "https://www.medianama.com/2026/12/223-ai-cyberattacks-axis-bank-saraswat-co-operative/",
-      "source": "MediaNama India Digital Policy",
-      "timestamp": "2026-12-28T12:30:23.000Z",
-      "original_post_time": "2026-12-28T12:30:23.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "New Delhi, India",
-      "lat": 28.6139,
-      "lon": 77.209,
-      "details": {
-        "summary": "While Axis Bank initiated precautionary remedial measures and disclosed that there was no impact on its operations or business continuity, Saraswat Co-operative Bank temporarily put its mobile and internet banking services on hold due to cyberattack. The post AI cyberattacks pummel Indian banks; Axis Bank, Saraswat Co-operative report fresh incidents appeared first on…",
-        "source": "MediaNama India Digital Policy",
-        "sid": "medianama-india",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": []
-      }
-    },
-    {
-      "id": "rss-627c53084b62d537a4a9900dd6b94883",
-      "title": "MeitY seeks views on mandatory pre-release safety and security evaluations for frontier AI models",
-      "url": "https://www.medianama.com/2026/12/223-meity-frontier-ai-safety-security-evaluations/",
-      "source": "MediaNama India Digital Policy",
-      "timestamp": "2026-12-28T12:27:03.000Z",
-      "original_post_time": "2026-12-28T12:27:03.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "New Delhi, India",
-      "lat": 28.6139,
-      "lon": 77.209,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.medianama.com/wp-content/uploads/2024/05/AI-foundation-models.jpg",
-          "caption": "MeitY seeks views on mandatory pre-release safety and security evaluations for frontier AI models (MediaNama India Digital Policy)"
-        },
-        {
-          "type": "image",
-          "url": "https://www.medianama.com/wp-content/uploads/2024/05/AI-foundation-models-1024x576.jpg",
-          "caption": "MediaNama India Digital Policy"
-        }
-      ],
-      "details": {
-        "summary": "MeitY seeks views on whether frontier AI models should undergo mandatory safety evaluations before release or deployment in India. The post MeitY seeks views on mandatory pre-release safety and security evaluations for frontier AI models appeared first on MEDIANAMA.",
-        "source": "MediaNama India Digital Policy",
-        "sid": "medianama-india",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Pre-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.medianama.com/wp-content/uploads/2024/05/AI-foundation-models.jpg",
-            "caption": "MeitY seeks views on mandatory pre-release safety and security evaluations for frontier AI models (MediaNama India Digital Policy)"
-          },
-          {
-            "type": "image",
-            "url": "https://www.medianama.com/wp-content/uploads/2024/05/AI-foundation-models-1024x576.jpg",
-            "caption": "MediaNama India Digital Policy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-dc170453581e45ebb29d2b8b0babd129",
-      "title": "Cuba president rejects US justification for strike, says military ready to respond",
-      "url": "https://e.vnexpress.net/news/news/cuba-president-rejects-us-justification-for-strike-says-military-ready-to-respond-5161202.html",
-      "source": "VnExpress International",
-      "timestamp": "2026-12-28T12:24:17.000Z",
-      "original_post_time": "2026-12-28T12:24:17.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://i1-english.vnecdn.net/2026/12/28/cubadiazcanelthumb1500x900-179-3233-2304-1798460533.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=y3Sk3wPZa0J9CeKSsUQz3g",
-          "caption": "Cuba president rejects US justification for strike, says military ready to respond"
-        },
-        {
-          "type": "image",
-          "url": "https://i1-english.vnecdn.net/2026/12/28/cubadiazcanelthumb1500x900-179-3233-2304-1798460533.jpg?w=680&h=0&q=100&dpr=1&fit=crop&s=IHViAcrN6VQvQVgWm7CkYg",
-          "caption": "Cuba president rejects US justification for strike, says military ready to respond (VnExpress International)"
-        }
-      ],
-      "details": {
-        "summary": "Cuban President Miguel Diaz-Canel on Monday rejected Washington's justification for a military strike on the island, saying Cuba had no offensive weapons intended to strike U.S. territory and would not have them in future.",
-        "source": "VnExpress International",
-        "sid": "vnexpress-intl",
-        "domainPillar": "Kinetic Conflict & Security",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://i1-english.vnecdn.net/2026/12/28/cubadiazcanelthumb1500x900-179-3233-2304-1798460533.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=y3Sk3wPZa0J9CeKSsUQz3g",
-            "caption": "Cuba president rejects US justification for strike, says military ready to respond"
-          },
-          {
-            "type": "image",
-            "url": "https://i1-english.vnecdn.net/2026/12/28/cubadiazcanelthumb1500x900-179-3233-2304-1798460533.jpg?w=680&h=0&q=100&dpr=1&fit=crop&s=IHViAcrN6VQvQVgWm7CkYg",
-            "caption": "Cuba president rejects US justification for strike, says military ready to respond (VnExpress International)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "8c3200f005830a7884cd601f14bd10cd",
-      "title": "Ex-Ukrainian lawmaker sentenced to 6 years for attempting to bribe Dnipro mayor",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5q4k7eko22d",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-28T12:15:15.601Z",
-      "original_post_time": "2026-12-28T12:15:15.601Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidfbfjfqpgkxv4ogaxj37ffepsywtwz33v2axaa676mqiawjasw5q@jpeg",
-          "caption": "Ex-Ukrainian lawmaker sentenced to 6 years for attempting to bribe Dnipro mayor"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/ex-ukrainian-lawmaker-sentenced-to-6-years-for-attempting-to-bribe-dnipro-mayor/",
-        "sourceChannel": "x_osint",
-        "summary": "The court's ruling adds to a number of corruption cases involving Maksym Mykytas, who has faced several criminal charges over the years. Some of the investigations have also involved officials connect...",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreidfbfjfqpgkxv4ogaxj37ffepsywtwz33v2axaa676mqiawjasw5q@jpeg",
-            "caption": "Ex-Ukrainian lawmaker sentenced to 6 years for attempting to bribe Dnipro mayor"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-dbb73604164abe380ed90117407ea60b",
-      "title": "US military attack on Cuba violates international law says UN chief",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169081",
-      "source": "UN Global Tech & Peace",
-      "timestamp": "2026-12-28T12:00:00.000Z",
-      "original_post_time": "2026-12-28T12:00:00.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/10/29-10-2026-Adobe-Stock-Cuba-Havana-01.jpg/image770x420cropped.jpg",
-          "caption": "US military attack on Cuba violates international law says UN chief"
-        }
-      ],
-      "details": {
-        "summary": "The US military attack on Cuba during the early hours on Monday has been condemned by the UN Secretary-General, António Guterres, as a violation of international law.",
-        "source": "UN Global Tech & Peace",
-        "sid": "un",
-        "domainPillar": "Kinetic Conflict & Security",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/10/29-10-2026-Adobe-Stock-Cuba-Havana-01.jpg/image770x420cropped.jpg",
-            "caption": "US military attack on Cuba violates international law says UN chief"
-          }
-        ]
-      }
-    },
-    {
-      "id": "b2c2448e9fea32aa84d6beeddcfe5a87",
-      "title": "Footage of the US airstrikes in Cuba overnight.",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBJdnRMaUxvVVFFejgyWUVDVnZBUkR3NEcyT0t0U1ladU9yQ2VzQjRKVnl4Z2ZZTHV1eTBTRElVaU1GZ1ZIWWhwRElpeUNjeE5WRnl4eC1QUlgzXzJvZU1US3d3?oc=5",
-      "source": "@Breaking911",
-      "timestamp": "2026-12-28T11:48:06.000Z",
-      "original_post_time": "2026-12-28T11:48:06.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Breaking911",
-        "socialHandle": "@Breaking911",
-        "sourceChannel": "x_osint",
-        "summary": "Footage of the US airstrikes in Cuba overnight. Reported via @Breaking911 in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "rss-c0cfb23f375c72e2112ae0b04a426748",
-      "title": "World reacts to US military attack on Cuba",
-      "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-28T11:43:04.000Z",
-      "original_post_time": "2026-12-28T11:43:04.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b326408a349-1798464520.jpg?resize=1920%2C1440",
-          "caption": "World reacts to US military attack on Cuba"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b326408a349-1798464520.jpg?resize=1920%2C1080",
-          "caption": "World reacts to US military attack on Cuba"
-        }
-      ],
-      "details": {
-        "summary": "Several officials condemn US strikes as a violation of international law and an attack on Cuba's sovereignty.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Kinetic Conflict & Security",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b326408a349-1798464520.jpg?resize=1920%2C1440",
-            "caption": "World reacts to US military attack on Cuba"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b326408a349-1798464520.jpg?resize=1920%2C1080",
-            "caption": "World reacts to US military attack on Cuba"
-          }
-        ]
-      }
-    },
-    {
-      "id": "05d97f5c20dee37ddb0f81b591feb9a8",
-      "title": "The President of Cuba Diaz-Canel delivered an address: - Cuba will do everything possible to prevent escalation, but reserves the right to self-defense; - The revolutionary armed forces are on full combat alert.",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9NUFNYaGRrSWNiWDRyUXc3OFBWZzdMUW5qZmY3dTJQU3lTckdOMnRqM3NqU3lqdXkxMVZ3V3dJTHRvV3hBeFFna2Q0YUxYOWRQREJfd1lPZjdobTNiSWh1RjE2MG8?oc=5",
-      "source": "@Worldsource24",
-      "timestamp": "2026-12-28T11:27:11.000Z",
-      "original_post_time": "2026-12-28T11:27:11.000Z",
-      "category": "Conflict",
-      "severity": 3,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Worldsource24",
-        "socialHandle": "@Worldsource24",
-        "sourceChannel": "x_osint",
-        "summary": "Washington has been warned of a possible forcef",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-9a9dff26922347107e9b77bfa2a48116",
-      "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-28T11:00:17.000Z",
-      "original_post_time": "2026-12-28T11:00:17.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798455611.jpg?resize=1920%2C1080&quality=80",
-          "caption": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798455611.jpg?resize=730%2C410&quality=80",
-          "caption": "Al Jazeera Tech Wire"
-        }
-      ],
-      "details": {
-        "summary": "Kremlin aide Yuri Ushakov has called the US strikes on Cuba ‘unprecedented’.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "Kinetic Conflict & Security",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798455611.jpg?resize=1920%2C1080&quality=80",
-            "caption": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798455611.jpg?resize=730%2C410&quality=80",
-            "caption": "Al Jazeera Tech Wire"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-2a711a5836a79fb35b7add47281ccab6",
-      "title": "China’s AI data center boom is drawing in non-tech companies — and debt",
-      "url": "https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
-      "source": "Rest of World Tech",
-      "timestamp": "2026-12-28T11:00:06.000Z",
-      "original_post_time": "2026-12-28T11:00:06.000Z",
-      "category": "Economic",
-      "severity": 2,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://fastly.restofworld.org/uploads/2026/12/iStock-682230150.jpg?width=800&dpr=2&crop=16:9",
-          "caption": "Rest of World Tech"
-        },
-        {
-          "type": "image",
-          "url": "https://fastly.restofworld.org/uploads/2026/12/illo_ai_stifle_sketch.jpg?width=800&dpr=2&crop=16:9",
-          "caption": "Rest of World Tech"
-        }
-      ],
-      "details": {
-        "summary": "As economy slows, traditional businesses from toys to textiles are loading up on debt to chase the computing boom, risking wasted capital and unused hardware capacity.",
-        "source": "Rest of World Tech",
-        "sid": "row",
-        "domainPillar": "Compute & Semiconductors",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://fastly.restofworld.org/uploads/2026/12/iStock-682230150.jpg?width=800&dpr=2&crop=16:9",
-            "caption": "Rest of World Tech"
-          },
-          {
-            "type": "image",
-            "url": "https://fastly.restofworld.org/uploads/2026/12/illo_ai_stifle_sketch.jpg?width=800&dpr=2&crop=16:9",
-            "caption": "Rest of World Tech"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-45c58c2a2128dd65c8dd3cb890d65645",
-      "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
-      "url": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
-      "source": "Al Jazeera Tech Wire",
-      "timestamp": "2026-12-28T10:44:34.000Z",
-      "original_post_time": "2026-12-28T10:44:34.000Z",
-      "category": "Political",
-      "severity": 1,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261228__E3H88KE__v2__HighRes__TopshotCubaUsPoliticsAttack-1798446218.jpg?resize=1920%2C1440",
-          "caption": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions"
-        },
-        {
-          "type": "image",
-          "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261228__E3H88KE__v2__HighRes__TopshotCubaUsPoliticsAttack-1798446218.jpg?resize=1800%2C1800",
-          "caption": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions"
-        }
-      ],
-      "details": {
-        "summary": "US-Cuba ties were snapped after Fidel Castro led Cuba's 1959 Communist revolution that toppled US-backed dictator.",
-        "source": "Al Jazeera Tech Wire",
-        "sid": "aje",
-        "domainPillar": "AI Governance",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261228__E3H88KE__v2__HighRes__TopshotCubaUsPoliticsAttack-1798446218.jpg?resize=1920%2C1440",
-            "caption": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions"
-          },
-          {
-            "type": "image",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261228__E3H88KE__v2__HighRes__TopshotCubaUsPoliticsAttack-1798446218.jpg?resize=1800%2C1800",
-            "caption": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions"
-          }
-        ]
-      }
-    },
-    {
-      "id": "bbaae765d92dabab11f7c33329e42684",
-      "title": "Russian attacks kill at least 10, injure 66 across Ukraine over past day, power outages in 7 oblasts",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5px5tdxds2d",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-28T10:38:51.636Z",
-      "original_post_time": "2026-12-28T10:38:51.636Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Kyiv, Ukraine",
-      "lat": 50.4501,
-      "lon": 30.5234,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibf52syqfhe3s6czrse234u6bgvqaremchkbyxlqmg4jpdro4qi5m@jpeg",
-          "caption": "Russian attacks kill at least 10, injure 66 across Ukraine over past day, power outages in 7 oblasts"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/russian-attacks-kill-at-least-10-injure-66-across-ukraine-over-past-day-power-outages-in-7-oblasts/",
-        "sourceChannel": "x_osint",
-        "summary": "The casualties came amid a broader Russian assault on Ukraine's energy infrastructure on Dec. 27 and 28, which left power supplies disrupted across seven oblasts.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibf52syqfhe3s6czrse234u6bgvqaremchkbyxlqmg4jpdro4qi5m@jpeg",
-            "caption": "Russian attacks kill at least 10, injure 66 across Ukraine over past day, power outages in 7 oblasts"
-          }
-        ],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "rss-d500c9911d47371cd09c272efd7004de",
-      "title": "The Most Dangerous People on the Internet in 2026",
-      "url": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/",
-      "source": "Wired Security & Policy",
-      "timestamp": "2026-12-28T10:00:00.000Z",
-      "original_post_time": "2026-12-28T10:00:00.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Tehran, Iran",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://media.wired.com/photos/6b2983a50d537a7a1bfab817/191:100/w_1280,c_limit/Security_The%20Most%20Dangerous%20People%20on%20the%20Internet%20in%202026_v1.jpg",
-          "caption": "The Most Dangerous People on the Internet in 2026 (Wired Security & Policy)"
-        },
-        {
-          "type": "image",
-          "url": "https://media.wired.com/photos/6b2983a50d537a7a1bfab817/191:100/w_1280,c_limit/Security_The%20Most%20Dangerous%20People%20on%20the%20Internet%20in%202026_v1.jpg?mbid=social_retweet",
-          "caption": "The Most Dangerous People on the Internet in 2026 (Wired Security & Policy)"
-        }
-      ],
-      "details": {
-        "summary": "From AI leaders to Iranian hackers, here are the figures who made life online scarier and more out of control this year.",
-        "source": "Wired Security & Policy",
-        "sid": "wired",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://media.wired.com/photos/6b2983a50d537a7a1bfab817/191:100/w_1280,c_limit/Security_The%20Most%20Dangerous%20People%20on%20the%20Internet%20in%202026_v1.jpg",
-            "caption": "The Most Dangerous People on the Internet in 2026 (Wired Security & Policy)"
-          },
-          {
-            "type": "image",
-            "url": "https://media.wired.com/photos/6b2983a50d537a7a1bfab817/191:100/w_1280,c_limit/Security_The%20Most%20Dangerous%20People%20on%20the%20Internet%20in%202026_v1.jpg?mbid=social_retweet",
-            "caption": "The Most Dangerous People on the Internet in 2026 (Wired Security & Policy)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "rss-5790c05dbba95c4abdd4b73f7e0ec3d1",
-      "title": "Tencent buys US$322m of Enflame chips and services, eyes more through 2028 amid US curbs",
-      "url": "https://www.scmp.com/tech/tech-trends/article/3379566/tencent-buys-us322m-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-28T09:56:43.000Z",
-      "original_post_time": "2026-12-28T09:56:43.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "United States",
-      "lat": 38.9072,
-      "lon": -77.0369,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/28/b50e1491-b97d-4c04-ab8d-587742c8fe0f_f382e139.jpg",
-          "caption": "Tencent buys US$322m of Enflame chips and services, eyes more through 2028 amid US curbs"
-        },
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/28/b50e1491-b97d-4c04-ab8d-587742c8fe0f_f382e139.jpg?itok=-5B7L1Zh&v=1798451802",
-          "caption": "Tencent buys US$322m of Enflame chips and services, eyes more through 2028 amid US curbs (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "Tencent Holdings bought 2.16 billion yuan (US$322.1 million) worth of chips and services from Enflame Technology in the first 11 months of the year, with orders expected to climb in 2027, the Chinese chipmaker said, as local firms accelerate their pivot to domestic suppliers amid tightening US curbs. In a filing late on Friday, the Shanghai-listed artificial intelligence (AI)…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/28/b50e1491-b97d-4c04-ab8d-587742c8fe0f_f382e139.jpg",
-            "caption": "Tencent buys US$322m of Enflame chips and services, eyes more through 2028 amid US curbs"
-          },
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/28/b50e1491-b97d-4c04-ab8d-587742c8fe0f_f382e139.jpg?itok=-5B7L1Zh&v=1798451802",
-            "caption": "Tencent buys US$322m of Enflame chips and services, eyes more through 2028 amid US curbs (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "6088675163c1977a3119fbdb2cb09871",
-      "title": "Multiple USAF aerial refueling tankers orbiting off of Guantanamo Bay, Cuba, likely providing refueling support to fighters in the area.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0xR3NQel9iSDBuSlU0SkZDWlNSRUNhVlFxak9kMTUyV2FGYWZqNUZzZlMyYjN6SHM5ZHdZTTRpdndHREZUVWZvajJmNDd1VzJLMXpmcnNwdHVTYjJKZ0g5aU1YdFBUdw?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-28T09:50:09.000Z",
-      "original_post_time": "2026-12-28T09:50:09.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "Multiple USAF aerial refueling tankers orbiting off of Guantanamo Bay, Cuba, likely providing refueling support to fighters in the area. Reported via @Osinttechnical in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "ae327a0c46122b8136d8e190517777b4",
-      "title": "Russia condemns the US strikes on Cuba as an “unprovoked act of aggression.”",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoZ0Q0cUxTNjlnV1V1N28wU2ZQdlY0bGFpNlFHLVNPUjZYdHUxemZvaS1iX2NLZlBreDFsTXd0Vnp2YlhyQThPY0tKbW16X1JmcXZ5RE9laV95dmh6czhjZ25aa2pPQQ?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-28T09:11:03.000Z",
-      "original_post_time": "2026-12-28T09:11:03.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "Russia condemns the US strikes on Cuba as an “unprovoked act of aggression.” Reported via @Osinttechnical in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "3822f93d24436cea0b8d884e7bead4ea",
-      "title": "🇺🇸🇨🇺⚡- BREAKING: Cuba is ready for talks after the US attacks on Havana, President Trump says. Source: Politico.",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1wSnd0WEVtMXQ5QTZCcU5qZ1JxMVZvQmNkb0E0V1lzYjJzYTRiVEp1cGxFMWszSnlFVHhrSlhZUVVEZ2xkMEkyUFhna2pJR3QyYWpwQ3ItSlRSRWE2T2NHWElPakoweTQ?oc=5",
-      "source": "@officialrnintel",
-      "timestamp": "2026-12-28T09:01:59.000Z",
-      "original_post_time": "2026-12-28T09:01:59.000Z",
-      "category": "Surveillance",
-      "severity": 2,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@officialrnintel",
-        "socialHandle": "@officialrnintel",
-        "sourceChannel": "x_osint",
-        "summary": "🇺🇸🇨🇺⚡- BREAKING: Cuba is ready for talks after the US attacks on Havana, President Trump says. Source: Politico. Reported via @officialrnintel in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Surveillance Intelligence"
-      }
-    },
-    {
-      "id": "rss-d2cfb7840f288aff834efc2685293c17",
-      "title": "‘Unplug the internet’: Chinese firms scramble to halt cyberattacks on bank payment links",
-      "url": "https://www.scmp.com/economy/policy/article/3379536/unplug-internet-chinese-firms-scramble-halt-cyberattacks-bank-payment-links",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-28T09:01:07.000Z",
-      "original_post_time": "2026-12-28T09:01:07.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/28/cfec100b-58aa-4c75-883f-b9e06e525163_623f64e7.jpg?itok=cycFM8LV&v=1798444149",
-          "caption": "‘Unplug the internet’: Chinese firms scramble to halt cyberattacks on bank payment links (South China Morning Post Tech)"
-        }
-      ],
-      "details": {
-        "summary": "Across mainland China over the weekend, numerous corporate accountants were called back to their offices for an unusual task: disconnecting their computers from the internet. The precaution came amid a fresh wave of artificial intelligence-enabled cyberattacks targeting mainland China’s financial systems, with hackers exploiting direct payment links between banks and companies…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D7",
-          "id": "ai-safety-failures",
-          "label": "AI System Safety, Failures & Limitations",
-          "shortLabel": "System Safety & Eval",
-          "color": "#10b981",
-          "causalIntent": "Safety & Governance",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/28/cfec100b-58aa-4c75-883f-b9e06e525163_623f64e7.jpg?itok=cycFM8LV&v=1798444149",
-            "caption": "‘Unplug the internet’: Chinese firms scramble to halt cyberattacks on bank payment links (South China Morning Post Tech)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "de3e7864f2eaf053e55937a28de94c97",
-      "title": "Additional footage from Cuba shows flashes in the distance during tonight’s U.S.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE80TXJ4NnF3bzMtNDR1TmlPYWtLYVkyM2Q2NWt5ZGRrOTZiUlQycHB0X2REMDhSZ2xCUmRLRGk4UTJveElvbG1qeEIzejlEc2ZKdS1DaUl1andLMXlRYzJaYW1ZUQ?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-28T08:25:07.000Z",
-      "original_post_time": "2026-12-28T08:25:07.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "strike against military warehouses housing one-way attack drones in the capital of Havana.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "c9f1a17b74c7d61e68f9f769fd32ebf4",
-      "title": "Additional footage of the US airstrikes in Cuba's capital, Havana, tonight.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE41Tkx5eV9seXE5NHJidXJtT3RhTVVaWjlseTdKbDBFUzF6NE9JMlRubHl5MkdTTzBKSnp0MzQ2RE82VHMzamRXMFJXV0tVNnlRaHpkUUIxSmQzTUJNUkw5czctTUxyQQ?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-28T08:22:32.000Z",
-      "original_post_time": "2026-12-28T08:22:32.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "US F-35s reportedly targeted a group of four warehouses used by Cuba's drone program.",
-        "media": [],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "rss-6c3f1631122da14d38cc8f936608dfa2",
-      "title": "SCMP Plus’ year in review 2026: US-China relations",
-      "url": "https://www.scmp.com/plus/news/china/diplomacy/article/3379535/scmp-plus-year-review-2026-us-china-relations",
-      "source": "South China Morning Post Tech",
-      "timestamp": "2026-12-28T08:15:08.000Z",
-      "original_post_time": "2026-12-28T08:15:08.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Beijing, China",
-      "lat": 39.9042,
-      "lon": 116.4074,
-      "details": {
-        "summary": "An unprecedented four face-to-face meetings between US President Donald Trump and Chinese President Xi Jinping anchored bilateral relations in 2026. The two leaders preserved a fragile trade truce brokered in Busan, South Korea, in October 2025 but deferred the resolution of disputes on core issues, from tariffs to frontier artificial intelligence (AI) models and energy…",
-        "source": "South China Morning Post Tech",
-        "sid": "scmp-tech",
-        "domainPillar": "AI Governance & Policy",
-        "mitRisk": {
-          "code": "D6",
-          "id": "socioeconomic-environmental",
-          "label": "Socioeconomic & Environmental",
-          "shortLabel": "Socioecon & Energy",
-          "color": "#facc15",
-          "causalIntent": "Structural / Economic",
-          "timing": "Pre- & Post-deployment"
-        }
-      }
-    },
-    {
-      "id": "63123a960697e2a726eccd43de0948ef",
-      "title": "Most Gulf bourses gain on US-Iran hopes as Saudi shares slip",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5pokvca2g2o",
-      "source": "@Reuters",
-      "timestamp": "2026-12-28T08:05:05.000Z",
-      "original_post_time": "2026-12-28T08:05:05.000Z",
-      "category": "Political",
-      "severity": 3,
-      "location": "Tehran, Iran",
-      "lat": 35.6892,
-      "lon": 51.389,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaqmp6mduyer2b57ef2josder3vhqvlpk65ptfz677j7vugmswl7q@jpeg",
-          "caption": "Most Gulf bourses gain on US-Iran hopes as Saudi shares slip"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4mgmugO",
-        "sourceChannel": "x_osint",
-        "summary": "Most major Gulf markets rose in early trade on Monday as investors weighed prospects of a US-Iran diplomatic ​breakthrough, while Saudi shares slipped amid simmering tensions ‌with the Houthis.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiaqmp6mduyer2b57ef2josder3vhqvlpk65ptfz677j7vugmswl7q@jpeg",
-            "caption": "Most Gulf bourses gain on US-Iran hopes as Saudi shares slip"
-          }
-        ],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "4a2ff338c50e1254f669f59a83f5a66b",
-      "title": "Do you guys think that Cuba will response?",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBIVFhRS0dVSTV1YWt5RUwzWUlJOFhmdENkS3VfSmxwcFNRNEF0SXMxY0hZekhnWm5teHh5dzZDVVozYm04a2sxeWNDTkFQS0lITG5HVUFpcjZRU293ajhUcXlJQndpQQ?oc=5",
-      "source": "@Conflict_Radar",
-      "timestamp": "2026-12-28T07:55:40.000Z",
-      "original_post_time": "2026-12-28T07:55:40.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Conflict_Radar",
-        "socialHandle": "@Conflict_Radar",
-        "sourceChannel": "x_osint",
-        "summary": "Do you guys think that Cuba will response? Reported via @Conflict_Radar in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "06d012019b3466af268528d01eccc665",
-      "title": "Video footage allegedly from the moment U.S.",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA2MV94cEFpVVlGeXo1R2tKZ3MwY0xXd1dRU250bVNkMHEtUDA0Zmk3ZWY4Q0M0MjRRQXVXTFItdlNHVFR2dVVfMWZiOUk1LWk1QThVTXBFTlU3VjFPSlF6UHdpZw?oc=5",
-      "source": "@sentdefender",
-      "timestamp": "2026-12-28T07:50:43.000Z",
-      "original_post_time": "2026-12-28T07:50:43.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@sentdefender",
-        "socialHandle": "@sentdefender",
-        "sourceChannel": "x_osint",
-        "summary": "airstrikes began targeting offensive military infrastructure tonight in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "5c677c0e05dd01d7e7173eb8cfe8563e",
-      "title": "Rooftop footage of the US strikes on Cuba tonight.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1udW43Zm1nbENjVFZSYXU0X2d4MVRqZURpX3l4YjZSMVM5VHhCOTBiejlrcWdySEN6QUQ5UGpNOWowZGFUcTZsT1JhQ0RVck01eU9Cb3k5UllpeDVWVk9kTDBpajhzUQ?oc=5",
-      "source": "@Osinttechnical",
-      "timestamp": "2026-12-28T07:50:39.000Z",
-      "original_post_time": "2026-12-28T07:50:39.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Osinttechnical",
-        "socialHandle": "@Osinttechnical",
-        "sourceChannel": "x_osint",
-        "summary": "Locals reported a short series of explosions and smoke rising in Havana.",
-        "media": [],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "222a756ad70575822698aa660ba8cd17",
-      "title": "BREAKING: Hegseth says Cuba 'knows any retaliation' to US attack 'will be met with overwhelming force' 🔴 LIVE updates",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE15Qnc0ZFdNdXRqa3BQeTk0YXZ0WTBRS2xrUExYWEM1Y0dqYTh5a3VGNHNaQVRsaDdFYkR4czJxT19xWEltQ2RTVWI1NlgwTUZmUndPQWtQOU5tT3dD?oc=5",
-      "source": "@AJENews",
-      "timestamp": "2026-12-28T07:46:11.000Z",
-      "original_post_time": "2026-12-28T07:46:11.000Z",
-      "category": "Political",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@AJENews",
-        "socialHandle": "@AJENews",
-        "sourceChannel": "x_osint",
-        "summary": "BREAKING: Hegseth says Cuba 'knows any retaliation' to US attack 'will be met with overwhelming force' 🔴 LIVE updates Reported via @AJENews in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Political Intelligence"
-      }
-    },
-    {
-      "id": "2465289439ac74dd2354eab6dcd0bd69",
-      "title": "Trump says US has launched strikes on Cuba's drone and missile program",
-      "url": "https://bsky.app/profile/apnews.com/post/3n5pnhtpvsl26",
-      "source": "@AP",
-      "timestamp": "2026-12-28T07:45:30.000Z",
-      "original_post_time": "2026-12-28T07:45:30.000Z",
-      "category": "Conflict",
-      "severity": 4,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiadqeo2tmz63ifi5p2qmsyf4hkxxm5ntfwus4dgj72oyu2jtiweae@jpeg",
-          "caption": "Trump says US has launched strikes on Cuba's drone and missile program"
-        }
-      ],
-      "details": {
-        "source": "@AP",
-        "socialHandle": "@AP",
-        "articleUrl": "https://bit.ly/3VVYCVj",
-        "sourceChannel": "x_osint",
-        "summary": "President Donald Trump says the U.S. has launched strikes to “eliminate” Cuba’s drone and missile program.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiadqeo2tmz63ifi5p2qmsyf4hkxxm5ntfwus4dgj72oyu2jtiweae@jpeg",
-            "caption": "Trump says US has launched strikes on Cuba's drone and missile program"
-          }
-        ],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "0315f845eb631a5b1b07db3c51137344",
-      "title": "Live: Trump says US has launched military strike against Cuba",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5pnh6ey642a",
-      "source": "@Reuters",
-      "timestamp": "2026-12-28T07:45:07.000Z",
-      "original_post_time": "2026-12-28T07:45:07.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibg5shmispuqcowoc5rp3a4rbbaie5ea6u4awooy4leqhgk5encp4@jpeg",
-          "caption": "Live: Trump says US has launched military strike against Cuba"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4ukW0wW",
-        "sourceChannel": "x_osint",
-        "summary": "US President Donald Trump said on social media on Monday that the US military has launched a precision strike against Cuba, destroying a military facility and naval shipyard in the capital, Havana.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibg5shmispuqcowoc5rp3a4rbbaie5ea6u4awooy4leqhgk5encp4@jpeg",
-            "caption": "Live: Trump says US has launched military strike against Cuba"
-          }
-        ],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "5006fb714855130bc686b27f391820fe",
-      "title": "Smoke seen rising from Havana Bay, Cuba.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA1WE1WcnFieER0VHU2WHdNZkdfSWMtTlJFdkNDWVVRZ0hlX3dqOGExcDZPdkVzT0k3RUtxWTUzTFlXNlg0VS1vaDdmUTVrM25TcFRwZUd6TlJJeG0zX3lNUDlIYjFUQQ?oc=5",
-      "source": "@Conflict_Radar",
-      "timestamp": "2026-12-28T07:41:04.000Z",
-      "original_post_time": "2026-12-28T07:41:04.000Z",
-      "category": "Conflict",
-      "severity": 2,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@Conflict_Radar",
-        "socialHandle": "@Conflict_Radar",
-        "sourceChannel": "x_osint",
-        "summary": "Smoke seen rising from Havana Bay, Cuba. Reported via @Conflict_Radar in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Conflict Intelligence"
-      }
-    },
-    {
-      "id": "160ae1c8bcf363e3df6469b60c72eece",
-      "title": "Trump says US has attacked Cuba, threatens further strikes",
-      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5pn6p22322d",
-      "source": "@KyivIndependent",
-      "timestamp": "2026-12-28T07:40:23.253Z",
-      "original_post_time": "2026-12-28T07:40:23.253Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibiv5nxvecfajtrza2aadzkziy6x5krwni3th6nhfnk5uog34fmiu@jpeg",
-          "caption": "Trump says US has attacked Cuba, threatens further strikes"
-        }
-      ],
-      "details": {
-        "source": "@KyivIndependent",
-        "socialHandle": "@KyivIndependent",
-        "articleUrl": "https://kyivindependent.com/trump-says-us-has-attacked-cuba-threatens-further-strikes/",
-        "sourceChannel": "x_osint",
-        "summary": "\"If Cuba makes any offensive moves against the U.S., a much more powerful and severe attack will be thrust upon them,\" threatened U.S. President Donald Trump.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:yazbevg3wkzp5llnzb44tqgh/bafkreibiv5nxvecfajtrza2aadzkziy6x5krwni3th6nhfnk5uog34fmiu@jpeg",
-            "caption": "Trump says US has attacked Cuba, threatens further strikes"
-          }
-        ],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
-    },
-    {
-      "id": "61fa7d8d6b5c161d99ab9961076a6aa8",
-      "title": "Belgium's French speaking region's government hit by major cybersecurity incident",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5pn67vilz2f",
-      "source": "@Reuters",
-      "timestamp": "2026-12-28T07:40:07.000Z",
-      "original_post_time": "2026-12-28T07:40:07.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "Paris, France",
-      "lat": 48.8566,
-      "lon": 2.3522,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiht3jtqqapjhghlkcg7yvhmr5nty6ogwk76dncadmpwprichijn4i@jpeg",
-          "caption": "Belgium's French speaking region's government hit by major cybersecurity incident"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/3XXuHg8",
-        "sourceChannel": "x_osint",
-        "summary": "Belgium's French-speaking region's government, which runs schools, state-owned culture ​and sports infrastructure and services, ‌was hit by a \"major cybersecurity incident,\" Minister-President Elisabeth Degryse said in a statement ​on Sunday evening.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiht3jtqqapjhghlkcg7yvhmr5nty6ogwk76dncadmpwprichijn4i@jpeg",
-            "caption": "Belgium's French speaking region's government hit by major cybersecurity incident"
-          }
-        ],
-        "domainPillar": "Cyber & Espionage"
-      }
-    },
-    {
-      "id": "rss-3780396a5011a3827f9403e921e39b5b",
-      "title": "Now, Jio Payments Bank loses Rs 3.6 cr in cyberattack",
-      "url": "https://www.medianama.com/2026/12/223-jio-payments-bank-cyberattack/",
-      "source": "MediaNama India Digital Policy",
-      "timestamp": "2026-12-28T07:40:03.000Z",
-      "original_post_time": "2026-12-28T07:40:03.000Z",
-      "category": "Surveillance",
-      "severity": 3,
-      "location": "New Delhi, India",
-      "lat": 28.6139,
-      "lon": 77.209,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://www.medianama.com/wp-content/uploads/2018/08/SBI.jpg.jpg",
-          "caption": "MediaNama India Digital Policy"
-        }
-      ],
-      "details": {
-        "summary": "Hackers stole Rs 3.63 crore from Jio Payments Bank by breaching a third-party service provider’s system. The incident highlights growing cybersecurity risks in India’s banking and fintech sector. The post Now, Jio Payments Bank loses Rs 3.6 cr in cyberattack appeared first on MEDIANAMA.",
-        "source": "MediaNama India Digital Policy",
-        "sid": "medianama-india",
-        "domainPillar": "Cyber & Espionage",
-        "mitRisk": {
-          "code": "D4",
-          "id": "malicious-actors",
-          "label": "Malicious Actors & Dual-Use Misuse",
-          "shortLabel": "Malicious / Dual-Use",
-          "color": "#ff2d55",
-          "causalIntent": "Intentional",
-          "timing": "Post-deployment"
-        },
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.medianama.com/wp-content/uploads/2018/08/SBI.jpg.jpg",
-            "caption": "MediaNama India Digital Policy"
-          }
-        ]
-      }
-    },
-    {
-      "id": "19a316439bcb18ebfdabde2ecfc93071",
-      "title": "🇺🇸🇨🇺⚡️- Plumes of smoke can be seen over Havana Bay, Cuba.",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1IRTBCRGNhenZ5Mms0ZFNRLXUzTWliUW1vUWtBT0t4ZllpLWlhck5lUDZETDZfSGRLM0xfaEw5OTE0cEpsY0s1YjZDZWxTSVhqZ1EyVlVaczVRQUdoTXkzMmF3YnJuWUdneEZwWlRGdEFSQQ?oc=5",
-      "source": "@officialrnintel",
-      "timestamp": "2026-12-28T07:39:42.000Z",
-      "original_post_time": "2026-12-28T07:39:42.000Z",
-      "category": "Surveillance",
-      "severity": 2,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@officialrnintel",
-        "socialHandle": "@officialrnintel",
-        "sourceChannel": "x_osint",
-        "summary": "🇺🇸🇨🇺⚡️- Plumes of smoke can be seen over Havana Bay, Cuba. Reported via @officialrnintel in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Surveillance Intelligence"
-      }
-    },
-    {
-      "id": "675bf48e66ad2ba16f8198ea34603e5f",
-      "title": "South Korea mounts 'all-out efforts' to fix errors in homegrown AI service",
-      "url": "https://bsky.app/profile/reuters.com/post/3n5pmvastsa23",
-      "source": "@Reuters",
-      "timestamp": "2026-12-28T07:35:06.000Z",
-      "original_post_time": "2026-12-28T07:35:06.000Z",
-      "category": "Political",
-      "severity": 2,
-      "location": "Seoul, South Korea",
-      "lat": 37.5665,
-      "lon": 126.978,
-      "media": [
-        {
-          "type": "image",
-          "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicsaybjq7gvyr6rvkkhtr6xvqeax4wjzgjkss7sxsiqqvxggxvt4e@jpeg",
-          "caption": "South Korea mounts 'all-out efforts' to fix errors in homegrown AI service"
-        }
-      ],
-      "details": {
-        "source": "@Reuters",
-        "socialHandle": "@Reuters",
-        "articleUrl": "https://reut.rs/4lRHf2z",
-        "sourceChannel": "x_osint",
-        "summary": "South Korea has launched \"all-out efforts\" to fix errors reported by users of a free, government-backed artificial intelligence service called \"AI for All,\" a ​senior official in the presidential office said on Monday.",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreicsaybjq7gvyr6rvkkhtr6xvqeax4wjzgjkss7sxsiqqvxggxvt4e@jpeg",
-            "caption": "South Korea mounts 'all-out efforts' to fix errors in homegrown AI service"
-          }
-        ],
-        "domainPillar": "AI Governance & Policy"
-      }
-    },
-    {
-      "id": "8c12fd3a3be19a0ba439b86176264e65",
-      "title": "🇺🇸🇨🇺⚡️- The moment the US launched airstrikes on Havana, the capital of Cuba.",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YXzRLck1qOGJyUmxKdXNOU2s3S1phQk8xdng3QjVuWWtfbVlmdHdCNXhEQnhvMmVpUnFDNmU5cWRFZ0JDa3pubVN6Y2p3T21yQXIzTXZSeEpSbmg0YnlOQlNad1JSZlU?oc=5",
-      "source": "@officialrnintel",
-      "timestamp": "2026-12-28T07:33:35.000Z",
-      "original_post_time": "2026-12-28T07:33:35.000Z",
-      "category": "Conflict",
-      "severity": 5,
-      "location": "Havana, Cuba",
-      "lat": 23.1136,
-      "lon": -82.3666,
-      "details": {
-        "source": "@officialrnintel",
-        "socialHandle": "@officialrnintel",
-        "sourceChannel": "x_osint",
-        "summary": "🇺🇸🇨🇺⚡️- The moment the US launched airstrikes on Havana, the capital of Cuba. Reported via @officialrnintel in Havana, Cuba.",
-        "media": [],
-        "domainPillar": "Kinetic Conflict & Security"
-      }
     }
   ],
   "rssItems": [
+    {
+      "id": "0c1eb6550c3b0f7dccc9d73600b5fd4a",
+      "title": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-rock-baghdads-green-zone-after-strikes-on-pmf-headquarters?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Baghdad, Iraq",
+      "latitude": 33.3152,
+      "longitude": 44.3661,
+      "hasExplicitLocation": true,
+      "category": "Conflict",
+      "severity": 5,
+      "domainPillar": "Kinetic Conflict & Security",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2027-01-02T02:47:19.000Z",
+      "summary": "Footage shows smoke rising over Baghdad as explosions and sirens are heard in the Iraqi capital’s Green Zone"
+    },
+    {
+      "id": "f8a42d2f038a2a5ea85e970600a536da",
+      "title": "Explosions reported in Tel Aviv and Jerusalem",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-reported-in-tel-aviv-and-jerusalem?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Tel Aviv, Israel",
+      "latitude": 32.0853,
+      "longitude": 34.7915,
+      "hasExplicitLocation": true,
+      "category": "Conflict",
+      "severity": 4,
+      "domainPillar": "Kinetic Conflict & Security",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2027-01-02T00:24:43.000Z",
+      "summary": "Loud explosions have been heard in Tel Aviv, Jerusalem after the US and Israel resumed strikes on Iran."
+    },
+    {
+      "id": "c79b18c2ff1769c1e0e217bc0340021c",
+      "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
+      "url": "https://e.vnexpress.net/news/news/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting-5162737.html",
+      "source": "VnExpress International",
+      "sid": "vnexpress-intl",
+      "location": "Tehran, Iran",
+      "latitude": 35.6892,
+      "longitude": 51.389,
+      "hasExplicitLocation": true,
+      "category": "Conflict",
+      "severity": 5,
+      "domainPillar": "Kinetic Conflict & Security",
+      "mitRisk": {
+        "code": "D6",
+        "id": "socioeconomic-environmental",
+        "label": "Socioeconomic & Environmental",
+        "shortLabel": "Socioecon & Energy",
+        "color": "#facc15",
+        "causalIntent": "Structural / Economic",
+        "timing": "Pre- & Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2027-01-02T00:15:56.000Z",
+      "summary": "U.S. and Israel struck targets in Iran on Friday in a major resumption of military hostilities after months of deadlocked talks over the Strait of Hormuz and Tehran's nuclear program."
+    },
+    {
+      "id": "949a7a5f6dd8e82e96a5f3a021a4d2fc",
+      "title": "Iran war live: US, Israel launch air strikes as blasts rock Iran",
+      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Tehran, Iran",
+      "latitude": 35.6892,
+      "longitude": 51.389,
+      "hasExplicitLocation": true,
+      "category": "Conflict",
+      "severity": 5,
+      "domainPillar": "Kinetic Conflict & Security",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2027-01-02T00:00:00.000Z",
+      "summary": "The US and Israel launch air strikes on Iran as explosions rock cities across the country, including Tehran."
+    },
+    {
+      "id": "1c7abda3045233a76a759ceba611e081",
+      "title": "Trump says US and Israel have resumed strikes on Iran",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/trump-says-us-and-israel-have-resumed-strikes-on-iran?traffic_source=rss",
+      "source": "Al Jazeera Tech Wire",
+      "sid": "aje",
+      "location": "Tehran, Iran",
+      "latitude": 35.6892,
+      "longitude": 51.389,
+      "hasExplicitLocation": true,
+      "category": "Conflict",
+      "severity": 4,
+      "domainPillar": "Kinetic Conflict & Security",
+      "mitRisk": {
+        "code": "D7",
+        "id": "ai-safety-failures",
+        "label": "AI System Safety, Failures & Limitations",
+        "shortLabel": "System Safety & Eval",
+        "color": "#10b981",
+        "causalIntent": "Safety & Governance",
+        "timing": "Post-deployment"
+      },
+      "isAcademic": false,
+      "published_at": "2027-01-01T23:42:40.000Z",
+      "summary": "US President Donald Trump says the US and Israel have resumed strikes on Iran."
+    },
     {
       "id": "2d96de29792ee5487e775275cce85480",
       "title": "Plaud says a hacker may have accessed your private recordings and conversations",
@@ -23392,7 +23298,7 @@
       "longitude": null,
       "hasExplicitLocation": false,
       "category": "Surveillance",
-      "severity": 3,
+      "severity": 4,
       "domainPillar": "Cyber & Espionage",
       "mitRisk": {
         "code": "D4",
@@ -23418,7 +23324,7 @@
       "longitude": null,
       "hasExplicitLocation": false,
       "category": "Surveillance",
-      "severity": 3,
+      "severity": 4,
       "domainPillar": "Cyber & Espionage",
       "mitRisk": {
         "code": "D4",
@@ -23496,7 +23402,7 @@
       "longitude": null,
       "hasExplicitLocation": false,
       "category": "Surveillance",
-      "severity": 3,
+      "severity": 4,
       "domainPillar": "Cyber & Espionage",
       "mitRisk": {
         "code": "D4",
@@ -23522,7 +23428,7 @@
       "longitude": null,
       "hasExplicitLocation": false,
       "category": "Surveillance",
-      "severity": 3,
+      "severity": 4,
       "domainPillar": "Cyber & Espionage",
       "mitRisk": {
         "code": "D4",
@@ -28314,136 +28220,6 @@
       "isAcademic": false,
       "published_at": "2026-12-29T05:22:18.000Z",
       "summary": "Thousands of Cubans have marched with President Miguel Díaz-Canel in Havana to condemn US strikes on the country."
-    },
-    {
-      "id": "dcd6826cdefa7a640fcf53e7befb8729",
-      "title": "Ant Group’s embodied AI spin-off Robbyant raises US$896.2 million in maiden funding round",
-      "url": "https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round",
-      "source": "South China Morning Post Tech",
-      "sid": "scmp-tech",
-      "location": "United States",
-      "latitude": 38.9072,
-      "longitude": -77.0369,
-      "hasExplicitLocation": true,
-      "category": "Political",
-      "severity": 2,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": false,
-      "published_at": "2026-12-29T05:01:11.000Z",
-      "summary": "Robbyant, the embodied artificial intelligence firm spun out of Chinese fintech giant Ant Group, has closed a 6 billion yuan (US$896.2 million) maiden funding round, capitalising on strong investor appetite for the software powering China’s fast-growing robotics sector. The round drew backing from more than 20 strategic and financial investors, the Shanghai-based start-up said…"
-    },
-    {
-      "id": "3300c2347e0a6c647dbaf7b8e8bfe921",
-      "title": "Automating AI Incident Management: The ASPIRE Framework for Standardized Response in Critical Infrastructure",
-      "url": "https://arxiv.org/abs/2612.41834",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 1,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-29T05:00:00.000Z",
-      "summary": "arXiv:2612.41834v1 Announce Type: new Abstract: Artificial Intelligence (AI) is increasingly embedded in critical infrastructure and core organizational processes. However, most incident response mechanisms remain reactive, manual, and poorly suited to AI-specific failures. This gap creates operational, regulatory, and managerial risks for organizations that rely on automated…"
-    },
-    {
-      "id": "d01ec63f3304c88c6ed3198de14b64a0",
-      "title": "Beyond Deepfakes: Mechanisms, Harms and Controls in Documented Generative-AI Misinformation",
-      "url": "https://arxiv.org/abs/2612.42958",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 1,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D3",
-        "id": "misinformation",
-        "label": "Misinformation & Synthetic Media",
-        "shortLabel": "Synthetic / Disinfo",
-        "color": "#fb923c",
-        "causalIntent": "Intentional",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-29T05:00:00.000Z",
-      "summary": "arXiv:2612.42958v1 Announce Type: new Abstract: Research and policy on generative-AI misinformation have concentrated on synthetic media and their detection, yet the documented record points to a more varied problem. We assembled 92 incidents dated 2022 to 2026 in which generative AI produced or materially altered false content or was invoked to discredit authentic content,…"
-    },
-    {
-      "id": "ddafee1e37c7324986da63f0ba084925",
-      "title": "Who Watches the Trader? A Control Architecture and Factorial Simulation for LLM/Agentic AI Safety in Financial Decision-Making",
-      "url": "https://arxiv.org/abs/2612.43316",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 1,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Pre-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-29T05:00:00.000Z",
-      "summary": "arXiv:2612.43316v1 Announce Type: new Abstract: LLM agents are moving from summarising markets to acting in them, so a manipulated or stale-data trading agent can create irreversible financial positions. We propose WATCHER, a seven-layer control architecture--Witness, Authorize, Throttle, Corroborate, Halt, Evaluate, Record--in which safety-critical controls are enforced…"
-    },
-    {
-      "id": "16f8cfe45ced5defb03e24d998ba8b17",
-      "title": "Peer-review rationing at AI and computer-science conferences: policy trends, 2023-2026",
-      "url": "https://arxiv.org/abs/2612.43597",
-      "source": "arXiv Computers & Society",
-      "sid": "arxiv",
-      "location": "Global / Multilateral",
-      "latitude": null,
-      "longitude": null,
-      "hasExplicitLocation": false,
-      "category": "Political",
-      "severity": 1,
-      "domainPillar": "AI Governance & Policy",
-      "mitRisk": {
-        "code": "D7",
-        "id": "ai-safety-failures",
-        "label": "AI System Safety, Failures & Limitations",
-        "shortLabel": "System Safety & Eval",
-        "color": "#10b981",
-        "causalIntent": "Safety & Governance",
-        "timing": "Post-deployment"
-      },
-      "isAcademic": true,
-      "published_at": "2026-12-29T05:00:00.000Z",
-      "summary": "arXiv:2612.43597v1 Announce Type: cross Abstract: Submissions to artificial intelligence (AI) and computer-science conferences have outgrown the pool of qualified reviewers, and venues have responded with rules that ration peer review. We catalogued these rules from the official pages of 27 conference series, covering every edition from 2023 to 2026 and the 2027 editions where…"
     }
   ]
 }
