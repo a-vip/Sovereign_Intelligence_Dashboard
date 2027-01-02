@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T23:55:16.713Z",
+  "updatedAt": "2027-01-02T06:51:21.040Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 39,
-  "confirmedCount": 30,
+  "confirmedCount": 28,
   "verifiedTravelCount": 2,
   "items": [
     {
@@ -34,7 +34,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T12:33:39.000Z",
       "reportedAt": "2027-01-01T12:33:39.000Z",
-      "verifiedAt": "2027-01-01T23:55:10.801Z"
+      "verifiedAt": "2027-01-02T06:51:14.687Z"
     },
     {
       "id": "vip-uk",
@@ -62,10 +62,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNmRydEQ1eWlWRURKWEo0amVQSHR6RXkxSUQ5RHFVbkZqRTZ3aF9ReFFCd0s5dFB5bGl6MVJ2WFhGcVdzajQ5WldOemRoOGFja18zU3AzM0pXdVRpRzNVd3pQSzAyODhiYUVWYXpZcUk2MWZZejRFSnlvR1o4TV9kSDExWXpQWkJuMlVDZjV5Z0hva0NPVEhMMFRKSUN0dw?oc=5",
       "headline": "Dog charity urges Andy Burnham to ban fireworks from shop shelves",
       "evidenceSummary": "The Independent report (30 Dec): Dog charity urges Andy Burnham to ban fireworks from shop shelves.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-30T00:01:00.000Z",
       "reportedAt": "2026-12-30T00:01:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:10.878Z"
+      "verifiedAt": "2027-01-02T06:51:14.841Z"
     },
     {
       "id": "vip-fr",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T08:19:20.000Z",
       "reportedAt": "2027-01-01T08:19:20.000Z",
-      "verifiedAt": "2027-01-01T23:55:10.881Z"
+      "verifiedAt": "2027-01-02T06:51:14.843Z"
     },
     {
       "id": "vip-de",
@@ -127,7 +127,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T15:48:21.000Z",
       "reportedAt": "2026-12-31T15:48:21.000Z",
-      "verifiedAt": "2027-01-01T23:55:10.883Z"
+      "verifiedAt": "2027-01-02T06:51:14.847Z"
     },
     {
       "id": "vip-it",
@@ -158,7 +158,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T11:08:43.000Z",
       "reportedAt": "2026-12-31T11:08:43.000Z",
-      "verifiedAt": "2027-01-01T23:55:10.885Z"
+      "verifiedAt": "2027-01-02T06:51:14.849Z"
     },
     {
       "id": "vip-eu",
@@ -188,8 +188,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:10.886Z",
-      "verifiedAt": "2027-01-01T23:55:10.886Z"
+      "reportedAt": "2027-01-02T06:51:14.851Z",
+      "verifiedAt": "2027-01-02T06:51:14.851Z"
     },
     {
       "id": "vip-un",
@@ -220,7 +220,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T12:00:00.000Z",
       "reportedAt": "2026-12-30T12:00:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:11.916Z"
+      "verifiedAt": "2027-01-02T06:51:15.788Z"
     },
     {
       "id": "vip-ru",
@@ -245,13 +245,13 @@
       "nextScheduledText": null,
       "sourceType": "Official",
       "sourceName": "Президент России",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1MQXd2UHplZmJ2dlpfRk4tUGxVaW1kTGgwR01qakpOUkt6a1FIUkhPWnFsU19vLVRta053bm5PZlpENkNobENKWmNMMVlBaVBUT0RXLW9GT2M0RXdl?oc=5",
-      "headline": "Comment by Aide to the President Yury Ushakov following Vladimir Putin’s telephone conversation with US President Donald Trump",
-      "evidenceSummary": "Президент России release (31 Dec): Comment by Aide to the President Yury Ushakov following Vladimir Putin’s telephone conversation with US President Donald Trump.",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBodHlhQTRKcEhQZG95WFJoVXJZcW9DTFpneV9Rd0JvLU5saWx4MkVyRkg0bm5lX0VtRnIzUjRNaUxJckxXUlpYWUlYZTFaYVdQVUpNV3pKb3R0WnBQZ0cyR2I2SmdRVWttZHc?oc=5",
+      "headline": "On October 24, Vladimir Putin will have a meeting with President of Cyprus Nicos Anastasiades",
+      "evidenceSummary": "Президент России release (31 Dec): On October 24, Vladimir Putin will have a meeting with President of Cyprus Nicos Anastasiades.",
       "confidence": "Medium",
-      "confirmedAt": "2026-12-31T06:49:15.000Z",
-      "reportedAt": "2026-12-31T06:49:15.000Z",
-      "verifiedAt": "2027-01-01T23:55:11.933Z"
+      "confirmedAt": "2026-12-31T21:12:31.000Z",
+      "reportedAt": "2026-12-31T21:12:31.000Z",
+      "verifiedAt": "2027-01-02T06:51:15.888Z"
     },
     {
       "id": "vip-cn",
@@ -282,7 +282,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T07:26:59.000Z",
       "reportedAt": "2027-01-01T07:26:59.000Z",
-      "verifiedAt": "2027-01-01T23:55:11.938Z"
+      "verifiedAt": "2027-01-02T06:51:15.903Z"
     },
     {
       "id": "vip-in",
@@ -313,7 +313,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T23:36:30.000Z",
       "reportedAt": "2026-12-30T23:36:30.000Z",
-      "verifiedAt": "2027-01-01T23:55:11.945Z"
+      "verifiedAt": "2027-01-02T06:51:15.912Z"
     },
     {
       "id": "vip-jp",
@@ -344,7 +344,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T15:09:36.000Z",
       "reportedAt": "2026-12-31T15:09:36.000Z",
-      "verifiedAt": "2027-01-01T23:55:11.952Z"
+      "verifiedAt": "2027-01-02T06:51:15.922Z"
     },
     {
       "id": "vip-kr",
@@ -374,8 +374,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:11.961Z",
-      "verifiedAt": "2027-01-01T23:55:11.961Z"
+      "reportedAt": "2027-01-02T06:51:15.928Z",
+      "verifiedAt": "2027-01-02T06:51:15.928Z"
     },
     {
       "id": "vip-ca",
@@ -406,7 +406,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T14:00:00.000Z",
       "reportedAt": "2027-01-01T14:00:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.383Z"
+      "verifiedAt": "2027-01-02T06:51:16.326Z"
     },
     {
       "id": "vip-au",
@@ -434,10 +434,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObnFRUUVCMjI1RHJVV3hIMnZOOXg0UUhSWUVocjdDVzd0cGNQVy1HTVI5MGRKWFhaVnp3dWIzam1tVHREdVZRVjloV0lCT2llRkZINnpnUWNXU3p0VC1Nbmctd21oOUVtMkpGOHVoem44eFFzZ0JDQXo5dENXRE1yeDlIWGRJa2RvdWpkMFV6TmlHQVJyczR4b1dVWUZxRzAwRnZjMl92MWhPUmNUMENF?oc=5",
       "headline": "Australia does not support US strikes on Cuba, PM Albanese says",
       "evidenceSummary": "Reuters report (30 Dec): Australia does not support US strikes on Cuba, PM Albanese says.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-30T03:18:53.000Z",
       "reportedAt": "2026-12-30T03:18:53.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.402Z"
+      "verifiedAt": "2027-01-02T06:51:16.412Z"
     },
     {
       "id": "vip-ua",
@@ -468,7 +468,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T21:34:00.000Z",
       "reportedAt": "2026-12-31T21:34:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.410Z"
+      "verifiedAt": "2027-01-02T06:51:16.431Z"
     },
     {
       "id": "vip-il",
@@ -481,25 +481,25 @@
       "country": "Israel",
       "countryCode": "il",
       "seatVenue": "Prime Minister’s Office",
-      "venueName": "Mar-a-Lago",
-      "cityCountry": "Palm Beach, Florida, USA",
-      "displayLocation": "Mar-a-Lago, Palm Beach, Florida, USA",
-      "locationName": "Mar-a-Lago, Palm Beach, Florida, USA",
-      "locationPrecision": "venue",
+      "venueName": null,
+      "cityCountry": "Tel Aviv, Israel",
+      "displayLocation": "Tel Aviv, Israel",
+      "locationName": "Tel Aviv, Israel",
+      "locationPrecision": "city",
       "locationMode": "verified_travel",
-      "lat": 26.6771,
-      "lon": -80.037,
-      "lastSeenText": "Last seen at Mar-a-Lago on 1 January; event time unspecified.",
-      "nextScheduledText": "Next: Reported schedule (1 January) — Scoop: Trump, Eisenkot speak ahead of New Year's Day U.S. meeting on Iran",
-      "sourceType": "News",
-      "sourceName": "The Jerusalem Post",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBYdjRDdXc3dlpfanNnSVpjWkFfOXk1WmVGbktsWWY0SzhwSVNIbnRiekU5S19zRkpPOUs1SExlSDktRHplN0E2STRNNkNkQTUwOWdOY21Dekkybi1vdWdUUnlWa1BKUUpORVE?oc=5",
-      "headline": "US-Israeli strikes on Iran planned during Trump-Eisenkot Mar-a-Lago meeting, sources say",
-      "evidenceSummary": "The Jerusalem Post report (1 Jan): US-Israeli strikes on Iran planned during Trump-Eisenkot Mar-a-Lago meeting, sources say.",
+      "lat": 32.0853,
+      "lon": 34.7915,
+      "lastSeenText": "Last seen visiting in Tel Aviv, Israel on 29 December; city-level location (event time unspecified).",
+      "nextScheduledText": "Next: Reported schedule (2 January) — Scoop: Trump, Eisenkot speak ahead of New Year's Day U.S. meeting on Iran",
+      "sourceType": "Official",
+      "sourceName": "GOV.IL",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxY2t2VE9oYzM3MDJ3REFpUUhPX0N6VXV2UHhsNWkxWVJHcmR5TXJOaks5UFpZYXdKanRVWVRpLUFTTDJFZU1wVWtFMXRiMmJBLWJYNEY1SVlBdw?oc=5",
+      "headline": "PM Eisenkot Visits Israel Security Agency (ISA) Headquarters and Holds an In-Depth Discussion with ISA Director David Zini",
+      "evidenceSummary": "GOV.IL release (29 Dec): PM Eisenkot Visits Israel Security Agency (ISA) Headquarters and Holds an In-Depth Discussion with ISA Director David Zini.",
       "confidence": "Medium",
-      "confirmedAt": "2027-01-01T23:39:41.000Z",
-      "reportedAt": "2027-01-01T23:39:41.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.465Z"
+      "confirmedAt": "2026-12-29T08:00:00.000Z",
+      "reportedAt": "2026-12-29T08:00:00.000Z",
+      "verifiedAt": "2027-01-02T06:51:16.452Z"
     },
     {
       "id": "vip-sa",
@@ -521,7 +521,7 @@
       "lat": 24.7136,
       "lon": 46.6753,
       "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: Al-Yamamah Palace).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (2 January) — Saudi Arabia’s Mohammed bin Salman was alerted ahead of joint US-Israel strikes on Iran",
       "sourceType": "Official",
       "sourceName": "中国驻伊朗大使馆",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1EaW9KSFQxU2JrODNFNDF5a3NvUFlmaTE2UlJvYmJiS1VEakVVcC1MNmpITUVrbjJyRmZzTmkxS0ZkdXg5RmRhVzEydVNoNEtuVGhyOW5tSFhYVlUzOWx0Mkg3YXFpSGoyNE5IU3ViWTUxRFlETGFxRUh3?oc=5",
@@ -530,7 +530,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-28T14:12:01.000Z",
       "reportedAt": "2026-12-28T14:12:01.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.467Z"
+      "verifiedAt": "2027-01-02T06:51:16.480Z"
     },
     {
       "id": "vip-ae",
@@ -561,7 +561,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T21:41:33.000Z",
       "reportedAt": "2026-12-30T21:41:33.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.525Z"
+      "verifiedAt": "2027-01-02T06:51:16.493Z"
     },
     {
       "id": "vip-ir",
@@ -592,7 +592,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T20:22:55.000Z",
       "reportedAt": "2026-12-30T20:22:55.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.884Z"
+      "verifiedAt": "2027-01-02T06:51:16.902Z"
     },
     {
       "id": "vip-tr",
@@ -609,21 +609,21 @@
       "cityCountry": "Ankara, Türkiye",
       "displayLocation": "Presidential Complex (Beştepe), Ankara, Türkiye",
       "locationName": "Presidential Complex (Beştepe), Ankara, Türkiye",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 39.931,
       "lon": 32.7995,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Presidential Complex (Beştepe)).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Hürriyet Daily News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeXlhUFV1QnhoQTRUXzB6dkhuMFhCSlpyS1RlUjVLS2FBanR5UzF6NVprTThoaXQ0TW5ocnlFZGRzTnFyYUdaYkxKWldzZm5kNDRzVXFncjdEcm14VTh4Vl82VGVRTDlKdm9zNHV1QU9MMldld3Z3UlhZYVh2ODZWSC0wTFdvcEVvQ0NZcGJn?oc=5",
-      "headline": "Erdoğan warns against uncontrolled AI growth",
-      "evidenceSummary": "Hürriyet Daily News report (29 Dec): Erdoğan warns against uncontrolled AI growth.",
+      "sourceType": "Default",
+      "sourceName": "tccb.gov.tr",
+      "sourceUrl": "https://www.tccb.gov.tr/en/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-29T10:04:09.000Z",
-      "reportedAt": "2026-12-29T10:04:09.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.903Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T06:51:16.964Z",
+      "verifiedAt": "2027-01-02T06:51:16.964Z"
     },
     {
       "id": "vip-br",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:12.933Z",
-      "verifiedAt": "2027-01-01T23:55:12.933Z"
+      "reportedAt": "2027-01-02T06:51:16.989Z",
+      "verifiedAt": "2027-01-02T06:51:16.989Z"
     },
     {
       "id": "vip-mx",
@@ -685,7 +685,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T02:43:00.000Z",
       "reportedAt": "2026-12-31T02:43:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.959Z"
+      "verifiedAt": "2027-01-02T06:51:17.000Z"
     },
     {
       "id": "vip-ar",
@@ -716,7 +716,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T14:18:54.000Z",
       "reportedAt": "2026-12-30T14:18:54.000Z",
-      "verifiedAt": "2027-01-01T23:55:12.962Z"
+      "verifiedAt": "2027-01-02T06:51:17.052Z"
     },
     {
       "id": "vip-cl",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:12.972Z",
-      "verifiedAt": "2027-01-01T23:55:12.972Z"
+      "reportedAt": "2027-01-02T06:51:17.094Z",
+      "verifiedAt": "2027-01-02T06:51:17.094Z"
     },
     {
       "id": "vip-co",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:13.351Z",
-      "verifiedAt": "2027-01-01T23:55:13.351Z"
+      "reportedAt": "2027-01-02T06:51:17.462Z",
+      "verifiedAt": "2027-01-02T06:51:17.462Z"
     },
     {
       "id": "vip-za",
@@ -809,7 +809,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T10:02:16.000Z",
       "reportedAt": "2027-01-01T10:02:16.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.370Z"
+      "verifiedAt": "2027-01-02T06:51:17.473Z"
     },
     {
       "id": "vip-ng",
@@ -840,7 +840,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T17:07:09.000Z",
       "reportedAt": "2027-01-01T17:07:09.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.383Z"
+      "verifiedAt": "2027-01-02T06:51:17.518Z"
     },
     {
       "id": "vip-eg",
@@ -871,7 +871,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-31T18:24:00.000Z",
       "reportedAt": "2026-12-31T18:24:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.415Z"
+      "verifiedAt": "2027-01-02T06:51:17.534Z"
     },
     {
       "id": "vip-ke",
@@ -901,8 +901,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:13.416Z",
-      "verifiedAt": "2027-01-01T23:55:13.416Z"
+      "reportedAt": "2027-01-02T06:51:17.586Z",
+      "verifiedAt": "2027-01-02T06:51:17.586Z"
     },
     {
       "id": "vip-et",
@@ -933,7 +933,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T08:00:00.000Z",
       "reportedAt": "2026-12-30T08:00:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.424Z"
+      "verifiedAt": "2027-01-02T06:51:17.608Z"
     },
     {
       "id": "vip-rw",
@@ -950,21 +950,21 @@
       "cityCountry": "Kigali, Rwanda",
       "displayLocation": "Urugwiro Village, Kigali, Rwanda",
       "locationName": "Urugwiro Village, Kigali, Rwanda",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": -1.9441,
       "lon": 30.0619,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 28 December (base: Urugwiro Village).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "rwandanationalarchives.gov.rw",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQQVJfb2V3dUg3RzBNa0hqWVhzd1dFQVo1ZzNOZFVuN1VESEgwZllOY2plMDYtcWpNaGxMUERBT0NTSl9INlVwN1I5OGtDSkxrMzBJZGZGaE92T3lfbEdTblBldW9UWlAwRjBwM2NZNlItbGhjRFJ3VXQxQjRhdUFJVFM0RkhGYWVhTm1Qa0ZJRDBPeG5ISXNmNUJzcHJhS19JbURkVzNFM3JJSW9Cbmxmb2tLcy04N256Z09mb1N6SUNHbV9WZ0E?oc=5",
-      "headline": "Request a document copy: Rapport du Colloque International Alexis Kagame",
-      "evidenceSummary": "rwandanationalarchives.gov.rw release (28 Dec): Request a document copy: Rapport du Colloque International Alexis Kagame.",
+      "sourceType": "Default",
+      "sourceName": "paulkagame.com",
+      "sourceUrl": "https://www.paulkagame.com/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-28T13:58:50.000Z",
-      "reportedAt": "2026-12-28T13:58:50.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.806Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T06:51:17.978Z",
+      "verifiedAt": "2027-01-02T06:51:17.978Z"
     },
     {
       "id": "vip-id",
@@ -986,7 +986,7 @@
       "lat": -6.1702,
       "lon": 106.824,
       "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: Merdeka Palace).",
-      "nextScheduledText": null,
+      "nextScheduledText": "Next: Reported schedule (2 January) — Indonesia’s Prabowo to Visit Ambani’s Refinery for Fuel Talks",
       "sourceType": "News",
       "sourceName": "Jakarta Globe",
       "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZlpJZGIzUXAxQS05TkhsVWF2T29pTUtuVXpWWHdYZVdZSTZMN05Ub01oWktDNlRnM2ZuYmVxbDM0bTlWT1ZKdG51dndNVDVZSWhGeXliSkJUSC1DcGlzbEF6LXVCZk5BOFkyNlRvcGFIY2gweUNaTDBDM3RGNFc4X0hhOWFqdmdaTE1SNg?oc=5",
@@ -995,7 +995,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T14:00:00.000Z",
       "reportedAt": "2027-01-01T14:00:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.843Z"
+      "verifiedAt": "2027-01-02T06:51:18.025Z"
     },
     {
       "id": "vip-vn",
@@ -1025,8 +1025,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:13.861Z",
-      "verifiedAt": "2027-01-01T23:55:13.861Z"
+      "reportedAt": "2027-01-02T06:51:18.064Z",
+      "verifiedAt": "2027-01-02T06:51:18.064Z"
     },
     {
       "id": "vip-my",
@@ -1056,8 +1056,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:13.920Z",
-      "verifiedAt": "2027-01-01T23:55:13.920Z"
+      "reportedAt": "2027-01-02T06:51:18.068Z",
+      "verifiedAt": "2027-01-02T06:51:18.068Z"
     },
     {
       "id": "vip-sg",
@@ -1088,7 +1088,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-29T02:26:50.000Z",
       "reportedAt": "2026-12-29T02:26:50.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.954Z"
+      "verifiedAt": "2027-01-02T06:51:18.120Z"
     },
     {
       "id": "vip-ph",
@@ -1116,10 +1116,10 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObFdIa1dkZndJcndRZ01xQ1F1dVJLT09uVFF4cXB1aC1rbVNicHl6WUFTQWI4c0daN3FrWUJGU3J0ajV4eERvMmVoMVF1dFE4aDMwckNOQThibHpxNnZWUGdrdEQxdUR0WkJUaDdpZkdIM2p5UnRrai1HcThQRndCSnB5T296ZDk1cFVDcjY1Njh6NnVnaDFrWWhRa09nSV9XWWZMMFlRbE1rVzg3YnRrdE1ORUpUUQ?oc=5",
       "headline": "News Releases - Message of President Ferdinand R. Marcos Jr on the commemoration of Rizal Day - Presidential Communications Office",
       "evidenceSummary": "Presidential Communications Office – PCO release (30 Dec): News Releases - Message of President Ferdinand R. Marcos Jr on the commemoration of Rizal Day - Presidential Communications Office.",
-      "confidence": "Medium",
+      "confidence": "Low",
       "confirmedAt": "2026-12-30T00:27:21.000Z",
       "reportedAt": "2026-12-30T00:27:21.000Z",
-      "verifiedAt": "2027-01-01T23:55:13.957Z"
+      "verifiedAt": "2027-01-02T06:51:18.126Z"
     },
     {
       "id": "vip-th",
@@ -1150,7 +1150,7 @@
       "confidence": "Low",
       "confirmedAt": "2026-12-30T07:11:00.000Z",
       "reportedAt": "2026-12-30T07:11:00.000Z",
-      "verifiedAt": "2027-01-01T23:55:14.190Z"
+      "verifiedAt": "2027-01-02T06:51:18.422Z"
     },
     {
       "id": "vip-pk",
@@ -1181,7 +1181,7 @@
       "confidence": "Medium",
       "confirmedAt": "2027-01-01T10:50:11.000Z",
       "reportedAt": "2027-01-01T10:50:11.000Z",
-      "verifiedAt": "2027-01-01T23:55:14.240Z"
+      "verifiedAt": "2027-01-02T06:51:18.514Z"
     },
     {
       "id": "vip-bd",
@@ -1211,8 +1211,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-01T23:55:14.297Z",
-      "verifiedAt": "2027-01-01T23:55:14.297Z"
+      "reportedAt": "2027-01-02T06:51:18.538Z",
+      "verifiedAt": "2027-01-02T06:51:18.538Z"
     }
   ]
 }
