@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-02T06:51:21.040Z",
+  "updatedAt": "2027-01-02T14:43:14.265Z",
   "engineRepo": "https://github.com/a-vip/sovdash-people-intel-engine",
   "count": 25,
-  "confirmedCount": 12,
+  "confirmedCount": 1,
   "verifiedTravelCount": 1,
   "items": [
     {
@@ -20,21 +20,21 @@
       "cityCountry": "San Francisco, USA",
       "displayLocation": "OpenAI HQ, San Francisco, USA",
       "locationName": "OpenAI HQ, San Francisco, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.7749,
       "lon": -122.4194,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: OpenAI HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Business Insider",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNWM4bml3RzhtZC10R1BhdkM5UTlNbVJHM0VudDd6Unc1ZzIzSHQwVGxlc3FlMHFCUUZaT21Ddk43SkZtVlRVV2d1SG9pYTZTVV9tQ0t2THE2YU9EYktLWncyQUxMZ3FMWF9GWTFKdjlhQWEtLUdzbTNYYjhSNmstN0o2bUJobnZ0YmtlQjlVVQ?oc=5",
-      "headline": "Andrew Garfield Reveals What He'd Ask Sam Altman Under Truth Serum",
-      "evidenceSummary": "Business Insider report (31 Dec): Andrew Garfield Reveals What He'd Ask Sam Altman Under Truth Serum.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-31T16:25:00.000Z",
-      "reportedAt": "2026-12-31T16:25:00.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.064Z"
+      "sourceType": "Default",
+      "sourceName": "openai.com",
+      "sourceUrl": "https://openai.com/news/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:31.395Z",
+      "verifiedAt": "2027-01-02T14:42:31.395Z"
     },
     {
       "id": "tech-amodei",
@@ -51,21 +51,21 @@
       "cityCountry": "San Francisco, USA",
       "displayLocation": "Anthropic HQ, San Francisco, USA",
       "locationName": "Anthropic HQ, San Francisco, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.7905,
       "lon": -122.4005,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 31 December (base: Anthropic HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOV2w2NVBtd0JlQ1BLMGl6czZhLTBsZW5CR2xxeExjNWMwcmMzbFZ2VFRFZkh2ZHlWanlYTlZ0RUZydUxZajF6c0pqQkdiM0NORWh3cExjNjFwM1NmcW55a1dBbGFVQVdWcHZTU3hCZ0RYeGQ4YjZGcC0xRm1vcXRRUnBCSFJDd2RqR0pVZU1zTHVRYXhM?oc=5",
-      "headline": "ANT Stock Alert: What to Know as Dario Amodei Says Anthropic Just Defeated Hacking Attempts",
-      "evidenceSummary": "Yahoo Finance report (31 Dec): ANT Stock Alert: What to Know as Dario Amodei Says Anthropic Just Defeated Hacking Attempts.",
+      "sourceType": "Default",
+      "sourceName": "anthropic.com",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-31T18:28:33.000Z",
-      "reportedAt": "2026-12-31T18:28:33.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.065Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:31.396Z",
+      "verifiedAt": "2027-01-02T14:42:31.396Z"
     },
     {
       "id": "tech-huang",
@@ -96,7 +96,7 @@
       "confidence": "Medium",
       "confirmedAt": "2026-12-30T18:13:09.000Z",
       "reportedAt": "2026-12-30T18:13:09.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.065Z"
+      "verifiedAt": "2027-01-02T14:42:31.397Z"
     },
     {
       "id": "tech-musk",
@@ -113,21 +113,21 @@
       "cityCountry": "Austin, Texas, USA",
       "displayLocation": "Gigafactory Texas, Austin, Texas, USA",
       "locationName": "Gigafactory Texas, Austin, Texas, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 30.2672,
       "lon": -97.7431,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: Gigafactory Texas).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Tech",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeC1DVDZMNWNDWVk3RklFYkQ1LTdNb0JLNlhodTMtWUJWV1ZRZWJINXlCa2JBa0hpQ2VOc3YxOWRNWmJ0MGt4Q29CM241ZVBEM1FXUDdLMUozTnZ3aER1UnBuelZaLTJidG8tWHdvcWFUMlpRRHNLNDZGV0xPS0Fkdkl2elNjbDlzRTVBQVpn?oc=5",
-      "headline": "Elon Musk's Brain Implant Is ‘Leaps and Bounds Above Everything Else,’ Says Neuralink's First Human Patient",
-      "evidenceSummary": "Yahoo Tech report (1 Jan): Elon Musk's Brain Implant Is ‘Leaps and Bounds Above Everything Else,’ Says Neuralink's First Human Patient.",
-      "confidence": "Medium",
-      "confirmedAt": "2027-01-01T22:30:06.000Z",
-      "reportedAt": "2027-01-01T22:30:06.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.065Z"
+      "sourceType": "Default",
+      "sourceName": "x.ai",
+      "sourceUrl": "https://x.ai/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:31.398Z",
+      "verifiedAt": "2027-01-02T14:42:31.398Z"
     },
     {
       "id": "tech-hassabis",
@@ -157,8 +157,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:19.065Z",
-      "verifiedAt": "2027-01-02T06:51:19.065Z"
+      "reportedAt": "2027-01-02T14:42:31.399Z",
+      "verifiedAt": "2027-01-02T14:42:31.399Z"
     },
     {
       "id": "tech-pichai",
@@ -175,21 +175,21 @@
       "cityCountry": "Mountain View, California, USA",
       "displayLocation": "Googleplex, Mountain View, California, USA",
       "locationName": "Googleplex, Mountain View, California, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.422,
       "lon": -122.0841,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: Googleplex).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOS1BzR2ZNN2NDRmpjbUNhbEwzRlVjdlZMbVluY0Rmbkk5ZlNqRTVjdTV2SXdzNmlHQy12NGNNXzROSnMzZGJjQnpIeDNQend1LTYtam9pM0xucWIySEhwMlQ0OUE1blQ1ODdpV2JhYXBZRFNxalR0LXJHUVJMYWgxSHU3bFppUGRZN3JGMTVB?oc=5",
-      "headline": "Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing",
-      "evidenceSummary": "Yahoo report (29 Dec): Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai and Dario Amodei Will Face Congress Together in Historic AI Safety Hearing.",
+      "sourceType": "Default",
+      "sourceName": "blog.google",
+      "sourceUrl": "https://blog.google/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-29T17:25:31.000Z",
-      "reportedAt": "2026-12-29T17:25:31.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.065Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:31.400Z",
+      "verifiedAt": "2027-01-02T14:42:31.400Z"
     },
     {
       "id": "tech-nadella",
@@ -206,21 +206,21 @@
       "cityCountry": "Redmond / Seattle, USA",
       "displayLocation": "Microsoft Redmond Campus, Redmond / Seattle, USA",
       "locationName": "Microsoft Redmond Campus, Redmond / Seattle, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 47.674,
       "lon": -122.1215,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 28 December (base: Microsoft Redmond Campus).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Fortune",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSDkzOF9QenV2N1lTY1hzS3ZqOEFBLTRVVndMWTViRzIyeldQMVlIVXdvUkJXRVphMVY5T29Ja3A2TXlFbWM1QU5RRDZVTDZrUEdKZDJiU3lXNjZaUHlpRnpaTzBlRzktaFlhYmtEamxYUEltLW1xM2c1Y3NLdW9fbTdId0VrNmlwb0l3UzhSUXRvRGpLWnJmNVpRSnF1VHpJVVhtODlmSEpLcllkelpVLW45TXhzVW1SZ3lheXlGYlA1MXc?oc=5",
-      "headline": "Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars",
-      "evidenceSummary": "Fortune report (28 Dec): Microsoft's Satya Nadella warns AI era could mirror the Renaissance: Genius amid plagues and bloody wars.",
+      "sourceType": "Default",
+      "sourceName": "news.microsoft.com",
+      "sourceUrl": "https://news.microsoft.com/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-28T16:11:00.000Z",
-      "reportedAt": "2026-12-28T16:11:00.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.455Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:38.783Z",
+      "verifiedAt": "2027-01-02T14:42:38.783Z"
     },
     {
       "id": "tech-zuck",
@@ -237,21 +237,21 @@
       "cityCountry": "Menlo Park, California, USA",
       "displayLocation": "Meta Menlo Park Campus, Menlo Park, California, USA",
       "locationName": "Meta Menlo Park Campus, Menlo Park, California, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 37.4848,
       "lon": -122.1484,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Meta Menlo Park Campus).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "The Hill",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWXdBY0wxNWhBenBIRE1FZWNiTFFOTEhoSUI1ZVppbE1UVFBDX2NvQkRQT011dTZYWVhnVEZhaXdxQ2tnTlhPcm5fQlFFLWRON3Z3M2VJQXlzX0E4ZTROOS1fckFvbU1oRjRMMkV1NUl1LVNqNEZsUTlNeXBBOXdxSGRhNGtlMEZxalJkb25Qak1RbGdOU0tmX1JjUVhJOUQ0SGstN0NVSk9FMXpP?oc=5",
-      "headline": "Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress",
-      "evidenceSummary": "The Hill report (30 Dec): Zuckerberg, Musk, Altman among tech CEOs called to testify before Congress.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-30T19:25:00.000Z",
-      "reportedAt": "2026-12-30T19:25:00.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.556Z"
+      "sourceType": "Default",
+      "sourceName": "about.fb.com",
+      "sourceUrl": "https://about.fb.com/news/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:40.089Z",
+      "verifiedAt": "2027-01-02T14:42:40.089Z"
     },
     {
       "id": "tech-cook",
@@ -281,8 +281,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:19.566Z",
-      "verifiedAt": "2027-01-02T06:51:19.566Z"
+      "reportedAt": "2027-01-02T14:42:40.328Z",
+      "verifiedAt": "2027-01-02T14:42:40.328Z"
     },
     {
       "id": "tech-bezos",
@@ -299,21 +299,21 @@
       "cityCountry": "Miami, Florida, USA",
       "displayLocation": "Blue Origin / Miami HQ, Miami, Florida, USA",
       "locationName": "Blue Origin / Miami HQ, Miami, Florida, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 25.7907,
       "lon": -80.13,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 1 January (base: Blue Origin / Miami HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Fortune",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPN2pTU0pkX0lZZUZjVE5wMjUtYnZHcmtDeGNHODA0akFfQ0x0ZTl5cWY5amoxUm03aGFjVk9ZTjBkcWdkWV84QUFZRW9YY2Qxand5S25CUEVaZmFBZXJWNWFWUW45NjVBM3JDYzZSeHBXNnZCQ3dXT0xzdlBEbUIwTVFneHhvQ0lFeHE5WGw4WjZOQWRDRWlKLU9QV3dFNUtXMVVzajZKajNRUUIxUnl1cVdJWFJnLUhPZjJWMnBwYnpWRi1BeDJvM3RRR1hvN1RPYTVvMF9NcW5wTXhy?oc=5",
-      "headline": "Jeff Bezos says a 3-day workweek and more single-income households are on the way thanks to AI",
-      "evidenceSummary": "Fortune report (1 Jan): Jeff Bezos says a 3-day workweek and more single-income households are on the way thanks to AI.",
-      "confidence": "Medium",
-      "confirmedAt": "2027-01-01T16:30:00.000Z",
-      "reportedAt": "2027-01-01T16:30:00.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.579Z"
+      "sourceType": "Default",
+      "sourceName": "aboutamazon.com",
+      "sourceUrl": "https://www.aboutamazon.com/news",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:40.495Z",
+      "verifiedAt": "2027-01-02T14:42:40.495Z"
     },
     {
       "id": "tech-ellison",
@@ -343,8 +343,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:19.590Z",
-      "verifiedAt": "2027-01-02T06:51:19.590Z"
+      "reportedAt": "2027-01-02T14:42:40.498Z",
+      "verifiedAt": "2027-01-02T14:42:40.498Z"
     },
     {
       "id": "tech-karp",
@@ -361,21 +361,21 @@
       "cityCountry": "Denver, Colorado, USA",
       "displayLocation": "Palantir HQ, Denver, Colorado, USA",
       "locationName": "Palantir HQ, Denver, Colorado, USA",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 39.7392,
       "lon": -104.9903,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 30 December (base: Palantir HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSi12ZjZHcF91ZG9CVVdrMTd1OFdUOXhuVHVfdFJYMWROMjhSTXpsV1NJeWVSQjBuTTY3SGxYWkFNQ0VUUkdSV01iZzlxZV9PTmtXZ3dKSHpGZm0wV19zYUEyZW1VdXZkQVFxUEYwXzd4SkF4RV9CR1hpTEtyVERoX2NaSzUzQjI4RnBmaUR3SmNfOTBoR1lv?oc=5",
-      "headline": "Palantir CEO Alex Karp Warns the AI Boom Could Spark a Backlash if Only Billionaires Get Rich. What It Means for PLTR Stock.",
-      "evidenceSummary": "Yahoo Finance report (30 Dec): Palantir CEO Alex Karp Warns the AI Boom Could Spark a Backlash if Only Billionaires Get Rich. What It Means for PLTR Stock..",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-30T18:29:03.000Z",
-      "reportedAt": "2026-12-30T18:29:03.000Z",
-      "verifiedAt": "2027-01-02T06:51:19.624Z"
+      "sourceType": "Default",
+      "sourceName": "palantir.com",
+      "sourceUrl": "https://www.palantir.com/newsroom/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:40.501Z",
+      "verifiedAt": "2027-01-02T14:42:40.501Z"
     },
     {
       "id": "tech-thiel",
@@ -405,8 +405,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:19.919Z",
-      "verifiedAt": "2027-01-02T06:51:19.919Z"
+      "reportedAt": "2027-01-02T14:42:46.961Z",
+      "verifiedAt": "2027-01-02T14:42:46.961Z"
     },
     {
       "id": "tech-luckey",
@@ -436,8 +436,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.051Z",
-      "verifiedAt": "2027-01-02T06:51:20.051Z"
+      "reportedAt": "2027-01-02T14:42:49.187Z",
+      "verifiedAt": "2027-01-02T14:42:49.187Z"
     },
     {
       "id": "tech-mensch",
@@ -454,21 +454,21 @@
       "cityCountry": "Paris, France",
       "displayLocation": "Mistral AI HQ, Paris, France",
       "locationName": "Mistral AI HQ, Paris, France",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 48.8566,
       "lon": 2.3522,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 27 December (base: Mistral AI HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Bloomberg.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS2dINm84VnJMMFE3WnVJazFOSDN2R1VfUGVFU1JCY1lzdXlXWDZSYzdLM0lLLWliYllzekE2NFJMaFE2amtpdldXUFRLeS1qSVM2Q1diWkt1MDdvZ3QtajRLNUdkbHo3YnRCSFItcEFidHktYTJoVVA0bmpXRjdIMmx2VF9NT3VFaXFPTl93OHkyR1RxMnhoQ09aVmFJc1U0WldzWmtKeENXaHpoalQ4d1Rn?oc=5",
-      "headline": "France’s Mistral AI Suffered Cyberattack in November, AFP Says",
-      "evidenceSummary": "Bloomberg.com report (27 Dec): France’s Mistral AI Suffered Cyberattack in November, AFP Says.",
+      "sourceType": "Default",
+      "sourceName": "mistral.ai",
+      "sourceUrl": "https://mistral.ai/news/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-27T23:35:51.000Z",
-      "reportedAt": "2026-12-27T23:35:51.000Z",
-      "verifiedAt": "2027-01-02T06:51:20.061Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:49.428Z",
+      "verifiedAt": "2027-01-02T14:42:49.428Z"
     },
     {
       "id": "tech-liang",
@@ -485,21 +485,21 @@
       "cityCountry": "Hangzhou, China",
       "displayLocation": "DeepSeek HQ, Hangzhou, China",
       "locationName": "DeepSeek HQ, Hangzhou, China",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 30.2741,
       "lon": 120.1551,
-      "lastSeenText": "No foreign travel reported; latest news activity logged on 29 December (base: DeepSeek HQ).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "News",
-      "sourceName": "Yahoo Finance",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPdzhGbHdMdmU2WFR3LXFrcXJ6aW1pVHA2LVBYX1dyN05BaWdVejBFemhQdjhpcW1jRGdNdXBqaUhJenUtdTMzRlBvajBUR0dKNUgxLWQtM2dmRm9ibENySko0UUFqdnhoVWVibUl2aDVaS2Z0S2U3XzNEV0p5YWZjWVRiWmhRSUdkZ0llU1Nsam5KYTBDUnBjekpubW1SRlo5cUtRYXhEbDJlcmRWYUxoMEh1LVBoY2hNNE1mb0QyaWoxMnc5cjgxS0NpTG5DWEFuREsydzRKeGx2QTZEWHpBVkVGSGZNdEFsc2NiMk1VYmx5YXBsMkFF?oc=5",
-      "headline": "DeepSeek beat OpenAI and Anthropic in a $1,000 test. Here's what one economist says that means for the AI trade.",
-      "evidenceSummary": "Yahoo Finance report (29 Dec): DeepSeek beat OpenAI and Anthropic in a $1,000 test. Here's what one economist says that means for the AI trade..",
+      "sourceType": "Default",
+      "sourceName": "deepseek.com",
+      "sourceUrl": "https://www.deepseek.com/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
-      "confirmedAt": "2026-12-29T19:03:48.000Z",
-      "reportedAt": "2026-12-29T19:03:48.000Z",
-      "verifiedAt": "2027-01-02T06:51:20.081Z"
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:49.596Z",
+      "verifiedAt": "2027-01-02T14:42:49.596Z"
     },
     {
       "id": "tech-ma",
@@ -529,8 +529,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.088Z",
-      "verifiedAt": "2027-01-02T06:51:20.088Z"
+      "reportedAt": "2027-01-02T14:42:49.599Z",
+      "verifiedAt": "2027-01-02T14:42:49.599Z"
     },
     {
       "id": "tech-robinli",
@@ -547,21 +547,21 @@
       "cityCountry": "Beijing, China",
       "displayLocation": "Baidu Campus, Beijing, China",
       "locationName": "Baidu Campus, Beijing, China",
-      "locationPrecision": "seat_inferred",
-      "locationMode": "verified_in_capital",
+      "locationPrecision": "default",
+      "locationMode": "official_seat_baseline",
       "lat": 40.0569,
       "lon": 116.3075,
-      "lastSeenText": "No foreign travel reported; latest official activity logged on 31 December (base: Baidu Campus).",
+      "lastSeenText": "Unable to determine current location.",
       "nextScheduledText": null,
-      "sourceType": "Official",
-      "sourceName": "百度百科",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5nY2x2dGZsYUdaTTE3VW1ZMGhodUg5aTdMalA1LWhiY3BxY0JtNV9XeUk2N215V1k0eGlCR2xCem1MeHBrajVjc1hYaFVrbnA3SEswZ0VfYnhpMTlxN2Y0?oc=5",
-      "headline": "Li Sihao（Artist and photographer participating in the PhotoVOGUE China Photography Exhibition）_Baiduwiki",
-      "evidenceSummary": "百度百科 release (31 Dec): Li Sihao（Artist and photographer participating in the PhotoVOGUE China Photography Exhibition）_Baiduwiki.",
-      "confidence": "Medium",
-      "confirmedAt": "2026-12-31T07:10:50.000Z",
-      "reportedAt": "2026-12-31T07:10:50.000Z",
-      "verifiedAt": "2027-01-02T06:51:20.127Z"
+      "sourceType": "Default",
+      "sourceName": "ir.baidu.com",
+      "sourceUrl": "https://ir.baidu.com/",
+      "headline": null,
+      "evidenceSummary": "No recent public confirmation",
+      "confidence": "Low",
+      "confirmedAt": null,
+      "reportedAt": "2027-01-02T14:42:49.603Z",
+      "verifiedAt": "2027-01-02T14:42:49.603Z"
     },
     {
       "id": "tech-renzhengfei",
@@ -591,8 +591,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.307Z",
-      "verifiedAt": "2027-01-02T06:51:20.307Z"
+      "reportedAt": "2027-01-02T14:42:56.062Z",
+      "verifiedAt": "2027-01-02T14:42:56.062Z"
     },
     {
       "id": "tech-ccwei",
@@ -622,8 +622,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.507Z",
-      "verifiedAt": "2027-01-02T06:51:20.507Z"
+      "reportedAt": "2027-01-02T14:42:56.588Z",
+      "verifiedAt": "2027-01-02T14:42:56.588Z"
     },
     {
       "id": "tech-fouquet",
@@ -653,8 +653,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.511Z",
-      "verifiedAt": "2027-01-02T06:51:20.511Z"
+      "reportedAt": "2027-01-02T14:42:57.466Z",
+      "verifiedAt": "2027-01-02T14:42:57.466Z"
     },
     {
       "id": "tech-son",
@@ -684,8 +684,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.517Z",
-      "verifiedAt": "2027-01-02T06:51:20.517Z"
+      "reportedAt": "2027-01-02T14:42:58.697Z",
+      "verifiedAt": "2027-01-02T14:42:58.697Z"
     },
     {
       "id": "tech-ambani",
@@ -715,8 +715,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.576Z",
-      "verifiedAt": "2027-01-02T06:51:20.576Z"
+      "reportedAt": "2027-01-02T14:42:58.699Z",
+      "verifiedAt": "2027-01-02T14:42:58.699Z"
     },
     {
       "id": "tech-leejy",
@@ -746,8 +746,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.599Z",
-      "verifiedAt": "2027-01-02T06:51:20.599Z"
+      "reportedAt": "2027-01-02T14:42:58.704Z",
+      "verifiedAt": "2027-01-02T14:42:58.704Z"
     },
     {
       "id": "tech-durov",
@@ -777,8 +777,8 @@
       "evidenceSummary": "No recent public confirmation",
       "confidence": "Low",
       "confirmedAt": null,
-      "reportedAt": "2027-01-02T06:51:20.668Z",
-      "verifiedAt": "2027-01-02T06:51:20.668Z"
+      "reportedAt": "2027-01-02T14:43:05.164Z",
+      "verifiedAt": "2027-01-02T14:43:05.164Z"
     }
   ]
 }
